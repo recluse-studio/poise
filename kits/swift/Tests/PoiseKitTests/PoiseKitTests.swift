@@ -108,6 +108,19 @@ final class PoiseKitTests: XCTestCase {
         }
     }
 
+    @MainActor func testFirstHintIsVisibleOnAnAlreadySelectedTile() {
+        for state in [PoiseBrightness.rest, .active] {
+            for high in [false, true] {
+                let base = PoiseTileStyle(state).wash(pressed: false, highContrast: high)
+                let style = PoiseTileStyle(state, hinted: true)
+                let hint = style.wash(pressed: false, highContrast: high)
+                XCTAssertGreaterThan(hint, base)
+                XCTAssertEqual(hint, PoiseValues.Luminance.hintWash)
+                XCTAssertGreaterThan(style.wash(pressed: true, highContrast: high), hint)
+            }
+        }
+    }
+
     func testChosenHintLadder() {
         var demo = PoiseLesson()
         demo.act()

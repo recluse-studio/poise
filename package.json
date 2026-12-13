@@ -1,7 +1,7 @@
 {
   "name": "poise-workspace",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Poise design system workspace and browser QA harness",
   "workspaces": [
     "kits/web"

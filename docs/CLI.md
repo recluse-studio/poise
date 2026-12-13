@@ -35,13 +35,15 @@ poise check --profile microapp --platform ios path/to/study
 
 Check the exact wordless surface in CI. A directory check verifies the installed lock and scans supported unmanaged sources. Keep the wordless screen in its own directory when the product includes prose. On a mixed page mark the wordless section with `data-poise-wordless`. The Poise book additionally checks its embedded opening against the published JavaScript, CSS, tokens, vectors and spoken states. No exception list is used.
 
-The default profile checks HTML, local linked scripts and style sheets, SVG, common native and web source patterns and native control inventories. It reports unexpected hue, text and tooltips, movement, timing, looping, drawing weights and missing names. The general profile checks the structure of a game or work decision brief. The microapp profile retains the stricter small-study rules. Its optional pixel inspection needs Pillow. Run `python3 -m pip install '.[pixels]'` in a virtual environment for those checks.
+The default profile checks HTML, SVG, local scripts and style sheets, common native and web source patterns and native control inventories. It follows relative JavaScript imports and CSS imports within the selected directory. A file check uses that file’s parent as the boundary. Keep local dependencies inside it or select a directory that contains them. Bundler aliases and computed paths need a separate check on the built screen.
+
+The report counts the controls it can identify in HTML, JSX, SwiftUI, Godot scenes and supported code. It also checks common JSX styles, literal changes to a web control and CSS shorthand such as a background or an outline. Name each control where it is declared or configured. An accessible name on one button cannot supply the name for its neighbour. It reports unexpected hue, text and tooltips, movement, timing, looping, drawing weights and missing names. The general profile checks the structure of a game or work decision brief. The reader exports the current version. The checker also accepts earlier 2.0 and 3.0.0 briefs. The microapp profile retains the stricter small-study rules. Its optional pixel inspection needs Pillow. Run `python3 -m pip install '.[pixels]'` in a virtual environment for those checks.
 
 For a native view add `poise.ui.json` beside the source. The generated [JSON Schema](../spec/poise.ui.schema.json) lists the supported names, stroke widths, timings and waiting states. List every control and every spoken change. Use the installed version.
 
 ```json
 {
-  "version": "3.0.0",
+  "version": "3.0.1",
   "visible_ui_strings": [],
   "reduce_motion_fallback": true,
   "controls": [

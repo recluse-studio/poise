@@ -1,3 +1,4 @@
+import {openLocal} from './offline.mjs';
 import {openBook,report,work,root,phone} from './harness.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import {createHash} from 'node:crypto';
 const file=path.resolve(root,'workbench.html');
 const results=await openBook(async({page})=>{
  const browserFile=pathToFileURL(file).href;
- await page.goto(browserFile);
+ await openLocal(page,browserFile);
  await page.waitForSelector('[data-workbench-ready="true"]');
  await page.locator('#backdrop').evaluate(img=>img.decode());
  assert.equal(await page.locator('.icon-cell').count(),29);

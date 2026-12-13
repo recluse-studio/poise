@@ -34,6 +34,7 @@ class Projections(unittest.TestCase):
             ("time.answer",139),
             ("time.breath",1024),
             ("luminance.rest",0.2),
+            ("luminance.hintWash",0.12),
             ("inks.mid","#e88328"),
             ("geometry.hairline",2.1),
             ("motion.translation",True),

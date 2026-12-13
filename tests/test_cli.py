@@ -134,6 +134,126 @@ class Project(unittest.TestCase):
         self.assertTrue({"MOTION","TIMING"} <= self.codes(
             't.tween_property(tile, "position", point, 0.7)',"move.gd"))
 
+    def test_native_opening_controls_are_counted_and_named(self):
+        for source, binding in [
+            ('kits/swift/Sources/PoiseKit/PoiseOrientation.swift','.accessibilityLabel(Text(PoiseValues.Access.skip))'),
+            ('kits/godot/addons/poise/orientation.gd', 'book.configure("index", Values.ACCESS.skip)')
+        ]:
+            file=ROOT / source
+            with self.subTest(screen=file.name):
+                result=audit(file)
+                self.assertEqual(result['violation_count'],0,result)
+                self.assertEqual(result['checks']['controls'],2)
+                self.assertIn(binding,file.read_text())
+                self.assertIn('MISSING_LABEL',self.codes(file.read_text().replace(binding,''),file.name))
+
+    def test_individual_control_names(self):
+        for source, name in [
+            ('<button aria-label="  " />', 'empty.jsx'),
+            ('<button aria-label={""} />', 'empty.tsx'),
+            ('<button aria-label={undefined}/>', 'missing.tsx'),
+            ('const b = document.createElement("button"); b.ariaLabel = "  "', 'empty.js'),
+            ('Button { undo() } label: { PoiseMark("sys.undo") }.accessibilityLabel("Undo")\n'
+             'Button { save() } label: { PoiseMark("sys.save") }', 'two.swift'),
+            ('var a = Button.new()\na.accessibility_name = "Undo"\nvar b := Button.new()', 'two.gd'),
+            ('[node name="Close" type="Button"]\naccessibility_name = "   "', 'empty.tscn')
+        ]:
+            with self.subTest(name=name):
+                self.assertIn('MISSING_LABEL', self.codes(source, name))
+        self.assertFalse(self.codes('var a := Button.new()\nvar b = Button.new()\n'
+                                    'b.accessibility_name = "Back"\na.accessibility_name = "Open"', 'both.gd'))
+        self.assertFalse(self.codes('<button aria-label={name} />', 'named.tsx'))
+
+    def test_dynamic_changes(self):
+        tick = chr(96)
+        cases = [
+            ('tile.innerText = ' + tick + 'Begin' + tick, 'VISIBLE_PROSE'),
+            ('tile.setAttribute("title", "Continue")', 'VISIBLE_PROSE'),
+            ('tile.setAttribute("stroke-width","2")', 'STROKE'),
+            ('tile.setAttribute("stroke","orange")', 'COLOR_STATE'),
+            ('tile.style.setProperty("color", "green")', 'COLOR_STATE'),
+            ('tile.style.strokeWidth = "2.5"', 'STROKE'),
+            ('tile.style.transitionDuration = "1s"', 'TIMING'),
+            ('tile.animate([{opacity: .4}, {opacity: 1}], 450)', 'TIMING'),
+            ('tile.animate({left: ["0", "1rem"]}, 140)', 'MOTION'),
+            ('tile.animate({opacity: [0,1]}, {duration:4000, iterations:Infinity})', 'LOOP_OWNER')
+        ]
+        for code, rule in cases:
+            with self.subTest(code=code):
+                self.assertIn(rule, self.codes(code, 'view.js'))
+        self.assertFalse(self.codes('tile.animate({opacity:[.9,1]},140)', 'present.js'))
+        self.assertFalse(self.codes('tile.setAttribute("aria-label", "Undo")', 'speech.js'))
+        self.assertIn('VISIBLE_PROSE', self.codes(BUTTON.replace(
+            '<button ', '<button onclick="this.innerText = &quot;Begin&quot;" ')))
+
+    def test_motion_ownership_and_fallbacks(self):
+        for source,rule in [
+            ('.notwaiting{animation: flash 4s infinite}', 'LOOP_OWNER'),
+            ('[data-waiting="false"]{animation: flash 4s infinite}', 'LOOP_OWNER'),
+            ('button{transition: transform 140ms}', 'MOTION'),
+            ('button{transition: opacity var(--poise-breath)}', 'LOOP_OWNER'),
+            ('button{color:var(--accent, red)}', 'COLOR_STATE'),
+            ('button{background:linear-gradient(orange, transparent)}', 'COLOR_STATE'),
+            ('button{stroke-linecap:square}', 'STROKE')
+        ]:
+            with self.subTest(source=source):
+                self.assertIn(rule, self.codes(source,'tile.css'))
+        self.assertFalse(self.codes('button[data-breathe=true]{animation: poise-wait var(--poise-breath) infinite}', 'good.css'))
+
+    def test_jsx_roles_prompts_and_inline_styles(self):
+        for markup, rule in [
+            ('<div role="button" onClick={press}><Mark /></div>', 'MISSING_LABEL'),
+            ('<a href="/reader" />', 'MISSING_LABEL'),
+            ('<button aria-label="Open" aria-hidden={true} />', 'MISSING_LABEL'),
+            ('<button aria-label="Open">{"Go"}</button>', 'VISIBLE_PROSE'),
+            ('<button aria-label="Open" title="Begin" />', 'VISIBLE_PROSE'),
+            ('<button aria-label="Open" style={{transition: "opacity 2s"}} />', 'TIMING'),
+            ('<button aria-label="Open" style={{strokeWidth: "2px"}} />', 'STROKE'),
+            ('<button aria-label="Open" style={{backgroundColor: "lime"}} />', 'COLOR_STATE'),
+            ('<button aria-label="Open" style={{transform: "scale(1.1)"}} />', 'MOTION'),
+        ]:
+            with self.subTest(markup=markup):
+                self.assertIn(rule, self.codes(markup, 'entry.tsx'))
+        valid = ('<button onClick={() => press()} aria-label={name} aria-hidden={false} '
+                 'style={{strokeWidth:"1.5", transition:"opacity 140ms"}}><Mark /></button>')
+        result = audit(self.write('valid.jsx', valid))
+        self.assertEqual(result['checks']['controls'], 1)
+        self.assertFalse(result['violations'], result)
+
+    def test_named_hues_and_dynamic_style(self):
+        for css in ['background: red no-repeat', 'border: 1px solid lime',
+                    'box-shadow: 0 2px 4px rebeccapurple', 'outline: teal 1px solid']:
+            with self.subTest(css=css):
+                self.assertIn('COLOR_STATE', self.codes('.on{' + css + '}', 'a.css'))
+        self.assertFalse(self.codes('.on{background:url("red.svg") no-repeat;'
+                                    'outline:1px solid currentColor; color:var(--red-ink); --shape: circle}', 'b.css'))
+        for source, rule in [
+            ('tile.style.background = "lime"', 'COLOR_STATE'),
+            ('tile.style.transitionDuration = ' + chr(96) + '2s' + chr(96), 'TIMING'),
+            ('tile.style.cssText = "color: tomato; opacity: .8"', 'COLOR_STATE'),
+            ('tile.style.transform = "scale(1.1)"', 'MOTION'),
+            ('tile.setAttribute("aria-hidden","true"); tile.ariaLabel=""', 'MISSING_LABEL'),
+        ]:
+            with self.subTest(source=source):
+                self.assertIn(rule, self.codes(source,'entry.js'))
+        self.assertIn('VISIBLE_PROSE', self.codes(
+            'Button(action: press) { Mark() }.accessibilityLabel("Open").help("Open")', 'entry.swift'))
+
+    def test_extra_live_script_is_checked(self):
+        book = (ROOT / 'book/index.html').read_text()
+        added = """<script>document.querySelector('[data-poise-tile]').innerText = 'Start'</script>"""
+        self.assertIn('VISIBLE_PROSE', self.codes(book.replace('</body>', added + '</body>')))
+
+    def test_nested_local_style_and_script(self):
+        entry = self.write('index.html', BUTTON + '<link rel="stylesheet" href="a.css"><script src="a.js"></script>')
+        self.write('a.css','@import "./b.css";')
+        self.write('b.css','@import "./a.css"; .selected {color:red}')
+        self.write('a.js','import "./b.js";')
+        self.write('b.js','import "./a.js"; tile.style.strokeWidth = "3";')
+        result = audit(entry)
+        self.assertEqual(result["checks"]["files"],5)
+        self.assertEqual({v['rule_id'] for v in result['violations']}, {'COLOR_STATE','STROKE'})
+
     def test_native_declarations(self):
         control = dict(icon="sys.undo",role="button",accessible_name="Undo",stroke=1.5,state_channel="brightness",
                        motion="answer",duration_ms=140)

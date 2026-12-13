@@ -1,6 +1,6 @@
 # Poise · The line kit
 
-[The shared standard](../UNIFIED_SPEC.md) governs games and productivity tools. This guide describes edition 3.0.0. Use [poise.json](poise.json) for the drawings, timing and spoken names. [The reference](../docs/REFERENCE.md) shows the generated marks and the platform values.
+[The shared standard](../UNIFIED_SPEC.md) governs games and productivity tools. This guide describes edition 3.0.1. Use [poise.json](poise.json) for the drawings, timing and spoken names. [The reference](../docs/REFERENCE.md) shows the generated marks and the platform values.
 
 ## Put the object first
 
@@ -36,7 +36,7 @@ For a local response use 140 ms. Fade the result in place over 600 ms. The only 
 
 ## Teaching and recovery
 
-Make the corner book control available on the first frame. A first press chooses the lesson. A second places the diamond and a third undoes the placement. Pause within this lesson to see the next available move, its outcome and then the relation between them. In ordinary play and work, time spent thinking leaves the screen alone.
+Make the corner book control available on the first frame. A first press chooses the lesson. A second places the diamond and a third undoes the placement. After 10000 ms the tile brightens to 0.18 opacity. That first hint remains distinct from focus, selection and high contrast. After another 8000 ms a small drawing shows the outcome. One more interval shows the relation between the two drawings. In ordinary play and work, time spent thinking leaves the screen alone.
 
 | Step | Name | Spoken change |
 | --- | --- | --- |

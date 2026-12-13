@@ -48,7 +48,7 @@ def validate(spec):
     for value in spec["luminance"].values():
         require(0 < value <= 1, "Brightness outside (0,1]")
     levels = spec["luminance"]
-    for group in (("disabled","quiet","rest","active"),("wash","liftedWash","pressWash")):
+    for group in (("disabled","quiet","rest","active"),("wash","liftedWash","contrastWash","hintWash","pressWash")):
         require(all(levels[a] < levels[b] for a,b in zip(group,group[1:])), "Brightness must increase")
     for curve in ("answer","settle","breath"):
         shape = spec["curves"][curve]
@@ -186,7 +186,11 @@ def tokens(spec):
             require(key not in seen, key)
             seen.add(key)
             lines.append(f"  --poise-{key}: {value}{unit};")
-    lines.extend(["  --poise-match: var(--poise-ink);", "}"])
+    lines.extend(["  --poise-match: var(--poise-ink);", "}",
+                  "@keyframes poise-wait {",
+                  "  0%, 100% { opacity: var(--poise-breathLow); }",
+                  "  50% { opacity: var(--poise-active); }",
+                  "}"])
     return "\n".join(lines) + "\n"
 
 
@@ -359,7 +363,9 @@ def outputs(spec):
     yield f"{WEB}/src/values.js", f"// {HEADER}\nexport const poise = {compact(web)};\n"
     yield f"{WEB}/src/tokens.css", tokens(spec)
     yield f"{WEB}/src/marks.json", dump(load("spec/atlas.json"))
-    yield f"{WEB}/src/contexts.json", dump(load("spec/contexts.json"))
+    # The archived briefs retain their source revision. Ship the current edition on export.
+    contexts = [dict(brief, version=spec["version"]) for brief in load("spec/contexts.json")]
+    yield f"{WEB}/src/contexts.json", dump(contexts)
     yield f"{SWIFT}/PoiseValues.swift", swift(spec,marks)
     yield f"{GODOT}/poise_values.gd", godot(spec,marks,bodies)
     yield "spec/vocabulary.json", dump(vocabulary(spec))
@@ -376,6 +382,8 @@ def outputs(spec):
     for package in [lock,lock["packages"][""],lock["packages"][WEB]]:
         package["version"] = spec["version"]
     yield "package-lock.json", dump(lock)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    yield "README.md", re.sub(r"releases/\d+\.\d+\.\d+", "releases/" + spec["version"], readme)
     manual = (ROOT / "docs/CLI.md").read_text(encoding="utf-8")
     yield "docs/CLI.md", re.sub(r'("version": ")[\d.]+(")',lambda m:m[1]+spec["version"]+m[2],manual)
     yield "cli/poise_cli/__init__.py", f'__version__ = "{spec["version"]}"\n'

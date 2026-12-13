@@ -1,13 +1,13 @@
 {
-  "edition": "3.0.0",
+  "edition": "3.0.1",
   "date": "2026-12-13",
   "specification": {
     "path": "spec/poise.json",
-    "bytes": 62601,
-    "sha256": "962c91ece7979a0c9dd46ef0903952b7580f7ec061117e3bb4dc65ce7fe367d1"
+    "bytes": 62789,
+    "sha256": "0656ccf9482d71fc6ff4fc2f0de027e1e96c3331bdd90d25b0d0e86943811ff5"
   },
-  "book_sha256": "2d82e82d21645d9b449502095491893dbb5e0ea3b61963a2e0e2787f94189a0b",
-  "opening_capture_sha256": "eb3539861898b87862732271309deaab8995923b8933a3285d707712b5b5c516",
+  "book_sha256": "8aaf3ab5ed5968cd1981322159da8fdadadcf7658273871a596d12a11c58a781",
+  "opening_capture_sha256": "23b8e64821699685acfa41c9df10433a83e87fd1ad06180ee4591dce6acfdb81",
   "machine": {
     "os": "macOS 27.0.1 (26A434)",
     "arch": "arm64",
@@ -33,19 +33,45 @@
       },
       "violation_count": 0,
       "violations": [],
-      "version": "3.0.0"
+      "version": "3.0.1"
     },
-    "python": 29,
-    "web": 7,
-    "swift": 15,
-    "godot": 110,
+    "native_checks": {
+      "swift": {
+        "status": "pass",
+        "checks": {
+          "files": 1,
+          "controls": 2,
+          "marks": 0,
+          "managed": 0
+        },
+        "violation_count": 0,
+        "violations": [],
+        "version": "3.0.1"
+      },
+      "godot": {
+        "status": "pass",
+        "checks": {
+          "files": 1,
+          "controls": 2,
+          "marks": 0,
+          "managed": 0
+        },
+        "violation_count": 0,
+        "violations": [],
+        "version": "3.0.1"
+      }
+    },
+    "python": 37,
+    "web": 8,
+    "swift": 16,
+    "godot": 116,
     "ios_target": "arm64-apple-ios17.0-simulator",
     "native_webkit": "file",
     "browsers": {
       "chrome": {
         "engine": "chrome",
         "version": "158.0.8127.109",
-        "sha256": "2d82e82d21645d9b449502095491893dbb5e0ea3b61963a2e0e2787f94189a0b",
+        "sha256": "8aaf3ab5ed5968cd1981322159da8fdadadcf7658273871a596d12a11c58a781",
         "flows": 7,
         "scans": 38,
         "marks": 29,
@@ -64,12 +90,13 @@
         "errors": [],
         "requests": [],
         "loader": "file",
-        "drawing_pack": "1d04733ea00b5ddf538355d32dc6468f272c2c1e8ae6020710748f10052e4b9f"
+        "visibleHints": 4,
+        "drawing_pack": "6b306743185c58425c4c38adb9e42417d6de0a18f335e42b4004278988c3599a"
       },
       "webkit": {
         "engine": "webkit",
         "version": "27.2",
-        "sha256": "2d82e82d21645d9b449502095491893dbb5e0ea3b61963a2e0e2787f94189a0b",
+        "sha256": "8aaf3ab5ed5968cd1981322159da8fdadadcf7658273871a596d12a11c58a781",
         "flows": 7,
         "scans": 38,
         "marks": 29,
@@ -87,23 +114,24 @@
         ],
         "errors": [],
         "requests": [],
-        "loader": "file via Playwright",
-        "drawing_pack": "1d04733ea00b5ddf538355d32dc6468f272c2c1e8ae6020710748f10052e4b9f"
+        "loader": "file",
+        "visibleHints": 4,
+        "drawing_pack": "6b306743185c58425c4c38adb9e42417d6de0a18f335e42b4004278988c3599a"
       }
     },
     "sync_files": 115,
     "sha256": {
-      "CHANGELOG.md": "aa9b09be4be023501c6eaaa653f7b405834044e013c67baa07ea87fa4c6d366e",
-      "HUB_MANIFEST.json": "52b480763459e6de7facc56578695327c263ee326337051dc69d24055271b48d",
-      "POISE_MANIFEST.json": "52b480763459e6de7facc56578695327c263ee326337051dc69d24055271b48d",
-      "Poise-Book.zip": "91ed2ad08a3e773abff0cc04dd2a0187f3758ee4e74162eb76514c278a03a3e9",
-      "Poise-Kits.zip": "5c9e23ab64718ed6137e0a695996cd586163c192d9fa04403d3976d19176a0c3",
-      "Poise-Tools.zip": "8611f0dfd9e5a475c520e47cb7b63f5a01014c35d0c4fdbc9e626d9a2927b0e2",
-      "SHA256SUMS": "30af4531e865ea1dc78764f3d85a61901dce436b331308543bfbf3f17e41b6e2"
+      "CHANGELOG.md": "e55dfbcdac7f186bcd8a4ee22c745ac3c3bddace5a022117d1cf4d2b2a5ee00b",
+      "HUB_MANIFEST.json": "2cf7d283d3eac0f0501bc77a3635d76ef4d7ecb82d2059b21065e44cdb23e2f5",
+      "POISE_MANIFEST.json": "2cf7d283d3eac0f0501bc77a3635d76ef4d7ecb82d2059b21065e44cdb23e2f5",
+      "Poise-Book.zip": "dad6f36880396c9542ae20e416970aef734a8d3ea01307a84e6a0fda9eda634c",
+      "Poise-Kits.zip": "e20a0c947a7695ad7b5f78fd3ee5a9b0e7b134ca690f55ec5e8475bd42cef380",
+      "Poise-Tools.zip": "1590e3da56aac032244f4635244e5b43597c54b846682077ef74699a29f0a864",
+      "SHA256SUMS": "670a6aeb01c535ca520870125b0ad721d044b50ea2ceabecfcb3813526c348e1"
     }
   },
   "repeat_build": {
-    "command": "make release",
+    "command": "make reproduce",
     "complete_runs_compared": 2,
     "identical_files": 7,
     "identical_test_reports": true,
@@ -112,17 +140,18 @@
     "archives": {
       "Poise-Book.zip": {
         "members": 20,
-        "bytes": 9458127
+        "bytes": 9458257
       },
       "Poise-Kits.zip": {
         "members": 87,
-        "bytes": 2742639
+        "bytes": 2744158
       },
       "Poise-Tools.zip": {
         "members": 9,
-        "bytes": 2801146
+        "bytes": 2805989
       }
-    }
+    },
+    "additional_checkout_run": "make release on LaCie matched both builds, including the report and seven file hashes."
   },
   "reader": {
     "command": "make test",
@@ -223,7 +252,20 @@
       "Godot"
     ],
     "native_webkit_direct_file_lesson": true,
-    "loaders": "Chrome used the local file while offline. Playwright supplied the exact local bytes to WebKit at the file URL and blocked HTTP. Apple WKWebView also opened the package resource from disk and completed the entire lesson."
+    "loaders": "Chrome and WebKit each opened the book directly from disk with network requests blocked. Apple WKWebView also read the local Swift package resource and completed the lesson.",
+    "print_links": {
+      "internal_destinations": 27,
+      "crosslinks": 102,
+      "source_links": 138
+    },
+    "pdfkit": {
+      "pages_opened": 83,
+      "sample_renders": 9,
+      "link_annotations": 246,
+      "missing_destinations": 0,
+      "empty_pages": 0,
+      "local_paths": 0
+    }
   },
   "native": {
     "swift_accessibility": {
@@ -243,23 +285,73 @@
       "spoken properties",
       "reader"
     ],
-    "ios_build": "compiled for simulator, no device launch"
+    "ios_build": "Compiled for arm64, iOS 17 minimum and Simulator SDK 27.0",
+    "ios_simulator": {
+      "device": "iPhone 16e",
+      "runtime": "iOS 27.0",
+      "method": "SwiftUI client with accessibility enabled in an isolated simulator. Read UIKit accessibility elements and activate the two real buttons. Confirm the web view opens the packaged file and displays the Poise chapter heading.",
+      "controls_per_step": 2,
+      "steps_checked": 4,
+      "values_matched": 4,
+      "tile_activations": 3,
+      "book_shortcut_activations": 1,
+      "local_book_routes_passed": 2,
+      "capture": "evidence/PoiseKit.png",
+      "sha256": "f4f29617b111c60420daa55f16025bd3e37d071cde3432874ee0ed7602ca914e",
+      "physical_voiceover_listening": false
+    }
   },
   "consumer": {
     "cli_files": 115,
     "sync_repeat_changes": 0,
-    "wheel": "poise-cli 3.0.0",
+    "wheel": "poise-cli 3.0.1",
     "wheel_managed_with_extras": 153,
-    "wheel_passes": 3,
-    "npm_package": "@recluse/poise@3.0.0",
+    "wheel_passes": 4,
+    "npm_package": "@recluse/poise@3.0.1",
     "npm_files": 44,
-    "npm_bytes": 44578,
+    "npm_bytes": 44667,
     "offline_npm_marks": 29,
     "schema": "Draft 2020-12",
     "previous_edition": {
       "kafka_local_pointer": "cdfd99f9",
       "inventory_passed": true,
       "tests": 7
+    },
+    "wheel_rejected": [
+      "COLOR_STATE",
+      "MISSING_LABEL",
+      "STROKE",
+      "TIMING",
+      "VISIBLE_PROSE"
+    ],
+    "upgrade": {
+      "previous": "3.0.0",
+      "current": "3.0.1",
+      "runtimes": [
+        "godot",
+        "swift",
+        "web"
+      ],
+      "extras": [
+        "hint-cues",
+        "pixel-icons",
+        "retention"
+      ],
+      "managed": 153,
+      "updated": 28,
+      "conflict_preserved": true,
+      "dry_run_unchanged": true,
+      "unrelated_file_preserved": true,
+      "repeat_changes": 0,
+      "checks_passed": 4,
+      "invalid_examples_rejected": 12
+    },
+    "schema_crosscheck": {
+      "schema": "https://json-schema.org/draft/2020-12/schema",
+      "jsonschema": "4.26.0",
+      "valid": 30,
+      "invalid": 12,
+      "cli_matches": 42
     }
   },
   "migration": {
@@ -278,7 +370,8 @@
     "film_sequences": 30,
     "film_svg_sources": 38,
     "video_frames_decoded": 18000,
-    "seek_checks": 27
+    "seek_checks": 27,
+    "historical_film_validation": "Frame, sequence and seek counts are retained from the 3.0.0 verification. This patch rechecked source digests."
   },
   "limits": [
     "No physical-device screen reader listening session or first-use study.",

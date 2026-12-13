@@ -24,7 +24,7 @@ For a local response use {{time.answer}} ms. Fade the result in place over {{tim
 
 ## Teaching and recovery
 
-Make the corner book control available on the first frame. A first press chooses the lesson. A second places the diamond and a third undoes the placement. Pause within this lesson to see the next available move, its outcome and then the relation between them. In ordinary play and work, time spent thinking leaves the screen alone.
+Make the corner book control available on the first frame. A first press chooses the lesson. A second places the diamond and a third undoes the placement. After {{lesson.firstHint}} ms the tile brightens to {{luminance.hintWash}} opacity. That first hint remains distinct from focus, selection and high contrast. After another {{lesson.nextHint}} ms a small drawing shows the outcome. One more interval shows the relation between the two drawings. In ordinary play and work, time spent thinking leaves the screen alone.
 
 {{states}}
 

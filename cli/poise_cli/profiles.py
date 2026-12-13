@@ -308,7 +308,7 @@ def review_brief(brief: dict, add_violation, path: str) -> None:
     if not isinstance(brief, dict):
         add_violation("INVALID_BRIEF", "Expected one decision as an object", path)
         return
-    if brief.get("version") not in (spec["version"], "2.0"):
+    if brief.get("version") not in (spec["version"], *spec["compatibility"]["briefVersions"]):
         add_violation("BRIEF_VERSION", f"Expected edition {spec['version']}", path)
     if not isinstance(brief.get("mode"), str) or brief["mode"] not in spec["modes"]:
         add_violation("ACTIVITY_MODE", f"Choose one of {', '.join(spec['modes'])}", path)

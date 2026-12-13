@@ -2,5 +2,4 @@
 @media (prefers-reduced-motion:no-preference){
  .poise-wait { animation:poise-wait var(--poise-breath) var(--poise-breathCurve) infinite }
 }
-@keyframes poise-wait { 0%,100% {opacity:var(--poise-breathLow)} 50% {opacity:var(--poise-active)} }
 .still .poise-wait, .poise-freeze .poise-wait {animation:none}

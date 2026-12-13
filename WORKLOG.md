@@ -27,3 +27,21 @@ The compatibility pointer is committed on Kafka main at cdfd99f9. The source inv
 SwiftUI exposed the corner book before the tile in its accessibility navigation order. Set an explicit priority, give each picture its image role and keep the three tests that press both real buttons and inspect 29 drawings and three off states. Build for iOS Simulator during every release. Both extended browser suites passed on the final reader.
 
 The final ledger includes the historical lantern shader with the reference art. Both release runs produced identical hashes for seven files and identical test reports. All 116 archive entries matched. A clean wheel install, repeat sync and optional assets passed. Check the versioned export from a clean source tree and verify the private GitHub downloads.
+
+The private 3.0.0 download matched all seven local files. All 508 original digests, 18 design references and 29 core shapes matched. A consumer installed 153 files with all optional assets and the repeat changed none. Broken screens exposed missed checks for individual names, script changes, timing and stroke weights. A focused tile can also hide the first hint. Keep 3.0.0 intact. Correct these in a private patch, retest the entire opening and compare two clean releases with the published downloads.
+
+The first 3.0.0 rebuild gave 27 PDF destinations a different vertical offset. Six controlled exports tied it to the print view’s scroll position. Reset the print origin, check each target, and require the full release comparison. Both browsers reproduced the missed hint. A new brightness level distinguishes it on all three platforms. All 34 Python tests and eight web tests passed in the first patch run. Continue with the packaged consumer, native controls, offline readers and both full builds.
+
+The patch passed 35 Python tests, eight web tests, 16 Swift tests, the iOS Simulator build and 116 Godot checks. The Python and web packages both worked in new projects. WebKit opened a stand-alone copy directly with its browser cache on the internal drive. Require both browsers to open the file themselves in every run. Verify the full reader and two independent releases before shipping.
+
+The source inventory and seven earlier edition tests passed on Kafka main with the rebuild in a clean copy. Nineteen additional test failures exposed gaps in JSX names, style changes and shorthand colours. The next check caught a valid button with an arrow function. Keep that positive example. All 37 Python tests passed after the correction. The build using the external WebKit cache timed out. Continue with direct local file checks and compare both complete editions.
+
+The first new edition passed both direct file openings and an independent comparison with 116 archived sources, 124 files in the executable, 278 drawing files and 29 core marks. The installed wheel rejected a screen containing all five prohibited changes. Compare the second build and another release from the LaCie checkout.
+
+The full reader passed 14 Chrome and 13 WebKit suites directly from disk. Apple PDFKit found 246 links and no missing destinations across 83 pages. A 3.0.0 project with every option kept its local edit on conflict, then updated 28 managed files once the test conflict was resolved. All 12 broken examples failed as intended. Keep the reproducibility record tied to the exact shipped bytes.
+
+All seven artifacts and both test reports matched across two complete builds. The direct LaCie release matched both. The generated schema agreed with a separate validator on 42 inventories. Verify the iPhone opening with a temporary client built from the packaged Swift sources, then compare the private downloads with the accepted files.
+
+A temporary iPhone 16e on iOS 27.0 ran the package. After enabling accessibility on that guest, both control names and the state value matched in all four views. The three tile presses and the separate book press reached the embedded reader. Keep the phone captures and the distinction between this test and listening on hardware.
+
+The private test phone is shut down. All release checks, installed-file hashes and handoff links passed. Retain the private 3.0.0 tag and Kafka compatibility hub. Use one main commit for 3.0.1 and verify the published copies after download.

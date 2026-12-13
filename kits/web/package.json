@@ -1,6 +1,6 @@
 {
   "name": "@recluse/poise",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Poise wordless interaction and UI design tokens, motion primitives, and 24x24 monoline marks",
   "type": "module",
   "files": [

@@ -12,7 +12,41 @@ TIMES = SPEC["time"]
 TONES = set(SPEC["surfaces"].values()) | set(SPEC["inks"].values())
 WEIGHTS = {SPEC["geometry"]["stroke"], SPEC["geometry"]["hairline"]}
 NEUTRAL = set("transparent currentcolor inherit unset none white black gray grey canvastext canvas buttontext buttonface highlight highlighttext initial revert".split())
-WAIT = re.compile(r"waiting|data-breathe|poise-wait\b|oldest.question", re.I)
+# CSS named colours with unequal RGB components, including shorthand paints.
+# Keep this data local so the portable tool needs only the standard library.
+NAMED_HUES = frozenset("""
+aliceblue antiquewhite aqua aquamarine azure beige bisque blanchedalmond blue blueviolet brown
+burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan
+darkgoldenrod darkgreen darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon
+darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue
+dodgerblue firebrick floralwhite forestgreen fuchsia ghostwhite gold goldenrod green greenyellow
+honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue
+lightcoral lightcyan lightgoldenrodyellow lightgreen lightpink lightsalmon lightseagreen lightskyblue
+lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon
+mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen
+mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace
+olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip
+peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon
+sandybrown seagreen seashell sienna skyblue slateblue slategray slategrey snow springgreen steelblue
+tan teal thistle tomato turquoise violet wheat yellow yellowgreen
+""".split())
+WAIT = re.compile(
+    r"""(?:\[(?:data-)?(?:waiting|breathe)(?:\s*=\s*["']?true["']?)?\]"""
+    r"""|\[data-(?:state|step)\s*=\s*["']?waiting["']?\]"""
+    r"""|[.#](?:waiting|poise-wait|oldest-question)(?![\w-]))""", re.I)
+MOVING = re.compile(r"(?<![\w-])(?:transform|translate|rotate|scale|left|right|top|bottom|inset|offset-path)\b", re.I)
+CSS_IMPORT = re.compile(r"""@import\s+(?:url\(\s*)?["']?([^"'\s);]+)""", re.I)
+JS_IMPORT = re.compile(
+    r"""(?:^|[;\n])\s*(?:import|export)\s*(?:\(\s*|[^;\n"']*?\bfrom\s*)?["'](\.{1,2}/[^"']+)["']""")
+LITERAL = r"""(?P<quote>["'\x60])(?P<literal>(?:\\.|(?!(?P=quote)).)*)(?P=quote)"""
+LABEL = re.compile(r"""\baria-label(?:ledby)?\s*=\s*("[^"]*"|'[^']*'|\{[^}]*\})""")
+# Ignore quoted angle brackets and inline expressions such as onClick={() => act()}.
+START_TAG = re.compile(
+    r"""<([A-Za-z][\w.:-]*)(?=[\s/>])((?:[^<>"'{}]|"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\})*)>""")
+TEXT_CONTENT = re.compile(r"[^<{]+")
+CONTROL_ROLE = re.compile(
+    r"""\brole\s*=\s*["'](?:button|slider|link|switch|checkbox|radio|menuitem|tab)["']""")
+EMPTY_NAME = re.compile(r"""^(?:["'\x60]\s*["'\x60]|null|undefined|false)?$""")
 COLOR = re.compile(r"#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|hwb|lch|lab|oklch|oklab|color)\([^)]*\)",re.I)
 DURATION = re.compile(r"(?<![\w.-])(-?(?:\d+\.?\d*|\.\d+))\s*(ms|s)\b",re.I)
 
@@ -43,6 +77,11 @@ def stroke(value, issue):
         issue("STROKE",f"Use a 1.5 or 1 unit stroke, found {value}")
 
 
+def waiting_selector(selector):
+    # An animation shared with a non-waiting selector has another owner.
+    return all(WAIT.search(re.sub(r":not\([^)]*\)", "", part)) for part in selector.split(","))
+
+
 def check_css(source, issue):
     for block in re.sub(r"/\*.*?\*/","",source,flags=re.S).split("}"):
         selector, _, body = block.rpartition("{")
@@ -52,28 +91,42 @@ def check_css(source, issue):
             for color in COLOR.findall(value):
                 if chromatic(color):
                     issue("COLOR_STATE",f"Unexpected {color} in {key}")
-            if key in ("color","background","background-color","fill","stroke","border-color","outline-color") or key.startswith("--"):
-                if re.fullmatch("[a-z]+",value) and value not in NEUTRAL:
-                    issue("COLOR_STATE",f"Unknown {key} {value}")
-            if key=="stroke-width":
-                stroke(value,issue)
+            direct = key in ("color","background","background-color","fill","stroke","border-color","outline-color")
+            if direct and re.fullmatch("[a-z]+",value):
+                if value not in NEUTRAL:
+                    issue("COLOR_STATE",f"Unexpected {key} {value}")
+            elif direct or key.startswith(("border","background","outline","--")) or key in (
+                    "box-shadow","text-shadow","filter","stop-color","flood-color"):
+                # Allow variable names and URLs such as --red-ink or url(red.svg).
+                paint = re.sub(r"""url\([^)]*\)|"[^"]*"|'[^']*'""", "", value)
+                for name in re.findall(r"(?<![\w.-])[a-z]+(?![\w-])", paint):
+                    if name in NAMED_HUES:
+                        issue("COLOR_STATE",f"Unexpected {name} in {key}")
+            if key == "stroke-width":
+                stroke(value, issue)
+            if key in ("stroke-linecap", "stroke-linejoin") and value not in ("round", "inherit"):
+                issue("STROKE", "Use round caps and joins")
             if key in ("transform","translate","scale","rotate","offset-path") and value not in ("none","initial"):
                 issue("MOTION","Keep the control fixed in place")
             if key=="content" and value.strip("\"' "):
                 issue("VISIBLE_PROSE","CSS generated content is visible")
             if key.startswith(("animation","transition","--")):
+                if key.startswith("transition") and MOVING.search(value):
+                    issue("MOTION","Keep the control fixed during the transition")
+                if key.startswith("transition") and "--poise-breath)" in value:
+                    issue("LOOP_OWNER","Reserve the breathing interval for waiting animations")
                 for number, unit in DURATION.findall(value):
                     ms = float(number)*(1000 if unit=="s" else 1)
                     if key.startswith("--poise-") and key[8:] in TIMES:
                         if ms!=TIMES[key[8:]]:
                             issue("TIMING",f"{key} differs from the release")
                     elif ms not in (0,TIMES["answer"],TIMES["settle"]) and not (
-                            ms==TIMES["breath"] and WAIT.search(selector)):
+                            ms==TIMES["breath"] and key.startswith("animation") and waiting_selector(selector)):
                         issue("TIMING",f"Unexpected duration {number}{unit} in {key}")
                 if re.search(r"(?:bounce|slide|spring|spin)",value):
                     issue("MOTION","Sliding, bounce and spin are outside the UI grammar")
                 if key.startswith("animation") and ("infinite" in value or "--poise-breath)" in value):
-                    if not WAIT.search(selector):
+                    if not waiting_selector(selector):
                         issue("LOOP_OWNER","Only a waiting control may breathe")
                     if "infinite" in value and "--poise-breath)" not in value and not re.search(r"\b(?:4s|4000ms)\b",value):
                         issue("TIMING","Use a four second waiting cycle")
@@ -84,28 +137,118 @@ def check_css(source, issue):
                             issue("TIMING",f"Unknown timing token {ref}")
 
 
+def check_style_property(name, value, issue):
+    """Apply the stylesheet rules to the same property in a DOM or JSX style."""
+    if name == "cssText":
+        check_css(value,issue)
+        return
+    key = re.sub(r"[A-Z]",lambda m: "-" + m[0].lower(),name)
+    check_css(f"element{{{key}:{value}}}",issue)
+
+
+def check_control_names(text, issue):
+    """Bind a name to its own element, including when the next button is unnamed."""
+    count = 0
+    for element in START_TAG.finditer(text):
+        tag, attrs = element.groups()
+        if tag in ("button","label","span","p","small","a","div","strong","h1","h2") and not attrs.rstrip().endswith("/"):
+            label = TEXT_CONTENT.match(text,element.end())
+            if label and label[0].strip():
+                issue("VISIBLE_PROSE","Remove visible text from the wordless view")
+        if re.search(r"""\b(?:title|placeholder)\s*=\s*\{?\s*["'][^"']+["']""",attrs):
+            issue("VISIBLE_PROSE","Remove the visible prompt or tooltip")
+        for style in re.findall(r"\bstyle\s*=\s*\{\{(.*?)\}\}", attrs, re.S):
+            for prop in re.finditer(r"""(?:^|,)\s*["']?([\w-]+)["']?\s*:\s*""" + LITERAL,style):
+                check_style_property(prop[1],prop["literal"],issue)
+        if not (tag in ("button","input","select","textarea","summary")
+                or (tag == "a" and re.search(r"\bhref\s*=",attrs))
+                or CONTROL_ROLE.search(attrs) or re.search(r"\bonClick\s*=",attrs)):
+            continue
+        count += 1
+        label = LABEL.search(attrs)
+        hidden = re.search(r"""\baria-hidden\s*=\s*(?:\{\s*true\s*\}|["']true["'])""", attrs)
+        if hidden or not label or EMPTY_NAME.fullmatch(label[1].strip("{} \t\n")):
+            issue("MISSING_LABEL","Name every wordless control and expose it to assistive technology")
+    for block in re.split(r"\bButton\s*(?=[({])", text)[1:]:
+        count += 1
+        label = re.search(r"\.accessibilityLabel\s*\(\s*(?:Text\(\s*)?([^\n)]*)", block)
+        if not label or EMPTY_NAME.fullmatch(label[1].strip()):
+            issue("MISSING_LABEL","Provide the SwiftUI button name")
+    for name, constructor in re.findall(
+            r"""\b(\w+)\s*:?=\s*(document\.createElement\(\s*["']button["']|(?:Button|TextureButton|CheckBox|LinkButton)\.new\()""", text):
+        count += 1
+        prop = (r"""ariaLabel\s*=\s*|setAttribute\(\s*["']aria-label(?:ledby)?["']\s*,\s*"""
+                if constructor.startswith("document") else
+                r"""accessibility_name\s*=\s*|set\(\s*["']accessibility_name["']\s*,\s*""")
+        label = re.search(rf"\b{re.escape(name)}\.(?:{prop})([^\n;)]+)", text)
+        if not label or EMPTY_NAME.fullmatch(label[1].strip()):
+            issue("MISSING_LABEL",f"Name the button {name}")
+
+    # PoiseTile.configure supplies the mark's spoken name when its label is omitted.
+    aliases = {"PoiseTile", *re.findall(
+        r"""(?m)^\s*const\s+(\w+)\s*:?=\s*preload\(["'](?:[^"']*/)?tile\.gd["']\)""", text)}
+    for name, kind in re.findall(r"\b(\w+)\s*:?=\s*(\w+)\.new\(", text):
+        if kind not in aliases:
+            continue
+        count += 1
+        args = re.search(rf"\b{re.escape(name)}\.configure\(\s*([^,\n)]+)(?:,\s*([^,\n)]+))?",text)
+        if not args:
+            issue("MISSING_LABEL",f"Configure the Poise tile {name}")
+            continue
+        mark = args[1].strip()
+        if mark.startswith(("'",'"')):
+            if mark.strip("'\"") not in (*SPEC["marks"],"index","placed"):
+                issue("MARK",f"Unknown Poise mark {mark}")
+        elif not args[2] or EMPTY_NAME.fullmatch(args[2].strip()):
+            issue("MISSING_LABEL",f"Give {name} a spoken name for its current mark")
+    return count
+
+
+def check_web_changes(text, issue):
+    """Review literal DOM edits without running code from the target application."""
+    for change in re.finditer(r"""\.(?:setAttribute|setProperty)\(\s*["']([\w-]+)["']\s*,\s*""" + LITERAL, text):
+        key, value = change[1].lower(), change["literal"].strip()
+        if key in ("title","placeholder") and value:
+            issue("VISIBLE_PROSE", "Remove the visible prompt or tooltip")
+        elif key in ("aria-label","aria-labelledby") and not value:
+            issue("MISSING_LABEL","An accessible name cannot be empty")
+        elif key == "style":
+            check_css(value,issue)
+        else:
+            check_css(f"element{{{key}:{value}}}",issue)
+    for attr in re.finditer(r"""\.(?:innerText|textContent|innerHTML|text|tooltip_text|placeholder|title)\s*=\s*""" + LITERAL, text):
+        if re.sub(r"<[^>]*>", "", attr["literal"]).strip():
+            issue("VISIBLE_PROSE","A literal assigns visible text or a tooltip")
+    for prop in re.finditer(r"\.style\.(\w+)\s*=\s*" + LITERAL,text):
+        check_style_property(prop[1],prop["literal"],issue)
+    if re.search(r"""\.ariaLabel\s*=\s*(?:["']\s*["']|null|undefined)""",text):
+        issue("MISSING_LABEL","An accessible name cannot be empty")
+    for frames, options in re.findall(r"\.animate\(\s*(\[[^)]*?\]|\{[^)]*?\})\s*,\s*([^)]*)\)",text):
+        if MOVING.search(frames) or re.search(r"\b(?:translate|rotate|scale)[XYZ]?\(", frames):
+            issue("MOTION","Keep the control fixed during animation")
+        interval = re.fullmatch(r"\s*([\d.]+)\s*",options)
+        if interval and float(interval[1]) not in (0, TIMES["answer"], TIMES["settle"]):
+            issue("TIMING","Use the response or settle time for a one-shot animation")
+        if re.search(r"\biterations\s*:\s*Infinity\b",options):
+            issue("LOOP_OWNER", "Use the waiting primitive for a repeating cue")
+
+
 def check_script(text, issue):
+    count = check_control_names(text, issue)
+    check_web_changes(text, issue)
     # Names supplied to native accessibility APIs are spoken, never visible labels.
     text = re.sub(r'\.accessibility(?:Label|Value|Hint)\(\s*Text\("(?:\\.|[^"\\])*"\)\s*\)', '.accessibilityLabel()', text)
-    for prop,value in re.findall(r"""\.style\.(transition(?:Duration)?|animation(?:Duration)?)\s*=\s*["']([^"']+)["']""",text):
-        check_css("button{" + prop.replace("Duration","-duration") + ":" + value + "}",issue)
-    for node in re.findall(r"<(?:button|input|select|textarea)\b[^>]*>",text):
-        if not re.search(r"""\baria-label(?:ledby)?\s*=\s*(?:"[^"]+"|'[^']+'|\{[^}]+\})""",node):
-            issue("MISSING_LABEL","Name every wordless control")
-    for label in re.findall(r"<(?:button|label|span|p|small)\b[^>]*>([^<{]+)",text):
-        if label.strip():
-            issue("VISIBLE_PROSE","Remove visible text from the wordless view")
+    if re.search(r"""\.help\(\s*(?:Text\(\s*)?"[^"]+"|>\s*\{\s*["'][^"']+["']\s*\}\s*<""",text):
+        issue("VISIBLE_PROSE","Remove the visible string or help tooltip")
     for width in re.findall(r"""\b(?:strokeWidth|stroke-width)\s*=\s*["'{]([0-9.]+)""",text):
         stroke(width,issue)
     for block in re.split(r"(?m)^\[node\s+",text)[1:]:
         if re.search(r'\btype="(?:Button|TextureButton|CheckBox|LinkButton)"',block):
-            if not re.search(r'(?m)^accessibility_name\s*=\s*"[^"]+"',block):
+            count += 1
+            if not re.search(r'(?m)^accessibility_name\s*=\s*"[^"\n]*[^\s"][^"\n]*"',block):
                 issue("MISSING_LABEL","Name the Godot control")
             if re.search(r'(?m)^(?:tooltip_text|text)\s*=\s*"[^"]+"',block):
                 issue("VISIBLE_PROSE","Remove Godot button text and tooltips")
-    for name in re.findall(r"""\b(\w+)\s*=\s*document\.createElement\(["']button["']\)""",text):
-        if not re.search(rf"""\b{re.escape(name)}\.(?:ariaLabel\s*=|setAttribute\(\s*["']aria-label(?:ledby)?["'])""",text):
-            issue("MISSING_LABEL",f"Name the button {name}")
     for key in re.findall(r"""tween_property\([^,\n]+,\s*["']([^"']+)["']""",text):
         if key.split(":")[0] in ("position","global_position","rotation","scale","offset"):
             issue("MOTION","Keep the interface still during a tween")
@@ -120,9 +263,6 @@ def check_script(text, issue):
             issue("COLOR_STATE","Use a neutral UI value")
     if re.search(r"""\.accessibility(?:Label|_name)\s*[=(]\s*["']\s*["']""",text):
         issue("MISSING_LABEL","An accessible name cannot be empty")
-    for value in re.findall(r"""(?:\.innerText|\.textContent|\.innerHTML|\.text|\.tooltip_text|\.placeholder|\.title)\s*=\s*["']([^"']+)["']""",text):
-        if re.sub(r"<[^>]*>","",value).strip():
-            issue("VISIBLE_PROSE","A literal assigns visible text or a tooltip")
     for value in re.findall(r"(?:\.color|\.background(?:Color)?|\.modulate|\.foreground(?:Style|Color)|\.fill|\.tint|\.stroke)\s*(?:=|\()\s*([^)\n;]+)",text):
         match = re.search(r"#[a-fA-F0-9]{3,8}\b|\b(red|blue|orange|green|yellow|purple|pink|teal|cyan|magenta|mint|indigo)\b",value,re.I)
         if match and chromatic(match[0]):
@@ -136,9 +276,8 @@ def check_script(text, issue):
         stroke(width,issue)
     if re.search(r'\b(?:Text|Label|Button)\(\s*"[^"]+',text):
         issue("VISIBLE_PROSE","Literal label on a wordless control")
-    if re.search(r'\bButton(?:\.new)?\s*[({]',text) and not re.search(
-            r"accessibilityLabel\s*\(|accessibility_name|\.configure\(",text):
-        issue("MISSING_LABEL","Provide the native button name")
+    return count
+
 
 class Surface(HTMLParser):
     void = set("area base br col embed hr img input link meta param source track wbr".split())
@@ -150,6 +289,7 @@ class Surface(HTMLParser):
         self.controls = self.marks = self.wordless = 0
         self.labels = []
         self.scene_scripts = []
+        self.reader_scripts = []
         self.scene_css = []
         self.packet = None
         self.resources = []
@@ -184,6 +324,9 @@ class Surface(HTMLParser):
             self.resources.append(a["src"])
         if hidden or head or (self.scoped and not inside):
             return
+        for key, value in attrs:
+            if key.startswith("on") and value:
+                check_script(value,self.issue)
         if action:
             self.controls += 1
             self.labels.append(name)
@@ -228,6 +371,7 @@ class Surface(HTMLParser):
         tag = frame.get("tag")
         scene = "data-poise-scene" in frame.get("attrs",{})
         if tag=="style":
+            self.resources.extend(CSS_IMPORT.findall(data))
             if scene:
                 self.scene_css.append(data)
             if scene or not frame.get("head") or not self.bound:
@@ -240,8 +384,11 @@ class Surface(HTMLParser):
         if tag=="script":
             if scene:
                 self.scene_scripts.append(data)
-            if scene or not self.bound:
-                check_script(data,self.issue)
+            if self.bound and not scene:
+                self.reader_scripts.append(data)
+            else:
+                self.resources.extend(JS_IMPORT.findall(data))
+                self.controls += check_script(data,self.issue)
             if "const PACKET = " in data:
                 self.packet = json.JSONDecoder().raw_decode(data.split("const PACKET = ",1)[1])[0]
             return
@@ -254,7 +401,7 @@ class Surface(HTMLParser):
             self.issue("VISIBLE_PROSE", f"Visible text {data.strip()[:55]!r}")
 
     def inspect(self,source):
-        self.bound = bool(re.search(r"\bdata-poise-scene\b",source))
+        self.bound = bool(re.search(r"<(?:script|style)\b[^>]*\bdata-poise-scene\b",source, re.I))
         self.scoped = not self.bound and bool(re.search(r"<[^<>]*\bdata-poise-wordless\b",source))
         self.feed(source)
         self.close()
@@ -264,6 +411,15 @@ class Surface(HTMLParser):
             self.issue("EMPTY_SURFACE","The declared scene is hidden")
         if self.bound:
             expected = load("kits/web/src/system.json")
+            # The reader's illustration library and chapter code serve the written
+            # book. A new script can also affect the opening, wherever it appears.
+            reader = re.findall(r"<script>(.*?)</script>", get("book/index.html").decode(), flags=re.S)
+            if len(self.reader_scripts) != 2 or self.reader_scripts != reader:
+                self.issue("SCENE_DRIFT","Unexpected code outside the wordless scene")
+                for script in self.reader_scripts:
+                    if script not in reader:
+                        check_script(script,self.issue)
+                        self.resources.extend(JS_IMPORT.findall(script))
             if self.wordless!=1 or self.controls!=2 or self.marks!=2:
                 self.issue("OPENING","Expected one tile and a permanent book button")
             if self.labels!=[SPEC["opening"][0]["label"],SPEC["access"]["skip"]]:
@@ -366,6 +522,7 @@ def audit(path):
         text=file.read_text(encoding="utf-8")
         def issue(code,message):
             report(code,message,name)
+        resources=[]
         if file.suffix in (".html",".htm",".svg"):
             doc=Surface(issue)
             doc.inspect(text)
@@ -374,20 +531,28 @@ def audit(path):
             if doc.bound:
                 counts["transition_labels"]=len(SPEC["opening"])
                 counts["kit_labels"]=len(SPEC["marks"])
-            for ref in doc.resources:
-                linked=(file.parent/ref.split("?")[0]).absolute()
-                if linked.is_symlink() or not linked.resolve().is_relative_to(root.resolve()) or not linked.is_file():
-                    issue("MISSING_RESOURCE",f"Cannot inspect {ref}")
-                elif linked.resolve().relative_to(root.resolve()).as_posix() not in managed:
-                    candidates.append(root / linked.resolve().relative_to(root.resolve()))
+            resources=doc.resources
         elif file.suffix==".css":
             check_css(text, issue)
+            resources=CSS_IMPORT.findall(text)
         elif file.suffix==".json":
             counts["controls"]+=check_manifest(json.loads(text),issue)
         elif file.suffix in extensions:
-            check_script(text,issue)
+            counts["controls"] += check_script(text,issue)
+            if file.suffix in (".js",".mjs",".ts",".tsx",".jsx"):
+                resources=JS_IMPORT.findall(text)
         else:
             issue("UNSUPPORTED","Choose a supported source or a Poise declaration")
+        for ref in resources:
+            local=re.split(r"[?#]",ref,maxsplit=1)[0]
+            linked=file.parent / local
+            if (not local or Path(local).is_absolute() or linked.is_symlink()
+                    or not linked.resolve().is_relative_to(root.resolve()) or not linked.is_file()):
+                issue("MISSING_RESOURCE",f"Cannot inspect {ref}")
+                continue
+            relative=linked.resolve().relative_to(root.resolve())
+            if relative.as_posix() not in managed:
+                candidates.append(root / relative)
     if not counts["files"] and not counts["managed"]:
         report("EMPTY_SURFACE","No UI to inspect",path)
     return {"status":"fail" if issues else "pass","checks":counts,"violation_count":len(issues),"violations":issues}

@@ -10,7 +10,7 @@
     "recovery": "A low shelf catches a short jump and leads back to the lip.",
     "breakpoint": "Wait for both feet to settle before showing a checkpoint.",
     "language": "Name the jump binding when requested.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Bind jump to one key or switch. Let a tap choose the landing in practice.",
     "transfer": "Move the ledge to the other side. Watch where the player leaves the ground."
   },
@@ -25,7 +25,7 @@
     "recovery": "Turn back one step. Keep every other joint in place.",
     "breakpoint": "Wait for a turn to settle. Never reveal the answer because someone is thinking.",
     "language": "Keep the puzzle’s quantities and operators where they are part of the problem.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Let focus select a joint. Offer separate left and right turns beside direct rotation.",
     "transfer": "Move the break to another corner. Leave the old joint intact."
   },
@@ -40,7 +40,7 @@
     "recovery": "Return to the last bearing or use a step-turn and a named focus list.",
     "breakpoint": "Hold social and service notices until a round break. Preserve time-critical directional cues.",
     "language": "Show remapped inputs, captions, team identity and the actual objective when requested.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer remapped step turns, a named focus list and one interact key. Allow motion effects to be turned off.",
     "transfer": "Start facing the other way. Move the lamp off centre and leave the horizon steady."
   },
@@ -55,7 +55,7 @@
     "recovery": "Release onto a safe platform. Offer manual camera reset.",
     "breakpoint": "Wait for the character to regain a stable stance.",
     "language": "Label alternate camera controls and checkpoints.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Separate camera reset from reach. Offer a single press to grasp and another to release.",
     "transfer": "Make the near ledge too high. Put a reachable handhold along a different edge."
   },
@@ -70,7 +70,7 @@
     "recovery": "Offer a return to the course at a clear merge. Preserve actual lap status.",
     "breakpoint": "Defer the result sheet to the pits. Keep flags on the course.",
     "language": "Keep speed units, penalties and lap times exact.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Let keys steer in small increments. Separate steering assistance from speed control.",
     "transfer": "Reverse the bend and move the merge point. Watch the return to the course."
   },
@@ -85,7 +85,7 @@
     "recovery": "Repeat one bar or slow practice. Offer a motion-free stepped score.",
     "breakpoint": "Change settings between bars. Keep unrelated sound silent during the phrase.",
     "language": "Show beat subdivision, latency and tempo units.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer a single switch and a stepped bar. Show the beat in position, sound or optional touch.",
     "transfer": "Move the accent one beat earlier. Let the player choose when to try it in real time."
   },
@@ -100,7 +100,7 @@
     "recovery": "Return to the same spacing or advance practice one frame at a time.",
     "breakpoint": "Wait for the round boundary. Never cover either player with a notice.",
     "language": "Keep remapped control names and round rules.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Allow one remapped press per step in rehearsal. Offer frame advance and a static recovery marker.",
     "transfer": "Alter the pause after a movement. Watch which beat the player chooses next."
   },
@@ -115,7 +115,7 @@
     "recovery": "Reset the drill. In a match keep the real turnover.",
     "breakpoint": "Show substitutions at a stoppage and connection trouble beside the affected player.",
     "language": "Keep names, time, score and accessibility commentary.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Cycle through named teammates and confirm the receiver with a separate press.",
     "transfer": "Change the person in possession and the position of the open teammate."
   },
@@ -130,7 +130,7 @@
     "recovery": "Cancel an unissued order. Amend a live route from the group’s present position.",
     "breakpoint": "Batch production results in the depot. A tactical obstruction belongs on the path now.",
     "language": "Name the selection, unit count and resource cost.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Choose a group by number or list. Mark a destination with a cursor or named sector.",
     "transfer": "Move the group and close the old route. Watch what happens to the unissued order."
   },
@@ -145,7 +145,7 @@
     "recovery": "Cancel before commitment. State whether the last move may be undone.",
     "breakpoint": "Put the report between turns, away from the selected square.",
     "language": "Keep exact costs, turn ownership and commitment rules.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Move focus one space at a time. Read the cost and destination before a separate commit.",
     "transfer": "Add a costly tile to the short route. Compare the remaining range on each path."
   },
@@ -160,7 +160,7 @@
     "recovery": "Remove a planned link without undoing unrelated construction.",
     "breakpoint": "Group completed projects at the next turn boundary.",
     "language": "Keep forecasts distinct from recorded figures and treaties in full.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Provide an ordered list of ports with the same costs and connections as the map.",
     "transfer": "Close one port. Reroute the proposal without changing the other links."
   },
@@ -175,7 +175,7 @@
     "recovery": "Cancel the trade or return an owned object to its prior slot.",
     "breakpoint": "Show incidental gains at camp. Keep choices beside the speaker.",
     "language": "Keep dialogue, item names and commitments legible.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Choose the item by name. Let a separate slot list show capacity and the effect of replacement.",
     "transfer": "Fill the first slot. Ask what would be displaced before the trade."
   },
@@ -190,7 +190,7 @@
     "recovery": "Offer a trace back to the last known junction without revealing the rest of the map.",
     "breakpoint": "Let discoveries remain where found. Open the journal on request.",
     "language": "Preserve place names, captions and optional descriptions.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer fixed turns and a repeatable description of visible landmarks.",
     "transfer": "Approach the junction from another street. Look for the same roof from a new angle."
   },
@@ -205,7 +205,7 @@
     "recovery": "Back into shade. Restore the previous camera orientation after a pause.",
     "breakpoint": "Keep tutorial help outside an active encounter.",
     "language": "Explain ambiguous visibility and audio cues on demand.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Let the player step between named positions. Describe light and shade independently of colour.",
     "transfer": "Move the lit patch to the other side of the screen. Keep the starting cover familiar."
   },
@@ -220,7 +220,7 @@
     "recovery": "Release the preview to recover the board. Explain a committed cost before spending scarce stock.",
     "breakpoint": "Keep conditions readable on the shelter. Save nonessential news for the next safe stop.",
     "language": "Show exact supply counts, elapsed time and persistent costs.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Choose a repair site from a list. Step through available materials and quantities before applying them.",
     "transfer": "Leave one board too few. Check whether the person can inspect the shortfall and back out."
   },
@@ -235,7 +235,7 @@
     "recovery": "Offer practice reset. Keep the real run’s irreversible rules explicit.",
     "breakpoint": "Present the history after the run without an automatic restart.",
     "language": "Describe what ends with the run before entry.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Use a focusable list of routes with their known costs. Keep preview and commit on separate controls.",
     "transfer": "Change the exits in a second practice seed. Ask which decision will stand in the real run."
   },
@@ -250,7 +250,7 @@
     "recovery": "Lift the last tile without disturbing its neighbours.",
     "breakpoint": "Keep background saves at the edge of the plan.",
     "language": "Show coordinates, dimensions and ownership when precision matters.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Use a grid cursor with separate rotate, place and lift actions.",
     "transfer": "Turn the adjoining edge. Leave the tile at its previous angle."
   },
@@ -265,7 +265,7 @@
     "recovery": "Revert the setting. A completed interval remains history.",
     "breakpoint": "Group maintenance events by facility at the end of the interval.",
     "language": "State units, sampling interval and whether the value is projected.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Accept a numeric gate opening and offer one simulation step at a time.",
     "transfer": "Change demand upstream. Ask for a prediction before advancing one interval."
   },
@@ -280,7 +280,7 @@
     "recovery": "Re-centre the view separately from resetting the simulation.",
     "breakpoint": "Hold unrelated messages until level travel or a safe pause.",
     "language": "Retain instrument labels, units, remapping and assist state.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer small digital increments on each axis and a separate return to centre.",
     "transfer": "Start slightly off centre on the other axis. Keep the horizon and instrument scale fixed."
   },
@@ -295,7 +295,7 @@
     "recovery": "Cancel back to its original hand position. A revealed card stays revealed.",
     "breakpoint": "Show results after the stack resolves.",
     "language": "Preserve exact card effects, hidden information and whose turn it is.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer a private focus order with a spoken card value and a separate list of legal slots.",
     "transfer": "Change the hand order and fill a slot. Check that inspection still keeps the hand private."
   },
@@ -310,7 +310,7 @@
     "recovery": "Return an unplayed tile to the rack.",
     "breakpoint": "Offer scoring detail when the turn ends.",
     "language": "Keep scores, private information and exceptional rules available.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Let the person pick a tile, rotate by a quarter turn and choose a square by name.",
     "transfer": "Reverse the exposed edge. Watch the person match a new tile without the guide."
   },
@@ -325,7 +325,7 @@
     "recovery": "Cancel an arrangement before submitting the answer.",
     "breakpoint": "Keep the next question off screen until requested.",
     "language": "Words and questions are the material. Retain pronunciation and spelling.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Allow typing, letter-by-letter selection or switch scanning. Keep submit separate.",
     "transfer": "Move the gap and change the letters. Let the person revise the answer before submitting."
   },
@@ -340,7 +340,7 @@
     "recovery": "Return to the last permitted choice. Disclose permanent branches before accepting.",
     "breakpoint": "Respect reading time and pause at a paragraph or change of speaker.",
     "language": "Dialogue, subtitles and decisions stay in words.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer a reading order, replayable dialogue and one selection key. Let a second action advance.",
     "transfer": "Reverse the reply order. Put a lasting choice beside a harmless request for information."
   },
@@ -355,7 +355,7 @@
     "recovery": "Restart the practice segment without waiting through a results screen.",
     "breakpoint": "Place results after the attempt, never across an approaching obstacle.",
     "language": "Display timing assistance and score on request.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer a single switch and a slower practice segment with a visible contact point.",
     "transfer": "Change the spacing between obstacles while keeping the speed constant."
   },
@@ -370,7 +370,7 @@
     "recovery": "Cancel preview freely. Show any refund before removing a placed module.",
     "breakpoint": "Offer upgrades between waves and leave the route unobstructed.",
     "language": "Show costs, range and refund conditions.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Move focus by site. Read the covered path and cost before placing a module.",
     "transfer": "Shift the bend beyond the first site. Compare two locations before committing."
   },
@@ -385,7 +385,7 @@
     "recovery": "On disconnect keep the last confirmed position distinct from the predicted one. Rejoin current play.",
     "breakpoint": "Group invitations in the lobby. Keep a lost teammate visible at their last known place.",
     "language": "Name the people, channel, consent and connection state.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Expose the partner’s ready state beside a named position. Offer a separate confirm key.",
     "transfer": "Swap positions and delay one reply. Check that both people recognise who is ready."
   },
@@ -400,7 +400,7 @@
     "recovery": "Withdraw a pending marker. Do not replay an old request after reconnecting.",
     "breakpoint": "Queue social messages until a regroup. Keep team coordination available now.",
     "language": "Keep team names, remaining time and communication controls.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Pick a named map region from a short list. Confirm or withdraw the marker with one control.",
     "transfer": "Change the team’s starting side. Delay an acknowledgement until after the marker is withdrawn."
   },
@@ -415,7 +415,7 @@
     "recovery": "Leave and rejoin without moving another person’s seat.",
     "breakpoint": "Explain the next input between rounds.",
     "language": "Name the player and the device wherever a swap would matter.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Allow a single switch to join. Identify each seat with a shape, a name and its binding.",
     "transfer": "Reconnect two controllers in reverse order. Check that the seats follow the players."
   },
@@ -430,7 +430,7 @@
     "recovery": "Reconcile the previous total before adding offline production.",
     "breakpoint": "Report on return, without streaks, escalating badges or reactivation prompts.",
     "language": "Keep the rate, elapsed interval and uncertainty explicit.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Allow an exact batch quantity and a single start command. Present a readable production history.",
     "transfer": "Return after a different interval. Compare the new total with the last confirmed batch."
   },
@@ -445,7 +445,7 @@
     "recovery": "Keep a stable route to pause, exit and sensory settings.",
     "breakpoint": "Keep optional system prompts out of an authored reveal.",
     "language": "Give content controls and descriptive captions before the sequence.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer fixed-angle turns, directional captions and a reachable pause command in low-sensory mode.",
     "transfer": "Move the entrance to the opposite wall. Check that pause and return remain easy to find."
   },
@@ -460,7 +460,7 @@
     "recovery": "Re-centre on request. Offer seated reach and a flat alternative.",
     "breakpoint": "Keep nonessential notices outside head motion and never attach them to the gaze point.",
     "language": "Keep comfort controls and physical boundary guidance explicit.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Offer seated reach and a flat list with a separate confirmation. Gaze alone never commits.",
     "transfer": "Place the second object outside comfortable reach. Try the same choice from a seated position."
   },
@@ -475,7 +475,7 @@
     "recovery": "Replay the bar or step through its positions using a single switch.",
     "breakpoint": "Present optional speech between phrases and reserve the active channel for play.",
     "language": "Use spoken names and descriptions for nonvisual orientation.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Let a switch step through a repeatable sequence. Offer a tactile or visible position cue.",
     "transfer": "Shift the gap later in the phrase and leave the sound choices unchanged."
   },
@@ -490,7 +490,7 @@
     "recovery": "Undo restores the text range, outline and scroll position.",
     "breakpoint": "Wait until typing and composition end. A save belongs beside the document name.",
     "language": "Keep the prose, document title, revision and sync conflict in words.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Move the selected paragraph by keyboard command or choose a heading as the destination.",
     "transfer": "Fold the next section. Move a paragraph across it and undo without losing the cursor."
   },
@@ -505,7 +505,7 @@
     "recovery": "Cancel leaves the formula intact. Undo restores references as well as the number.",
     "breakpoint": "Report calculation once at the foot of the selection.",
     "language": "Keep cell addresses, formulas, units, sign and rounding visible.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Enter the first and last cell addresses or extend the selection one key at a time.",
     "transfer": "Insert a subtotal between two groups. Check which cells now feed the formula."
   },
@@ -520,7 +520,7 @@
     "recovery": "Cancel restores the crop, layer and zoom. Preserve the full original.",
     "breakpoint": "Keep progress outside the image. Report export at the destination.",
     "language": "Name scale, format, profile and any overwrite explicitly.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Set origin, width and height numerically. Keep aspect lock reachable from the keyboard.",
     "transfer": "Change the aspect ratio on a second layer and check the original after cancelling."
   },
@@ -535,7 +535,7 @@
     "recovery": "Undo restores both endpoints. Retain the edit if the source goes offline.",
     "breakpoint": "Silence interface audio during capture. Defer unrelated work until playback stops.",
     "language": "Keep timecode, units, channel assignment and recording permission.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Enter start and end times or nudge either edge one frame. Offer a transcript for spoken material.",
     "transfer": "Shorten a take from the other end, then restore the original interval."
   },
@@ -550,7 +550,7 @@
     "recovery": "A name collision preserves both files. Offer a new name or cancel.",
     "breakpoint": "Report a batch once, with failed items available separately.",
     "language": "Show names, paths, scope and the exact choice before replacement.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Select by name, choose Move or Copy and specify the destination in a path field.",
     "transfer": "Use a destination with a matching filename. Ask where each version will remain."
   },
@@ -565,7 +565,7 @@
     "recovery": "After an uncertain send, check the same message identifier before any retry.",
     "breakpoint": "Hold new mail at the inbox while the person types.",
     "language": "Show the recipients, subject, external addresses and send state.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Choose a recipient from a keyboard list. Let speech read back expanded groups before sending.",
     "transfer": "Add a second group with one shared member. Check who will receive the draft."
   },
@@ -580,7 +580,7 @@
     "recovery": "Return to the original time after a conflict and keep tentative choices.",
     "breakpoint": "Collect replies on the event. Notify only for a request the person enabled.",
     "language": "Keep time zones, recurrence scope, participants and delivery status.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Edit the date, time and zone directly. Let each attendee’s local time be read in order.",
     "transfer": "Move an occurrence across a time change. Ask whether the rest of the series moves."
   },
@@ -595,7 +595,7 @@
     "recovery": "On rejection restore the task by identity beside its surviving neighbours.",
     "breakpoint": "Show collaborator activity on the affected task. Batch routine changes.",
     "language": "Show assignee, due date and the scope of bulk changes.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Choose a column by name and an insertion point by neighbour. Keep a single-key undo.",
     "transfer": "Move a nearby task remotely during the preview. Check which card and position survive."
   },
@@ -610,7 +610,7 @@
     "recovery": "Unstage only the chosen change. Keep unsaved work through a rejected update.",
     "breakpoint": "Keep routine builds at the project. Wait for a pause before asking for a decision.",
     "language": "Keep code, paths, branch, diagnostics and exact change scope.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Navigate changes by heading and line number. Stage or unstage the focused block by command.",
     "transfer": "Put a second change in the same file. Verify that only the intended block is staged."
   },
@@ -625,7 +625,7 @@
     "recovery": "Remove a filter without losing the original query. Show unavailable sources as missing.",
     "breakpoint": "Settle the results once per response. Never steal focus from the query.",
     "language": "Preserve citations, query text, counts, dates and coverage limits.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Expose each filter as a named field and offer a keyboard list of matches with their sources.",
     "transfer": "Use a range with one unavailable source. Ask which records were searched."
   },
@@ -640,7 +640,7 @@
     "recovery": "On loss of contact, leave a gap with the last known reading. Never insert a zero.",
     "breakpoint": "Keep routine changes on the instrument. Honour a separately chosen alert boundary.",
     "language": "Identify units, time, source and uncertainty.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Step through timestamped readings in a table. Announce value, unit, time and gaps together.",
     "transfer": "Remove one reading and change the scale. Check whether the gap can be distinguished from zero."
   },
@@ -655,7 +655,7 @@
     "recovery": "If the reply goes missing, inspect that destination before publishing again.",
     "breakpoint": "Keep the draft usable. Hold a review question until a pause.",
     "language": "Name the audience, revision and whether distribution can be recalled.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Select the proof by revision and the audience by name. Keep release as a separate command.",
     "transfer": "Change the destination while a newer draft exists. Ask which version would go where."
   },
@@ -670,7 +670,7 @@
     "recovery": "Reconnect to the same job identifier. A lost acknowledgement does not authorise a second job.",
     "breakpoint": "Group questions by owner. Completion stays quiet unless a bell was explicitly set.",
     "language": "Keep host, request identifier, permissions and side effects in full.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Provide a keyboard-reviewable list of inputs, expected changes and the job identifier.",
     "transfer": "Interrupt the reply after a run begins. Ask how to check it without starting another."
   },
@@ -685,7 +685,7 @@
     "recovery": "Correct one field without clearing the others. Look up uncertain submissions before retry.",
     "breakpoint": "Wait for a field boundary. Retain the error until it has been inspected.",
     "language": "Use explicit labels, formats, consent, privacy terms and consequences.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Allow typed values alongside pickers. Link validation messages to their fields in reading order.",
     "transfer": "Introduce one invalid value late in a second record. Preserve everything else during correction."
   },
@@ -700,7 +700,7 @@
     "recovery": "Detach the endpoint without losing the rest of the path.",
     "breakpoint": "Keep snapping local. Delay unrelated warnings until release.",
     "language": "Preserve scale, coordinates, angle and constraints.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Choose both named ports from lists or enter precise coordinates. Offer a separate disconnect command.",
     "transfer": "Move one end to a crowded junction. Ask which connection will change."
   },
@@ -715,7 +715,7 @@
     "recovery": "Close the source to return to the exact reading position and selection.",
     "breakpoint": "Silence is normal during reading. Do not escalate hints on elapsed time.",
     "language": "Keep the original words, provenance, locators and navigation names.",
-    "version": "2.0",
+    "version": "3.0.1",
     "input": "Open a citation from the keyboard or reference list. Return focus to the exact source link.",
     "transfer": "Open a second citation across a page break. Check that each return restores the right passage."
   }

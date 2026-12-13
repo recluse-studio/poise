@@ -1,4 +1,4 @@
-# Poise 3.0.0 · Reference
+# Poise 3.0.1 · Reference
 
 Generated from the [source](../spec/poise.json). The [design standard](../UNIFIED_SPEC.md) describes when to use each value.
 
@@ -55,7 +55,8 @@ Generated from the [source](../spec/poise.json). The [design standard](../UNIFIE
 | luminance | `--poise-active` | active · 1.0 |
 | luminance | `--poise-wash` | wash · 0.045 |
 | luminance | `--poise-liftedWash` | liftedWash · 0.09 |
-| luminance | `--poise-pressWash` | pressWash · 0.15 |
+| luminance | `--poise-hintWash` | hintWash · 0.18 |
+| luminance | `--poise-pressWash` | pressWash · 0.23 |
 | luminance | `--poise-breathLow` | breathLow · 0.62 |
 | luminance | `--poise-contrastLow` | contrastLow · 0.83 |
 | luminance | `--poise-contrastWash` | contrastWash · 0.12 |

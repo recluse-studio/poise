@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {localDocument} from './offline.mjs';
+import {openLocal} from './offline.mjs';
 export const root=fileURLToPath(new URL('../',import.meta.url));
 export const work=path.resolve(process.env.BOOK_QA||path.join(root,'.qa'));
 export const requireQA=createRequire(import.meta.url);
@@ -36,9 +36,7 @@ export async function openBook(run,options={}){
    if(m.type()==='warning')warnings.push(m.text().slice(0,140));
   });
   page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
-  const loader=await localDocument(page,path.join(root,'index.html'),engine);
-  await localDocument(page,path.join(root,'workbench.html'),engine);
-  await page.goto(url+'#cover');
+  const loader=await openLocal(page,url+'#cover');
   await page.waitForFunction(()=>!!document.querySelector('main h1'));
   await page.evaluate(()=>document.fonts.ready);
   const visit=async hash=>{

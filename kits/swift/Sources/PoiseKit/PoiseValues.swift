@@ -2,7 +2,7 @@
 import CoreGraphics
 
 public enum PoiseValues {
-    public static let version = "3.0.0"
+    public static let version = "3.0.1"
     public enum Surfaces {
         public static let hollow = "#070709"
         public static let ground = "#0b0b0e"
@@ -71,7 +71,8 @@ public enum PoiseValues {
         public static let active = 1.0
         public static let wash = 0.045
         public static let liftedWash = 0.09
-        public static let pressWash = 0.15
+        public static let hintWash = 0.18
+        public static let pressWash = 0.23
         public static let breathLow = 0.62
         public static let contrastLow = 0.83
         public static let contrastWash = 0.12

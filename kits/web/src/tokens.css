@@ -45,7 +45,8 @@
   --poise-active: 1.0;
   --poise-wash: 0.045;
   --poise-liftedWash: 0.09;
-  --poise-pressWash: 0.15;
+  --poise-hintWash: 0.18;
+  --poise-pressWash: 0.23;
   --poise-breathLow: 0.62;
   --poise-contrastLow: 0.83;
   --poise-contrastWash: 0.12;
@@ -53,4 +54,8 @@
   --poise-settleCurve: cubic-bezier(0.165,0.84,0.44,1.0);
   --poise-breathCurve: cubic-bezier(0.445,0.05,0.55,0.95);
   --poise-match: var(--poise-ink);
+}
+@keyframes poise-wait {
+  0%, 100% { opacity: var(--poise-breathLow); }
+  50% { opacity: var(--poise-active); }
 }

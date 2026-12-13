@@ -6,18 +6,17 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
-import {localDocument} from './offline.mjs';
+import {openLocal} from './offline.mjs';
 const dir=fs.mkdtempSync(path.join(work,'portable-'));
 const name=path.join(dir,'Poise · Recluse.html');
 fs.copyFileSync(path.join(root,'index.html'),name,fs.constants.COPYFILE_EXCL);
 assert.equal(createHash('sha256').update(fs.readFileSync(name)).digest('hex'),digest);
 const result=await openBook(async({page})=>{
  const moved=pathToFileURL(name).href,requests=[];
- await localDocument(page,name,process.env.BOOK_BROWSER);
  page.on('request',r=>requests.push(r.url().split('#')[0]));
  const launch=async section=>{
   await page.goto('about:blank');
-  await page.goto(moved+(section?'#'+section:''));
+  await openLocal(page,moved+(section?'#'+section:''));
   if(!section)await page.locator('[data-poise-index]').click();
   await page.waitForSelector('main h1',{state:'attached'});
   await page.evaluate(()=>document.fonts.ready);

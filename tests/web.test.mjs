@@ -18,6 +18,17 @@ test('all 29 standalone SVGs and names agree with the module',()=>{
   assert.throws(()=>mark('missing'),RangeError);
 });
 
+test('the opening and working controls use one waiting curve and an independent hint',()=>{
+  const styles = ['tokens','surfaces','environment','orientation']
+      .map(name=>readFileSync('kits/web/src/'+name+'.css','utf8')).join('\n');
+  assert.equal(styles.match(/@keyframes poise-wait\b/g).length,1);
+  assert.match(styles,/@keyframes poise-wait\s*\{\s*0%, 100% \{ opacity: var\(--poise-breathLow\)/);
+  assert.ok(spec.luminance.hintWash > Math.max(spec.luminance.liftedWash,spec.luminance.contrastWash));
+  assert.ok(spec.luminance.pressWash > spec.luminance.hintWash);
+  const briefs = JSON.parse(readFileSync('kits/web/src/contexts.json'));
+  assert.ok(briefs.length === 48 && briefs.every(item=>item.version === poise.version));
+});
+
 test('lesson timing cannot start from ordinary inactivity',()=>{
   assert.equal(lessonHint(1e6,3,false),0);
   for(const [ms,level] of [[9999,0],[10000,1],[17999,1],[18000,2],[25999,2],[26000,3]]){

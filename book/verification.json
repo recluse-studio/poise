@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.0.1",
   "date": "2026-12-13",
   "chapters": 20,
   "core_marks": 29,
@@ -10,11 +10,11 @@
   },
   "specimen_sheets": 7,
   "sha256": {
-    "Poise-Drawings.zip": "1d04733ea00b5ddf538355d32dc6468f272c2c1e8ae6020710748f10052e4b9f",
+    "Poise-Drawings.zip": "6b306743185c58425c4c38adb9e42417d6de0a18f335e42b4004278988c3599a",
     "Poise-Marks.pdf": "1813be9df45bde81d54344e6da04d36aa1764377c26a91a32f464e66ce1ef7a0",
-    "Poise.pdf": "030ed1a505813ca244c033639bd191f89263cca9a588600364e55bda0948fedc",
+    "Poise.pdf": "b1864eb5eac80f2fa2c1af378b824d6526cdf8cc37e396102e6d6ac95339b8d1",
     "cover.jpg": "61c93da1a7a2361484dffffe3ced9d69cc0a4de872e538ad88a799d4ca748992",
-    "index.html": "2d82e82d21645d9b449502095491893dbb5e0ea3b61963a2e0e2787f94189a0b",
+    "index.html": "8aaf3ab5ed5968cd1981322159da8fdadadcf7658273871a596d12a11c58a781",
     "specimens/Dimloom-eight.svg": "4aa71cd873ae85f1c9caf47a8b0ab554618107e260fced22a67a6bbc4ebb0f20",
     "specimens/Pegwell-eight.svg": "c20a4ee1e2316f352420d6cdc004ff869f5f37741215e255499efa32fdb7ed46",
     "specimens/Poise-29-marks.svg": "0af73e941606ceec97f3cecbb0ce751fd7123aff7ff9945346c14e6e0f6202da",
@@ -22,6 +22,6 @@
     "specimens/Veilmote-eight.svg": "3ae7c8e683bd73d62f34f44f145c71b24b089ba656d650943c4f9e159f9d4c77",
     "specimens/Wellroads-eight.svg": "253207ff54817f2a873567524acac5e0276e97896e0202a26ac8dc37d89e4df8",
     "specimens/Wiretinker-eight.svg": "e74493c37b94d15efe513206ce88489cc24668fa1f0d7b6eb9f20870b2377c6d",
-    "workbench.html": "7ef4f00132b09e1cfc0efab3ff35d2e1a35d93de82d0eff8c5ed67f5c5f8de82"
+    "workbench.html": "8944c93d5f31323a93861f7140e3ededa2c4b1ea92ad258e43870081871e908b"
   }
 }

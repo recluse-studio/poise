@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { chromium, webkit } from 'playwright-core';
 import axe from 'axe-core';
-import { localDocument } from '../book/tests/offline.mjs';
+import { openLocal } from '../book/tests/offline.mjs';
 
 const spec = JSON.parse(readFileSync('spec/poise.json'));
 const book = resolve('book/index.html');
@@ -49,8 +49,7 @@ for (const engine of (process.argv.length > 2 ? process.argv.slice(2) : ['chrome
           JSON.stringify(mode === key || mode === 'combined'));
       } catch {}
     },mode);
-    result.loader = await localDocument(page,book,engine);
-    await page.goto(url);
+    result.loader = await openLocal(page,url);
     assert.deepEqual(result.errors,[]);
     await page.waitForSelector('[data-page="orientation"]');
     await page.addScriptTag({content:axe.source});
@@ -214,6 +213,33 @@ for (const engine of (process.argv.length > 2 ? process.argv.slice(2) : ['chrome
     await tile.evaluate(el=>el.click());
     assert.equal(await page.locator('[data-poise-wordless]').getAttribute('data-hint'),'0');
     await page.close();
+
+    // Keyboard focus already lifts the wash. A change in the hint number alone
+    // cannot establish that the person saw anything change.
+    result.visibleHints = 0;
+    for (const mode of ['reduced','combined']) {
+      const scene = await create(mode);
+      await scene.clock.install();
+      await scene.clock.pauseAt(new Date(Date.now()+1200));
+      await scene.keyboard.press('Tab');
+      const action = scene.locator('[data-poise-tile]');
+      const wash = () => action.evaluate(b => Number(getComputedStyle(b,'::before').opacity));
+      for (const id of ['preview','committed']) {
+        await scene.keyboard.press('Enter');
+        await scene.clock.fastForward(spec.lesson.firstHint - 1);
+        assert.equal(await scene.locator('[data-poise-wordless]').getAttribute('data-step'),id);
+        assert.ok(await action.evaluate(b => b.matches(':focus-visible')));
+        const before = await wash();
+        await scene.clock.fastForward(1);
+        const after = await wash();
+        assert.equal(after,spec.luminance.hintWash);
+        assert.ok(after > before,mode + ' ' + id + ' needs a visible hint');
+        assert.equal(await scene.locator('[data-poise-wordless] [role=status]').textContent(),spec.access.hints[1]);
+        assert.equal(await scene.locator('[data-poise-wordless]').evaluate(e=>e.getAnimations({subtree:true}).length),0);
+        result.visibleHints++;
+      }
+      await scene.close();
+    }
     assert.deepEqual(result.errors,[]);
     assert.deepEqual(result.requests,[]);
     console.log(JSON.stringify(result));

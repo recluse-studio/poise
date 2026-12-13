@@ -51,7 +51,7 @@ public struct PoiseOrientation: View {
                 }
                 .accessibilityHidden(true)
             }
-            .buttonStyle(PoiseTileStyle(state, answering: lesson.answering))
+            .buttonStyle(PoiseTileStyle(state, answering: lesson.answering, hinted: hint > 0))
             .accessibilityLabel(Text(step.label))
             .accessibilityValue(Text(status))
             .accessibilityIdentifier("poise.tile")

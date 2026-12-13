@@ -9,6 +9,7 @@ var effect := ""
 var hint_marks: Array[String] = []
 var quiet := false
 var selected := false
+var hinted := false
 var waiting := false
 var reduce_motion := false
 var high_contrast := false
@@ -19,6 +20,7 @@ var _ink := 1.0
 var _wash: float = Values.LUMINANCE.wash
 var _start_wash := 0.0
 var _answer_ms := -1.0
+var _hint_ms := -1.0
 var _cycle_ms := 0.0
 var _images := {}
 var _keyboard_focus := false
@@ -69,12 +71,25 @@ func show_focus(value: bool) -> void:
 
 
 func _base() -> float:
+	if hinted:
+		return Values.LUMINANCE.hintWash
 	if high_contrast:
 		return Values.LUMINANCE.contrastWash
 	return Values.LUMINANCE.liftedWash if selected else Values.LUMINANCE.wash
 
 
+func show_hint(value: bool) -> void:
+	if value and not hinted and not reduce_motion and _answer_ms < 0.0:
+		_start_wash = _wash
+		_hint_ms = 0.0
+	elif not value:
+		_hint_ms = -1.0
+	hinted = value
+	_refresh()
+
+
 func respond() -> void:
+	_hint_ms = -1.0
 	_start_wash = _wash
 	_answer_ms = 0.0 if not reduce_motion else -1.0
 	_refresh()
@@ -83,12 +98,13 @@ func respond() -> void:
 func _refresh() -> void:
 	if reduce_motion:
 		_answer_ms = -1.0
-	if _answer_ms < 0.0:
+		_hint_ms = -1.0
+	if _answer_ms < 0.0 and _hint_ms < 0.0:
 		_wash = _base()
 	if not waiting or reduce_motion or suspended:
 		_ink = 1.0
 		_cycle_ms = 0.0
-	set_process(is_visible_in_tree() and not suspended and not reduce_motion and (waiting or _answer_ms >= 0.0))
+	set_process(is_visible_in_tree() and not suspended and not reduce_motion and (waiting or _answer_ms >= 0.0 or _hint_ms >= 0.0))
 	queue_redraw()
 
 
@@ -119,6 +135,13 @@ func _process(delta: float) -> void:
 		_cycle_ms = fmod(_cycle_ms + delta * 1000.0, Values.TIME.breath)
 		var phase := 1.0 - absf(2.0 * _cycle_ms / Values.TIME.breath - 1.0)
 		_ink = lerpf(Values.LUMINANCE.contrastLow if high_contrast else Values.LUMINANCE.breathLow, 1.0, _ease(phase, Values.CURVES.breath))
+	if _hint_ms >= 0.0:
+		_hint_ms += delta * 1000.0
+		var amount := _ease(_hint_ms / Values.TIME.settle, Values.CURVES.settle)
+		_wash = lerpf(_start_wash, _base(), amount)
+		if _hint_ms >= Values.TIME.settle:
+			_hint_ms = -1.0
+			_refresh()
 	if _answer_ms >= 0:
 		_answer_ms += delta * 1000.0
 		if _answer_ms < Values.TIME.answer:

@@ -45,7 +45,6 @@
 .poise .poise-row{padding:10px 12px;display:flex;align-items:center;justify-content:start;gap:12px;border-radius:var(--poise-key);background:transparent}
 .poise .poise-row:is([aria-current=true],[aria-selected=true]){background:linear-gradient(90deg,var(--poise-rise) 22%,transparent);color:var(--poise-bone)}
 .poise .poise-shadow{box-shadow:0 14px 48px #0009,0 3px 16px #0006;background:var(--poise-overlay);border-radius:var(--poise-sheet)}
-@keyframes poise-wait{0%,100%{opacity:1}50%{opacity:.72}}
 .poise [data-breathe=true]{animation:poise-wait var(--poise-breath) var(--poise-breathCurve) infinite}
 .poise[data-still=true] *,.poise[data-hidden=true] *{transition:none!important;animation:none!important}
 @media(pointer:coarse){.poise{--poise-target:var(--poise-touch)}}

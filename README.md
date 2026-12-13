@@ -31,13 +31,13 @@ Choose `web`, `swift`, `godot` or `all`. Keep the generated lock with the applic
 
 ## Build an edition
 
-On macOS, use Python 3.11+, Node 22+ with npm, Google Chrome, the Swift toolchain with macOS and iOS Simulator SDKs and Godot 4 with accessibility support on the path. Set `GODOT` to the engine executable if needed. The first release installs the locked browser dependencies and the matching Playwright WebKit if they are missing. It does not publish anything.
+On macOS, use Python 3.11+, Node 22+ with npm, Google Chrome, the Swift toolchain with macOS and iOS Simulator SDKs and Godot 4 with accessibility support on the path. Set `GODOT` to the engine executable if needed. The first release installs the locked browser dependencies and the matching Playwright WebKit if they are missing. Keep the Playwright browser cache on the Mac’s internal drive. Chrome and WebKit must each open the book directly from disk, with network access blocked. The release stays local until you publish it.
 
 ```sh
 make release
 ```
 
-The command rebuilds the reader, tests the macOS and Godot views, compiles for iOS Simulator, runs both browsers and exports the print edition. It compares the drawing ZIP from both browsers, runs the bundled command in an empty project, repeats the sync and verifies every archived file. The result is [releases/3.0.0](releases/3.0.0/).
+The command rebuilds the reader, checks the two controls on all three opening screens, tests the macOS and Godot views, compiles for iOS Simulator, runs both browsers and exports the print edition. It compares the drawing ZIP from both browsers, runs the bundled command in an empty project, repeats the sync and verifies every archived file. The result is [releases/3.0.1](releases/3.0.1/).
 
 | Delivery | Contents |
 | --- | --- |
@@ -46,7 +46,7 @@ The command rebuilds the reader, tests the macOS and Godot views, compiles for i
 | `Poise-Tools.zip` | Portable executable with embedded kits, coding-agent skill and command guide |
 | `HUB_MANIFEST.json`, `POISE_MANIFEST.json`, `SHA256SUMS` and `CHANGELOG.md` | Matching inventories, archive and member hashes, release notes and edition date |
 
-Use `make build` for an offline rebuild of the generated files and reader. `make check` compares the projections and checks the wordless entry. `make test` adds the full browser matrix. `make verify` checks the installed release against its source and checksums. Repeated builds on the same print toolchain use the edition date, sorted files and fixed archive permissions. A change to Chrome, its font environment or the compression library can change the output. The [verification record](evidence/VERIFICATION.json) identifies the tested versions.
+Use `make build` for an offline rebuild of the generated files and reader. `make check` compares the projections and checks the wordless entry. `make test` adds the full browser matrix. `make verify` checks the installed release against its source and checksums. Run `make reproduce` to build twice and compare every byte of the seven release files and both test reports. The comparison is recorded in `.qa/reports/repeat.json`. Repeated builds on the same print toolchain use the edition date, a fixed print origin, sorted files and fixed archive permissions. A change to Chrome, its font environment or the compression library can change the output. The [verification record](evidence/VERIFICATION.json) identifies the tested versions.
 
 ## Change a rule
 

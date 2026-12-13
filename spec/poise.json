@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.0.1",
   "surfaces": {
     "hollow": "#070709",
     "ground": "#0b0b0e",
@@ -210,9 +210,9 @@
   "publisher": "Recluse Studio",
   "releaseDate": "2026-12-13",
   "changes": [
-    "One wordless opening for the offline book, SwiftUI and Godot, with a direct route to reading.",
-    "One set of 29 drawings, spoken names, brightness values and motion timings for all three kits.",
-    "Introduced the Poise project checker, versioned sync, agent guide and reproducible release bundles."
+    "The first hint now brightens the tile even when focus, hover or a committed placement has already raised it. All three kits use the same values.",
+    "The checker reviews each control name and detects more changes to words, colour, line weight and timing made in scripts and styles.",
+    "The web kit now shares one waiting animation across the opening and everyday controls. Briefs exported by the earlier editions still open."
   ],
   "luminance": {
     "disabled": 0.38,
@@ -221,7 +221,8 @@
     "active": 1.0,
     "wash": 0.045,
     "liftedWash": 0.09,
-    "pressWash": 0.15,
+    "hintWash": 0.18,
+    "pressWash": 0.23,
     "breathLow": 0.62,
     "contrastLow": 0.83,
     "contrastWash": 0.12
@@ -2803,6 +2804,7 @@
     ]
   },
   "compatibility": {
+    "briefVersions": ["2.0", "3.0.0"],
     "version": "1.0.0",
     "triggers": [
       {

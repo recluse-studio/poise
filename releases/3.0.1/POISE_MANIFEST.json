@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "name": "Poise",
+  "publisher": "Recluse Studio",
+  "version": "3.0.1",
+  "date": "2026-12-13",
+  "visibility": "private",
+  "canonical_spec": {
+    "path": "spec/poise.json",
+    "bytes": 62789,
+    "sha256": "0656ccf9482d71fc6ff4fc2f0de027e1e96c3331bdd90d25b0d0e86943811ff5"
+  },
+  "counts": {
+    "core_marks": 29,
+    "baseline_rules": 45,
+    "atlas": 145,
+    "working_contexts": 48,
+    "specimens": 7,
+    "print_pages": 76
+  },
+  "deliverables": {
+    "design_book": {
+      "archive": "Poise-Book.zip",
+      "entry": "book/index.html"
+    },
+    "runtime_kits": {
+      "archive": "Poise-Kits.zip",
+      "entries": [
+        "kits/web",
+        "kits/swift",
+        "kits/godot/addons/poise"
+      ]
+    },
+    "agent_and_cli": {
+      "archive": "Poise-Tools.zip",
+      "entries": [
+        "poise",
+        "skill/SKILL.md"
+      ]
+    },
+    "release_record": {
+      "files": [
+        "HUB_MANIFEST.json",
+        "POISE_MANIFEST.json",
+        "CHANGELOG.md",
+        "SHA256SUMS"
+      ]
+    }
+  },
+  "archives": {
+    "Poise-Book.zip": {
+      "bytes": 9458257,
+      "sha256": "dad6f36880396c9542ae20e416970aef734a8d3ea01307a84e6a0fda9eda634c",
+      "contents": {
+        "LICENSE": {
+          "bytes": 557,
+          "sha256": "b29cb132ed37736c93d9cd2a93403f8e7a571914b5ea2dc05f0cbeb4072447b8"
+        },
+        "NOTICE.md": {
+          "bytes": 1034,
+          "sha256": "608c067d4d8dded19ef49cd560ff877e858cbd260e9551687cd0c7ed6983fce0"
+        },
+        "book/Poise-Drawings.zip": {
+          "bytes": 7372461,
+          "sha256": "6b306743185c58425c4c38adb9e42417d6de0a18f335e42b4004278988c3599a"
+        },
+        "book/Poise-Marks.pdf": {
+          "bytes": 703424,
+          "sha256": "1813be9df45bde81d54344e6da04d36aa1764377c26a91a32f464e66ce1ef7a0"
+        },
+        "book/Poise.pdf": {
+          "bytes": 5709334,
+          "sha256": "b1864eb5eac80f2fa2c1af378b824d6526cdf8cc37e396102e6d6ac95339b8d1"
+        },
+        "book/README.md": {
+          "bytes": 5740,
+          "sha256": "bcff44c557b1f2539ff70398d505363b650b423d8ba86d125a717443fdf9270e"
+        },
+        "book/cover.jpg": {
+          "bytes": 137903,
+          "sha256": "61c93da1a7a2361484dffffe3ced9d69cc0a4de872e538ad88a799d4ca748992"
+        },
+        "book/index.html": {
+          "bytes": 2288902,
+          "sha256": "8aaf3ab5ed5968cd1981322159da8fdadadcf7658273871a596d12a11c58a781"
+        },
+        "book/specimens/Dimloom-eight.svg": {
+          "bytes": 296898,
+          "sha256": "4aa71cd873ae85f1c9caf47a8b0ab554618107e260fced22a67a6bbc4ebb0f20"
+        },
+        "book/specimens/Pegwell-eight.svg": {
+          "bytes": 197326,
+          "sha256": "c20a4ee1e2316f352420d6cdc004ff869f5f37741215e255499efa32fdb7ed46"
+        },
+        "book/specimens/Poise-29-marks.svg": {
+          "bytes": 29977,
+          "sha256": "0af73e941606ceec97f3cecbb0ce751fd7123aff7ff9945346c14e6e0f6202da"
+        },
+        "book/specimens/Reedpost-eight.svg": {
+          "bytes": 176490,
+          "sha256": "28367ad850c6104677a57f8db265212b7b38983cc8ee1611f4071bfe33470603"
+        },
+        "book/specimens/Veilmote-eight.svg": {
+          "bytes": 33299,
+          "sha256": "3ae7c8e683bd73d62f34f44f145c71b24b089ba656d650943c4f9e159f9d4c77"
+        },
+        "book/specimens/Wellroads-eight.svg": {
+          "bytes": 168170,
+          "sha256": "253207ff54817f2a873567524acac5e0276e97896e0202a26ac8dc37d89e4df8"
+        },
+        "book/specimens/Wiretinker-eight.svg": {
+          "bytes": 197582,
+          "sha256": "e74493c37b94d15efe513206ce88489cc24668fa1f0d7b6eb9f20870b2377c6d"
+        },
+        "book/vendor/OFL-Inter.txt": {
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        "book/vendor/OFL-Libre-Bodoni.txt": {
+          "bytes": 4398,
+          "sha256": "12eb9fc9b38560e364501a7bc86d9de56ff0d50c6b8f359f8320bbb051aa18f7"
+        },
+        "book/vendor/rough-LICENSE.txt": {
+          "bytes": 1068,
+          "sha256": "dca9a392272606ac748ac0976a2a1133f14eef841c27beaa51a844d53c56a09d"
+        },
+        "book/verification.json": {
+          "bytes": 1488,
+          "sha256": "189d52440fda7efe15e94c55a151bb634f053f57f1b33e0ff78b6b976b2daca2"
+        },
+        "book/workbench.html": {
+          "bytes": 289001,
+          "sha256": "8944c93d5f31323a93861f7140e3ededa2c4b1ea92ad258e43870081871e908b"
+        }
+      }
+    },
+    "Poise-Kits.zip": {
+      "bytes": 2744158,
+      "sha256": "e20a0c947a7695ad7b5f78fd3ee5a9b0e7b134ca690f55ec5e8475bd42cef380",
+      "contents": {
+        "LICENSE": {
+          "bytes": 557,
+          "sha256": "b29cb132ed37736c93d9cd2a93403f8e7a571914b5ea2dc05f0cbeb4072447b8"
+        },
+        "NOTICE.md": {
+          "bytes": 1034,
+          "sha256": "608c067d4d8dded19ef49cd560ff877e858cbd260e9551687cd0c7ed6983fce0"
+        },
+        "UNIFIED_SPEC.md": {
+          "bytes": 23346,
+          "sha256": "3dfe671e43f0e19fbaa788e93e9afc8b4b5a6a7cbc22be7248a677e636e125a5"
+        },
+        "baseline/BASELINE.md": {
+          "bytes": 11516,
+          "sha256": "5a4999dc3d3b29959c2dd5cdd613babe8c95153faa0619583e543b7a7fb7c290"
+        },
+        "book/index.html": {
+          "bytes": 2288902,
+          "sha256": "8aaf3ab5ed5968cd1981322159da8fdadadcf7658273871a596d12a11c58a781"
+        },
+        "book/vendor/OFL-Inter.txt": {
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        "book/vendor/OFL-Libre-Bodoni.txt": {
+          "bytes": 4398,
+          "sha256": "12eb9fc9b38560e364501a7bc86d9de56ff0d50c6b8f359f8320bbb051aa18f7"
+        },
+        "book/vendor/rough-LICENSE.txt": {
+          "bytes": 1068,
+          "sha256": "dca9a392272606ac748ac0976a2a1133f14eef841c27beaa51a844d53c56a09d"
+        },
+        "docs/CLI.md": {
+          "bytes": 4567,
+          "sha256": "95ada9c5c651ee47ae1e4f858e739616065956e4d7fb699693a9f7bf60d840e6"
+        },
+        "docs/REFERENCE.md": {
+          "bytes": 7102,
+          "sha256": "b486d12ae08e4176c9e4039a84c6b44d204ad5ebed4d3ae4441ec9d9745d4789"
+        },
+        "evidence/DESIGN_SOURCES.json": {
+          "bytes": 3601,
+          "sha256": "697127b246dd9159e6bd92f2cd53d6eb3b34271fab9eaa0707d456a88d536456"
+        },
+        "kits/godot/addons/poise/Orientation.tscn": {
+          "bytes": 309,
+          "sha256": "f261c4aac26ca24aef88ea19380d826f9e430c26d54645821e20ee1731be1c2d"
+        },
+        "kits/godot/addons/poise/README.md": {
+          "bytes": 1123,
+          "sha256": "8fe27c98356765f0dfba955138035db16259df4264b7237e8a9e63a8de7484e6"
+        },
+        "kits/godot/addons/poise/attention_policy.gd": {
+          "bytes": 2283,
+          "sha256": "71ed46b1877eb7a69d10212153fe88eae85cbe473ff680a4d77659ad91f6827a"
+        },
+        "kits/godot/addons/poise/chapters.gd": {
+          "bytes": 1149645,
+          "sha256": "1837181af23dc07d019bd6184a8f87b1d570babdf2bfeb2821907f421cf141fb"
+        },
+        "kits/godot/addons/poise/hint_ladder_controller.gd": {
+          "bytes": 3610,
+          "sha256": "cf9fb525ea96bbdefb81c613868ed859337758e9e1268cbc7e1a503b0688343b"
+        },
+        "kits/godot/addons/poise/orientation.gd": {
+          "bytes": 4227,
+          "sha256": "6d133c6ebbb52b9ce171a2d4ce3573b80a1e4e8463af983edb4509acb7274399"
+        },
+        "kits/godot/addons/poise/plugin.cfg": {
+          "bytes": 173,
+          "sha256": "7c0c6feb82e2f15e7ef428dfbd209ef12ad484a4e63eaa2b73a535e615a963cf"
+        },
+        "kits/godot/addons/poise/poise_plugin.gd": {
+          "bytes": 156,
+          "sha256": "722ccd21c2c0587271f39b3b9936a4c237998f874e164d6efcfa39fbb58a0ef0"
+        },
+        "kits/godot/addons/poise/poise_values.gd": {
+          "bytes": 16158,
+          "sha256": "7fabacb92d49fe498ae6a325ddd6e9abfc5c3210048f735f4e37ae922fb40d43"
+        },
+        "kits/godot/addons/poise/reader.gd": {
+          "bytes": 3447,
+          "sha256": "0365a2de0eba5861564f4e38ec21d873474986e7e3299775e696e93149593590"
+        },
+        "kits/godot/addons/poise/retention_state_controller.gd": {
+          "bytes": 2930,
+          "sha256": "a6252809940bb1d42655b97b821f35d2195bcd1c6d5fe636874a5fd1cb9354dc"
+        },
+        "kits/godot/addons/poise/tile.gd": {
+          "bytes": 6440,
+          "sha256": "ab1025cbe8a0cb39f11166fc650a1d2d6423088b377dc42a17933cc914f46f6c"
+        },
+        "kits/godot/project.godot": {
+          "bytes": 420,
+          "sha256": "6fde566e316a374194963bdf7b74e6ec1f8edf1a5c8874fc6b5d7bd29542073f"
+        },
+        "kits/godot/tests/run.gd": {
+          "bytes": 6089,
+          "sha256": "399d588d22454f34c3522a41f11c72da867c981d2d2b6d001923dede86945f4e"
+        },
+        "kits/swift/Package.swift": {
+          "bytes": 409,
+          "sha256": "836c42cfc10607480c7262b32014a6588e9e31b053cf7557aa7be9354f0dc50a"
+        },
+        "kits/swift/README.md": {
+          "bytes": 1349,
+          "sha256": "3cc5f6ea1099fa0e31fac3789c4204fd5c9abc6dc2997cbdb1455df974d414c2"
+        },
+        "kits/swift/Sources/PoiseKit/AttentionPolicy.swift": {
+          "bytes": 2806,
+          "sha256": "e134c1d6491ad1591ae23983b266b25f9740a2f9e3fb34777fadb6b0161243a7"
+        },
+        "kits/swift/Sources/PoiseKit/HintLadderController.swift": {
+          "bytes": 4356,
+          "sha256": "f12f8ed0619b985a89859e26f52955b5d439d6f04b45e081afed08275c83a02c"
+        },
+        "kits/swift/Sources/PoiseKit/LineIconView.swift": {
+          "bytes": 3727,
+          "sha256": "8ab9590f204a92bb43ed6c0a3744a2e363637c6136ababa62c237e9ae20b23a0"
+        },
+        "kits/swift/Sources/PoiseKit/Poise.html": {
+          "bytes": 2288902,
+          "sha256": "8aaf3ab5ed5968cd1981322159da8fdadadcf7658273871a596d12a11c58a781"
+        },
+        "kits/swift/Sources/PoiseKit/Poise.swift": {
+          "bytes": 6669,
+          "sha256": "11b0316ab16a335192cab58192950a88210d1ca7a517896bce3770c279c91b40"
+        },
+        "kits/swift/Sources/PoiseKit/PoiseOrientation.swift": {
+          "bytes": 5494,
+          "sha256": "94f86403db53e5ca700d80036437a9211708fc6c184b0c80f1ac1b28e79b2051"
+        },
+        "kits/swift/Sources/PoiseKit/PoiseValues.swift": {
+          "bytes": 21114,
+          "sha256": "5e5eb37c256c4836a3f049c7774a67452e0f3f5dc9b8129d4839c5190e27c64e"
+        },
+        "kits/swift/Sources/PoiseKit/RetentionStateController.swift": {
+          "bytes": 3974,
+          "sha256": "ec32aa531b2c6b07bff9e411da5a64714f739362a6c2a2f44ff58a0d6755c501"
+        },
+        "kits/swift/Tests/PoiseKitTests/Hosted.swift": {
+          "bytes": 5074,
+          "sha256": "dcd5d92b542381a05b68a4ae8a84dc5c7b39b665e3ef9b356820fa4738f7ae9a"
+        },
+        "kits/swift/Tests/PoiseKitTests/PoiseKitTests.swift": {
+          "bytes": 7762,
+          "sha256": "766c7105e79ffb6b5104566b280d2d66c1ff3d9f8a1f98a86324a27e818197ba"
+        },
+        "kits/web/README.md": {
+          "bytes": 1566,
+          "sha256": "85aed4144da5c751243dc908f8b9b3166f6dc7d9a6d13c78df529993cd06f4aa"
+        },
+        "kits/web/marks/act_connect.svg": {
+          "bytes": 573,
+          "sha256": "6c0441ca474f078260138493c9a5e4315469a7f3939ebff7f10f76847826ad78"
+        },
+        "kits/web/marks/act_drag.svg": {
+          "bytes": 496,
+          "sha256": "79b0aead969ef8f2da7a8b979206b7b60d8266e2467d711b7157e4913c9c878d"
+        },
+        "kits/web/marks/act_hold.svg": {
+          "bytes": 396,
+          "sha256": "775327696f7c02d4a17fc8efe5210a21a316b18743390fd4af3d9c9215e83196"
+        },
+        "kits/web/marks/act_inspect.svg": {
+          "bytes": 718,
+          "sha256": "4c01acdc8868da9a21731ea902d27f97031bd40e2cea6367c336764903551217"
+        },
+        "kits/web/marks/act_place.svg": {
+          "bytes": 347,
+          "sha256": "d6d4905d2d25bfd97a7f74fc6bb59de7b8f1155af4ff8f799cdacfecfbd84fdc"
+        },
+        "kits/web/marks/act_run.svg": {
+          "bytes": 263,
+          "sha256": "af99d808d79e4cbdabb89fba09ded574be26e385fc6f0b7bb1abf49c0dba21ba"
+        },
+        "kits/web/marks/act_tap.svg": {
+          "bytes": 509,
+          "sha256": "4e6ac7b642f96ffa3896238473e405257f586449ad21d8dc6d80a31664e6733b"
+        },
+        "kits/web/marks/nav_back.svg": {
+          "bytes": 275,
+          "sha256": "a11c36a32425f43b2138d675e54aea821d0a46cd96ecf61370d55834fdae5f72"
+        },
+        "kits/web/marks/nav_close.svg": {
+          "bytes": 275,
+          "sha256": "90ebc0c1f1ac793ac41548303b7518eedd1a1ff641009b52e7daa443721f0f50"
+        },
+        "kits/web/marks/nav_door.svg": {
+          "bytes": 408,
+          "sha256": "96e95f2d10f841fc03ef86da73f8d3743443b3c32585aa75db822df295f56f9b"
+        },
+        "kits/web/marks/nav_levels.svg": {
+          "bytes": 728,
+          "sha256": "bbc15b6d15055124f4bff2c1cd7cca30e86c69436a699d7b6245de36da170759"
+        },
+        "kits/web/marks/nav_next.svg": {
+          "bytes": 276,
+          "sha256": "91e6b81c8a13c9e4a741f071d0eb3e1453fbedd21c837474622a893e0477e5f5"
+        },
+        "kits/web/marks/nav_pouch.svg": {
+          "bytes": 879,
+          "sha256": "db717999abb64825fc331928fa696fa928271b43c1edfc4c13d7485c0f498392"
+        },
+        "kits/web/marks/nav_view.svg": {
+          "bytes": 454,
+          "sha256": "ca60c3606fc36fff8bc59f60ba6a20d0071f43047218c22bb92a71863c16134c"
+        },
+        "kits/web/marks/state_blocked.svg": {
+          "bytes": 310,
+          "sha256": "c4a8eb647dffae619e138083c9eab24ce2fc29024a55367969aa968149eb709b"
+        },
+        "kits/web/marks/state_branch.svg": {
+          "bytes": 730,
+          "sha256": "ad38ddb35bad7458e218e8a1d302df06f7bf9bf60d990ed385ec8f701d845f44"
+        },
+        "kits/web/marks/state_flow.svg": {
+          "bytes": 298,
+          "sha256": "3e010522e2950abe2c3296de02bbb00a160e0cff4c52779cf38f6b3aaf8362dd"
+        },
+        "kits/web/marks/state_locked.svg": {
+          "bytes": 458,
+          "sha256": "3e8643dfb61a7f9b3fa1505cba3beca98963ed843bbe932429ca2a3b549b8abb"
+        },
+        "kits/web/marks/state_pair.svg": {
+          "bytes": 654,
+          "sha256": "6c0455fa5848101e611a68e3aa5cdf01c8dfe66d3aabad6ae9e4ff23f8212b90"
+        },
+        "kits/web/marks/state_target.svg": {
+          "bytes": 419,
+          "sha256": "9341816002ab4a9ebdaa2bd2ae8146208b99ccd4213a39f80fd90b88e664778e"
+        },
+        "kits/web/marks/state_valid.svg": {
+          "bytes": 267,
+          "sha256": "d2a3cf97bfa41a70e12f716a628846cd3320db42557d58ad59513545c7cf80ae"
+        },
+        "kits/web/marks/sys_hint.svg": {
+          "bytes": 475,
+          "sha256": "ef2ada15265ff305a831efcc4e9567d7a844a958e49122f824425e588dd8edd2"
+        },
+        "kits/web/marks/sys_motion.svg": {
+          "bytes": 761,
+          "sha256": "34be0b74c11d9701a779876313719c2ca2f9aa4903f97300737627a7cc9682d1"
+        },
+        "kits/web/marks/sys_open.svg": {
+          "bytes": 318,
+          "sha256": "78c785a44837ec602c249e94a97b53e1e7590216e2c1c9adc2e9feca760e6b0e"
+        },
+        "kits/web/marks/sys_replay.svg": {
+          "bytes": 393,
+          "sha256": "33f2eb217060c9f70f468f4a128533ba8f70d0673e56b615a7f7dc3fd4c5630f"
+        },
+        "kits/web/marks/sys_restart.svg": {
+          "bytes": 324,
+          "sha256": "270549ee45c88d809884abb62fb3fe2bcdddfbf0cf498eecf3582d3a710f734d"
+        },
+        "kits/web/marks/sys_save.svg": {
+          "bytes": 323,
+          "sha256": "c1f9ad0a5e4cc8975aae61501c187c04756a4a7383a39562bdf314003dd9d7b9"
+        },
+        "kits/web/marks/sys_sound.svg": {
+          "bytes": 432,
+          "sha256": "a2185566ae344c606a1b4bfb4cdc640e188540985ba3c149f475cbc6a5eb480b"
+        },
+        "kits/web/marks/sys_undo.svg": {
+          "bytes": 332,
+          "sha256": "549d4d3ad8b227637351e2de87bdf95855933fbc90e21cb280885de6b9ac853d"
+        },
+        "kits/web/package.json": {
+          "bytes": 755,
+          "sha256": "d00c056dc65cd6a2a6787d362dea9d25053d06d7522003723b0f243a5e809242"
+        },
+        "kits/web/src/attention.js": {
+          "bytes": 6185,
+          "sha256": "b0ea09e39f95605409b86fda7fafda22f8d26e8c0bebfd51a3e406ebe7cb4cc8"
+        },
+        "kits/web/src/contexts.json": {
+          "bytes": 40333,
+          "sha256": "af65b06a00b7008582251fb879bcef701fb0a2a589df819447f1d6ef0efb2d12"
+        },
+        "kits/web/src/environment.css": {
+          "bytes": 285,
+          "sha256": "65665b69a1a7aab1aff7e8b3392af696efc89b386b050c50af6a3a20a66377d1"
+        },
+        "kits/web/src/environment.js": {
+          "bytes": 2853,
+          "sha256": "c297edcf78a885901092f18d340fd055d640b7c9a5899734bb09a3b808014b10"
+        },
+        "kits/web/src/index.css": {
+          "bytes": 108,
+          "sha256": "7ab0981e8cb4439787e65be841241e66aa83d3bf2ee1b2c4fc10b0e245a6d566"
+        },
+        "kits/web/src/index.js": {
+          "bytes": 2103,
+          "sha256": "64412cd7674d26edf223f8cbf7bd2af461574dabeace9fdd219efc318a3ffe7f"
+        },
+        "kits/web/src/marks.json": {
+          "bytes": 58627,
+          "sha256": "b7321816da65c01f887e8c94ee4569c23f2b3d11c60938e1c32db35efa353ed9"
+        },
+        "kits/web/src/orientation.css": {
+          "bytes": 4354,
+          "sha256": "79fc7b40257e4ccba42b8a26354fb526164e458fa01605f598eb54f6dba7e3d4"
+        },
+        "kits/web/src/orientation.js": {
+          "bytes": 5855,
+          "sha256": "01e47d6c2fc156b1fd7ff580607a0e4824a0d95de9e21024a97f7c58be8b0424"
+        },
+        "kits/web/src/surfaces.css": {
+          "bytes": 4453,
+          "sha256": "135aeb08ffe324f7a9b3f81c95118fad673692287a83c48cb60709223b31f8a5"
+        },
+        "kits/web/src/system.json": {
+          "bytes": 21794,
+          "sha256": "9b344ad5a1feb4cfdf88cbc88d00a964cbe2e6802fb2dec599d181c5450277e7"
+        },
+        "kits/web/src/tokens.css": {
+          "bytes": 1658,
+          "sha256": "7d89d4f8697b8096877ee2f0b59f5d3396a7f3766b4f4d17d45235dc5296ad67"
+        },
+        "kits/web/src/values.js": {
+          "bytes": 19368,
+          "sha256": "3b105a3d8c38fa26b99153d1d9245cb95de349ba4eedfd19f9f2abdd109b2732"
+        },
+        "spec/SPEC.md": {
+          "bytes": 5203,
+          "sha256": "0312ec7c426b2a592b658ade26894612811f35ccfaaaec841458b52ea7b99246"
+        },
+        "spec/contexts.json": {
+          "bytes": 36349,
+          "sha256": "79ac476a460a10232a0cf5b854fb09ad943a95a295543b478848c0b2ba2d6be1"
+        },
+        "spec/crosswalk.json": {
+          "bytes": 18215,
+          "sha256": "4da3042652d5947132f61931b167e8c66be53a807853830174a953eadea3c915"
+        },
+        "spec/poise.json": {
+          "bytes": 62789,
+          "sha256": "0656ccf9482d71fc6ff4fc2f0de027e1e96c3331bdd90d25b0d0e86943811ff5"
+        },
+        "spec/poise.ui.schema.json": {
+          "bytes": 4716,
+          "sha256": "1b073948310227e2a52ec14f75ec74decd20555cba9d1d7af0fb812f1c718211"
+        },
+        "spec/vocabulary.json": {
+          "bytes": 14810,
+          "sha256": "3827653b3badcfdf70f7d85b63358027b2e3277a0ea023e7f6908d9a4bba7f64"
+        }
+      }
+    },
+    "Poise-Tools.zip": {
+      "bytes": 2805989,
+      "sha256": "1590e3da56aac032244f4635244e5b43597c54b846682077ef74699a29f0a864",
+      "contents": {
+        "LICENSE": {
+          "bytes": 557,
+          "sha256": "b29cb132ed37736c93d9cd2a93403f8e7a571914b5ea2dc05f0cbeb4072447b8"
+        },
+        "NOTICE.md": {
+          "bytes": 1034,
+          "sha256": "608c067d4d8dded19ef49cd560ff877e858cbd260e9551687cd0c7ed6983fce0"
+        },
+        "book/vendor/OFL-Inter.txt": {
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        "book/vendor/OFL-Libre-Bodoni.txt": {
+          "bytes": 4398,
+          "sha256": "12eb9fc9b38560e364501a7bc86d9de56ff0d50c6b8f359f8320bbb051aa18f7"
+        },
+        "book/vendor/rough-LICENSE.txt": {
+          "bytes": 1068,
+          "sha256": "dca9a392272606ac748ac0976a2a1133f14eef841c27beaa51a844d53c56a09d"
+        },
+        "docs/CLI.md": {
+          "bytes": 4567,
+          "sha256": "95ada9c5c651ee47ae1e4f858e739616065956e4d7fb699693a9f7bf60d840e6"
+        },
+        "poise": {
+          "bytes": 2812264,
+          "sha256": "5d0347250c1fa8f84f9b06ecec0cac79bf441e8fe1e46b8da1d4436f89a90af7"
+        },
+        "skill/SKILL.md": {
+          "bytes": 4816,
+          "sha256": "9caa9bd584919652936b2058cb86ee0c13d53407beab793b723b7bdabe4035e2"
+        },
+        "spec/poise.ui.schema.json": {
+          "bytes": 4716,
+          "sha256": "1b073948310227e2a52ec14f75ec74decd20555cba9d1d7af0fb812f1c718211"
+        }
+      }
+    }
+  },
+  "changelog": {
+    "bytes": 615,
+    "sha256": "e55dfbcdac7f186bcd8a4ee22c745ac3c3bddace5a022117d1cf4d2b2a5ee00b"
+  }
+}

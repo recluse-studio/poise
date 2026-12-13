@@ -69,9 +69,19 @@ func run() -> void:
 		demo.advance(delta)
 		var level: int = [9999, 10000, 18000, 26000].find(int(demo.elapsed_ms))
 		check(demo.hint_level == level and demo.tile.hint_marks.size() == [0,0,1,3][level], "Hint " + str(level))
+	demo.tile._process(0.6)
+	check(is_equal_approx(demo.tile._wash, V.LUMINANCE.hintWash), "Preview hint settles in place")
 	demo.tile.pressed.emit()
 	check(demo.tile.mark_id == "sys.undo" and demo.tile.effect == "placed" and demo.hint_level == 0, "Commit")
+	demo.tile._process(0.75)
+	var committed: float = demo.tile._wash
+	demo.advance(V.LESSON.firstHint)
+	demo.tile._process(0.6)
+	check(demo.tile._wash > committed and demo.tile.hinted, "Hint remains visible after placement")
+	check(demo.tile.spoken_result == V.ACCESS.hints[1], "Hint has a spoken equivalent")
+	check(not demo.tile.is_processing(), "Hint stays still after settling")
 	demo.tile.pressed.emit()
+	check(not demo.tile.hinted, "Clear the hint on action")
 	check(demo.tile.mark_id == "act.place" and demo.tile.effect == "", "Undo")
 	demo.advance(1000)
 	check(demo.reading and demo.reader.visible and demo.reader._first.has_focus(), "Reading focus")
@@ -79,6 +89,11 @@ func run() -> void:
 	demo.reduce_motion = true
 	demo.replay()
 	check(not demo.tile.is_processing(), "Still equivalent")
+	demo.high_contrast = true
+	demo.activate()
+	demo.advance(V.LESSON.firstHint)
+	check(demo.tile._wash > V.LUMINANCE.contrastWash and not demo.tile.is_processing(), "Still high contrast hint")
+	demo.high_contrast = false
 	for i in range(4):
 		demo.replay()
 		for j in range(i):

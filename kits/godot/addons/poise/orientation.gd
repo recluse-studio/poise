@@ -107,7 +107,8 @@ func _render() -> void:
 	tile.reduce_motion = reduce_motion
 	tile.high_contrast = high_contrast
 	book.high_contrast = high_contrast
-	tile.selected = step.id == "committed" or hint_level > 0
+	tile.selected = step.id == "committed"
+	tile.show_hint(hint_level > 0)
 	tile.effect = step.get("effect", "")
 	tile.hint_marks.clear()
 	if hint_level >= 2:

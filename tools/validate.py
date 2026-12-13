@@ -55,6 +55,12 @@ def static_tests():
     require(report["violation_count"] == 0 and report["checks"]["kit_labels"] == 29
             and report["checks"]["transition_labels"] == 4, "Opening coverage")
     print(text.strip(), flush=True)
+    native = {}
+    for kit, source in (("swift", "kits/swift/Sources/PoiseKit/PoiseOrientation.swift"),
+                        ("godot", "kits/godot/addons/poise/orientation.gd")):
+        screen = json.loads(run(kit + "-orientation", PYTHON, "-B", "bin/poise", "check", source, "--json"))
+        require(screen["violation_count"] == 0 and screen["checks"]["controls"] == 2, kit + " opening coverage")
+        native[kit] = screen
     result = run("python", PYTHON, "-B", "-m", "unittest", "discover", "-s", "tests", "-v")
     tests = re.search(r"Ran (\d+) tests?", result)
     require(tests is not None and int(tests[1]) > 0 and result.strip().endswith("OK"), "Empty Python run")
@@ -62,7 +68,7 @@ def static_tests():
     web_count = re.search(r"# pass (\d+)", web)
     require(web_count is not None and int(web_count[1]) > 0 and "# fail 0" in web, "Empty web run")
     print("Python",tests[1],"passed. Web",web_count[1],"passed.",flush=True)
-    return {"poise_check":report, "python":int(tests[1]), "web":int(web_count[1])}
+    return {"poise_check":report, "native_checks":native, "python":int(tests[1]), "web":int(web_count[1])}
 
 
 def native_tests(work):
@@ -120,9 +126,10 @@ def browser_tests(work, full=False):
     for engine in ("chrome","webkit"):
         run(engine, NODE, "tests/orientation.mjs", engine, cwd=studio, env={"POISE_QA":str(QA)})
         result = load(QA / (engine + ".json"))
-        require(result["sha256"] == digest and result["flows"] == 7 and result["scans"] == 38
+        require(result["loader"] == "file" and result["sha256"] == digest
+                and result["flows"] == 7 and result["scans"] == 38
                 and result["labels"] == 56 and result["marks"] == 29 and result["hints"] == 3
-                and result["skips"] == 3 and not result["errors"] and not result["requests"],
+                and result["skips"] == 3 and result["visibleHints"] == 4 and not result["errors"] and not result["requests"],
                 f"Incomplete orientation in {engine}")
         reports[engine] = result
         print(engine,result["version"],result["flows"],"flows,",result["scans"],"axe scans.",flush=True)
@@ -137,7 +144,8 @@ def browser_tests(work, full=False):
                 continue
             parsed = load(report)
             if isinstance(parsed,dict) and "sha256" in parsed and "browser" in parsed:
-                require(parsed["sha256"] == digest and not parsed["errors"] and not parsed["externalRequests"],
+                require(parsed["loader"] == "file" and parsed["sha256"] == digest
+                        and not parsed["errors"] and not parsed["externalRequests"],
                         "Reader errors in " + report.name)
                 shutil.copyfile(report,QA / (engine + "-" + report.name))
         drawings = load(out / "drawings.json")

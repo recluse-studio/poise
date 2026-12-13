@@ -74,18 +74,26 @@ public struct PoiseTileStyle: ButtonStyle {
     @Environment(\.isEnabled) private var enabled
     private let state: PoiseBrightness
     private let answer: Bool
+    private let hinted: Bool
 
-    public init(_ state: PoiseBrightness = .rest, answering: Bool = false) {
+    public init(_ state: PoiseBrightness = .rest, answering: Bool = false, hinted: Bool = false) {
         self.state = state
         self.answer = answering
+        self.hinted = hinted
+    }
+
+    func wash(pressed: Bool, highContrast: Bool) -> Double {
+        let light = PoiseValues.Luminance.self
+        if pressed { return light.pressWash }
+        if hinted { return light.hintWash }
+        if highContrast { return light.contrastWash }
+        return state == .active ? light.liftedWash : light.wash
     }
 
     public func makeBody(configuration: Configuration) -> some View {
         let pressed = configuration.isPressed || answer
         let waiting = enabled && state == .waiting && scene == .active && !pressed && !reduceMotion
-        let luminance = PoiseValues.Luminance.self
-        let level = pressed ? luminance.pressWash :
-            (contrast == .increased ? luminance.contrastWash : (state == .active ? luminance.liftedWash : luminance.wash))
+        let level = wash(pressed: pressed, highContrast: contrast == .increased)
         return TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !waiting)) { timeline in
             configuration.label
                 .opacity((enabled ? state : .disabled).opacity * PoiseMotion.brightness(

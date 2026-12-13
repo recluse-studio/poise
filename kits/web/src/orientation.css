@@ -53,7 +53,6 @@
 [data-step="waiting"]:not([data-still="true"]) [data-poise-tile] svg {
   animation: poise-wait var(--poise-breath) var(--poise-breathCurve) infinite;
 }
-@keyframes poise-wait { 0%, 100% { opacity: var(--poise-breathLow); } 50% { opacity: var(--poise-active); } }
 [data-step="committed"] [data-poise-tile] svg:first-child { opacity: var(--poise-active); }
 [data-step="committed"] [data-poise-tile] svg:last-child {
   position: absolute;
@@ -61,9 +60,12 @@
   height: min(22%, var(--poise-glyph)/2);
   bottom: 4%;
 }
-[data-poise-wordless]:is([data-step="committed"],[data-hint="1"],[data-hint="2"],[data-hint="3"]) [data-poise-tile]::before,
+[data-poise-wordless][data-step="committed"] [data-poise-tile]::before,
 [data-poise-tile]:is(:focus-visible,:hover)::before { opacity: var(--poise-liftedWash); }
-[data-poise-wordless][data-phase="answer"] [data-poise-tile]::before {
+[data-poise-wordless][data-hint]:not([data-hint="0"]) [data-poise-tile]::before {
+  opacity: var(--poise-hintWash);
+}
+[data-poise-wordless][data-phase="answer"][data-step] [data-poise-tile]::before {
   opacity: var(--poise-pressWash);
   transition: opacity var(--poise-answer) var(--poise-answerCurve);
 }

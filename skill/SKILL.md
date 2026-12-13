@@ -26,6 +26,6 @@ Build the first attempt, a miss, a recovery and a second arrangement. Teach one 
 
 ## Verify the implementation
 
-Run `poise check .` on the synced project and `poise check path/to/scene --json` on the actual wordless screen. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation. Fix violations at their source. Do not suppress failures with an empty fixture, an accessibility-only copy of the scene or an exception list.
+Run `poise check .` on the synced project and `poise check path/to/scene --json` on the actual wordless screen. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation. Compare the control count with the live screen. Check the first hint while the tile has keyboard focus and again after a committed change. The brightness must rise in both cases. Fix violations at their source. Do not suppress failures with an empty fixture, an accessibility-only copy of the scene or an exception list.
 
 Exercise keyboard and touch from frame one, skip and replay, reduced motion, high contrast, grayscale, a paused session, interruption and recovery. Check the names and announcements with the platform screen reader. Record exactly what was observed. A passing automated check leaves first-time understanding and physical-device access to be observed separately.
