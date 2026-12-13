@@ -1,0 +1,78 @@
+{
+  "status": "PASS_DETERMINISTIC_EVENTS",
+  "fixtures": [
+    {
+      "fixture": "Pegwell",
+      "status": "PASS",
+      "obligations": [
+        "Cancel preview restores opener without mutation",
+        "Back in preview cancels preview only",
+        "Commit requires preview; repeated commit cannot replay action",
+        "Failure preserves work and repairs focus from status region",
+        "Retry starts one attempt without replay; repeated retry blocked",
+        "Stale attempt acknowledgement does not advance retained revision",
+        "Late active acknowledgement does not certify newer working revision",
+        "Back does not cancel persistence; return exposes outcome",
+        "Help blocks background mutation and restores opener",
+        "Outcome under modal does not steal modal focus",
+        "Failure does not steal focus from another control",
+        "Nested help preserves the distinct preview opener"
+      ]
+    },
+    {
+      "fixture": "Dimloom",
+      "status": "PASS",
+      "obligations": [
+        "Cancel preview restores opener without mutation",
+        "Back in preview cancels preview only",
+        "Commit requires preview; repeated commit cannot replay action",
+        "Failure preserves work and repairs focus from status region",
+        "Retry starts one attempt without replay; repeated retry blocked",
+        "Stale attempt acknowledgement does not advance retained revision",
+        "Late active acknowledgement does not certify newer working revision",
+        "Back does not cancel persistence; return exposes outcome",
+        "Help blocks background mutation and restores opener",
+        "Outcome under modal does not steal modal focus",
+        "Failure does not steal focus from another control",
+        "Nested help preserves the distinct preview opener"
+      ]
+    },
+    {
+      "fixture": "Task move",
+      "status": "PASS",
+      "obligations": [
+        "Cancel preview restores opener without mutation",
+        "Back in preview cancels preview only",
+        "Commit requires preview; repeated commit cannot replay action",
+        "Failure preserves work and repairs focus from status region",
+        "Retry starts one attempt without replay; repeated retry blocked",
+        "Stale attempt acknowledgement does not advance retained revision",
+        "Late active acknowledgement does not certify newer working revision",
+        "Back does not cancel persistence; return exposes outcome",
+        "Help blocks background mutation and restores opener",
+        "Outcome under modal does not steal modal focus",
+        "Failure does not steal focus from another control",
+        "Nested help preserves the distinct preview opener"
+      ]
+    },
+    {
+      "fixture": "Task copy",
+      "status": "PASS",
+      "obligations": [
+        "Cancel preview restores opener without mutation",
+        "Back in preview cancels preview only",
+        "Commit requires preview; repeated commit cannot replay action",
+        "Failure preserves work and repairs focus from status region",
+        "Retry starts one attempt without replay; repeated retry blocked",
+        "Stale attempt acknowledgement does not advance retained revision",
+        "Late active acknowledgement does not certify newer working revision",
+        "Back does not cancel persistence; return exposes outcome",
+        "Help blocks background mutation and restores opener",
+        "Outcome under modal does not steal modal focus",
+        "Failure does not steal focus from another control",
+        "Nested help preserves the distinct preview opener"
+      ]
+    }
+  ],
+  "scope": "Controller events and requested focus effects; DOM/native focus requires separate verification."
+}

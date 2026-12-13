@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "apps": {
+    "Dimloom": [
+      {"state_id": "arrival_stillness", "icon": "nav.door", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "invite_lit_lens", "icon": "state.target", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "demo_hold_footprint", "icon": "act.hold", "trigger": "trig.demo_gesture", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "show_dark_tray_goal", "icon": "state.pair", "trigger": "trig.show_goal", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "tap_lens_flip", "icon": "act.tap", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "hold_footprint_preview", "icon": "act.hold", "trigger": "trig.hold_preview", "movement": "move.hold_ring", "aura": "aura.active"},
+      {"state_id": "miss_bench_tap", "icon": "state.blocked", "trigger": "trig.touch_miss", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "plate_solved", "icon": "state.valid", "trigger": "trig.success_settle", "movement": "move.settle", "aura": "aura.confirmed"},
+      {"state_id": "reveal_undo", "icon": "sys.undo", "trigger": "trig.control_reveal", "movement": "move.settle", "aura": "aura.inviting"},
+      {"state_id": "arm_restart_plate", "icon": "sys.restart", "trigger": "trig.confirm_arm", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "open_plate_map", "icon": "nav.levels", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "advance_next_plate", "icon": "nav.next", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "help_card_sound", "icon": "sys.sound", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "help_card_motion", "icon": "sys.motion", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "help_card_hint_toggle", "icon": "sys.hint", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "help_card_replay", "icon": "sys.replay", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "help_card_close", "icon": "nav.close", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"}
+    ],
+    "Wiretinker": [
+      {"state_id": "arrival_stillness", "icon": "nav.door", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "invite_switch", "icon": "state.target", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "demo_switch_tap", "icon": "act.tap", "trigger": "trig.demo_gesture", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "demo_wire_connect", "icon": "act.connect", "trigger": "trig.demo_gesture", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "drag_gate_from_tray", "icon": "act.drag", "trigger": "trig.drag_guide", "movement": "move.still", "aura": "aura.active"},
+      {"state_id": "signal_flow_guide", "icon": "state.flow", "trigger": "trig.drag_guide", "movement": "move.still", "aura": "aura.active"},
+      {"state_id": "pulse_circuit_run", "icon": "act.run", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "invalid_wire_drop", "icon": "state.blocked", "trigger": "trig.touch_miss", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "lamp_goal_met", "icon": "state.valid", "trigger": "trig.success_settle", "movement": "move.settle", "aura": "aura.confirmed"},
+      {"state_id": "arm_rewind", "icon": "sys.restart", "trigger": "trig.confirm_arm", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "toggle_view_framing", "icon": "nav.view", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "open_parts_tray", "icon": "nav.pouch", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "help_card_rule_pair", "icon": "state.pair", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "help_card_replay_opening", "icon": "sys.replay", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"}
+    ],
+    "Wellroads": [
+      {"state_id": "arrival_stillness", "icon": "nav.door", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "invite_well_stop", "icon": "state.target", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "demo_route_drag", "icon": "act.drag", "trigger": "trig.demo_gesture", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "road_choice_fork", "icon": "state.branch", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "locked_road_gate", "icon": "state.locked", "trigger": "trig.locked_hint", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "inspect_keepsake", "icon": "act.inspect", "trigger": "trig.hold_preview", "movement": "move.hold_ring", "aura": "aura.active"},
+      {"state_id": "open_keepsake_pouch", "icon": "nav.pouch", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "open_road_map", "icon": "nav.levels", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "step_back_scene", "icon": "nav.back", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "route_completed", "icon": "state.valid", "trigger": "trig.success_settle", "movement": "move.settle", "aura": "aura.confirmed"}
+    ],
+    "Reedpost": [
+      {"state_id": "arrival_stillness", "icon": "nav.door", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "invite_post_dock", "icon": "state.target", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "demo_parcel_place", "icon": "act.place", "trigger": "trig.demo_gesture", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "current_route_flow", "icon": "state.flow", "trigger": "trig.drag_guide", "movement": "move.still", "aura": "aura.active"},
+      {"state_id": "deliver_parcel", "icon": "act.place", "trigger": "trig.drag_guide", "movement": "move.still", "aura": "aura.active"},
+      {"state_id": "wrong_dock_miss", "icon": "state.blocked", "trigger": "trig.touch_miss", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "parcel_delivered", "icon": "state.valid", "trigger": "trig.success_settle", "movement": "move.settle", "aura": "aura.confirmed"},
+      {"state_id": "open_mail_satchel", "icon": "nav.pouch", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "open_inlet_map", "icon": "nav.levels", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "toggle_audio_voice", "icon": "sys.sound", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"}
+    ],
+    "Veilmote": [
+      {"state_id": "arrival_empty_window", "icon": "nav.door", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "lesson_drop_image", "icon": "act.place", "trigger": "trig.demo_gesture", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "lesson_drag_box", "icon": "act.drag", "trigger": "trig.demo_gesture", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "lesson_show_redaction_pair", "icon": "state.pair", "trigger": "trig.show_goal", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "bar_open_picture", "icon": "sys.open", "trigger": "trig.control_reveal", "movement": "move.settle", "aura": "aura.inviting"},
+      {"state_id": "bar_undo_box", "icon": "sys.undo", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "bar_save_dirty", "icon": "sys.save", "trigger": "trig.unsaved_dirty", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "save_confirmed", "icon": "sys.save", "trigger": "trig.success_settle", "movement": "move.settle", "aura": "aura.confirmed"},
+      {"state_id": "bar_inspect_copy", "icon": "act.inspect", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "bar_return_editing", "icon": "nav.back", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "miss_empty_click", "icon": "state.blocked", "trigger": "trig.touch_miss", "movement": "move.still", "aura": "aura.caution"}
+    ],
+    "CozyRPG": [
+      {"state_id": "scene_first_look", "icon": "nav.door", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "inspect_object", "icon": "act.inspect", "trigger": "trig.hold_preview", "movement": "move.hold_ring", "aura": "aura.active"},
+      {"state_id": "choose_story_branch", "icon": "state.branch", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting"},
+      {"state_id": "combine_items", "icon": "act.connect", "trigger": "trig.drag_guide", "movement": "move.still", "aura": "aura.active"},
+      {"state_id": "use_inventory_item", "icon": "act.place", "trigger": "trig.drag_guide", "movement": "move.still", "aura": "aura.active"},
+      {"state_id": "locked_story_clue", "icon": "state.locked", "trigger": "trig.locked_hint", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "open_pouch", "icon": "nav.pouch", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+      {"state_id": "recall_previous_beat", "icon": "sys.replay", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"},
+      {"state_id": "retry_encounter", "icon": "sys.restart", "trigger": "trig.confirm_arm", "movement": "move.still", "aura": "aura.caution"},
+      {"state_id": "advance_chapter", "icon": "nav.next", "trigger": "trig.success_settle", "movement": "move.settle", "aura": "aura.confirmed"}
+    ]
+  }
+}

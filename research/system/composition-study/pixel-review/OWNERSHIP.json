@@ -1,0 +1,9 @@
+{
+  "owner": "wordless-ui existing thread",
+  "scope": "system/composition-study/pixel-review only",
+  "purpose": "Bounded CPU-only SVG rasterization and pixel review",
+  "review_trigger": "Release at this task handoff; no GPU/foreground lease requested",
+  "status": "released",
+  "released_at": "2026-11-14T14:50:07.569024+00:00",
+  "running_owned_processes": []
+}

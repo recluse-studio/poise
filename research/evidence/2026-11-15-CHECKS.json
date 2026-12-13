@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-15",
+  "timezone": "America/Chicago",
+  "checked_at": "2026-11-15T10:56:08.057211+00:00",
+  "status": "PASS_SOURCE_RECORDS_AND_PRESERVATION",
+  "factory_validation": {
+    "status": "PASS",
+    "project": "../kafka/research/wordless-ui",
+    "counts": {
+      "sources": 30,
+      "claims": 20,
+      "cases": 15,
+      "questions": 19,
+      "impacts": 14,
+      "glossary": 15,
+      "content_entries": 0,
+      "extensions": 0
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "source_coverage": {
+    "status": "OPEN",
+    "counts": {
+      "sources": 30,
+      "accepted_sources": 30,
+      "directly_inspected_accepted_sources": 28,
+      "claims": 20,
+      "accepted_or_qualified_claims": 18,
+      "accepted_or_qualified_claims_with_eligible_support": 18,
+      "cases": 15,
+      "questions": 19,
+      "closed_or_superseded_questions": 2,
+      "unresolved_questions": 0,
+      "blocked_questions": 0
+    },
+    "errors": [],
+    "warnings": [],
+    "open_question_ids": [
+      "WUI-Q002",
+      "WUI-Q003",
+      "WUI-Q004",
+      "WUI-Q005",
+      "WUI-Q006",
+      "WUI-Q007",
+      "WUI-Q008",
+      "WUI-Q009",
+      "WUI-Q010",
+      "WUI-Q011",
+      "WUI-Q012",
+      "WUI-Q013",
+      "WUI-Q015",
+      "WUI-Q016",
+      "WUI-Q017",
+      "WUI-Q018",
+      "WUI-Q019"
+    ],
+    "caveat": "The helper unresolved_questions field does not count active questions; 17 open IDs remain. Structural success is not saturation."
+  },
+  "prior_ledger_entries_preserved": {
+    "sources": 29,
+    "claims": 19,
+    "cases": 14,
+    "questions": 18,
+    "research-impact": 13,
+    "glossary": 15
+  },
+  "system_files_hash_identical": 94,
+  "manifests_checked": [
+    {
+      "path": "system/v0.1.2/MANIFEST.json",
+      "files_checked": 2,
+      "sha256": "bdec96e94aa29ad0c9b8ecdd59db2bd663d3c94e696a7c5cc71c8de7144ce524"
+    },
+    {
+      "path": "system/v0.1.1/MANIFEST.json",
+      "files_checked": 4,
+      "sha256": "f34848b60a5bc1e98aeb4d9aa9b0666c02b2c2fba0dd357b8465e95f4a76f644"
+    },
+    {
+      "path": "system/v0.1.0/MANIFEST.json",
+      "files_checked": 6,
+      "sha256": "cfba3f00257cf67d4e958c13bcdbe77ca0734ffa40a996d788f606821ebb5013"
+    },
+    {
+      "path": "system/composition-study/MANIFEST.json",
+      "files_checked": 5,
+      "sha256": "fa51dbd8ab4320b5b191135f7f1fc624ee0c80286c079036d2a27896c3412f98"
+    },
+    {
+      "path": "system/reference/MANIFEST.json",
+      "files_checked": 9,
+      "sha256": "42115aba9ad6e23054932249be64e697c117c1091f0c6d086a3894fcfc0c55ab"
+    },
+    {
+      "path": "system/composition-study/retention-candidate/MANIFEST.json",
+      "files_checked": 27,
+      "sha256": "9a9b7f79c74aa45525e4b9e33c762d2c01d34ac36b03b21a77899db3efd4d364"
+    },
+    {
+      "path": "system/composition-study/pixel-review/MANIFEST.json",
+      "files_checked": 21,
+      "sha256": "2209fd92c33507d094e029765ec6eff8ac52b35c737f486f3ccee806a51e4c84"
+    },
+    {
+      "path": "system/composition-study/interactive-reference/MANIFEST.json",
+      "files_checked": 11,
+      "sha256": "78efc772640851a505eef2ba745be4a38eadbef584dcb1ec0e1d93a5c7ceed36"
+    }
+  ],
+  "read_back_new_ids": {
+    "sources": "WUI-S030",
+    "claims": "WUI-C020",
+    "cases": "WUI-K015",
+    "questions": "WUI-Q019",
+    "research-impact": "WUI-I014"
+  },
+  "artifact_sha256": {
+    "research/2026-11-15-search-and-meaning.md": "c90bfd1bf1ba2bb370bead5be61edf27bfdfcf349d48bc1dbe4b705b21fe661e",
+    "research/sources.json": "59d61cfc9fd4a9359355a70f6fa9e299dd3f51f2e3657fb92b639ad366a5f3e7",
+    "research/claims.json": "6dfebaecdb37228b1d39a2b3309a66c212d01eb045ff96b3644f4a06fd8a1cf4",
+    "research/cases.json": "b8cf7216da5eb6f2cc0c9723e8e0217361c937a38fa19e31320c589437b02c9a",
+    "research/questions.json": "7c7a10521888ddcc5551af924d2e32566b76d6f34d84ec62070396fd50afa1b8",
+    "research/research-impact.json": "0d3ed4cc61d3ddf945bd708996490fa5e7b0d0b69c0914baf4c1a2c86a32f6cd",
+    "research/RESEARCH_BRIEF.md": "6cf43e06fb0611fada30a3b6eba54ecd67a9d2c6ce054388bb84bfa77fc8c05c",
+    "research/EXCLUSIONS.md": "de5e87e06dec21b6d31aef36f877d59deffa393fc8ed9bc7db61b612f5213d8e",
+    "DAILY_RESEARCH_PROTOCOL.md": "0c5037a4f02eb8e797fb8ac36d262dd0c674a3de3d1106456f552a01114cb449",
+    "research-factory-state.json": "4216ed4f68a67cb0967b7907df5dc74af8e067430493d55ca1bd43a841014133",
+    "evidence/SOURCE_COVERAGE.json": "00a26817c29b57aea1d7802853ef60fe17709ee60700d15116f7b7c720726fef"
+  },
+  "performed": [
+    "Original article decisive methods/results OCR inspection",
+    "Institutional bibliography corroboration",
+    "Canonical ledger references and prior-entry preservation",
+    "Source coverage and factory validation",
+    "Frozen and current system manifest file hashes",
+    "Saved note and new record read-back"
+  ],
+  "not_performed": [
+    "No live or file browser preview, route workaround or DOM validation",
+    "No assistive client or device test",
+    "No participant, novice or cross-cultural study",
+    "No engine, full build, product integration or publication"
+  ],
+  "retrieval_limit": "Wiedenbeck publisher page 403 Forbidden; not retried, excluded from claim support.",
+  "owned_heavy_resources": [],
+  "preview_hold": "Recorded file:// denial unchanged; no retry, alternate route or server.",
+  "dedup_claim": "daily/2026-11-15.json",
+  "linear_comment_id": "4366c0a3-c51c-4768-ac35-eb79c8d15e73"
+}

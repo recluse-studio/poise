@@ -1,0 +1,7 @@
+{
+  "app": "FixtureMultipleLooping",
+  "platform": "ios",
+  "reduce_motion_fallback": true,
+  "symbols": ["state.target", "act.tap"],
+  "controls": [{"id": "tap", "icon": "act.tap", "accessible_name": "Tap target", "target_size_pt": 64}]
+}

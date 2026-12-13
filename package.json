@@ -1,0 +1,18 @@
+{
+  "name": "poise-workspace",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Poise design system workspace and browser QA harness",
+  "workspaces": [
+    "kits/web"
+  ],
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright-core": "1.66.0"
+  },
+  "scripts": {
+    "test": "node --test tests/web.test.mjs",
+    "qa": "node tests/orientation.mjs",
+    "release": "python3 tools/release.py"
+  }
+}

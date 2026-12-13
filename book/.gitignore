@@ -1,0 +1,7 @@
+.qa/
+.book-owner
+__pycache__/
+node_modules/
+
+# The labeled drawing collection belongs with the paper edition.
+!/Poise-Drawings.zip

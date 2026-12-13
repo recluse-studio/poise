@@ -1,0 +1,20 @@
+{
+  "duration": 600,
+  "bpm": 80,
+  "bar_seconds": 3.0,
+  "sections": [
+    {"start": 0,   "end": 30,  "id": "open",       "mood": "bed only: tape hiss, room tone, a slow warm chord swelling in; no beat"},
+    {"start": 30,  "end": 75,  "id": "why",        "mood": "sub bass enters, soft pad; still no drums until about 54 s, then a brushed hat only"},
+    {"start": 75,  "end": 126, "id": "budget",     "mood": "first full beat: dusty soft kick, rim, low warm bass line; restrained"},
+    {"start": 126, "end": 186, "id": "first-minute","mood": "main groove, bass heavy, a mellow mallet/guitar-like motif enters"},
+    {"start": 186, "end": 234, "id": "controls",   "mood": "groove continues, motif varies; one bar of rest (bed only) near 210 s"},
+    {"start": 234, "end": 288, "id": "feedback",   "mood": "lighter: drums thin to hat and rim, bass keeps; soft plucks"},
+    {"start": 288, "end": 351, "id": "hint-ladder","mood": "full groove returns, deepest bass of the piece; slow filter opening"},
+    {"start": 351, "end": 399, "id": "teaching",   "mood": "half-time feel, warm chords, sparse"},
+    {"start": 399, "end": 450, "id": "story",      "mood": "groove with a gentle lead melody, dreamy"},
+    {"start": 450, "end": 501, "id": "calm",       "mood": "drums drop out; ambience, pads and sub only; real rests"},
+    {"start": 501, "end": 540, "id": "mac",        "mood": "minimal beat returns, cleaner, drier"},
+    {"start": 540, "end": 579, "id": "one-system", "mood": "final full groove, all layers, warm peak (still calm)"},
+    {"start": 579, "end": 600, "id": "close",      "mood": "beat falls away, chord and tape hiss fade to silence by 600 s"}
+  ]
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+  <title id="title">Original construction seeds for the Wordless UI composition study</title>
+  <desc id="desc">Seven provisional geometric families: receiving contour, transfer track, paired footprints, bounded pivot, half joints, set boundary and path stop. Research labels identify cells; no form is a font glyph. No isolated form is presumed understood.</desc>
+  <rect width="1120" height="720" fill="#f3f0e7"/>
+  <g fill="#242723" font-family="sans-serif">
+    <text x="40" y="48" font-size="25">Construction seeds · study revision 0</text>
+    <text x="40" y="78" font-size="15">Original geometry. Source/XML checked only. Not released icons or tested meanings.</text>
+  </g>
+  <g fill="none" stroke="#c4c4ba" stroke-width="1">
+    <rect x="40" y="110" width="240" height="230"/><rect x="300" y="110" width="240" height="230"/>
+    <rect x="560" y="110" width="240" height="230"/><rect x="820" y="110" width="260" height="230"/>
+    <rect x="40" y="365" width="240" height="230"/><rect x="300" y="365" width="240" height="230"/>
+    <rect x="560" y="365" width="240" height="230"/>
+  </g>
+  <g fill="none" stroke="#242723" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- CF01: receive. Entrance remains open; meaning needs the real incoming object. -->
+    <path d="M115 190 V265 H211 V175 H169"/>
+    <path d="M89 214 H142"/>
+    <!-- CF02: transfer. Socket shapes must bind to stable real endpoints. -->
+    <path d="M346 204 H374 V232 H346 Z M374 218 H455 V202 H487 V234 H455"/>
+    <!-- CF03: pair. Staggered footprints are a structural relation, not a copy command. -->
+    <path d="M605 183 H663 V245 H605 Z M689 205 H747 V267 H689 Z M663 213 H676 V235 H689"/>
+    <!-- CF04: pivot. No arrowhead or implied undo semantics. -->
+    <circle cx="947" cy="225" r="8"/>
+    <path d="M947 217 V174 H980 M893 243 C886 197 907 163 939 152 M887 246 L901 242"/>
+    <!-- CF05: complementary half joints; the gap and mating must survive actual size. -->
+    <path d="M97 455 H133 V469 H150 V491 H133 V505 H97 M221 455 H185 V469 H169 V491 H185 V505 H221"/>
+    <!-- CF06: scope. Actual objects must replace the three schematic footprints. -->
+    <path d="M340 439 H496 V526 H340 Z M360 458 H385 V485 H360 Z M403 480 H428 V507 H403 Z M450 458 H475 V485 H450 Z"/>
+    <!-- CF07: path with stop. Phase/availability must not be inferred from this alone. -->
+    <path d="M603 481 H689 M706 451 V511 M729 481 H760"/>
+    <circle cx="611" cy="481" r="11" fill="#f3f0e7"/>
+  </g>
+  <g fill="#242723" font-family="sans-serif" font-size="16">
+    <text x="56" y="139">CF01 · receiving contour</text><text x="316" y="139">CF02 · joined track</text>
+    <text x="576" y="139">CF03 · paired footprints</text><text x="836" y="139">CF04 · bounded pivot</text>
+    <text x="56" y="394">CF05 · half joints</text><text x="316" y="394">CF06 · set boundary</text>
+    <text x="576" y="394">CF07 · path stop</text>
+  </g>
+  <g fill="#42473e" font-family="sans-serif" font-size="13">
+    <text x="56" y="316">Collision: enter / open / save</text><text x="316" y="316">Collision: move / copy / navigate</text>
+    <text x="576" y="316">Collision: copy / compare / restore</text><text x="836" y="316">Collision: rotate / undo</text>
+    <text x="56" y="571">Collision: link / available / broken</text><text x="316" y="571">Collision: group / all / ownership</text>
+    <text x="576" y="571">Collision: blocked / pending / done</text>
+    <text x="836" y="450">Bind to actual subject and target.</text><text x="836" y="477">Show the actual consequence.</text>
+    <text x="836" y="504">Keep operation and phase separate.</text><text x="836" y="531">Expand or use language if ambiguous.</text>
+    <text x="40" y="643">The sheet is a research diagram, not the ordinary app surface. Cell labels do not establish wordless discoverability.</text>
+    <text x="40" y="669">No proprietary mark, Unicode pictograph, platform symbol or Bliss character was used as a source asset.</text>
+  </g>
+</svg>

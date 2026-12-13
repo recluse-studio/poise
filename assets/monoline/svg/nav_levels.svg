@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="Map and levels">
+  <title>nav.levels</title>
+  <rect x="4.6" y="4.6" width="5.8" height="5.8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="13.6" y="4.6" width="5.8" height="5.8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="4.6" y="13.6" width="5.8" height="5.8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="13.6" y="13.6" width="5.8" height="5.8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

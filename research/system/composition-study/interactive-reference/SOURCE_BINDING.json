@@ -1,0 +1,9 @@
+{
+  "generated": "specimen.html",
+  "method": "Self-contained inline script; no network, module fetch, framework, storage or server required.",
+  "sources": {
+    "../../reference/reference-core.mjs": "536a281a479b9a1bcafb2db906e898195b64d592041b1df794f61e5315cbe3be",
+    "../retention-candidate/model.mjs": "b2a7b2a555205f6fc92d5b8b2bbdda374670c12a657546022143665b34d487c6",
+    "../retention-candidate/render.mjs": "8b1c584370b641cfd147ffd569a9b78199d5ece04d1095c8e2f3a5a12af40412"
+  }
+}

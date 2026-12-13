@@ -1,0 +1,37 @@
+# Poise · The line kit
+
+[The shared standard](../UNIFIED_SPEC.md) governs games and productivity tools. This guide describes edition {{version}}. Use [poise.json](poise.json) for the drawings, timing and spoken names. [The reference](../docs/REFERENCE.md) shows the generated marks and the platform values.
+
+## Put the object first
+
+Keep the line legible over the actual content. A drawing can sit over a 3D world, an integer-scaled sprite, a document or an image at its original resolution. Preserve the artwork and scale the control independently. Keep the action, its result and the way back close together. A seated diamond can show that a placement worked even with every animation turned off.
+
+## The 29 marks
+
+Draw on a {{geometry.iconGrid}} × {{geometry.iconGrid}} grid. Main strokes are {{geometry.stroke}} units wide. A secondary hairline is {{geometry.hairline}} unit wide. Keep round caps and joins. Only the original contact dots carry solid fill.
+
+{{families}}
+
+The off states of `sys.sound`, `sys.motion` and `sys.hint` add a slash to the drawing. Expose the toggle state through the platform. The book shortcut comes from the design atlas. The seated diamond reuses `act.place`. Neither introduces a new command in the core vocabulary.
+
+## Light and time
+
+Use bone ink over charcoal. Raise the light on focus, contact or selection. The object, the mark and the spoken result carry the meaning through grayscale and reduced motion. Preserve keyboard focus on the same control through a change.
+
+{{brightness}}
+
+For a local response use {{time.answer}} ms. Fade the result in place over {{time.settle}} ms. The only repeating change is a {{time.breath}} ms variation in the brightness of one outstanding choice. Stop it on contact, loss of visibility or reduced motion. Never slide or bounce a control. Keep a static version of a gesture demonstration and a direct alternative to holding.
+
+## Teaching and recovery
+
+Make the corner book control available on the first frame. A first press chooses the lesson. A second places the diamond and a third undoes the placement. Pause within this lesson to see the next available move, its outcome and then the relation between them. In ordinary play and work, time spent thinking leaves the screen alone.
+
+{{states}}
+
+Keep names specific to the object. A generic Undo mark on a shared sheet should announce which edit it would reverse. Keep real labels for ambiguity, risk, filenames, permissions, recipients, units and consent. Preserve a draft if a remote result is unknown.
+
+## Existing studies
+
+The [compatibility vocabulary](vocabulary.json) preserves six light treatments, seven movement identifiers and fourteen triggers used by the original studies. They resolve to the same ink and time rules as the rest of the system. The legacy nudge and recoil are stationary. A hold gauge represents the person’s current input. A study that uses a {{lesson.firstLook}} ms opening beat must still respond on frame one. Keep the small-study limits separate from the controls needed in a full game or workspace.
+
+{{triggers}}

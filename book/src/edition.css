@@ -1,0 +1,64 @@
+/* Paper reverses the ground for reading. The studies retain their screen values. */
+@media print{
+ #print{--paper:#16161b;--muted:#4a4a4d;--silk:#29292e;--gold:#34343c;--copper:#34343c;--line:#ceced1;--ash:#54545b;--rule:#afafb5;--ink:#24242b;--ink2:#323239}
+ #print .folioHead,#print .folioFoot{border:none}
+ #print .pCall{border:0;background:#f2f2f5;border-radius:9pt}
+ #print .pCall h3{font-style:normal}
+ #print .pGroup>div,#print .pIndex>a{border:0}
+ #print .pIndex{display:grid;gap:1pt}
+ #print .pIndex>a{grid-template-columns:15pt 145pt minmax(0,1fr) 15pt;gap:6pt;padding:4pt 0}
+ #print .pIndex small{font-size:8pt}
+ #print .pIndex b{font-size:11.3pt}
+ #print .pIndex span{font-size:8.7pt;line-height:1.29}
+ #print .pNight{background:var(--poise-ground);border-radius:8pt;overflow:hidden;print-color-adjust:exact;color:var(--poise-ink)}
+ #print .pNight svg{width:100%}
+ #print .pNight+p,#print .pNight+div{margin-top:9pt}
+ #print .pTwin{display:grid;gap:12pt;grid-template-columns:1fr 1fr}
+ #print .pTwin .pNight+div{margin-top:8pt}
+ #print .pWalk,#print .pClock{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:8pt}
+ #print .pWalk>div,#print .pClock>div{display:grid;gap:18pt;grid-template-columns:30pt 1fr;align-items:start}
+ #print .pClock>div{grid-template-columns:60pt 1fr}
+ #print .pClock>div>b{font:10pt/1.5 var(--mono)}
+ #print .pRefBand>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10pt;margin-top:9pt}
+ #print .pRefBand i{display:block;height:30pt;border-radius:5pt}
+ #print .pRefBand span{display:block;margin-top:5pt}
+ #print .pRefBand small{font:8pt/1.3 var(--mono)}
+ #print .pEncounter{display:grid;gap:8pt}
+ #print .pEncounter>h3{font-size:18pt}
+ #print .pEncounter .pGroup>div{padding:0}
+ #print .pEncounter>p{font:italic 11pt/1.36 Georgia,serif}
+ #print .pEncounter .pNight{padding-block:4pt}
+ #print .pContext{display:grid;grid-template-columns:115pt 1fr;gap:16pt;align-items:start}
+ #print .pContextPage .leafBody{justify-content:space-evenly}
+ #print .pContext p+p{margin-top:6pt}
+ #print .pContext .pTransfer{background:linear-gradient(90deg,#f2f2f5,transparent);padding:6pt 8pt;margin-left:-8pt;border-radius:6pt}
+ #print .pContext h3{font-size:15pt;line-height:1.12}
+ #print .pContext strong{font:500 8pt/1.35 var(--mono);padding-right:4pt;text-transform:uppercase}
+ #print .pForm{flex:1;display:grid;grid-template-rows:repeat(9,1fr);gap:5pt}
+ #print .pForm>div{background:linear-gradient(90deg,#f5f5f8,transparent);padding:6pt 9pt;border-radius:6pt}
+ #print .pForm h3{font-size:11.75pt}
+ #print .pParts{display:grid;grid-template-columns:1fr 1fr;gap:18pt 23pt}
+ #print .pParts>div>svg{margin-bottom:6pt}
+ #print .pSave{background:var(--poise-ground);color:var(--poise-ink);padding:15pt 20pt;border-radius:12pt}
+ #print .pSave>div{display:grid;grid-template-columns:1.3fr .7fr .7fr 1.4fr;gap:6pt;font:10pt/2.1 var(--mono)}
+ #print .pSave>div:first-child{color:var(--poise-mid)}
+ #print .pSave>div:last-child{color:var(--poise-bone)}
+ #print .pJob .leafBody{gap:7pt}
+ #print .pJob .pGroup{gap:8pt 17pt}
+ #print .pJob .pGroup>div{padding:0}
+ #print .pJob .pGroup p,#print .pJob .pCall p{font-size:9.5pt;line-height:1.34}
+ #print .pJob .pCall{padding:7pt 11pt}
+ #print .pJob .pGroup h3,#print .pJob .pCall h3{font-size:12.75pt}
+ #print .kPaper{display:flex;align-items:center;gap:10pt;background:var(--poise-shade);color:var(--poise-bone);border-radius:8pt;padding:7pt 12pt}
+ #print .kPaper b{color:inherit;font-size:14pt}
+ #print .pAtlasRow{display:grid;grid-template-columns:35pt 35pt 35pt 1fr;gap:8pt;align-items:center}
+ #print .pAtlasRow p{font-size:9.6pt;line-height:1.34}
+ #print .pAtlasRow svg{color:#121217}
+ #print .pCoverImage{border-radius:10pt;overflow:hidden;color:var(--poise-bone);background:var(--poise-ground)}
+ #print .pCoverImage>svg{display:block;width:100%}
+ #print .pCoverImage+.pTwin{margin-top:5pt}
+ #print .pCoverImage+.pTwin figure{display:block}
+ #print .frontLeaf .leafTitle{padding:22pt 0 12pt}
+ #print .frontLeaf .leafTitle p{max-width:31em}
+ #print .frontLeaf .pEmblem{display:flex;gap:18pt;align-items:center}
+}

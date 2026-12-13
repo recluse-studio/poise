@@ -1,0 +1,152 @@
+{
+ "dimloom-01-title": {
+  "n": 270,
+  "w": 540,
+  "h": 960
+ },
+ "dimloom-02-opening": {
+  "n": 315,
+  "w": 540,
+  "h": 960
+ },
+ "dimloom-03-first-lens": {
+  "n": 240,
+  "w": 540,
+  "h": 960
+ },
+ "dimloom-04-grow": {
+  "n": 270,
+  "w": 540,
+  "h": 960
+ },
+ "dimloom-05-lessons-3x3": {
+  "n": 300,
+  "w": 540,
+  "h": 960
+ },
+ "dimloom-09-night-still": {
+  "n": 300,
+  "w": 540,
+  "h": 960
+ },
+ "dimloom-10-plate-map": {
+  "n": 270,
+  "w": 540,
+  "h": 960
+ },
+ "dimloom-11-hint": {
+  "n": 360,
+  "w": 540,
+  "h": 960
+ },
+ "reedpost-02-opening-glide": {
+  "n": 300,
+  "w": 540,
+  "h": 960
+ },
+ "reedpost-03-board-and-sail": {
+  "n": 270,
+  "w": 540,
+  "h": 960
+ },
+ "reedpost-06-stair-drag-found": {
+  "n": 300,
+  "w": 540,
+  "h": 960
+ },
+ "reedpost-12-mood-water-moon-mist": {
+  "n": 240,
+  "w": 540,
+  "h": 960
+ },
+ "veilmote-01-empty-window-lamp": {
+  "n": 300,
+  "w": 960,
+  "h": 600
+ },
+ "veilmote-02-empty-hint-ladder": {
+  "n": 360,
+  "w": 960,
+  "h": 600
+ },
+ "veilmote-04-sample-ghost-pointer": {
+  "n": 420,
+  "w": 960,
+  "h": 600
+ },
+ "veilmote-05-first-box": {
+  "n": 210,
+  "w": 960,
+  "h": 600
+ },
+ "veilmote-10-undo": {
+  "n": 240,
+  "w": 960,
+  "h": 600
+ },
+ "veilmote-16-graduated-empty": {
+  "n": 240,
+  "w": 960,
+  "h": 600
+ },
+ "wellroads-01-title": {
+  "n": 270,
+  "w": 540,
+  "h": 960
+ },
+ "wellroads-02-opening": {
+  "n": 310,
+  "w": 540,
+  "h": 960
+ },
+ "wellroads-03-lesson-walk-pick": {
+  "n": 324,
+  "w": 540,
+  "h": 960
+ },
+ "wellroads-04-lesson-slab": {
+  "n": 389,
+  "w": 540,
+  "h": 960
+ },
+ "wellroads-06-roads-choose": {
+  "n": 353,
+  "w": 540,
+  "h": 960
+ },
+ "wellroads-07-waystone-pool": {
+  "n": 240,
+  "w": 540,
+  "h": 960
+ },
+ "wiretinker-02-opening": {
+  "n": 330,
+  "w": 540,
+  "h": 960
+ },
+ "wiretinker-03-lesson1-first-light": {
+  "n": 210,
+  "w": 540,
+  "h": 960
+ },
+ "wiretinker-04-lesson4-plug-drag": {
+  "n": 210,
+  "w": 540,
+  "h": 960
+ },
+ "wiretinker-05-lesson5-not-gate": {
+  "n": 210,
+  "w": 540,
+  "h": 960
+ },
+ "wiretinker-06-lesson6-case-strip": {
+  "n": 270,
+  "w": 540,
+  "h": 960
+ },
+ "wiretinker-09-mood-change-small-hours": {
+  "n": 360,
+  "w": 540,
+  "h": 960
+ }
+}

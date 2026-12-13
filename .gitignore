@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.qa/
+.build/
+.swiftpm/
+.godot/
+*.gd.uid
+*.egg-info/
+/build/
+/dist/
+kits/web/dist/
+releases/*.tmp
+releases/.stage-*/

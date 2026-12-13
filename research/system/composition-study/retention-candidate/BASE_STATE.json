@@ -1,0 +1,40 @@
+{
+  "previous_review_manifest_sha256": "2209fd92c33507d094e029765ec6eff8ac52b35c737f486f3ccee806a51e4c84",
+  "previous_study_manifest_sha256": "fa51dbd8ab4320b5b191135f7f1fc624ee0c80286c079036d2a27896c3412f98",
+  "preserved_contract_reference_files": {
+    "research/wordless-ui/system/v0.1.1/ADOPTION_DELTA.md": "63918afc44f8f2a5300f0415ad9003d4a9fce50cd65fd30bc76c399d09451270",
+    "research/wordless-ui/system/v0.1.1/PILOT_RECORD.md": "e85e36de03746b910ed0461ddc691019520a7d99ec68b4be658a335cec75bf00",
+    "research/wordless-ui/system/v0.1.1/ADOPTION_CHECKLIST.md": "32ef5637182dd0cc46cbd05ad28cceacee6edaa43a54f6a41361a758a0157a21",
+    "research/wordless-ui/system/v0.1.1/MANIFEST.json": "f34848b60a5bc1e98aeb4d9aa9b0666c02b2c2fba0dd357b8465e95f4a76f644",
+    "research/wordless-ui/system/v0.1.1/AMENDMENT.md": "164f04a5ebf34346a436c02aa85e57ab5319def51d68ceea218674db5e44ab79",
+    "research/wordless-ui/system/v0.1.0/VOCABULARY.json": "31c6ff1e535ed533d10119ca89fe0a4e9ef3e93c1d3ec098360db639d4a671c0",
+    "research/wordless-ui/system/v0.1.0/INFINI_WIZARD_UI_INVENTORY.json": "ff11f6cc8c4548e3933461f92d9524400c1f25817957bcaa5662a09c7b83d875",
+    "research/wordless-ui/system/v0.1.0/MINIMUM_ADOPTION_CONTRACT.md": "4e48da0fa37d31c24c77a79feb13cc61a16a18d725b240129a70f30f9de8d5e6",
+    "research/wordless-ui/system/v0.1.0/CONTRACT.md": "bdfc09633c0b53c0697837c06337dc5bd018b8e628bcde610bdf22ca93433f85",
+    "research/wordless-ui/system/v0.1.0/CARD_SYSTEM.md": "b3a52d16393fd0df6e55fc989e20e723c18646f2171041865085eec777d5511a",
+    "research/wordless-ui/system/v0.1.0/MANIFEST.json": "cfba3f00257cf67d4e958c13bcdbe77ca0734ffa40a996d788f606821ebb5013",
+    "research/wordless-ui/system/v0.1.0/INFINI_WIZARD_HANDOFF.md": "8a0ba3cc194d997cd41a8ce9b768b3792f182f8f4b4ba01dcdbae0cb5c527037",
+    "research/wordless-ui/system/reference/reference-core.mjs": "536a281a479b9a1bcafb2db906e898195b64d592041b1df794f61e5315cbe3be",
+    "research/wordless-ui/system/reference/index.html": "74b492308e0b795a446cdcf396ada9e01bae8982e91d7dccf982af5a01348d14",
+    "research/wordless-ui/system/reference/styles.css": "b032cd7303e951d4fa3a05a9a1b6e42af4a46514a641e5eb0985d75bcdd8d858",
+    "research/wordless-ui/system/reference/SOURCE_BINDING.md": "1565f16203af1e9bad27e8b19f4a1661a30b8e32cb4cfb4f85a0bfe17fdfe1d9",
+    "research/wordless-ui/system/reference/CONTRACT.md": "d8f544f96cea5b5efacd11e351d423ea360f5b7ab323adf1fb866d7950234f57",
+    "research/wordless-ui/system/reference/README.md": "56df1fcf1f596e2eec84bcf2a2229e2b7795c8e773c985a0b933697af1cb2a1a",
+    "research/wordless-ui/system/reference/MANIFEST.json": "42115aba9ad6e23054932249be64e697c117c1091f0c6d086a3894fcfc0c55ab",
+    "research/wordless-ui/system/reference/app.mjs": "3f78ede70bcf1c3688a5e4763645e47cb887b9eadcaf634dabee5d6505e3e2b9",
+    "research/wordless-ui/system/reference/evidence/INTERACTION_CHECKS.json": "772c4357414ba599907cca96b68f473c171b46a65ff92b4752da8c2e85824ea0",
+    "research/wordless-ui/system/reference/tests/reference-core.test.mjs": "30419674227d6a27364bf3a43c6f2645230228f0d303574231ca722df9bdb638",
+    "research/wordless-ui/system/v0.1.2/MANIFEST.json": "bdec96e94aa29ad0c9b8ecdd59db2bd663d3c94e696a7c5cc71c8de7144ce524",
+    "research/wordless-ui/system/v0.1.2/ADOPTION_HANDOFF.md": "590bd39d69777fc715608fafb4a9d4c6c27720674e5d8ae2a4d2c3097dcc6354",
+    "research/wordless-ui/system/v0.1.2/AMENDMENT.md": "ada70ec9abd8f0f0b895ff6444a59edb9912e9c1105ef6108ffc90aae51243ab"
+  },
+  "primary_research_sha256": {
+    "research/cases.json": "0b295e8b5e1578f14c1a2d960ace330639fac22465099be07f248baa72ae1fcf",
+    "research/claims.json": "ed7850520b062892c6cd6817d5f696c75dac7acf22f87fe846eea21260fa48fa",
+    "research/glossary.json": "860d1692b11960100222eaa156eb5900a4c7d952fbe4b9629f3c4bcbc8a2bc87",
+    "research/questions.json": "a5487debe99df2677123c2cada4ecc029ce3d237a6e433df2ecdbe813f4201b6",
+    "research/research-impact.json": "3724e95958fd34adb2c1b4e769ed7e2d058a4c6684673fe4d1c6e87f37cf4213",
+    "research/sources.json": "a1b482d9ed960fc61cb32efb3b84930c07716da24230f180a3359dcdca30bc23",
+    "research/RESEARCH_BRIEF.md": "0cc49999b2c3c6e4bd845eac94039fbe1d815aec43540951a289066c5a64cb2c"
+  }
+}

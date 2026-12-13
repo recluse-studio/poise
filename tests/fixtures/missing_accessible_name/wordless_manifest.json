@@ -1,0 +1,10 @@
+{
+  "app": "FixtureMissingAccessibleName",
+  "platform": "ios",
+  "reduce_motion_fallback": true,
+  "symbols": ["nav.back", "sys.undo"],
+  "controls": [
+    {"id": "back", "icon": "nav.back", "accessible_name": "Back", "target_size_pt": 64},
+    {"id": "undo", "icon": "sys.undo", "accessible_name": "", "target_size_pt": 64}
+  ]
+}

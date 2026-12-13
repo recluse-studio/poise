@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-15",
+  "timezone": "America/Chicago",
+  "tracker": "REC-345",
+  "owner_thread": "01a1bb5d-324d-77e4-8b10-105235372007",
+  "coordinator_thread": "6af89130-dac4-8191-8b91-449d91f55023",
+  "status": "complete",
+  "started_at": "2026-11-15T10:48:05.690668+00:00",
+  "completed_at": "2026-11-15T10:57:21.503981+00:00",
+  "dedup_key": "wordless-ui:daily:2026-11-15:America/Chicago",
+  "scheduled_wake_local": "2026-11-15T08:00:00-06:00",
+  "wake_instruction": "Skip a new pass while in_progress or complete. Do not reclaim this claim by elapsed time alone; Cath verifies ownership and result. No schedule changed.",
+  "question": "Can compact search/discrimination performance be treated as evidence that a productivity control communicates object, operation and retained state?",
+  "preflight": {
+    "local_date_records": "No Nov15 result or in-flight record found",
+    "linear": "REC-345 all three comments inspected; no Nov15 pass; Backlog unchanged",
+    "worker_locks": {}
+  },
+  "result_paths": [
+    "research/2026-11-15-search-and-meaning.md",
+    "evidence/2026-11-15-CHECKS.json"
+  ],
+  "result_sha256": {
+    "research/2026-11-15-search-and-meaning.md": "c90bfd1bf1ba2bb370bead5be61edf27bfdfcf349d48bc1dbe4b705b21fe661e",
+    "evidence/2026-11-15-CHECKS.json": "125b84a4109def0da609276ac9d7bf2ca9e3c6b62762cd8e866aace901123369"
+  },
+  "linear_comment_id": "4366c0a3-c51c-4768-ac35-eb79c8d15e73",
+  "linear_update": "confirmed saved and returned complete body 2026-11-15T10:56:39.560Z",
+  "accepted_ids": [
+    "WUI-S030",
+    "WUI-C020",
+    "WUI-K015",
+    "WUI-Q019",
+    "WUI-I014"
+  ],
+  "verification": "Factory PASS; source coverage OPEN, no structural errors/warnings; 94 system files unchanged; all prior canonical ledger entries preserved."
+}

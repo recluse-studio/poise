@@ -1,0 +1,35 @@
+.houseLink{color:var(--gold);margin-top:1.5rem}.houseLink .mark{flex:none}
+.proofTabs{margin-bottom:24px}.studioSplit{align-items:center;gap:4vw}
+#spotDesk{background:#10222d;border:1px solid var(--rule);overflow:hidden}
+#spotPlate{width:100%;height:auto;aspect-ratio:1.6;display:block;cursor:crosshair;touch-action:none;user-select:none}
+.inkChoices{margin:16px 0 6px}.inkChoices .option{min-width:105px}
+.measureSlips, .roomStudies details{margin-top:1rem}
+.measureSlips summary,.roomStudies summary{font-size:var(--small);color:var(--gold);min-height:44px;padding:9px 0}
+.typeSet{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.typeSet label{display:grid;gap:.45rem}
+.typeSet select{width:100%;max-width:100%;min-width:0}
+.backing{margin:22px 0 8px}
+.pressReading{display:grid;grid-template-columns:minmax(93px,150px) 1fr;align-items:center;margin:28px 0 20px;gap:25px}
+#spotGlass{display:block;width:100%;height:auto;image-rendering:pixelated;max-width:192px;outline:1px solid var(--rule)}
+#weakInk{font:normal clamp(1.85rem,3vw,3.15rem)/1.3 var(--serif);display:block;letter-spacing:-.04em;margin:6px 0}
+#onPlate{min-height:3.45em}.benchNotes .row{flex-wrap:wrap;column-gap:12px}
+.roomStudies{display:grid;gap:48px 3.4vw;grid-template-columns:repeat(3,minmax(0,1fr))}
+.roomStudies button{display:block;width:100%;overflow:hidden}
+.roomStudies button:hover{outline:1px solid var(--copper);outline-offset:2px}
+.roomStudies h3{margin:1.08rem 0 .85rem}.roomStudies p{color:var(--silk)}
+.inkBar{display:grid;grid-template-columns:repeat(8,1fr);height:30px;margin:4px 0 7px;gap:4px}
+.inkBar span{border:1px solid #f0dbb622}
+.inkEntry{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:var(--small)}
+.inkEntry:before{content:"";width:100%;height:18px;border:1px solid var(--line);background:var(--dye)}.inkEntry code{color:var(--muted)}
+.caseBook{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;align-items:center}
+.typeProof{border-block:1px solid var(--rule);padding:2.2rem 0}
+.typeLine{font:400 clamp(2.7rem,4.25vw,5rem)/1.12 var(--serif);letter-spacing:-.055em;color:var(--paper)}
+.typeProof .tiny{margin-bottom:16px}.typeProof .tiny:not(:first-child){margin-top:40px}
+.inkRack .inkEntry{grid-template-columns:clamp(44px,5vw,74px) 1fr auto;font-size:1.12rem;padding:15px 0;color:var(--paper)}
+.inkRack .inkEntry:before{height:48px}.inkEntry small{display:block;color:var(--muted);font-size:var(--small);margin-top:4px}
+@media(max-width:1000px){.roomStudies{grid-template-columns:1fr 1fr}.studioSplit{grid-template-columns:1fr}.benchNotes{max-width:none}}
+@media(max-width:850px){.caseBook{grid-template-columns:1fr}.proofTabs .applications{margin:0}.pressReading{margin-block:20px}.measureSlips{margin-top:4px}}
+@media(max-width:600px){.roomStudies{grid-template-columns:1fr;gap:38px}.studioSplit{gap:24px}.pressReading{grid-template-columns:minmax(90px,36%) 1fr;gap:16px}.typeSet{grid-template-columns:1.2fr 1fr;gap:8px}.benchNotes .choices{gap:3px}.benchNotes .option{padding:7px 10px}.benchNotes .eyebrow{display:none}}
+@media(max-width:365px){.benchNotes .option{padding:6px 7px}.pressReading .tiny{font-size:var(--type-min)}.typeSet select{padding-inline:4px}.typeSet label{min-width:0}.inkRack .inkEntry{gap:10px}.inkRack small{font-size:.75rem}}
+#isolateLine{display:block;text-align:center;font:500 .75rem/1.4 var(--sans);color:var(--muted)}#isolateLine span{display:block;padding:6px 0}
+#isolateLine[aria-pressed=true],#isolateLine:hover{color:var(--gold)}#isolateLine[aria-pressed=true] canvas{outline:1px solid var(--gold)}

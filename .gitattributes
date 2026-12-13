@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.pdf binary
+*.zip binary
+*.xz binary
+*.woff2 binary
+*.ttf binary
+book/index.html linguist-generated=true
+book/workbench.html linguist-generated=true
+book/specimens/** linguist-generated=true
+kits/swift/Sources/PoiseKit/Poise.html linguist-generated=true
+kits/swift/Sources/PoiseKit/PoiseValues.swift linguist-generated=true
+kits/godot/addons/poise/chapters.gd linguist-generated=true
+kits/godot/addons/poise/poise_values.gd linguist-generated=true
+kits/web/marks/** linguist-generated=true
+kits/web/src/values.js linguist-generated=true
+releases/** linguist-generated=true

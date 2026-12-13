@@ -1,0 +1,542 @@
+{
+  "version": "1.0.0",
+  "triggers": [
+    {
+      "id": "trig.first_look",
+      "meaning": "Initial 1.8s calm scene arrival before any guidance appears",
+      "default_aura": "aura.ambient",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "nav.door",
+        "state.target"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.invite_primary",
+      "meaning": "Hint ladder step 1: elevate the single live target gently",
+      "default_aura": "aura.inviting",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "state.target",
+        "state.branch",
+        "sys.hint",
+        "sys.open",
+        "sys.save",
+        "act.inspect",
+        "nav.next",
+        "nav.back"
+      ],
+      "calm_budget_cost": 1
+    },
+    {
+      "id": "trig.demo_gesture",
+      "meaning": "Chosen lesson, step 3. Show a gesture with a still path and its destination.",
+      "default_aura": "aura.inviting",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "act.tap",
+        "act.hold",
+        "act.drag",
+        "act.connect",
+        "act.place",
+        "act.run"
+      ],
+      "calm_budget_cost": 1
+    },
+    {
+      "id": "trig.show_goal",
+      "meaning": "Chosen lesson, step 2. Show the result on the object before the person acts.",
+      "default_aura": "aura.inviting",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "state.pair",
+        "state.target",
+        "act.inspect"
+      ],
+      "calm_budget_cost": 1
+    },
+    {
+      "id": "trig.touch_ack",
+      "meaning": "Immediate tactile acknowledgment on valid tap or activation",
+      "default_aura": "aura.active",
+      "default_movement": "move.press",
+      "allowed_icons": [
+        "act.tap",
+        "act.run",
+        "act.inspect",
+        "sys.undo",
+        "nav.view",
+        "nav.pouch",
+        "nav.levels",
+        "nav.next",
+        "nav.back"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.touch_miss",
+      "meaning": "Calm refusal when tapping empty or invalid area",
+      "default_aura": "aura.caution",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "state.blocked"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.hold_preview",
+      "meaning": "Active hold showing footprint preview or dwell inspection",
+      "default_aura": "aura.active",
+      "default_movement": "move.hold_ring",
+      "allowed_icons": [
+        "act.hold",
+        "act.inspect"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.drag_guide",
+      "meaning": "Active drag or wiring showing flow vector and destination highlight",
+      "default_aura": "aura.active",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "act.drag",
+        "act.connect",
+        "act.place",
+        "state.flow",
+        "state.target"
+      ],
+      "calm_budget_cost": 1
+    },
+    {
+      "id": "trig.confirm_arm",
+      "meaning": "First beat of two-beat confirmation for restart or rewind",
+      "default_aura": "aura.caution",
+      "default_movement": "move.hold_ring",
+      "allowed_icons": [
+        "sys.restart"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.success_settle",
+      "meaning": "Completion bloom settling gently back to calm ambient rest",
+      "default_aura": "aura.confirmed",
+      "default_movement": "move.settle",
+      "allowed_icons": [
+        "state.valid",
+        "nav.next",
+        "sys.save"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.locked_hint",
+      "meaning": "Gentle refusal on locked element while nudging its prerequisite",
+      "default_aura": "aura.caution",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "state.locked"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.control_reveal",
+      "meaning": "Progressive disclosure when a control becomes newly usable",
+      "default_aura": "aura.inviting",
+      "default_movement": "move.settle",
+      "allowed_icons": [
+        "*"
+      ],
+      "calm_budget_cost": 0
+    },
+    {
+      "id": "trig.unsaved_dirty",
+      "meaning": "Quiet indicator that work changed since last save or export",
+      "default_aura": "aura.caution",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "sys.save"
+      ],
+      "calm_budget_cost": 1
+    },
+    {
+      "id": "trig.help_card",
+      "meaning": "Studio door overlay showing icon-only rules and calm toggles",
+      "default_aura": "aura.active",
+      "default_movement": "move.still",
+      "allowed_icons": [
+        "nav.door",
+        "nav.close",
+        "state.pair",
+        "sys.sound",
+        "sys.motion",
+        "sys.hint",
+        "sys.replay"
+      ],
+      "calm_budget_cost": 0
+    }
+  ],
+  "movements": [
+    {
+      "id": "move.still",
+      "meaning": "Motionless calm rest state",
+      "duration_s": 0.0,
+      "loop": false,
+      "amplitude_pt": 0.0,
+      "easing": "linear",
+      "reduce_motion_equivalent": "Identical static display"
+    },
+    {
+      "id": "move.breathe",
+      "meaning": "Only the oldest question waiting for a person may change brightness",
+      "loop": true,
+      "amplitude_pt": 0.0,
+      "easing": "sine-in-out",
+      "reduce_motion_equivalent": "Steady full ink on the same waiting mark",
+      "duration_s": 4.0
+    },
+    {
+      "id": "move.nudge",
+      "meaning": "Static dotted directional stroke ending at state.target",
+      "duration_s": 0.0,
+      "loop": false,
+      "amplitude_pt": 0.0,
+      "easing": "linear",
+      "reduce_motion_equivalent": "Static dotted directional stroke ending at state.target"
+    },
+    {
+      "id": "move.press",
+      "meaning": "Brief local change in ink on contact",
+      "loop": false,
+      "amplitude_pt": 0.0,
+      "easing": "ease-out",
+      "reduce_motion_equivalent": "Steady contact mark",
+      "duration_s": 0.14
+    },
+    {
+      "id": "move.hold_ring",
+      "meaning": "Continuous clockwise radial dwell arc for holds or two-beat confirms",
+      "duration_s": 0.95,
+      "loop": false,
+      "amplitude_pt": 0.0,
+      "easing": "linear",
+      "reduce_motion_equivalent": "Discrete 4-segment arc stepping cleanly at 0/33/66/100%"
+    },
+    {
+      "id": "move.settle",
+      "meaning": "A local change in ink settles in place",
+      "loop": false,
+      "amplitude_pt": 0.0,
+      "easing": "ease-out-quart",
+      "reduce_motion_equivalent": "Steady confirmed result",
+      "duration_s": 0.6
+    },
+    {
+      "id": "move.recoil",
+      "meaning": "Still blocked mark at the attempted target",
+      "duration_s": 0.0,
+      "loop": false,
+      "amplitude_pt": 0.0,
+      "easing": "linear",
+      "reduce_motion_equivalent": "Still blocked mark at the attempted target"
+    }
+  ],
+  "auras": [
+    {
+      "id": "aura.dormant",
+      "level": 0,
+      "meaning": "Unavailable, disabled, or toggled off",
+      "brightness": "disabled",
+      "stroke_hex": "#ecebe6",
+      "halo_hex": "#ecebe6",
+      "halo_opacity": 0,
+      "halo_radius_pt": 0,
+      "stroke_opacity": 0.38,
+      "min_contrast_ratio": 3
+    },
+    {
+      "id": "aura.ambient",
+      "level": 1,
+      "meaning": "Available at rest while pixel art stays primary",
+      "brightness": "rest",
+      "stroke_hex": "#ecebe6",
+      "halo_hex": "#ecebe6",
+      "halo_opacity": 0,
+      "halo_radius_pt": 0,
+      "stroke_opacity": 0.84,
+      "min_contrast_ratio": 3
+    },
+    {
+      "id": "aura.inviting",
+      "level": 2,
+      "meaning": "Gentle onboarding or next-step call (at most one active)",
+      "brightness": "active",
+      "stroke_hex": "#ecebe6",
+      "halo_hex": "#ecebe6",
+      "halo_opacity": 0,
+      "halo_radius_pt": 0,
+      "stroke_opacity": 1.0,
+      "min_contrast_ratio": 3
+    },
+    {
+      "id": "aura.active",
+      "level": 3,
+      "meaning": "Direct touch, hover focus, drag, or active dwell",
+      "brightness": "active",
+      "stroke_hex": "#ecebe6",
+      "halo_hex": "#ecebe6",
+      "halo_opacity": 0,
+      "halo_radius_pt": 0,
+      "stroke_opacity": 1.0,
+      "min_contrast_ratio": 3
+    },
+    {
+      "id": "aura.confirmed",
+      "level": 4,
+      "meaning": "Valid resolution, solved state, delivery, or saved copy",
+      "brightness": "active",
+      "stroke_hex": "#ecebe6",
+      "halo_hex": "#ecebe6",
+      "halo_opacity": 0,
+      "halo_radius_pt": 0,
+      "stroke_opacity": 1.0,
+      "min_contrast_ratio": 3
+    },
+    {
+      "id": "aura.caution",
+      "level": 5,
+      "meaning": "Blocked attempt, locked prerequisite, armed confirm, or unsaved change",
+      "brightness": "rest",
+      "stroke_hex": "#ecebe6",
+      "halo_hex": "#ecebe6",
+      "halo_opacity": 0,
+      "halo_radius_pt": 0,
+      "stroke_opacity": 0.84,
+      "min_contrast_ratio": 3
+    }
+  ],
+  "grid": {
+    "viewbox": 24,
+    "stroke_width": 1.5,
+    "hairline_width": 1,
+    "line_cap": "round",
+    "line_join": "round",
+    "under_halo_hex": "#0b0b0e",
+    "under_halo_opacity": 0.55,
+    "under_halo_blur_pt": 2
+  },
+  "calm_rules": {
+    "max_simultaneous_looping_cues": 1,
+    "max_simultaneous_inviting_auras": 1,
+    "first_look_stillness_s": 1.8,
+    "allow_visible_ui_prose": false
+  },
+  "active_preset": "poise",
+  "icons": [
+    {
+      "id": "act.tap",
+      "family": "action",
+      "meaning": "Press, activate, or toggle a target",
+      "voiceover_label": "Tap",
+      "toggleable": false
+    },
+    {
+      "id": "act.hold",
+      "family": "action",
+      "meaning": "Press and hold to preview or dwell",
+      "voiceover_label": "Hold",
+      "toggleable": false
+    },
+    {
+      "id": "act.drag",
+      "family": "action",
+      "meaning": "Drag, draw, or slide along a path",
+      "voiceover_label": "Drag",
+      "toggleable": false
+    },
+    {
+      "id": "act.connect",
+      "family": "action",
+      "meaning": "Link, wire, or combine two elements",
+      "voiceover_label": "Connect",
+      "toggleable": false
+    },
+    {
+      "id": "act.place",
+      "family": "action",
+      "meaning": "Drop, deliver, or place an item into a slot",
+      "voiceover_label": "Place",
+      "toggleable": false
+    },
+    {
+      "id": "act.run",
+      "family": "action",
+      "meaning": "Run, pulse, or test the current arrangement",
+      "voiceover_label": "Run",
+      "toggleable": false
+    },
+    {
+      "id": "act.inspect",
+      "family": "action",
+      "meaning": "Inspect, verify, or look closely at an object or copy",
+      "voiceover_label": "Inspect",
+      "toggleable": false
+    },
+    {
+      "id": "state.target",
+      "family": "state",
+      "meaning": "Goal, destination, or active focus frame",
+      "voiceover_label": "Target",
+      "toggleable": false
+    },
+    {
+      "id": "state.valid",
+      "family": "state",
+      "meaning": "Complete, valid, solved, or saved",
+      "voiceover_label": "Complete",
+      "toggleable": false
+    },
+    {
+      "id": "state.blocked",
+      "family": "state",
+      "meaning": "Unavailable, invalid attempt, or miss",
+      "voiceover_label": "Blocked",
+      "toggleable": false
+    },
+    {
+      "id": "state.locked",
+      "family": "state",
+      "meaning": "Locked until a prerequisite is met",
+      "voiceover_label": "Locked",
+      "toggleable": false
+    },
+    {
+      "id": "state.flow",
+      "family": "state",
+      "meaning": "Direction of signal, current, or travel",
+      "voiceover_label": "Flow direction",
+      "toggleable": false
+    },
+    {
+      "id": "state.pair",
+      "family": "state",
+      "meaning": "Before and after causal or rule pairing",
+      "voiceover_label": "Cause and effect",
+      "toggleable": false
+    },
+    {
+      "id": "state.branch",
+      "family": "state",
+      "meaning": "Fork, narrative choice, or alternate route",
+      "voiceover_label": "Choose path",
+      "toggleable": false
+    },
+    {
+      "id": "nav.door",
+      "family": "navigation",
+      "meaning": "Studio door threshold for help and calm settings",
+      "voiceover_label": "Studio door and help",
+      "toggleable": false
+    },
+    {
+      "id": "nav.back",
+      "family": "navigation",
+      "meaning": "Return to previous screen or return to editing",
+      "voiceover_label": "Back",
+      "toggleable": false
+    },
+    {
+      "id": "nav.next",
+      "family": "navigation",
+      "meaning": "Advance to the next plate, scene, or step",
+      "voiceover_label": "Next",
+      "toggleable": false
+    },
+    {
+      "id": "nav.close",
+      "family": "navigation",
+      "meaning": "Dismiss the open overlay or card",
+      "voiceover_label": "Close",
+      "toggleable": false
+    },
+    {
+      "id": "nav.levels",
+      "family": "navigation",
+      "meaning": "Overview map of all plates, routes, or scenes",
+      "voiceover_label": "Map and levels",
+      "toggleable": false
+    },
+    {
+      "id": "nav.pouch",
+      "family": "navigation",
+      "meaning": "Inventory, parts tray, or satchel",
+      "voiceover_label": "Inventory",
+      "toggleable": false
+    },
+    {
+      "id": "nav.view",
+      "family": "navigation",
+      "meaning": "Toggle viewport framing or zoom perspective",
+      "voiceover_label": "Change view",
+      "toggleable": false
+    },
+    {
+      "id": "sys.undo",
+      "family": "system",
+      "meaning": "Undo the most recent action",
+      "voiceover_label": "Undo",
+      "toggleable": false
+    },
+    {
+      "id": "sys.restart",
+      "family": "system",
+      "meaning": "Reset, rewind, or restart the current state",
+      "voiceover_label": "Restart",
+      "toggleable": false
+    },
+    {
+      "id": "sys.hint",
+      "family": "system",
+      "meaning": "Summon or toggle gentle hint guidance",
+      "voiceover_label": "Hint",
+      "toggleable": true
+    },
+    {
+      "id": "sys.replay",
+      "family": "system",
+      "meaning": "Replay the opening sequence or lesson",
+      "voiceover_label": "Replay opening",
+      "toggleable": false
+    },
+    {
+      "id": "sys.sound",
+      "family": "system",
+      "meaning": "Toggle audio and voice lines on or off",
+      "voiceover_label": "Sound",
+      "toggleable": true
+    },
+    {
+      "id": "sys.motion",
+      "family": "system",
+      "meaning": "Toggle calm animation or stillness mode",
+      "voiceover_label": "Motion and stillness",
+      "toggleable": true
+    },
+    {
+      "id": "sys.open",
+      "family": "system",
+      "meaning": "Open an existing file or image",
+      "voiceover_label": "Open file",
+      "toggleable": false
+    },
+    {
+      "id": "sys.save",
+      "family": "system",
+      "meaning": "Save or export the finished copy",
+      "voiceover_label": "Save copy",
+      "toggleable": false
+    }
+  ]
+}

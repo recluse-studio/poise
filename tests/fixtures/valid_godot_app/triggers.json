@@ -1,0 +1,22 @@
+{
+  "app": "FixtureValidGodot",
+  "kit": "godot",
+  "vocabulary_version": "1.0.0",
+  "hint_scope": "chosen_lesson",
+  "first_look_stillness_s": 1.8,
+  "visible_ui_strings": [],
+  "onboarding_sequence": [
+    "trig.first_look",
+    "trig.invite_primary",
+    "trig.touch_ack",
+    "trig.success_settle"
+  ],
+  "bindings": [
+    {"state_id": "arrival", "icon": "nav.back", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient", "simultaneous_group": "opening"},
+    {"state_id": "invite", "icon": "act.tap", "trigger": "trig.invite_primary", "movement": "move.still", "aura": "aura.inviting", "simultaneous_group": "hint_1"},
+    {"state_id": "undo", "icon": "sys.undo", "trigger": "trig.touch_ack", "movement": "move.press", "aura": "aura.active"},
+    {"state_id": "restart", "icon": "sys.restart", "trigger": "trig.confirm_arm", "movement": "move.still", "aura": "aura.caution"},
+    {"state_id": "hint", "icon": "sys.hint", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"},
+    {"state_id": "sound", "icon": "sys.sound", "trigger": "trig.help_card", "movement": "move.still", "aura": "aura.ambient"}
+  ]
+}

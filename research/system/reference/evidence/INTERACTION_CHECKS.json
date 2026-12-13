@@ -1,0 +1,107 @@
+{
+  "artifact": "Recluse Wordless Interaction Reference",
+  "checked_at": "2026-11-10",
+  "environment": {
+    "surface": "ChatGPT internal browser",
+    "transport": "temporary local HTTP server",
+    "console_errors_or_warnings": []
+  },
+  "pegwell": {
+    "fixture": "PW16",
+    "preview": {
+      "decision_visible": true,
+      "status": "Jump previewed. The source and crossed peg will leave; the selected peg will occupy the landing socket. Commit or cancel."
+    },
+    "commit": {
+      "board_accessible_name": "Pegwell PW16 reference tray, 17 pegs",
+      "undo_enabled": true,
+      "arrival_persisted": true
+    },
+    "recovery": {
+      "board_accessible_name": "Pegwell PW16 reference tray, 18 pegs",
+      "undo_disabled_after_restore": true,
+      "relation_depicts": "empty, empty, filled",
+      "consequence_depicts": "filled, filled, empty"
+    },
+    "spatial_navigation": {
+      "from_compact_index": 0,
+      "key": "ArrowDown",
+      "to_compact_index": 3
+    }
+  },
+  "dimloom": {
+    "fixture": "first central-cross plate",
+    "preview": {
+      "decision_visible": true,
+      "affected_lenses": 5,
+      "before_after_differ": true
+    },
+    "commit": {
+      "board_accessible_name": "Dimloom first-plate reference, all lenses dark",
+      "undo_enabled": true
+    },
+    "recovery": {
+      "board_accessible_name": "Dimloom first-plate reference, lit lenses remain",
+      "relation_depicts": "all dark",
+      "consequence_depicts": "restored central cross"
+    },
+    "spatial_navigation": {
+      "index_5_arrow_left": 5,
+      "index_5_arrow_right": 6,
+      "row_wrap_observed": false
+    }
+  },
+  "modal_focus": {
+    "on_open": "close-help",
+    "on_escape_return": "open-help"
+  },
+  "viewport_checks": [
+    {
+      "width": 1280,
+      "height": 900,
+      "minimum_board_target_width": 57.421875,
+      "minimum_board_target_height": 57.421875,
+      "identity_rail": "column"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "minimum_board_target_width": 66.3984375,
+      "minimum_board_target_height": 66.3984375,
+      "identity_rail": "row"
+    },
+    {
+      "width": 441,
+      "height": 844,
+      "minimum_board_target_width": 70,
+      "minimum_board_target_height": 70,
+      "identity_rail": "row"
+    },
+    {
+      "width": 561,
+      "height": 844,
+      "minimum_board_target_width": 74.78125,
+      "minimum_board_target_height": 74.78125,
+      "identity_rail": "column"
+    },
+    {
+      "width": 840,
+      "height": 844,
+      "minimum_board_target_width": 79.921875,
+      "minimum_board_target_height": 79.921875,
+      "identity_rail": "column"
+    }
+  ],
+  "visual_review": {
+    "desktop_capture": "inspected in-session at Pegwell preview",
+    "compact_capture": "inspected in-session at Dimloom preview",
+    "repository_pngs": false
+  },
+  "limits": [
+    "No human comprehension or usability result.",
+    "No native Pegwell or Dimloom runtime was changed or tested.",
+    "No screen reader, speech input, switch device, haptic, audio or localization test.",
+    "Only the enumerated viewport sizes were measured.",
+    "No persistence or save-failure behavior exists in this reference."
+  ]
+}

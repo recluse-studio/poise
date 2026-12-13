@@ -1,0 +1,48 @@
+{
+  "artifact": "Retention candidate 2",
+  "status": "model_checked_and_pixel_reviewed_human_unvalidated",
+  "created_at": "2026-11-14T17:02:33.419412+00:00",
+  "files": {
+    "ADOPTION_DELTA.md": "849b091d25bc034d056b047f4501bfb61f1198aabfb134f8bf42f5e0ee41e826",
+    "BASE_STATE.json": "009bd4f40d33a9f05cb8d47d4e05006430bd41f011e16a8f6dad95aa873146f0",
+    "CHECKS.json": "487fd921629b30b1b558fdd9b844d438056b92b970bb3b9da967bb31ade79bed",
+    "MODEL_CHECKS.json": "114f47653d2e0c5c4551e0e316980eb760e96bf59b27d452b5e0be920f87232b",
+    "check-model.mjs": "975fcf77b5a99cf843bbef7af0174dc397f96a9942198268de10de21dc5e8ef5",
+    "compact.png": "a0589f513ddd336a70c872d68567cbb5f60759b63d4fe10bcc5ec005c251b767",
+    "compact.svg": "ed004117ceef108bd6b4a7f8db59d32e0247d1098312505ca5b0ee523be64189",
+    "dimloom-failed.svg": "2b3f7e9ea3e9d50935d7bd636656d328efcc7e18a32684ad156951b6a27c9448",
+    "dimloom-pending.svg": "a139e3f1f29d969a0f645f4e8c0f9f89c05f8a6971e46d546caee7e1d33bb2d5",
+    "games-grayscale.png": "843ed62e74772cf40d55bf587e87382aabf42631572726bcd0ff5a9c0a6f9541",
+    "games-grayscale.svg": "de9cdfb9076e555d57d8b51c81714790a519932dfd1d95ba4008274c3e9be57d",
+    "games.png": "7bbe459a106bad742ce732501ed972d93771b6f111f5191fd3df6cab43886b4c",
+    "games.svg": "1cecc4c2df8a13cc13a434f706d236278dbf42dd81ea56a123650b166c949dab",
+    "model.mjs": "b2a7b2a555205f6fc92d5b8b2bbdda374670c12a657546022143665b34d487c6",
+    "pegwell-failed.svg": "ff3358df1ae693e1efff8344b51d7a92bb746c0790ae3494af72169a7bd75295",
+    "pegwell-pending.svg": "a9c4b345530d4102d5628f70b30bc78f2aebd03ff13f5b9318661a634432f998",
+    "productivity-grayscale.png": "6b802e6e154f81d1b58d4e6b6449db4f761f576efde50926b39458f78d0490f4",
+    "productivity-grayscale.svg": "7b28f70709f830de1fca6220b6fd6f5cd18c4963cdcde87dc4e94227ac00c707",
+    "productivity.png": "a0b27c56e2a1f78b33202c7ad7551b9baf2f628bc139756eb6d4f483e8d50161",
+    "productivity.svg": "38aa04d2c55c852427b7347e06c97abb9def317af6b6965b46992f361b9940d8",
+    "render.mjs": "8b1c584370b641cfd147ffd569a9b78199d5ece04d1095c8e2f3a5a12af40412",
+    "sizes.png": "5c867f835e6023089db8859b4ca10510684af83e9218b27362b0ed26847c01cc",
+    "sizes.svg": "15196b75370e0c3ff8abd633812bdde3e3719a6742e32e46e9e742bea4c15eec",
+    "task-copy-failed.svg": "28104e1a7e47e634f0dff2cef14a8369f6663e064c5477863631b89765f189cc",
+    "task-copy-pending.svg": "1921a587b273bfcf916960e822ee245c62d008397db9dc6824b6647aaa206602",
+    "task-move-failed.svg": "24a0d975e133dc47279ee8a447629fd583076d03820bc1524468ecf60ccb4d3f",
+    "task-move-pending.svg": "644c29f600231364b35d875e1fec7aff6124d2b8d05dab3e0faea10f13ab2c2f"
+  },
+  "ownership": {
+    "owner": "Existing wordless-ui thread / REC-319",
+    "scope": "system/composition-study/retention-candidate",
+    "state": "bounded handoff complete",
+    "active_owned_processes": []
+  },
+  "no_product_or_contract_change": true,
+  "next_gate": "Owner-authorized interactive adapter; native input/storage and independent human interpretation proof",
+  "hygiene": {
+    "volume": "/Volumes/LaCie",
+    "device": "/dev/disk7s1",
+    "retention": "Source, six distinct comparison/failure-diagnostic renders and unique model receipts for this adapter handoff",
+    "space_reclaimed_claim": null
+  }
+}

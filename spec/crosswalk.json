@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "spec_version": "3.0.0",
+  "unresolved_conflicts": 0,
+  "reconciled_conflicts": [
+    {
+      "id": "CONFLICT-01",
+      "topic": "Floating UI rendering plane: integer pixel grid (E3) vs. high-DPI monoline vector plane (wordless-line-ui)",
+      "sources": [
+        "baseline:E3",
+        "baseline:E1",
+        "line_ui_kit:SPEC.md"
+      ],
+      "precedence": "Preserve content fidelity. Apply D and E pixel rules to the pixel profile only.",
+      "resolution": "Only the pixel studies use a 360x640 nearest-filtered world. Floating controls retain crisp device geometry. Other products keep their own rendering, media and data fidelity."
+    },
+    {
+      "id": "CONFLICT-02",
+      "topic": "Symbol count: 29 canonical primitives (wordless-line-ui) vs. <=8 symbols per app (A5) vs. compact composition (D006)",
+      "sources": [
+        "line_ui_kit:channels.icons",
+        "baseline:A5",
+        "system:D006"
+      ],
+      "precedence": "The eight-mark allowance belongs to the microapp profile.",
+      "resolution": "Keep 29 shared core marks and documented variants. Every active microapp plan declares every teaching mark. Other products group controls by the task and introduce a relation in context."
+    },
+    {
+      "id": "CONFLICT-03",
+      "topic": "Onboarding timing: 1.8s first-look stillness (wordless-line-ui) vs. 10s/3-wrong hint ladder (C4)",
+      "sources": [
+        "line_ui_kit:triggers",
+        "baseline:C4",
+        "baseline:C7"
+      ],
+      "precedence": "The person chooses a lesson. Essential activity follows its own clock.",
+      "resolution": "In a chosen microapp lesson only, allow a 1.8 s initial look, a steady mark at 10 s or three misses, a goal at 18 s and one demonstration at 26 s. Input cancels. Ordinary inactivity never starts a lesson."
+    },
+    {
+      "id": "CONFLICT-04",
+      "topic": "Unsaved state: single trig.unsaved_dirty caution cue vs. v0.1.2 working-vs-retained state ownership",
+      "sources": [
+        "line_ui_kit:triggers",
+        "system:WUI-R23",
+        "system:WUI-R24",
+        "system:WUI-R25",
+        "system:WUI-R26"
+      ],
+      "precedence": "system:v0.1.2 (WUI-R23..R26) governs all apps with persistence.",
+      "resolution": "Scope each pending attempt to its object and revision. Keep a failed edit and its retry. Check an unknown request before repeating. A late response never confirms a newer edit."
+    },
+    {
+      "id": "CONFLICT-05",
+      "topic": "Zero visible prose vs. required programmatic accessibility names and human comprehension gates",
+      "sources": [
+        "baseline:F4",
+        "baseline:F5",
+        "line_ui_kit:SPEC.md",
+        "system:D001",
+        "system:WUI-R21",
+        "system:WUI-R25"
+      ],
+      "precedence": "system:D001 + WUI-R21 + WUI-R25 + baseline:F4/F5 are non-negotiable.",
+      "resolution": "Ordinary orientation can be wordless. Keep content, accessible names, requested help, values, ownership, uncertainty, safety, consent and consequences in clear language. Check first-time interpretation separately."
+    },
+    {
+      "id": "CONFLICT-06",
+      "topic": "Calm timing and motion",
+      "sources": [
+        "baseline:C1",
+        "baseline:C7",
+        "Understory",
+        "Woodland"
+      ],
+      "precedence": "The shared attention rules govern the interface. The activity governs direct feedback.",
+      "resolution": "Answer now. Allow 140 ms for contact, 600 ms to settle, one brightness cycle of 4 s for the oldest unresolved human choice after 2 s of quiet. No background loops for hints, saves or ordinary progress."
+    },
+    {
+      "id": "CONFLICT-07",
+      "topic": "Self-paced play, live sessions and productivity",
+      "sources": [
+        "baseline:CALM",
+        "baseline:ORIENTATION",
+        "Understory",
+        "Woodland"
+      ],
+      "precedence": "Apply practice, live, local and connected constraints to the action at hand.",
+      "resolution": "Do not impose a stop on live play or idle escalation on work. Preserve necessary time, consequence and access cues. Reserve background notices for opted-in work."
+    }
+  ],
+  "rules": {
+    "pixel_baseline": {
+      "A1": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "Max 2 novel items on screen at once.",
+        "scope": "microapp"
+      },
+      "A2": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "One new element per lesson.",
+        "scope": "microapp"
+      },
+      "A3": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "2-3 independent successes before next element.",
+        "scope": "microapp"
+      },
+      "A4": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "One goal + at most one constraint for newcomers.",
+        "scope": "microapp"
+      },
+      "A5": {
+        "unified_section": "2",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-02",
+        "note": "<=8 symbols per app drawn from 29-primitive catalog.",
+        "scope": "microapp"
+      },
+      "A6": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "Depict result on actual object or child-known conventions.",
+        "scope": "microapp"
+      },
+      "A7": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Tap and drag with a direct alternative to dragging.",
+        "scope": "microapp"
+      },
+      "A8": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Small-game targets start at 60 pt on a phone and 44 pt on a desktop.",
+        "scope": "microapp"
+      },
+      "A9": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Consistent single salient feature for actionable items.",
+        "scope": "microapp"
+      },
+      "A10": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Modeless gestures.",
+        "scope": "microapp"
+      },
+      "A11": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Stable layouts across levels.",
+        "scope": "microapp"
+      },
+      "B1": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Launch straight onto playable surface.",
+        "scope": "microapp"
+      },
+      "B2": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "First screen has one obvious unfailable action.",
+        "scope": "microapp"
+      },
+      "B3": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Teaching levels unsolvable without their principle (Voinov test).",
+        "scope": "microapp"
+      },
+      "B4": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Logic content: observe before build.",
+        "scope": "microapp"
+      },
+      "B5": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Set the first story object apart by form, light or position.",
+        "scope": "microapp"
+      },
+      "B6": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Second verb arrives only after first succeeds.",
+        "scope": "microapp"
+      },
+      "B7": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "Consistent object identity; cause/effect in adjacent beats.",
+        "scope": "microapp"
+      },
+      "B8": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "Progressive disclosure of controls.",
+        "scope": "microapp"
+      },
+      "C1": {
+        "unified_section": "6",
+        "status": "reconciled",
+        "note": "Immediate local response. Audio and haptics are optional and off by default.",
+        "scope": "microapp",
+        "conflict_id": "CONFLICT-06"
+      },
+      "C2": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Wrong attempt is harmless and unmistakably wrong.",
+        "scope": "microapp"
+      },
+      "C3": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Keep the first attempt reversible. Preserve real consequences and name them in advance.",
+        "scope": "microapp"
+      },
+      "C4": {
+        "unified_section": "3",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-03",
+        "note": "Only a chosen lesson advances on a timer.",
+        "scope": "microapp"
+      },
+      "C5": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Story goal picture in thought bubble; gated walkthrough.",
+        "scope": "microapp"
+      },
+      "C6": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Guidance fades after mastery; toggleable hints; replayable first lesson.",
+        "scope": "microapp"
+      },
+      "C7": {
+        "unified_section": "6",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-06",
+        "note": "Only an unresolved question may breathe. Hints and peripheral status stay still.",
+        "scope": "microapp"
+      },
+      "D1": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Final-resolution pixel art, no anti-aliasing, majority-label supersampling.",
+        "scope": "microapp"
+      },
+      "D2": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "2-4 flat light bands from upper-left.",
+        "scope": "microapp"
+      },
+      "D3": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "3-5 step ramps, 16-32 total colors.",
+        "scope": "microapp"
+      },
+      "D4": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "No screen-space Bayer dither on moving sprites.",
+        "scope": "microapp"
+      },
+      "D5": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "1-art-pixel selective light-aware outlines.",
+        "scope": "microapp"
+      },
+      "D6": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Cleanup passes: zero orphans, L-corners, 1px protrusions.",
+        "scope": "microapp"
+      },
+      "D7": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "<=32px diegetic items drawn directly on pixel grid.",
+        "scope": "microapp"
+      },
+      "D8": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Automated pixel-fidelity gate before shipping.",
+        "scope": "microapp"
+      },
+      "D9": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Held poses at 8-12 fps on whole pixels.",
+        "scope": "microapp"
+      },
+      "D10": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Legacy dithered Woodland sprites retired/re-rendered.",
+        "scope": "microapp"
+      },
+      "E1": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "360x640 integer-scaled base viewport for world plane.",
+        "scope": "microapp"
+      },
+      "E2": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Nearest filtering and pixel-snapped transforms/vertices.",
+        "scope": "microapp"
+      },
+      "E3": {
+        "unified_section": "1",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-01",
+        "note": "Applies to world/diegetic art; superseded for floating HUD chrome by high-DPI monoline plane.",
+        "scope": "microapp"
+      },
+      "E4": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Safe-area HUD insets; Veilmote user photos never pixelated.",
+        "scope": "microapp"
+      },
+      "F1": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Each microapp plan maps the opening and the optional lesson.",
+        "scope": "microapp"
+      },
+      "F2": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Automated newcomer lesson walkthrough tests.",
+        "scope": "microapp"
+      },
+      "F3": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Fidelity check runs on build assets and captured frames.",
+        "scope": "microapp"
+      },
+      "F4": {
+        "unified_section": "5",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-05",
+        "note": "Cold-start human comprehension gate (~5 ten-year-olds + adults).",
+        "scope": "microapp"
+      },
+      "F5": {
+        "unified_section": "5",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-05",
+        "note": "Every icon-only control keeps VoiceOver/accessibility label.",
+        "scope": "microapp"
+      }
+    },
+    "system_contracts": {
+      "v0.1.0:boundary": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Wordless first actions preserve names, content and explicit decisions."
+      },
+      "v0.1.0:grammar": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Inspect -> relation -> preview -> deliberate commit -> consequence -> recovery."
+      },
+      "v0.1.0:accessibility": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Programmatic names, roles, values, keyboard/switch/voice/reduced-motion parity."
+      },
+      "WUI-R16": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Action context fits inside one usable viewport."
+      },
+      "WUI-R17": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "Miniature and world share one legible object relation."
+      },
+      "WUI-R18": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Preview, commit, and cancel have distinct visible states."
+      },
+      "WUI-R19": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Instruction scaffolding cannot push action off-screen."
+      },
+      "WUI-R20": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "Resources keep object-level identity and consequence."
+      },
+      "WUI-R21": {
+        "unified_section": "5",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-05",
+        "note": "Fixture, pixel, runtime, and human comprehension are separate gates."
+      },
+      "WUI-R22": {
+        "unified_section": "2",
+        "status": "adopted",
+        "note": "Map variety is meaningful playable decision variety, not recipe count."
+      },
+      "WUI-R23": {
+        "unified_section": "4",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-04",
+        "note": "Track working revision and retained revision separately."
+      },
+      "WUI-R24": {
+        "unified_section": "4",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-04",
+        "note": "Display working/retained relation and parked retry, not badge dictionary."
+      },
+      "WUI-R25": {
+        "unified_section": "5",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-05",
+        "note": "Announce status politely without stealing ordinary focus."
+      },
+      "WUI-R26": {
+        "unified_section": "4",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-04",
+        "note": "Distinguish cancel, undo, retry, restore, and start over."
+      }
+    },
+    "line_ui_kit": {
+      "channels.icons": {
+        "unified_section": "2",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-02",
+        "note": "29 core marks. The eight-mark limit belongs to the microapp profile."
+      },
+      "channels.movement": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Seven retained geometry studies. Default triggers never request looping motion."
+      },
+      "channels.aura": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "6 calm luminance/halo levels + #080A0E under-halo."
+      },
+      "triggers": {
+        "unified_section": "3",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-03",
+        "note": "14 declarative examples for the microapp profile."
+      },
+      "calm_budget": {
+        "unified_section": "6",
+        "status": "reconciled",
+        "conflict_id": "CONFLICT-06",
+        "note": "One waiting owner. Activity and reduced motion hold it still."
+      },
+      "reduce_motion": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Deterministic static equivalent for every move.* signature."
+      }
+    },
+    "poise": {
+      "place": {
+        "unified_section": "1",
+        "status": "adopted",
+        "note": "Six grounds, five inks, six fades, type, focus, stable work and optional scenery."
+      },
+      "orientation": {
+        "unified_section": "3",
+        "status": "adopted",
+        "note": "Place, control, relation, action, return and transfer."
+      },
+      "agency": {
+        "unified_section": "4",
+        "status": "adopted",
+        "note": "Protect tempo, preview scope and distinguish proposed, pending, unknown, failed and retained."
+      },
+      "access": {
+        "unified_section": "5",
+        "status": "adopted",
+        "note": "Name control, state and consequence. Provide an independent input route."
+      },
+      "attention": {
+        "unified_section": "6",
+        "status": "adopted",
+        "note": "Six levels, one responsible owner, background grouping, silence and a still alternative."
+      },
+      "components": {
+        "unified_section": "7",
+        "status": "adopted",
+        "note": "Common controls across play, work, media and shared sessions."
+      },
+      "proof": {
+        "unified_section": "8",
+        "status": "adopted",
+        "note": "Separate structural readiness, runtime checks, human interpretation and adoption."
+      }
+    }
+  },
+  "profiles": {
+    "general": "All activities start with the common rules. Apply practice, live, local and connected obligations at the decision boundary.",
+    "microapp": "Only the six named plans inherit the small-game limits and optional lesson clock."
+  }
+}

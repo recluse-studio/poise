@@ -1,0 +1,504 @@
+[
+  {
+    "term_id": "WUI-G001",
+    "term": "visually wordless",
+    "definition": "An ordinary visual surface that does not depend on visible written words while retaining programmatic names, roles, values and nonvisual equivalents.",
+    "origin": "Programme scope decision grounded in W3C non-text requirements.",
+    "source_ids": [
+      "WUI-S001",
+      "WUI-S004"
+    ],
+    "claim_ids": [
+      "WUI-C001"
+    ],
+    "function": "Defines the project's exact boundary.",
+    "neighbors": [
+      "accessible name",
+      "non-text control"
+    ],
+    "negative_boundary": "Does not mean speechless, undocumented or absent from the accessibility tree.",
+    "status": "accepted",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G002",
+    "term": "accessible name",
+    "definition": "The short programmatic string by which assistive technology identifies an interface object.",
+    "origin": "WAI-ARIA naming guidance.",
+    "source_ids": [
+      "WUI-S004"
+    ],
+    "claim_ids": [
+      "WUI-C001"
+    ],
+    "function": "Carries semantic identity behind a wordless surface.",
+    "neighbors": [
+      "role",
+      "description",
+      "value"
+    ],
+    "negative_boundary": "A name does not prove correct role, state, behavior or visual comprehension.",
+    "status": "accepted",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G003",
+    "term": "icon",
+    "definition": "A compact graphic used to represent an object, action, state or relation in an interface.",
+    "origin": "Cross-disciplinary working definition.",
+    "source_ids": [
+      "WUI-S007",
+      "WUI-S010"
+    ],
+    "claim_ids": [
+      "WUI-C004",
+      "WUI-C010"
+    ],
+    "function": "Names one candidate carrier in the visual vocabulary.",
+    "neighbors": [
+      "pictogram",
+      "symbol",
+      "glyph"
+    ],
+    "negative_boundary": "Graphic clarity and familiarity do not by themselves prove intended meaning.",
+    "status": "accepted",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G004",
+    "term": "shared vocabulary",
+    "definition": "A versioned set of forms whose intended meanings and behaviors remain stable across repeated contexts.",
+    "origin": "Kafka wordless-language brief and symbol-standardization research.",
+    "source_ids": [
+      "WUI-S008",
+      "WUI-S015"
+    ],
+    "claim_ids": [
+      "WUI-C005"
+    ],
+    "function": "Prevents each app from inventing an unrelated private dialect.",
+    "neighbors": [
+      "primitive",
+      "composition",
+      "transfer"
+    ],
+    "negative_boundary": "Shared does not mean universally understood or mandatory in every context.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G005",
+    "term": "multimodal redundancy",
+    "definition": "The presentation of essential feedback through compatible visual, auditory, tactile or programmatic routes so one unavailable route does not erase the result.",
+    "origin": "Universal Design and Apple accessibility guidance.",
+    "source_ids": [
+      "WUI-S005",
+      "WUI-S006",
+      "WUI-S012"
+    ],
+    "claim_ids": [
+      "WUI-C003",
+      "WUI-C012"
+    ],
+    "function": "Supports diverse sensory access and device settings.",
+    "neighbors": [
+      "feedback",
+      "haptic",
+      "auditory cue"
+    ],
+    "negative_boundary": "It is not a license to fire every modality for every event.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G006",
+    "term": "reduced-motion equivalent",
+    "definition": "A stable presentation of the same state or relation that remains understandable when nonessential motion is disabled.",
+    "origin": "WCAG animation guidance and platform motion guidance.",
+    "source_ids": [
+      "WUI-S003",
+      "WUI-S016"
+    ],
+    "claim_ids": [
+      "WUI-C006"
+    ],
+    "function": "Makes motion optional without deleting meaning.",
+    "neighbors": [
+      "static state",
+      "transition",
+      "user preference"
+    ],
+    "negative_boundary": "It is not merely a slower version of a potentially harmful animation.",
+    "status": "accepted",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G007",
+    "term": "graphical perception",
+    "definition": "The visual decoding tasks through which people judge properties such as position, length, angle or area in a display.",
+    "origin": "Cleveland and McGill's experimental programme.",
+    "source_ids": [
+      "WUI-S009"
+    ],
+    "claim_ids": [
+      "WUI-C007"
+    ],
+    "function": "Separates an exact comparison task from the decorative form of a chart.",
+    "neighbors": [
+      "common scale",
+      "visual encoding",
+      "task accuracy"
+    ],
+    "negative_boundary": "An encoding ranking does not supply missing context, units or accessibility semantics.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G008",
+    "term": "open-ended comprehension test",
+    "definition": "A test that asks a participant what a symbol means or what action they would take without supplying multiple-choice answers that reveal the target.",
+    "origin": "Cross-cultural icon research and symbol-evaluation practice.",
+    "source_ids": [
+      "WUI-S007",
+      "WUI-S008"
+    ],
+    "claim_ids": [
+      "WUI-C013"
+    ],
+    "function": "Detects alternative interpretations before task deployment.",
+    "neighbors": [
+      "intended action",
+      "task test",
+      "coding rubric"
+    ],
+    "negative_boundary": "It does not replace observation of actual performance, error and recovery.",
+    "status": "accepted",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G009",
+    "term": "direct manipulation",
+    "definition": "Interaction in which the person acts on a visible object or state and can observe the mapping to the result.",
+    "origin": "Current programme hypothesis pending directly inspected interaction research.",
+    "source_ids": [],
+    "claim_ids": [
+      "WUI-C011"
+    ],
+    "function": "Offers a candidate alternative to abstract action marks.",
+    "neighbors": [
+      "preview",
+      "commitment",
+      "recovery"
+    ],
+    "negative_boundary": "A gesture alone is not discoverable or accessible merely because the object moves.",
+    "status": "draft",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G010",
+    "term": "proof boundary",
+    "definition": "The explicit line between what a source or test establishes and what remains an adaptation, hypothesis or untested implementation claim.",
+    "origin": "Research Factory evidence discipline applied to this programme.",
+    "source_ids": [],
+    "claim_ids": [
+      "WUI-C014"
+    ],
+    "function": "Prevents attractive design arguments from becoming invented evidence.",
+    "neighbors": [
+      "limitation",
+      "counterevidence",
+      "reopen condition"
+    ],
+    "negative_boundary": "A proof boundary does not forbid experiments; it labels them accurately.",
+    "status": "accepted",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G011",
+    "term": "digital detent",
+    "definition": "A stable discrete value boundary in a flat control, marked by a settled visual state and optionally reinforced by one haptic or auditory event.",
+    "origin": "Programme adaptation of NASA-STD-3001 Volume 2 control-detent guidance.",
+    "source_ids": [
+      "WUI-S017"
+    ],
+    "claim_ids": [
+      "WUI-C015"
+    ],
+    "function": "Makes accepted steps and boundaries perceptible without pretending a screen supplies physical force.",
+    "neighbors": [
+      "snap point",
+      "range stop",
+      "control-display compatibility"
+    ],
+    "negative_boundary": "It is not a mechanical detent, does not guarantee comprehension and cannot be the only accessible indication of value.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G012",
+    "term": "speech-addressable control",
+    "definition": "An interactive element with a concise localized programmatic name that a supported speech-input system can reveal and invoke without requiring a private memorized phrase.",
+    "origin": "Programme synthesis of W3C Label in Name guidance and Apple Voice Control input-label and overlay mechanisms.",
+    "source_ids": [
+      "WUI-S018",
+      "WUI-S019",
+      "WUI-S020"
+    ],
+    "claim_ids": [
+      "WUI-C016"
+    ],
+    "function": "Separates spoken operability and discovery from the visual-comprehension claim made by the wordless surface.",
+    "neighbors": [
+      "accessible name",
+      "input label",
+      "name overlay",
+      "number overlay"
+    ],
+    "negative_boundary": "It does not mean the icon is visually understandable, the phrase is recognized in every locale, or a hidden name is discoverable without a platform route.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G013",
+    "term": "causal residue",
+    "definition": "A bounded, inspectable static record left after a transition so the changed object, source, destination and consequence remain recoverable when motion is missed, disabled or revisited.",
+    "origin": "Programme adaptation of animated-transition, static-trend and reduced-motion evidence.",
+    "source_ids": [
+      "WUI-S021",
+      "WUI-S022",
+      "WUI-S023"
+    ],
+    "claim_ids": [
+      "WUI-C017"
+    ],
+    "function": "Prevents a fleeting transition from becoming the only explanation of what changed.",
+    "neighbors": [
+      "before/after",
+      "trail",
+      "object correspondence",
+      "recovery"
+    ],
+    "negative_boundary": "It is not a demand to accumulate permanent visual clutter, and it does not prove that the relation is understood without testing.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G014",
+    "term": "retained revision",
+    "definition": "The particular revision acknowledged through the product's declared persistence boundary, which can differ from the current working revision.",
+    "origin": "Programme design distinction; not a W3C term.",
+    "source_ids": [
+      "WUI-S024",
+      "WUI-S025"
+    ],
+    "claim_ids": [
+      "WUI-C018"
+    ],
+    "function": "Prevents completed interaction from implying successful persistence.",
+    "neighbors": [
+      "working revision",
+      "retry",
+      "restore",
+      "causal residue"
+    ],
+    "negative_boundary": "Does not promise power-loss survival, remote synchronization or a storage feature the product lacks.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G015",
+    "term": "object-grounded composition",
+    "definition": "A proposed compact relation construction bound to actual app objects, with explicit scope and phase, that can expand into its actual before/after consequence.",
+    "origin": "Programme hypothesis; not a term attributed to Pentagram, Vignelli or BCI.",
+    "source_ids": [
+      "WUI-S026",
+      "WUI-S027",
+      "WUI-S028",
+      "WUI-S029"
+    ],
+    "claim_ids": [
+      "WUI-C019"
+    ],
+    "function": "Separates a reusable grammar from a growing dictionary of isolated command pictures.",
+    "neighbors": [
+      "actual-object baseline",
+      "scope",
+      "phase",
+      "retained revision"
+    ],
+    "negative_boundary": "Not a universal pictographic language, tested convention or permission to hide necessary instructions.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G016",
+    "term": "single-pointer non-drag equivalent",
+    "definition": "A click- or tap-only interaction sequence (such as tap-to-select plus tap-to-place or two-corner tap) that achieves the exact same outcome as a dragging movement without press-hold-reposition dexterity.",
+    "origin": "WCAG 2.2 Success Criterion 2.5.7 (Dragging Movements).",
+    "source_ids": [
+      "WUI-S034"
+    ],
+    "claim_ids": [
+      "WUI-C023"
+    ],
+    "function": "Guarantees pointer operability for move, copy, slider, and marquee-scope interactions independently of keyboard navigation.",
+    "neighbors": [
+      "preview",
+      "commit",
+      "scope"
+    ],
+    "negative_boundary": "Not satisfied by keyboard-only shortcuts or path-based swipes.",
+    "status": "accepted",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G017",
+    "term": "structural-workspace onboarding",
+    "definition": "First-use instruction anchored directly on the live whole-object workspace, escalating to brief in-place POV demonstration on idle or error rather than replacing the workspace with a multi-panel static tutorial strip.",
+    "origin": "Programme synthesis of Eriksson et al. (2018) and Varkentin et al. (2025/2026).",
+    "source_ids": [
+      "WUI-S038",
+      "WUI-S039"
+    ],
+    "claim_ids": [
+      "WUI-C027",
+      "WUI-C028"
+    ],
+    "function": "Preserves object continuity during onboarding while preventing reliance on fragmented pictorial comics or age-sensitive visual inferences alone.",
+    "neighbors": [
+      "causal residue",
+      "before/action/after",
+      "accessible help"
+    ],
+    "negative_boundary": "Does not remove the need for an explicit accessible help sheet or age-stratified user testing.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G018",
+    "term": "capture region",
+    "definition": "Area in which a release selects a particular receiver.",
+    "origin": "Interaction and icon design terminology applied to this pass.",
+    "source_ids": [
+      "WUI-S040",
+      "WUI-S041",
+      "WUI-S051"
+    ],
+    "claim_ids": [
+      "WUI-C029"
+    ],
+    "function": "Measure acceptance separately from visible size and pickup.",
+    "neighbors": [
+      "hit area",
+      "target width"
+    ],
+    "negative_boundary": "A wider region may silently steal a neighboring drop.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G019",
+    "term": "optical sizing",
+    "definition": "Adjusting the drawn form for its intended display size.",
+    "origin": "Interaction and icon design terminology applied to this pass.",
+    "source_ids": [
+      "WUI-S052",
+      "WUI-S053",
+      "WUI-S054",
+      "WUI-S055",
+      "WUI-S056",
+      "WUI-S057"
+    ],
+    "claim_ids": [
+      "WUI-C033"
+    ],
+    "function": "Check openings and apparent weight at the smallest rendered size.",
+    "neighbors": [
+      "stroke weight",
+      "negative space"
+    ],
+    "negative_boundary": "Two curved contours can look different yet predict the same reset.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G020",
+    "term": "semantic distance",
+    "definition": "How close the depicted idea is to the intended function.",
+    "origin": "McDougall & Isherwood. What’s in a name? The role of graphics, functions, and their interrelationships in icon identification. Behavior Research Methods.",
+    "source_ids": [
+      "WUI-S069"
+    ],
+    "claim_ids": [
+      "WUI-C043"
+    ],
+    "function": "Ask what will happen before showing the action.",
+    "neighbors": [
+      "familiarity",
+      "concreteness"
+    ],
+    "negative_boundary": "A recognizable folder may still leave the operation uncertain.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G021",
+    "term": "inattentional blindness",
+    "definition": "Failure to notice an unexpected visible event while attention is occupied elsewhere.",
+    "origin": "Remington, Cartwright-Finch & Lavie. I can see clearly now. Frontiers in Human Neuroscience.",
+    "source_ids": [
+      "WUI-S064"
+    ],
+    "claim_ids": [
+      "WUI-C036"
+    ],
+    "function": "Keep important outcomes available after the movement.",
+    "neighbors": [
+      "perceptual load",
+      "awareness"
+    ],
+    "negative_boundary": "A missed hint alone cannot identify the cause.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G022",
+    "term": "visual crowding",
+    "definition": "Difficulty identifying an item in the presence of nearby flankers.",
+    "origin": "Waugh et al.. Development of Crowding Distance in Children Is Faster and Later Than Visual Acuity and Better Predicts Reading Performance. IOVS.",
+    "source_ids": [
+      "WUI-S092"
+    ],
+    "claim_ids": [
+      "WUI-C036"
+    ],
+    "function": "Compare the same mark alone and beside its neighbors.",
+    "neighbors": [
+      "acuity",
+      "spacing"
+    ],
+    "negative_boundary": "An ambiguous function can persist in isolation.",
+    "status": "qualified",
+    "supersedes": []
+  },
+  {
+    "term_id": "WUI-G023",
+    "term": "holdover touch",
+    "definition": "Contact near the previous target after the active location has changed.",
+    "origin": "Woodward et al.. Tablets, Tabletops, and Smartphones. University of Florida manuscript.",
+    "source_ids": [
+      "WUI-S091"
+    ],
+    "claim_ids": [
+      "WUI-C035"
+    ],
+    "function": "Check for repeated contacts before advancing a command.",
+    "neighbors": [
+      "touch acquisition",
+      "repeated contact"
+    ],
+    "negative_boundary": "Location alone cannot establish intention.",
+    "status": "qualified",
+    "supersedes": []
+  }
+]

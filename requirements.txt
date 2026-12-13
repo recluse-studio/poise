@@ -1,0 +1,2 @@
+# Only the optional pixel-image checks in the legacy microapp profile use Pillow.
+Pillow>=10.4.0

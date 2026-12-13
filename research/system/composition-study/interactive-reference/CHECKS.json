@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-14T17:28:09.604372+00:00",
+  "status": "PASS_SOURCE_AND_DETERMINISTIC_EVENTS_LIVE_PREVIEW_DENIED",
+  "event_report_sha256": "e756aedab53b0863d119fb7cf9f414464a2b95cf69755da0f4f5c4e18f5b6069",
+  "html_ids": 30,
+  "remote_assets": [],
+  "source_bindings": "PASS",
+  "retention_candidate_manifest_sha256": "9a9b7f79c74aa45525e4b9e33c762d2c01d34ac36b03b21a77899db3efd4d364",
+  "retention_candidate_files_preserved": 27,
+  "previous_pixel_review_files_preserved": 21,
+  "contract_reference_files_preserved": 25,
+  "primary_research_preserved": true,
+  "browser": {
+    "state": "denied",
+    "operation": "Internal browser navigation",
+    "target": "file://../kafka/research/wordless-ui/system/composition-study/interactive-reference/specimen.html",
+    "reason": "Protocol not allowed; HTTP/HTTPS only. No workaround permitted.",
+    "retry": false,
+    "empty_tab_closed": true
+  },
+  "live_input_dom_focus_and_assistive_client": "NOT_VERIFIED",
+  "semantic_comprehension": "NOT_VERIFIED",
+  "linear_comment": "0e83a9fe-02fd-4a33-aef9-09b50068995f"
+}

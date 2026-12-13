@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-13T12:03:21.033Z",
+  "status": "PASS",
+  "browser": "Chrome/158.0.8127.109",
+  "loopback_server": {
+    "host": "127.0.0.1",
+    "port": 63111,
+    "closed": true
+  },
+  "specimen": {
+    "url_path": "/research/system/composition-study/interactive-reference/specimen.html",
+    "js_errors": 0,
+    "exceptions": [],
+    "aria_and_focus": {
+      "pass": true,
+      "checked_controls": 19,
+      "missing": [],
+      "empty_names": [],
+      "small_buttons": [],
+      "focusable_ok": true,
+      "status_live": "polite"
+    },
+    "journeys": {
+      "pegwell": [
+        {
+          "name": "Cancel preview restores opener without mutation",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Back in preview cancels preview only",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Commit requires preview; repeated commit cannot replay action",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Failure preserves work and repairs focus from status region",
+          "pass": true,
+          "detail": "active=recovery"
+        },
+        {
+          "name": "Retry starts one attempt without replay; repeated retry blocked",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Stale attempt acknowledgement does not advance retained revision",
+          "pass": true,
+          "detail": "phase_pending=true"
+        },
+        {
+          "name": "Late active acknowledgement does not certify newer working revision",
+          "pass": true,
+          "detail": "record=Phase: unsaved"
+        },
+        {
+          "name": "Back does not cancel persistence; return exposes outcome",
+          "pass": true,
+          "detail": "active=state"
+        },
+        {
+          "name": "Help blocks background mutation and restores opener",
+          "pass": true,
+          "detail": "active=help"
+        },
+        {
+          "name": "Outcome under modal does not steal modal focus",
+          "pass": true,
+          "detail": "modal_kept_focus=true"
+        },
+        {
+          "name": "Failure does not steal focus from another control",
+          "pass": true,
+          "detail": "active=reset"
+        },
+        {
+          "name": "Nested help preserves the distinct preview opener",
+          "pass": true,
+          "detail": "active=preview"
+        }
+      ],
+      "dimloom": [
+        {
+          "name": "Cancel preview restores opener without mutation",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Back in preview cancels preview only",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Commit requires preview; repeated commit cannot replay action",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Failure preserves work and repairs focus from status region",
+          "pass": true,
+          "detail": "active=recovery"
+        },
+        {
+          "name": "Retry starts one attempt without replay; repeated retry blocked",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Stale attempt acknowledgement does not advance retained revision",
+          "pass": true,
+          "detail": "phase_pending=true"
+        },
+        {
+          "name": "Late active acknowledgement does not certify newer working revision",
+          "pass": true,
+          "detail": "record=Phase: unsaved"
+        },
+        {
+          "name": "Back does not cancel persistence; return exposes outcome",
+          "pass": true,
+          "detail": "active=state"
+        },
+        {
+          "name": "Help blocks background mutation and restores opener",
+          "pass": true,
+          "detail": "active=help"
+        },
+        {
+          "name": "Outcome under modal does not steal modal focus",
+          "pass": true,
+          "detail": "modal_kept_focus=true"
+        },
+        {
+          "name": "Failure does not steal focus from another control",
+          "pass": true,
+          "detail": "active=reset"
+        },
+        {
+          "name": "Nested help preserves the distinct preview opener",
+          "pass": true,
+          "detail": "active=preview"
+        }
+      ],
+      "move": [
+        {
+          "name": "Cancel preview restores opener without mutation",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Back in preview cancels preview only",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Commit requires preview; repeated commit cannot replay action",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Failure preserves work and repairs focus from status region",
+          "pass": true,
+          "detail": "active=recovery"
+        },
+        {
+          "name": "Retry starts one attempt without replay; repeated retry blocked",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Stale attempt acknowledgement does not advance retained revision",
+          "pass": true,
+          "detail": "phase_pending=true"
+        },
+        {
+          "name": "Late active acknowledgement does not certify newer working revision",
+          "pass": true,
+          "detail": "record=Phase: unsaved"
+        },
+        {
+          "name": "Back does not cancel persistence; return exposes outcome",
+          "pass": true,
+          "detail": "active=state"
+        },
+        {
+          "name": "Help blocks background mutation and restores opener",
+          "pass": true,
+          "detail": "active=help"
+        },
+        {
+          "name": "Outcome under modal does not steal modal focus",
+          "pass": true,
+          "detail": "modal_kept_focus=true"
+        },
+        {
+          "name": "Failure does not steal focus from another control",
+          "pass": true,
+          "detail": "active=reset"
+        },
+        {
+          "name": "Nested help preserves the distinct preview opener",
+          "pass": true,
+          "detail": "active=preview"
+        }
+      ],
+      "copy": [
+        {
+          "name": "Cancel preview restores opener without mutation",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Back in preview cancels preview only",
+          "pass": true,
+          "detail": "active=preview"
+        },
+        {
+          "name": "Commit requires preview; repeated commit cannot replay action",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Failure preserves work and repairs focus from status region",
+          "pass": true,
+          "detail": "active=recovery"
+        },
+        {
+          "name": "Retry starts one attempt without replay; repeated retry blocked",
+          "pass": true,
+          "detail": "focus=state"
+        },
+        {
+          "name": "Stale attempt acknowledgement does not advance retained revision",
+          "pass": true,
+          "detail": "phase_pending=true"
+        },
+        {
+          "name": "Late active acknowledgement does not certify newer working revision",
+          "pass": true,
+          "detail": "record=Phase: unsaved"
+        },
+        {
+          "name": "Back does not cancel persistence; return exposes outcome",
+          "pass": true,
+          "detail": "active=state"
+        },
+        {
+          "name": "Help blocks background mutation and restores opener",
+          "pass": true,
+          "detail": "active=help"
+        },
+        {
+          "name": "Outcome under modal does not steal modal focus",
+          "pass": true,
+          "detail": "modal_kept_focus=true"
+        },
+        {
+          "name": "Failure does not steal focus from another control",
+          "pass": true,
+          "detail": "active=reset"
+        },
+        {
+          "name": "Nested help preserves the distinct preview opener",
+          "pass": true,
+          "detail": "active=preview"
+        }
+      ]
+    },
+    "grayscale_and_contrast": {
+      "pass": true,
+      "grayscale_toggle": {
+        "has_class": true,
+        "filter": "grayscale(1)"
+      },
+      "pairs": [
+        {
+          "pair": "body ink #242424 on canvas #f3f0e7",
+          "ratio": 13.62
+        },
+        {
+          "pair": "body ink #242424 on status #e5e1d5",
+          "ratio": 11.87
+        },
+        {
+          "pair": "button border #484841 on button #faf8f1",
+          "ratio": 8.67
+        },
+        {
+          "pair": "body ink #242424 on grayscale canvas #f0f0f0",
+          "ratio": 13.62
+        }
+      ],
+      "min_ratio": 8.67
+    },
+    "reduced_motion": {
+      "pass": true,
+      "media_matches": true,
+      "running_animations": 0
+    }
+  },
+  "workbench": {
+    "url_path": "/kit/workbench/index.html",
+    "ready": true,
+    "js_errors": 0,
+    "icon_count": 29,
+    "app_count": 5,
+    "contrast_pass": true,
+    "contrast_summary": {
+      "Dimloom": {
+        "aura.dormant": true,
+        "aura.ambient": true,
+        "aura.inviting": true,
+        "aura.active": true,
+        "aura.confirmed": true,
+        "aura.caution": true
+      },
+      "Wiretinker": {
+        "aura.dormant": true,
+        "aura.ambient": true,
+        "aura.inviting": true,
+        "aura.active": true,
+        "aura.confirmed": true,
+        "aura.caution": true
+      },
+      "Wellroads": {
+        "aura.dormant": true,
+        "aura.ambient": true,
+        "aura.inviting": true,
+        "aura.active": true,
+        "aura.confirmed": true,
+        "aura.caution": true
+      },
+      "Reedpost": {
+        "aura.dormant": true,
+        "aura.ambient": true,
+        "aura.inviting": true,
+        "aura.active": true,
+        "aura.confirmed": true,
+        "aura.caution": true
+      },
+      "Veilmote": {
+        "aura.dormant": true,
+        "aura.ambient": true,
+        "aura.inviting": true,
+        "aura.active": true,
+        "aura.confirmed": true,
+        "aura.caution": true
+      }
+    },
+    "reduced_motion_static_pass": true,
+    "reduce_motion_details": {
+      "has_class": true,
+      "animation_before": "none",
+      "animation_after": "none",
+      "static_outline_style": "solid"
+    },
+    "cdp_exceptions": []
+  }
+}

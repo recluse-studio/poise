@@ -1,0 +1,876 @@
+[
+  {
+    "impact_id": "WUI-I001",
+    "source_ids": [
+      "WUI-S001",
+      "WUI-S004"
+    ],
+    "claim_ids": [
+      "WUI-C001"
+    ],
+    "finding": "A control can remain visually wordless while retaining a purpose-describing programmatic name.",
+    "decision": "Define wordless-ui as visually wordless, never semantically silent.",
+    "affected_entry_ids": [
+      "WUI-K001"
+    ],
+    "affected_artifact_paths": [
+      "RESEARCH_CONTRACT.md",
+      "DAILY_RESEARCH_PROTOCOL.md",
+      "DRAFT_WORKFLOW.md"
+    ],
+    "status": "accepted",
+    "reason": "This boundary prevents the visual experiment from erasing assistive semantics."
+  },
+  {
+    "impact_id": "WUI-I002",
+    "source_ids": [
+      "WUI-S002",
+      "WUI-S006"
+    ],
+    "claim_ids": [
+      "WUI-C002",
+      "WUI-C009"
+    ],
+    "finding": "Color needs a second visible carrier, and universal design does not prove universal comprehension.",
+    "decision": "Require monochrome-distinguishable states and population-specific evidence language.",
+    "affected_entry_ids": [
+      "WUI-K002",
+      "WUI-K003"
+    ],
+    "affected_artifact_paths": [
+      "RESEARCH_CONTRACT.md",
+      "research/FIRST-PASS-MATRIX.md"
+    ],
+    "status": "accepted",
+    "reason": "It creates a concrete acceptance check and a claim boundary."
+  },
+  {
+    "impact_id": "WUI-I003",
+    "source_ids": [
+      "WUI-S007",
+      "WUI-S008"
+    ],
+    "claim_ids": [
+      "WUI-C004",
+      "WUI-C013"
+    ],
+    "finding": "Symbol effectiveness depends on domain knowledge, cultural context and several kinds of evaluation.",
+    "decision": "Adopt open-ended meaning/action questions plus observed task and recovery tests.",
+    "affected_entry_ids": [
+      "WUI-K007",
+      "WUI-K008"
+    ],
+    "affected_artifact_paths": [
+      "DAILY_RESEARCH_PROTOCOL.md",
+      "research/FIRST-PASS-MATRIX.md"
+    ],
+    "status": "accepted",
+    "reason": "Graphic coherence alone cannot serve as evidence of comprehension."
+  },
+  {
+    "impact_id": "WUI-I004",
+    "source_ids": [
+      "WUI-S009"
+    ],
+    "claim_ids": [
+      "WUI-C007"
+    ],
+    "finding": "Aligned position is a qualified candidate for exact comparison before angle or area.",
+    "decision": "Prototype small productivity displays with a common baseline and compare them with compact alternatives.",
+    "affected_entry_ids": [
+      "WUI-K003"
+    ],
+    "affected_artifact_paths": [
+      "research/FIRST-PASS-MATRIX.md"
+    ],
+    "status": "qualified",
+    "reason": "The source supports a narrow design choice but needs replication and task-specific testing."
+  },
+  {
+    "impact_id": "WUI-I005",
+    "source_ids": [
+      "WUI-S005",
+      "WUI-S012"
+    ],
+    "claim_ids": [
+      "WUI-C003",
+      "WUI-C012"
+    ],
+    "finding": "Sound and haptics work as event-linked reinforcement, not as the only essential channel.",
+    "decision": "Pair tactile or auditory feedback with a stable visual state and programmatic result.",
+    "affected_entry_ids": [
+      "WUI-K005"
+    ],
+    "affected_artifact_paths": [
+      "research/FIRST-PASS-MATRIX.md"
+    ],
+    "status": "qualified",
+    "reason": "The platform guidance is actionable, but the cue vocabulary is not yet tested."
+  },
+  {
+    "impact_id": "WUI-I006",
+    "source_ids": [
+      "WUI-S003",
+      "WUI-S011",
+      "WUI-S016"
+    ],
+    "claim_ids": [
+      "WUI-C006"
+    ],
+    "finding": "Motion can connect states but needs an optional, stable and equivalent static result.",
+    "decision": "Reject any animation whose meaning disappears when reduced motion is enabled.",
+    "affected_entry_ids": [
+      "WUI-K006"
+    ],
+    "affected_artifact_paths": [
+      "research/FIRST-PASS-MATRIX.md"
+    ],
+    "status": "qualified",
+    "reason": "Accessibility support is strong; comprehension benefit remains unproved."
+  },
+  {
+    "impact_id": "WUI-I007",
+    "source_ids": [
+      "WUI-S010"
+    ],
+    "claim_ids": [
+      "WUI-C010"
+    ],
+    "finding": "A government design system treats unlabelled icons as unusually ambiguous.",
+    "decision": "Keep a live counterposition: every icon-only choice must earn removal of visible text through direct evidence.",
+    "affected_entry_ids": [
+      "WUI-K001"
+    ],
+    "affected_artifact_paths": [
+      "research/EXCLUSIONS.md",
+      "DRAFT_WORKFLOW.md"
+    ],
+    "status": "accepted",
+    "reason": "The programme needs a serious falsification route, not only confirming examples."
+  },
+  {
+    "impact_id": "WUI-I008",
+    "source_ids": [
+      "WUI-S015"
+    ],
+    "claim_ids": [
+      "WUI-C005",
+      "WUI-C014"
+    ],
+    "finding": "The RPG vocabulary task is related but narrower than the general app programme.",
+    "decision": "Cross-link REC-319 while retaining separate productivity, accessibility and editorial tracks.",
+    "affected_entry_ids": [
+      "WUI-K009"
+    ],
+    "affected_artifact_paths": [
+      "README.md",
+      "RESEARCH_CONTRACT.md"
+    ],
+    "status": "accepted",
+    "reason": "This preserves useful transfer without changing the issue's original scope."
+  },
+  {
+    "impact_id": "WUI-I009",
+    "source_ids": [
+      "WUI-S017"
+    ],
+    "claim_ids": [
+      "WUI-C015"
+    ],
+    "finding": "A current physical-control standard links discrete steps to compatible movement, immediate accepted-input feedback, detents and clear range stops.",
+    "decision": "Prototype one bounded interval dial with stable digital snap points, no endpoint wrapping and full adjustable-control semantics, while keeping visible labels available as the live counterposition.",
+    "affected_entry_ids": [
+      "WUI-K010"
+    ],
+    "affected_artifact_paths": [
+      "research/FIRST-PASS-MATRIX.md",
+      "research/RESEARCH_BRIEF.md"
+    ],
+    "status": "qualified",
+    "reason": "The source sharpens the interaction experiment but does not prove that a wordless consumer control is discoverable or understood."
+  },
+  {
+    "impact_id": "WUI-I010",
+    "source_ids": [
+      "WUI-S018",
+      "WUI-S019",
+      "WUI-S020"
+    ],
+    "claim_ids": [
+      "WUI-C016"
+    ],
+    "finding": "A hidden accessible name can make a wordless control addressable by speech, but it removes the visible phrase speech users normally try; platform name/number overlays provide a discovery route without proving visual comprehension.",
+    "decision": "Add speech addressability as a separate acceptance route: concise localized canonical names, bounded aliases, platform discovery overlays and cold-start invocation/collision/recovery tests. Restore visible language when that route fails.",
+    "affected_entry_ids": [
+      "WUI-K011"
+    ],
+    "affected_artifact_paths": [
+      "research/FIRST-PASS-MATRIX.md",
+      "research/RESEARCH_BRIEF.md"
+    ],
+    "status": "qualified",
+    "reason": "The standards and platform mechanisms define a usable experiment and a failure boundary, but no device, locale or participant result exists yet."
+  },
+  {
+    "impact_id": "WUI-I011",
+    "source_ids": [
+      "WUI-S021",
+      "WUI-S022",
+      "WUI-S023"
+    ],
+    "claim_ids": [
+      "WUI-C017"
+    ],
+    "finding": "Brief motion can support object correspondence, but complex or heavily staged motion can increase errors, analytical inspection can favor static history, and nonessential interaction motion must be disableable at the WCAG 2.2 Level AAA boundary.",
+    "decision": "Treat motion as an optional causal bridge, never the sole record. Every adopted transition keeps the final state inspectable and supplies a reduced-motion/static residue that preserves object, source, destination, consequence and recovery.",
+    "affected_entry_ids": [
+      "WUI-K012"
+    ],
+    "affected_artifact_paths": [
+      "research/FIRST-PASS-MATRIX.md",
+      "research/RESEARCH_BRIEF.md"
+    ],
+    "status": "qualified",
+    "reason": "The sources settle a bounded experiment and accessibility boundary, but the cross-domain application remains unimplemented and human-unvalidated."
+  },
+  {
+    "impact_id": "WUI-I012",
+    "source_ids": [
+      "WUI-S024",
+      "WUI-S025"
+    ],
+    "claim_ids": [
+      "WUI-C018"
+    ],
+    "finding": "Accessible status and recovery constraints require more precision than a generic completed state.",
+    "decision": "Add v0.1.2 without modifying frozen contracts; hand off one quiet save-failure slice to the existing Enterprise owner and retain the puzzle reference as in-memory only.",
+    "affected_entry_ids": [
+      "WUI-K013"
+    ],
+    "affected_artifact_paths": [
+      "system/v0.1.2/AMENDMENT.md",
+      "system/v0.1.2/ADOPTION_HANDOFF.md",
+      "research/2026-11-14-save-state.md"
+    ],
+    "status": "qualified",
+    "reason": "Source evidence constrains behavior; proposed visual relations still need actual product and participant evidence."
+  },
+  {
+    "impact_id": "WUI-I013",
+    "source_ids": [
+      "WUI-S026",
+      "WUI-S027",
+      "WUI-S028",
+      "WUI-S029"
+    ],
+    "claim_ids": [
+      "WUI-C019"
+    ],
+    "finding": "Formal consistency and combinability are distinct from successful action interpretation.",
+    "decision": "Investigate original bounded composition alongside the preserved actual-object reference; update programme scope without changing released contracts.",
+    "affected_entry_ids": [
+      "WUI-K014"
+    ],
+    "affected_artifact_paths": [
+      "system/composition-study/BRIEF.md",
+      "system/composition-study/SOURCES.md",
+      "system/composition-study/ACTION_MATRIX.md",
+      "system/composition-study/VALIDATION.md",
+      "system/composition-study/FORM_STUDY.svg"
+    ],
+    "status": "qualified",
+    "reason": "Drew requested compactness and Pentagram/Vignelli precedents. Source findings constrain a proposed comparison, not a universal icon language."
+  },
+  {
+    "impact_id": "WUI-I014",
+    "source_ids": [
+      "WUI-S030"
+    ],
+    "claim_ids": [
+      "WUI-C020"
+    ],
+    "finding": "Visual localization is insufficient evidence for a compact recovery operation and retained-state meaning.",
+    "decision": "Separate localization, operation choice, restart prediction and transfer in the next owner-authorized comparison. Do not alter released contracts or the held specimen.",
+    "affected_entry_ids": [
+      "WUI-K015"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-11-15-search-and-meaning.md",
+      "research/RESEARCH_BRIEF.md",
+      "DAILY_RESEARCH_PROTOCOL.md"
+    ],
+    "status": "qualified",
+    "reason": "Daily source pass changes a concrete acceptance question; app and participant proof remain open."
+  },
+  {
+    "impact_id": "WUI-I015",
+    "source_ids": [
+      "WUI-S031",
+      "WUI-S032"
+    ],
+    "claim_ids": [
+      "WUI-C021"
+    ],
+    "finding": "Perceptual grouping alone does not establish operation scope.",
+    "decision": "Add explicit affected/unaffected object prediction and nested/proximity counterconditions to future compact comparisons; preserve current artifacts.",
+    "affected_entry_ids": [
+      "WUI-K016"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-11-16-scope-boundaries.md",
+      "research/RESEARCH_BRIEF.md"
+    ],
+    "status": "qualified",
+    "reason": "New scope-binding question advances Q018 without repeating Nov15 measurement result."
+  },
+  {
+    "impact_id": "WUI-I016",
+    "source_ids": [
+      "WUI-S033"
+    ],
+    "claim_ids": [
+      "WUI-C022"
+    ],
+    "finding": "Process interpretation does not identify exact move/copy consequences.",
+    "decision": "Extend Q018 comparison with source retention, destination and object-identity predictions; preserve released artifacts.",
+    "affected_entry_ids": [
+      "WUI-K017"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-11-17-relation-and-consequence.md",
+      "research/RESEARCH_BRIEF.md"
+    ],
+    "status": "qualified",
+    "reason": "Directly inspected primary evidence advances existing relation grammar inquiry; no new form or product."
+  },
+  {
+    "impact_id": "WUI-I017",
+    "source_ids": [
+      "WUI-S034"
+    ],
+    "claim_ids": [
+      "WUI-C023"
+    ],
+    "finding": "WCAG 2.2 SC 2.5.7 requires a single-pointer non-dragging equivalent for every drag operation independent of keyboard support.",
+    "decision": "Mandate tap-to-select + tap-to-commit/corner alternatives alongside all drag-to-move, copy, slider, and marquee scope gestures.",
+    "affected_entry_ids": [
+      "WUI-K018",
+      "WUI-Q019",
+      "WUI-Q020"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-stage4-gap-closure.md",
+      "WORKLOG.md"
+    ],
+    "status": "accepted",
+    "reason": "Governing Level AA standard closes a concrete pointer-accessibility gap in wordless direct manipulation."
+  },
+  {
+    "impact_id": "WUI-I018",
+    "source_ids": [
+      "WUI-S035"
+    ],
+    "claim_ids": [
+      "WUI-C024"
+    ],
+    "finding": "Concrete object-action depictions and modifier-combined icons outranked minimalist abstract silhouettes on six perceptual dimensions.",
+    "decision": "Prefer concrete object-grounded depictions with established modifiers when authoring candidate wordless controls, while retaining mandatory cold-start comprehension tests.",
+    "affected_entry_ids": [
+      "WUI-K019",
+      "WUI-Q018"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-stage4-gap-closure.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Empirical ranking evidence supports concrete-first icon design without overclaiming objective software comprehension."
+  },
+  {
+    "impact_id": "WUI-I019",
+    "source_ids": [
+      "WUI-S036"
+    ],
+    "claim_ids": [
+      "WUI-C025"
+    ],
+    "finding": "Spatial control-display compatibility and object-handle action affordance are independent, competing mechanisms.",
+    "decision": "Align control axis with effect direction and retract/alter graspable handle cues when a control is disabled or non-interactive.",
+    "affected_entry_ids": [
+      "WUI-K020",
+      "WUI-Q009"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-stage4-gap-closure.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Adds peer-reviewed cognitive-neuroscience dissociation to NASA crew-interface findings for Q009."
+  },
+  {
+    "impact_id": "WUI-I020",
+    "source_ids": [
+      "WUI-S037"
+    ],
+    "claim_ids": [
+      "WUI-C026"
+    ],
+    "finding": "Closed spatial endpoints and continuous paths guided visual attention far more reliably than isolated motion or ungrouped similarity.",
+    "decision": "Use explicit closed scope frames and continuous path connectors that remain intact in reduced-motion mode instead of similarity-only or motion-only grouping.",
+    "affected_entry_ids": [
+      "WUI-K021",
+      "WUI-Q020",
+      "WUI-Q011"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-stage4-gap-closure.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Strengthens static reduced-motion and scope-boundary rationale while preserving 2D testing requirements."
+  },
+  {
+    "impact_id": "WUI-I021",
+    "source_ids": [
+      "WUI-S038",
+      "WUI-S039"
+    ],
+    "claim_ids": [
+      "WUI-C027",
+      "WUI-C028"
+    ],
+    "finding": "Whole-object structural views and POV demonstrations descriptively outperformed fragmented action strips on wordless assembly, and pictorial inference advantages narrow with advancing older age.",
+    "decision": "Anchor onboarding on the live whole-object workspace with optional in-place POV demonstration, require older-adult sampling in comprehension tests, and keep an explicit accessible help sheet.",
+    "affected_entry_ids": [
+      "WUI-K022",
+      "WUI-Q010",
+      "WUI-Q011",
+      "WUI-Q018"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-stage4-gap-closure.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Upgrades WUI-S013/WUI-S014 abstract leads with full-text empirical studies and establishes an age-inclusivity boundary."
+  },
+  {
+    "impact_id": "WUI-I022",
+    "source_ids": [
+      "WUI-S040",
+      "WUI-S041",
+      "WUI-S051"
+    ],
+    "claim_ids": [
+      "WUI-C029"
+    ],
+    "finding": "Touch misses depend on geometry. Celeste gives a precedent for forgiving timing errors.",
+    "decision": "Compare a single socket at fixed travel with and without extra capture space. Separate pickup and release offsets.",
+    "affected_entry_ids": [
+      "WUI-K023",
+      "WUI-Q021"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-child-motor-platformers-icons.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A wider region may silently steal a neighboring drop. Reject on any extra unintended commitment or no reduction in first misses."
+  },
+  {
+    "impact_id": "WUI-I023",
+    "source_ids": [
+      "WUI-S042",
+      "WUI-S043",
+      "WUI-S044"
+    ],
+    "claim_ids": [
+      "WUI-C030"
+    ],
+    "finding": "Group differences vary by movement and measurement, including speed versus spatial recall.",
+    "decision": "Let children file a card by drag or by selecting the card and then the shelf. Record destination choice, completion time and input history separately.",
+    "affected_entry_ids": [
+      "WUI-K024",
+      "WUI-Q022"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-child-motor-platformers-icons.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A practiced player may move quickly to the wrong shelf. Revise if a path loses correct placements or requires a timed response."
+  },
+  {
+    "impact_id": "WUI-I024",
+    "source_ids": [
+      "WUI-S045",
+      "WUI-S046",
+      "WUI-S049",
+      "WUI-S050"
+    ],
+    "claim_ids": [
+      "WUI-C031"
+    ],
+    "finding": "Spatial load and causal context affect performance in different tasks. Platform designers use staging to guide attention.",
+    "decision": "Keep a matching gate in view as the player operates a switch. Move both after one success and compare against a transient demonstration.",
+    "affected_entry_ids": [
+      "WUI-K025",
+      "WUI-Q023"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-child-motor-platformers-icons.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A bright switch can attract a tap without teaching what changes. Redesign if players repeat the old location or cannot predict which gate changes."
+  },
+  {
+    "impact_id": "WUI-I025",
+    "source_ids": [
+      "WUI-S047",
+      "WUI-S048"
+    ],
+    "claim_ids": [
+      "WUI-C032"
+    ],
+    "finding": "Detecting a rule change can coexist with repeated errors. Negative self-talk after difficulty is associated with rumination in one sample.",
+    "decision": "Show contact, candidate fit and final placement separately. Preserve completed pieces and provide immediate retry and exit.",
+    "affected_entry_ids": [
+      "WUI-K026",
+      "WUI-Q024"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-child-motor-platformers-icons.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Planning can resemble inactivity and a new cue can interrupt it. Revise if hints interrupt correct attempts or repeated identical errors persist after feedback."
+  },
+  {
+    "impact_id": "WUI-I026",
+    "source_ids": [
+      "WUI-S052",
+      "WUI-S053",
+      "WUI-S054",
+      "WUI-S055",
+      "WUI-S056",
+      "WUI-S057"
+    ],
+    "claim_ids": [
+      "WUI-C033"
+    ],
+    "finding": "Grid, apparent weight, size variants and adjacent contrast describe distinct properties of a mark.",
+    "decision": "Compare original sys.undo and sys.restart at shipping size against a preview showing exactly what returns. Ask which pieces will remain.",
+    "affected_entry_ids": [
+      "WUI-K027",
+      "WUI-Q025"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-child-motor-platformers-icons.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Two curved contours can look different yet predict the same reset. Reject a pair if either action is mistaken for the other or essential cues disappear under reduced motion."
+  },
+  {
+    "impact_id": "WUI-I027",
+    "source_ids": [
+      "WUI-S057",
+      "WUI-S058",
+      "WUI-S059",
+      "WUI-S060",
+      "WUI-S061"
+    ],
+    "claim_ids": [
+      "WUI-C034"
+    ],
+    "finding": "The three MIT projects and Apache-licensed Material Symbols permit commercial use subject to their respective terms.",
+    "decision": "Close reference sheets and draw nav.back from a room transition. Compare against nav.close using an original room preview.",
+    "affected_entry_ids": [
+      "WUI-K028",
+      "WUI-Q026"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-11-child-motor-platformers-icons.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A permissive grant gives no evidence that the child can distinguish exit from back. Replace a derivative-looking sketch or any pair that invites an unintended exit."
+  },
+  {
+    "impact_id": "WUI-I028",
+    "source_ids": [
+      "WUI-S062",
+      "WUI-S063",
+      "WUI-S091"
+    ],
+    "claim_ids": [
+      "WUI-C035"
+    ],
+    "finding": "Recovery policy can magnify a placement error independently of the time needed for a successful movement.",
+    "decision": "After an empty release retain the loose belt and expose Cancel and the two named pulleys via keyboard and switch.",
+    "affected_entry_ids": [
+      "WUI-K029",
+      "WUI-Q027"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A second contact may belong to the old target. Retained mode may surprise a new action. Drop retention if unintended placements rise or cancellation becomes harder."
+  },
+  {
+    "impact_id": "WUI-I029",
+    "source_ids": [
+      "WUI-S064",
+      "WUI-S073",
+      "WUI-S092"
+    ],
+    "claim_ids": [
+      "WUI-C036"
+    ],
+    "finding": "Unexpected events under load and recognition among neighbors present different visibility problems.",
+    "decision": "Quiet the reeds around the socket and leave its new contour visible. Announce socket occupied once.",
+    "affected_entry_ids": [
+      "WUI-K030",
+      "WUI-Q028"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Stillness can remove the only evidence of causal order. Restore a user-controlled replay if order becomes unclear."
+  },
+  {
+    "impact_id": "WUI-I030",
+    "source_ids": [
+      "WUI-S067",
+      "WUI-S068"
+    ],
+    "claim_ids": [
+      "WUI-C037"
+    ],
+    "finding": "Peg speed and mental rotation errors show different patterns across reported sex groups.",
+    "decision": "Keep the board upright when swapping the parts tray. Offer directional focus and named locations.",
+    "affected_entry_ids": [
+      "WUI-K031",
+      "WUI-Q029"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "An experienced player may prefer automatic rotation. Offer optional rotation if orientation changes remove more errors than they cause."
+  },
+  {
+    "impact_id": "WUI-I031",
+    "source_ids": [
+      "WUI-S087",
+      "WUI-S093"
+    ],
+    "claim_ids": [
+      "WUI-C038"
+    ],
+    "finding": "Rule memory and fine map matching impose measurable demands around ten.",
+    "decision": "Keep one fixed landmark and show the same socket in both states. Provide a spoken relation and a static comparison.",
+    "affected_entry_ids": [
+      "WUI-K032",
+      "WUI-Q030"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Overlay can conceal the piece beneath it. Remove overlay if it hides a competing destination or gives away the puzzle."
+  },
+  {
+    "impact_id": "WUI-I032",
+    "source_ids": [
+      "WUI-S065",
+      "WUI-S066"
+    ],
+    "claim_ids": [
+      "WUI-C039"
+    ],
+    "finding": "Curiosity predicted recall and evaluations influenced persistence in different school tasks.",
+    "decision": "Keep the turning wheel and the slack belt visible together. Describe both states on demand.",
+    "affected_entry_ids": [
+      "WUI-K033",
+      "WUI-Q031"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Some children want direct help immediately. Make help more prominent if repeat attempts reveal no new state."
+  },
+  {
+    "impact_id": "WUI-I033",
+    "source_ids": [
+      "WUI-S070",
+      "WUI-S075"
+    ],
+    "claim_ids": [
+      "WUI-C040"
+    ],
+    "finding": "Designers separately refined contextual use and level difficulty.",
+    "decision": "Allow switching from firm ground before adding a crossing. Offer a stepwise switch and move sequence.",
+    "affected_entry_ids": [
+      "WUI-K034",
+      "WUI-Q032"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A blocked route can encourage guessing by elimination. Redesign if performance follows the original position after the terrain changes."
+  },
+  {
+    "impact_id": "WUI-I034",
+    "source_ids": [
+      "WUI-S071",
+      "WUI-S072",
+      "WUI-S090"
+    ],
+    "claim_ids": [
+      "WUI-C041"
+    ],
+    "finding": "Route markers, rewarding detours and collectible references solve distinct navigation problems.",
+    "decision": "Leave fixed landmarks after collection and a named return route with an ordered destination list.",
+    "affected_entry_ids": [
+      "WUI-K035",
+      "WUI-Q033"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A permanent trail may remove a desired discovery. Reserve persistent paths for exits if they spoil optional searches."
+  },
+  {
+    "impact_id": "WUI-I035",
+    "source_ids": [
+      "WUI-S074",
+      "WUI-S085",
+      "WUI-S086"
+    ],
+    "claim_ids": [
+      "WUI-C042"
+    ],
+    "finding": "A shared attempt informed a game mechanic and wayfinding designers used the surroundings to support signs.",
+    "decision": "Keep both grips visible across the turn. Offer named Join and Release actions with static partner state.",
+    "affected_entry_ids": [
+      "WUI-K036",
+      "WUI-Q034"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Two touches may belong to one player. Require separate confirmation if touch count misidentifies a partner."
+  },
+  {
+    "impact_id": "WUI-I036",
+    "source_ids": [
+      "WUI-S069",
+      "WUI-S088",
+      "WUI-S089"
+    ],
+    "claim_ids": [
+      "WUI-C043"
+    ],
+    "finding": "Initial function mapping, learning after exploration and style preference require separate evidence.",
+    "decision": "Show a disposable sample stroke beside the brush. Announce width and allow a reversible single-step adjustment.",
+    "affected_entry_ids": [
+      "WUI-K037",
+      "WUI-Q035"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A sample can look like an unwanted edit. Separate sample from canvas if children try to erase it."
+  },
+  {
+    "impact_id": "WUI-I037",
+    "source_ids": [
+      "WUI-S076",
+      "WUI-S078",
+      "WUI-S080",
+      "WUI-S082",
+      "WUI-S094"
+    ],
+    "claim_ids": [
+      "WUI-C044"
+    ],
+    "finding": "Reference systems differ in grid and spacing conventions.",
+    "decision": "Check an independently drawn contour beside its neighbor and name the destination for voice access.",
+    "affected_entry_ids": [
+      "WUI-K038",
+      "WUI-Q036"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Pixel alignment alone cannot specify the destination. Use an actual room thumbnail when direction is clear and destination is wrong."
+  },
+  {
+    "impact_id": "WUI-I038",
+    "source_ids": [
+      "WUI-S077",
+      "WUI-S079",
+      "WUI-S081",
+      "WUI-S083",
+      "WUI-S084",
+      "WUI-S095"
+    ],
+    "claim_ids": [
+      "WUI-C045"
+    ],
+    "finding": "The five added permissive families allow commercial use under their grants. Remix adds distribution restrictions.",
+    "decision": "Retain source URLs and observations only. Draw from the app’s own states and author names independently.",
+    "affected_entry_ids": [
+      "WUI-K039",
+      "WUI-Q037"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "A project grant may exclude third-party marks. Recheck terms if distribution changes or material is proposed for reuse."
+  },
+  {
+    "impact_id": "WUI-I039",
+    "source_ids": [
+      "WUI-S096",
+      "WUI-S097"
+    ],
+    "claim_ids": [
+      "WUI-C046"
+    ],
+    "finding": "Independent creatures and designed adversity serve different narrative purposes.",
+    "decision": "Let the bird seek shelter while a fixed perch marks where to wait. Offer a named wait action and static occupied state.",
+    "affected_entry_ids": [
+      "WUI-K040",
+      "WUI-Q038"
+    ],
+    "affected_artifact_paths": [
+      "research/2026-12-12-what-the-child-already-knows.md",
+      "WORKLOG.md"
+    ],
+    "status": "qualified",
+    "reason": "Players can mistake incidental flight for a route. Remove incidental flight from the lesson if players chase it instead of reading the perch."
+  }
+]

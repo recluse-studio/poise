@@ -1,0 +1,10 @@
+include LICENSE NOTICE.md UNIFIED_SPEC.md
+include spec/poise.json spec/poise.ui.schema.json spec/vocabulary.json spec/contexts.json spec/crosswalk.json spec/SPEC.md
+include docs/REFERENCE.md docs/CLI.md skill/SKILL.md baseline/BASELINE.md evidence/DESIGN_SOURCES.json
+include book/index.html book/vendor/*txt
+include kits/web/README.md kits/web/package.json kits/web/marks/*.svg kits/web/src/*.js kits/web/src/*.css kits/web/src/*.json
+include kits/swift/Package.swift kits/swift/README.md kits/swift/Sources/PoiseKit/*.swift kits/swift/Sources/PoiseKit/Poise.html
+include kits/swift/Tests/PoiseKitTests/*.swift
+include kits/godot/addons/poise/*.gd kits/godot/addons/poise/*.tscn kits/godot/addons/poise/plugin.cfg kits/godot/addons/poise/README.md
+include assets/pixel-icons/* assets/hint-cues/* assets/retention/*
+global-exclude .DS_Store *.pyc

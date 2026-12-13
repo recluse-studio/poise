@@ -1,0 +1,42 @@
+{
+  "artifact": "Wordless UI compact composition study",
+  "revision": "study-0",
+  "status": "source_grounded_proposal_unrendered_human_unvalidated",
+  "created_at": "2026-11-14T14:13:27.831288+00:00",
+  "files": {
+    "ACTION_MATRIX.md": "af7e5bed80984407b401b9f03db1fb28745ae0df4544bf6825f486847001814a",
+    "BRIEF.md": "6ba8d198b43ad1912a5352a4f3d0730cbebed1431372d7413048b9dc5659f167",
+    "FORM_STUDY.svg": "661c6de90866e8bb681107b97c1c5c72f811d33f6e25132a6a7df7457a7c2f5e",
+    "SOURCES.md": "15b106ec028802c9f146cb16fcf7558f7314dc524ab8583356f7cb61f94e76c0",
+    "VALIDATION.md": "1af85b25d3fc7af508d8f477a0ddaa069eb6817a631af9ef727a456fd1a53d6e"
+  },
+  "source_ids": [
+    "WUI-S026",
+    "WUI-S027",
+    "WUI-S028",
+    "WUI-S029"
+  ],
+  "claim_ids": [
+    "WUI-C019"
+  ],
+  "preserved_version_manifests": {
+    "v0.1.0": "cfba3f00257cf67d4e958c13bcdbe77ca0734ffa40a996d788f606821ebb5013",
+    "v0.1.1": "f34848b60a5bc1e98aeb4d9aa9b0666c02b2c2fba0dd357b8465e95f4a76f644",
+    "v0.1.2": "bdec96e94aa29ad0c9b8ecdd59db2bd663d3c94e696a7c5cc71c8de7144ce524",
+    "reference": "42115aba9ad6e23054932249be64e697c117c1091f0c6d086a3894fcfc0c55ab"
+  },
+  "released_system_changed": false,
+  "product_mutation": "none",
+  "performed": [
+    "Original-source text inspection",
+    "SVG XML/source check",
+    "Ledger/reference validation",
+    "Preservation hashes"
+  ],
+  "not_performed": [
+    "SVG rendering or pixel inspection",
+    "New working interaction",
+    "Participant or native accessibility/device tests",
+    "Public release"
+  ]
+}

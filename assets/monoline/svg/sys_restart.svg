@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="Restart">
+  <title>sys.restart</title>
+  <path d="M 7.33 7.53 L 8.32 6.72 L 9.44 6.12 L 10.65 5.74 L 11.92 5.6 L 13.19 5.71 L 14.41 6.06 L 15.55 6.63 L 16.55 7.42 L 17.38 8.38 L 18.02 9.49 L 18.43 10.69 L 18.6 11.95 L 18.52 13.22 L 18.2 14.46 L 17.65 15.61 L 16.89 16.63 L 15.95 17.49 L 14.86 18.15 L 13.67 18.59 L 12.41 18.79 L 11.14 18.74 L 9.9 18.46 L 8.74 17.94 L 7.69 17.2 L 6.81 16.28 L 6.13 15.21 L 5.66 14.03 L 5.43 12.78" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="7.4,4.4 7.3,7.6 10.5,7.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

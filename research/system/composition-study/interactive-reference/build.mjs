@@ -1,0 +1,13 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import crypto from 'node:crypto';
+const dir=path.dirname(fileURLToPath(import.meta.url));const read=p=>fs.readFileSync(path.resolve(dir,p),'utf8');
+const strip=s=>s.replace(/^import .*?;\n/gm,'').replace(/^export /gm,'');
+const core=strip(read('../../reference/reference-core.mjs'));
+const model=strip(read('../retention-candidate/model.mjs'));
+const renderer=read('../retention-candidate/render.mjs');
+const visuals=renderer.slice(renderer.indexOf('const text='),renderer.indexOf('const begin='));
+const bundle=[core,model,strip(read('controller.mjs')),visuals,read('app.js')].join('\n');
+const html=read('template.html').replace('/*BUNDLE*/',bundle);
+fs.writeFileSync(path.join(dir,'specimen.html'),html);
+fs.writeFileSync(path.join(dir,'bundle.js'),bundle);
+const refs=['../../reference/reference-core.mjs','../retention-candidate/model.mjs','../retention-candidate/render.mjs'];
+fs.writeFileSync(path.join(dir,'SOURCE_BINDING.json'),JSON.stringify({generated:'specimen.html',method:'Self-contained inline script; no network, module fetch, framework, storage or server required.',sources:Object.fromEntries(refs.map(p=>[p,crypto.createHash('sha256').update(read(p)).digest('hex')]))},null,2)+'\n');

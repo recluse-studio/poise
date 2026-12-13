@@ -1,0 +1,147 @@
+{
+  "act.tap": [
+    "Hold",
+    "The contact ring answers one press. Keep its centre under the finger.",
+    "hold"
+  ],
+  "act.hold": [
+    "Tap",
+    "The arc marks a sustained press. Offer a tap for the same preview.",
+    "tap"
+  ],
+  "act.drag": [
+    "Move or copy",
+    "The route belongs to the carried piece. Keep its starting socket visible.",
+    "place"
+  ],
+  "act.connect": [
+    "Already joined",
+    "Keep the two sockets in view while joining them.",
+    "flow"
+  ],
+  "act.place": [
+    "Save",
+    "A seat under a loose part describes where it goes. Show the seated part on release.",
+    "save"
+  ],
+  "act.run": [
+    "Replay",
+    "Show the arrangement at rest before it starts.",
+    "replay"
+  ],
+  "act.inspect": [
+    "Change view",
+    "Leave the subject in place while examining it. Closing the detail restores focus.",
+    "view"
+  ],
+  "state.target": [
+    "Accepted",
+    "Keep all four corners open. A hovering object still has somewhere else to go.",
+    "valid"
+  ],
+  "state.valid": [
+    "Saved",
+    "Keep the check on the object that changed. Confirm a save at its own location.",
+    "target"
+  ],
+  "state.blocked": [
+    "Locked",
+    "Show a local refusal at the attempted socket. Leave a legal route open.",
+    "locked"
+  ],
+  "state.locked": [
+    "Missed",
+    "Leave the arch closed until the player can see which prerequisite opens it.",
+    "blocked"
+  ],
+  "state.flow": [
+    "Move",
+    "Attach the direction to the pipe. An observed current gives no command to the player.",
+    "connect"
+  ],
+  "state.pair": [
+    "Duplicate",
+    "Pair two views of one identifiable thing. Keep a notch or maker’s mark in both.",
+    "branch"
+  ],
+  "state.branch": [
+    "Simultaneous flow",
+    "Light only the road about to be taken. A fork alone can also mean a split current.",
+    "pair"
+  ],
+  "nav.door": [
+    "Leave",
+    "Keep the threshold at the same corner. Its first opening reveals help and quiet controls.",
+    "close"
+  ],
+  "nav.back": [
+    "Undo",
+    "Show the room behind this one. Returning there leaves the last edit intact.",
+    "undo"
+  ],
+  "nav.next": [
+    "Start",
+    "Advance to the pictured stop. Show the next place before leaving this one.",
+    "run"
+  ],
+  "nav.close": [
+    "Blocked",
+    "A cover lifts off an unchanged page. The mark stays with the panel being dismissed.",
+    "blocked"
+  ],
+  "nav.levels": [
+    "Zoom out",
+    "Keep the current stop visible in the grid. Use the same shape in the scene.",
+    "view"
+  ],
+  "nav.pouch": [
+    "Save",
+    "Open the gathered mouth to reveal the actual contents. Nothing is spent by looking.",
+    "save"
+  ],
+  "nav.view": [
+    "Inspect",
+    "Keep a world landmark fixed while changing projection or magnification.",
+    "inspect"
+  ],
+  "sys.undo": [
+    "Start over",
+    "Restore the preceding arrangement, including the peg that moved out of the way.",
+    "restart"
+  ],
+  "sys.restart": [
+    "Undo",
+    "Place the starting board inside the return. Require a separate choice before discarding history.",
+    "undo"
+  ],
+  "sys.hint": [
+    "Light the lamp",
+    "Place this mark at the help door. A lamp in a circuit can look like the task itself.",
+    "sound"
+  ],
+  "sys.replay": [
+    "Restart",
+    "Replay a lesson over a spare board. Preserve the current work beneath it.",
+    "restart"
+  ],
+  "sys.sound": [
+    "Speak",
+    "Keep sound separate from assistive speech. Show the setting even when the device is silent.",
+    "motion"
+  ],
+  "sys.motion": [
+    "Undo",
+    "The two waves name the motion setting. Still mode keeps the outcome.",
+    "undo"
+  ],
+  "sys.open": [
+    "Save",
+    "Show an existing page leaving the cabinet. Opening the sample makes no new file.",
+    "save"
+  ],
+  "sys.save": [
+    "Open",
+    "Show a second sheet in its new location. Only an acknowledged copy belongs there.",
+    "open"
+  ]
+}

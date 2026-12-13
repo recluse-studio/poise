@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poise 3.0.0 wordless controls",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "3.0.0"
+    },
+    "visible_ui_strings": {
+      "const": []
+    },
+    "reduce_motion_fallback": {
+      "const": true
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "enum": [
+              "act.tap",
+              "act.hold",
+              "act.drag",
+              "act.connect",
+              "act.place",
+              "act.run",
+              "act.inspect",
+              "state.target",
+              "state.valid",
+              "state.blocked",
+              "state.locked",
+              "state.flow",
+              "state.pair",
+              "state.branch",
+              "nav.door",
+              "nav.back",
+              "nav.next",
+              "nav.close",
+              "nav.levels",
+              "nav.pouch",
+              "nav.view",
+              "sys.undo",
+              "sys.restart",
+              "sys.hint",
+              "sys.replay",
+              "sys.sound",
+              "sys.motion",
+              "sys.open",
+              "sys.save"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "accessible_name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "stroke": {
+            "enum": [
+              1.5,
+              1
+            ]
+          },
+          "state_channel": {
+            "const": "brightness"
+          },
+          "motion": {
+            "enum": [
+              "still",
+              "answer",
+              "settle",
+              "breath"
+            ]
+          },
+          "duration_ms": {
+            "type": "number"
+          },
+          "waiting": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "icon",
+          "role",
+          "accessible_name",
+          "stroke",
+          "state_channel",
+          "motion",
+          "duration_ms"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "motion": {
+                  "const": "still"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "duration_ms": {
+                  "const": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "motion": {
+                  "const": "answer"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "duration_ms": {
+                  "const": 140
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "motion": {
+                  "const": "settle"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "duration_ms": {
+                  "const": 600
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "motion": {
+                  "const": "breath"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "duration_ms": {
+                  "const": 4000
+                },
+                "waiting": {
+                  "const": true
+                }
+              },
+              "required": [
+                "waiting"
+              ]
+            }
+          }
+        ]
+      },
+      "contains": {
+        "properties": {
+          "motion": {
+            "const": "breath"
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "announcement"
+        ],
+        "properties": {
+          "announcement": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "visible_ui_strings",
+    "reduce_motion_fallback",
+    "controls",
+    "transitions"
+  ],
+  "if": {
+    "properties": {
+      "controls": {
+        "contains": {
+          "properties": {
+            "motion": {
+              "not": {
+                "const": "still"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "transitions": {
+        "minItems": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "artifact": "Recluse Wordless Interaction Reference",
+  "version": "0.1.0",
+  "status": "implemented_reference_human_unvalidated",
+  "created": "2026-11-10",
+  "base_contracts": {
+    "../v0.1.0/MANIFEST.json": "cfba3f00257cf67d4e958c13bcdbe77ca0734ffa40a996d788f606821ebb5013",
+    "../v0.1.1/MANIFEST.json": "f34848b60a5bc1e98aeb4d9aa9b0666c02b2c2fba0dd357b8465e95f4a76f644"
+  },
+  "files": {
+    "index.html": "74b492308e0b795a446cdcf396ada9e01bae8982e91d7dccf982af5a01348d14",
+    "styles.css": "b032cd7303e951d4fa3a05a9a1b6e42af4a46514a641e5eb0985d75bcdd8d858",
+    "app.mjs": "3f78ede70bcf1c3688a5e4763645e47cb887b9eadcaf634dabee5d6505e3e2b9",
+    "reference-core.mjs": "536a281a479b9a1bcafb2db906e898195b64d592041b1df794f61e5315cbe3be",
+    "README.md": "56df1fcf1f596e2eec84bcf2a2229e2b7795c8e773c985a0b933697af1cb2a1a",
+    "CONTRACT.md": "d8f544f96cea5b5efacd11e351d423ea360f5b7ab323adf1fb866d7950234f57",
+    "SOURCE_BINDING.md": "1565f16203af1e9bad27e8b19f4a1661a30b8e32cb4cfb4f85a0bfe17fdfe1d9",
+    "tests/reference-core.test.mjs": "30419674227d6a27364bf3a43c6f2645230228f0d303574231ca722df9bdb638",
+    "evidence/INTERACTION_CHECKS.json": "772c4357414ba599907cca96b68f473c171b46a65ff92b4752da8c2e85824ea0"
+  },
+  "product_source_bindings": {
+    "Pegwell/Godot/scripts/core.gd": "3c4e718fd7b77a8964575fcd929b555e570af1a47102886931a59c53079ed360",
+    "Pegwell/Godot/content/boards.json": "90ad69540d8425fee53aebf0b4047e0e21362889e5ae8c0be5fa2240f5f61186",
+    "Pegwell/evidence/godot/capture-PW16-selected.png": "3b0c26f0a6264e63cbf8301e687252d51df0d8d0c332801e77317d6e624dd6be",
+    "Dimloom/game-candidate-003/scripts/session.gd": "aecda6f7d7564c58dc32bd729d18293fc7cfc08b52c124e527b9d9d8d5a1cdd9",
+    "Dimloom/game-candidate-003/scripts/main.gd": "3831c08413309101693eb07c671585e8366b2782114e7c4a3eb0568f1c368cbe",
+    "Dimloom/game-candidate-003/evidence/slice-play.png": "cdcce215a8f852fef0001f29035033a5f68841b490a932c69c4a8a3996d9c096"
+  },
+  "claims_not_made": [
+    "product adoption",
+    "native accessibility conformance",
+    "human comprehension",
+    "production readiness"
+  ]
+}

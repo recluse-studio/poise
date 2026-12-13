@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-12T00:50:53.990856+00:00",
+  "total_assets": 97,
+  "pixel_palette_max_colors": 5,
+  "assets": [
+    {
+      "path": "monoline/svg/act_connect.svg",
+      "category": "monoline_svg",
+      "sha256": "e4d143694fe2f780570fb5e2f0f2b3e57e7f5478b3fe32a83df377a7e862bf78",
+      "bytes": 697
+    },
+    {
+      "path": "monoline/png/act_connect.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "e54ee30fab72212d6564140592485cae5c3079222938af56d5bb2ba953ea1bc0",
+      "bytes": 1169
+    },
+    {
+      "path": "monoline/svg/act_drag.svg",
+      "category": "monoline_svg",
+      "sha256": "3b86eee61742abb170bcba0b1a3c78b4f6217aaa2f008dab9e59bd4dbe8f917d",
+      "bytes": 704
+    },
+    {
+      "path": "monoline/png/act_drag.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "fbf82b7f286521dfc0b5d83e6a16932028f6f5d4a7556ace41a35a25d71452ca",
+      "bytes": 975
+    },
+    {
+      "path": "monoline/svg/act_hold.svg",
+      "category": "monoline_svg",
+      "sha256": "800da5fbcae651cd0f596bed97693e19a7e375b7ba80203c6eaf6950b99b33bd",
+      "bytes": 843
+    },
+    {
+      "path": "monoline/png/act_hold.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "c0d0f12041e7c137af21fb3d96d467f176fd3911970c6b226343109a14e9f56f",
+      "bytes": 1190
+    },
+    {
+      "path": "monoline/svg/act_inspect.svg",
+      "category": "monoline_svg",
+      "sha256": "d2ef0710ccbabe5b78eb2dee2bf10c2771c85cf651c03d5da36d7e03802fbb8f",
+      "bytes": 939
+    },
+    {
+      "path": "monoline/png/act_inspect.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "fb09b783ef5bf4eccc2a1c033cd6596425380d6300b8f8cebe7f82718521c99b",
+      "bytes": 977
+    },
+    {
+      "path": "monoline/svg/act_place.svg",
+      "category": "monoline_svg",
+      "sha256": "540580432c109d44322c5eeeb5497493c5efa2e2bd6f0382d343bc31ca1202a6",
+      "bytes": 575
+    },
+    {
+      "path": "monoline/png/act_place.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "7ef6ebb7c3c40d26bc4b7e861eed2315357528cd07bf48bc9d92beb0a70f71e7",
+      "bytes": 762
+    },
+    {
+      "path": "monoline/svg/act_run.svg",
+      "category": "monoline_svg",
+      "sha256": "abdf3e08cd8b1e44ce6e621bfdeeb3f7c5674d42e93224c31d23982769739302",
+      "bytes": 303
+    },
+    {
+      "path": "monoline/png/act_run.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "1983010dc84c365b741d95cd1e0fa61c955ec985a52c4bfcc14dd1e6d80c64cf",
+      "bytes": 943
+    },
+    {
+      "path": "monoline/svg/act_tap.svg",
+      "category": "monoline_svg",
+      "sha256": "4c1693db5fbbd3a05bc0715a41da8e45c6f78e9d3b234c6c30fd55bc9023c4f8",
+      "bytes": 1304
+    },
+    {
+      "path": "monoline/png/act_tap.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "949a8725459f847aefb784dd0973df3c4090f1e293e498aa9b09678f43245c41",
+      "bytes": 1480
+    },
+    {
+      "path": "monoline/svg/nav_back.svg",
+      "category": "monoline_svg",
+      "sha256": "a216f2dcd1afc195277ddeed86d58289b5e8fc414cd3d6ad5f3fac4aebf12b3b",
+      "bytes": 412
+    },
+    {
+      "path": "monoline/png/nav_back.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "6a342010d7de163645441badd4f01b2ec0d63c1fa6c40eba0c30be0755d486fb",
+      "bytes": 440
+    },
+    {
+      "path": "monoline/svg/nav_close.svg",
+      "category": "monoline_svg",
+      "sha256": "7285204e5cda8e8de8ab72351891701f897f886b5df32229b01a5962db4a9435",
+      "bytes": 384
+    },
+    {
+      "path": "monoline/png/nav_close.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "c0c25c85f79cba06c5a6963b76e3db30ccb30bcfc1817795082fb8179b0d0260",
+      "bytes": 503
+    },
+    {
+      "path": "monoline/svg/nav_door.svg",
+      "category": "monoline_svg",
+      "sha256": "030378105600257ce76312c6cda05e5be6ced1e7298184ee889b9f97cf04ffa1",
+      "bytes": 1067
+    },
+    {
+      "path": "monoline/png/nav_door.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "038b523c0845738b2da7752abfc59e0f9bd81b417474b9ebfa9e5393bea10509",
+      "bytes": 818
+    },
+    {
+      "path": "monoline/svg/nav_levels.svg",
+      "category": "monoline_svg",
+      "sha256": "6af595f30d2985b5228b639992ee4742e99e520705b32543bff85a7aed32c921",
+      "bytes": 722
+    },
+    {
+      "path": "monoline/png/nav_levels.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "ffdf513c6371b465bc41bf3b958144658969bf43d385533a9490dece417784fa",
+      "bytes": 460
+    },
+    {
+      "path": "monoline/svg/nav_next.svg",
+      "category": "monoline_svg",
+      "sha256": "2a6a9bb17caf022f160f6ea410aa0b529f6638cd50f32830b838cf90cbe8f144",
+      "bytes": 413
+    },
+    {
+      "path": "monoline/png/nav_next.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "190d4cf08ef101d9b626e874c4d97bd4f4c96adffe3c19c99332a0b2550eea29",
+      "bytes": 428
+    },
+    {
+      "path": "monoline/svg/nav_pouch.svg",
+      "category": "monoline_svg",
+      "sha256": "d8a0b4fdead836791a48bc9c72ea5654ac6c9a8341e1caf3d293c0542d45b6e6",
+      "bytes": 1355
+    },
+    {
+      "path": "monoline/png/nav_pouch.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "1b74cdbf7084c830dfb7d335499d62b9b44db41fd6e120d6a3a00aeff6b02b3a",
+      "bytes": 1197
+    },
+    {
+      "path": "monoline/svg/nav_view.svg",
+      "category": "monoline_svg",
+      "sha256": "12628fb9c1420ef6b298424f74dca665399096f342bfb9a9de74040e26cc4f69",
+      "bytes": 1205
+    },
+    {
+      "path": "monoline/png/nav_view.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "2ee4d1b124b5a9e4597d8bf57084de9339e675995c5a6f778a64f9e78325958f",
+      "bytes": 838
+    },
+    {
+      "path": "monoline/svg/state_blocked.svg",
+      "category": "monoline_svg",
+      "sha256": "e3d6f4217fae318c78515f6b5824feec07b479fbaf1a4b68df8061f3d83e4506",
+      "bytes": 367
+    },
+    {
+      "path": "monoline/png/state_blocked.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "9e270156aabe1f73270ba9a61155b48a3985c35a7136a03de0731efcca0e3359",
+      "bytes": 1324
+    },
+    {
+      "path": "monoline/svg/state_branch.svg",
+      "category": "monoline_svg",
+      "sha256": "ffa21f49b8124ca691bdbd612dffa736355f05a96aef27a2a0e96b7b047915c1",
+      "bytes": 1074
+    },
+    {
+      "path": "monoline/png/state_branch.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "f6f6658d98cd652e918d85af216b2972ac30d212bdb5b98967e64cc614cb2e97",
+      "bytes": 980
+    },
+    {
+      "path": "monoline/svg/state_flow.svg",
+      "category": "monoline_svg",
+      "sha256": "eb8e3f1ed8d14463800500cdaefe32565280e2ca93f279eb44eeecccbe5bdcce",
+      "bytes": 466
+    },
+    {
+      "path": "monoline/png/state_flow.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "673f91217fffad80f344de2f155de2b797d9061a4f11b34b41417a86a55b7980",
+      "bytes": 1198
+    },
+    {
+      "path": "monoline/svg/state_locked.svg",
+      "category": "monoline_svg",
+      "sha256": "4eed7c4eb9e13315ae624c09f70fd2c0f3bbc8ae281dce9b046f338d3c0bbe59",
+      "bytes": 867
+    },
+    {
+      "path": "monoline/png/state_locked.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "33df1c6c623a5924a9e4955b95f957952254b8f15e83fcd983fbc071c8c3bb71",
+      "bytes": 909
+    },
+    {
+      "path": "monoline/svg/state_pair.svg",
+      "category": "monoline_svg",
+      "sha256": "2178b1046929f3e0a5895f6940e0db96cbc13032ef87f63563ceec0a90ba1226",
+      "bytes": 929
+    },
+    {
+      "path": "monoline/png/state_pair.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "3d502c1c0b16db478504c907c4806f765f705c4b5fc811ff70a21620bc3b8aaf",
+      "bytes": 1060
+    },
+    {
+      "path": "monoline/svg/state_target.svg",
+      "category": "monoline_svg",
+      "sha256": "97c4226b1fe99942c07833fdc3319bbdc40a1b40fcfe9ea6121083a54a3a261e",
+      "bytes": 851
+    },
+    {
+      "path": "monoline/png/state_target.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "9626f305f944b73d1621aa170d2b12ea2c3cfd4c7f8de0e497c532f0185d441e",
+      "bytes": 477
+    },
+    {
+      "path": "monoline/svg/state_valid.svg",
+      "category": "monoline_svg",
+      "sha256": "56be84292c856aec7dab3f5d8f28c740e35fe01797cd40d5a93ad346043799c9",
+      "bytes": 313
+    },
+    {
+      "path": "monoline/png/state_valid.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "e11d602da12ee21d1e8cf98104080e8e538fdae26e9a92184e79ddcbb8e0fdab",
+      "bytes": 839
+    },
+    {
+      "path": "monoline/svg/sys_hint.svg",
+      "category": "monoline_svg",
+      "sha256": "a14f1fe9382c5cb42c982d72b3aa3858169ed6af750dc6fb400aa251959df0ef",
+      "bytes": 819
+    },
+    {
+      "path": "monoline/png/sys_hint.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "56153e6f8513d131315af0b8adf41671dfecf8fa328e37f8955547d204f6f234",
+      "bytes": 977
+    },
+    {
+      "path": "monoline/svg/sys_motion.svg",
+      "category": "monoline_svg",
+      "sha256": "0d5e39189c38d7c64bff4d89681bd159657faba97d813351f768bc9114f55b6c",
+      "bytes": 929
+    },
+    {
+      "path": "monoline/png/sys_motion.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "70d007dabacf41365ca4ce6c27d371cd17a8055d0b1aa3a83deb9cd10c177947",
+      "bytes": 1209
+    },
+    {
+      "path": "monoline/svg/sys_open.svg",
+      "category": "monoline_svg",
+      "sha256": "fbe9a7e3748a4f437ed58803511715b40a253f4b541339b3b95e152b5d319661",
+      "bytes": 578
+    },
+    {
+      "path": "monoline/png/sys_open.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "d371a9f71fe2e9107d890214d34e012b6b503dee1a1c5a5e0ebf4f9abbfdb589",
+      "bytes": 647
+    },
+    {
+      "path": "monoline/svg/sys_replay.svg",
+      "category": "monoline_svg",
+      "sha256": "a279b8cef789abddc182f1159ee5dc749e71ecc81f9fa84d9fe06609a6b6e6ef",
+      "bytes": 454
+    },
+    {
+      "path": "monoline/png/sys_replay.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "b3fc759de45b1d28e42a9c94330729689b045fc019571509fba6de884732da2c",
+      "bytes": 989
+    },
+    {
+      "path": "monoline/svg/sys_restart.svg",
+      "category": "monoline_svg",
+      "sha256": "9d23de16c3add502275bc05f618cd976c79f5870639543e900f999f860786c16",
+      "bytes": 806
+    },
+    {
+      "path": "monoline/png/sys_restart.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "b0604527371125580b556f3d1a8c2a2d4834690a16c8a6d0d59a72fad7282d0a",
+      "bytes": 1196
+    },
+    {
+      "path": "monoline/svg/sys_save.svg",
+      "category": "monoline_svg",
+      "sha256": "edbb64a6192ada360b4abbed69b00a2aabe44785d41f588aa117be2759bdd4c0",
+      "bytes": 583
+    },
+    {
+      "path": "monoline/png/sys_save.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "1c4649352b560b8d2afc6bc0cbf40f55ad0cbf1bd1dc707643e775696fc052ae",
+      "bytes": 704
+    },
+    {
+      "path": "monoline/svg/sys_sound.svg",
+      "category": "monoline_svg",
+      "sha256": "b0dd5e133037e7e6710421d2338c06322badd642dffdab21959c4482e81579e2",
+      "bytes": 1332
+    },
+    {
+      "path": "monoline/png/sys_sound.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "cbaf6102d9d3a27fe4d65f5034f6474677190eb68e3fda514bfb22eb34a9f0c1",
+      "bytes": 1061
+    },
+    {
+      "path": "monoline/svg/sys_undo.svg",
+      "category": "monoline_svg",
+      "sha256": "44649c46b3989d419304e28c3ca080c9b6c2d704bf331a57ba7b1c691311558c",
+      "bytes": 1036
+    },
+    {
+      "path": "monoline/png/sys_undo.png",
+      "category": "monoline_png",
+      "width": 48,
+      "height": 48,
+      "sha256": "99c4cd37f90deb25f0bbae0dd371ff960f860fd31d95fcfdfb06ffe432496f9b",
+      "bytes": 914
+    },
+    {
+      "path": "pixel-icons/act_connect.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "35426c0f2fc3d9a1b99448778095766f817b13dc33036e826d904ed464811f8b",
+      "bytes": 210
+    },
+    {
+      "path": "pixel-icons/act_drag.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "0b4f8d4aab70229be15c7fb796354f300000e306450be846251da374a2b23fdf",
+      "bytes": 220
+    },
+    {
+      "path": "pixel-icons/act_hold.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "46c2bb3fb3d60d67caab92753a24e767294d83039d603e91f1ff535efc32131b",
+      "bytes": 229
+    },
+    {
+      "path": "pixel-icons/act_inspect.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "e4d5488875b4b13a821f6f7e6cb09bf46fd0ecefb0eaf54eb0360cf2995abb44",
+      "bytes": 259
+    },
+    {
+      "path": "pixel-icons/act_place.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "22251c81ea8f9d8eb90e4fbeaa8a1cfc4ac34d99c1ae81c037b99960abb67ac8",
+      "bytes": 231
+    },
+    {
+      "path": "pixel-icons/act_run.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 3,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "e63f16da9f4f23d2cf120d327ea9e2148f87ef5808329b873670965d658bee29",
+      "bytes": 175
+    },
+    {
+      "path": "pixel-icons/act_tap.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "5ce7ab77812ecd374e3ee23fcd378a2a287828263eb2abc7d555bc9876b68993",
+      "bytes": 230
+    },
+    {
+      "path": "pixel-icons/nav_back.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 3,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "fbbaadcb19fc28b2492b3bca14a7ff34de546e00f99b1edd765d113759a5130a",
+      "bytes": 177
+    },
+    {
+      "path": "pixel-icons/nav_door.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "4456ad8dbfd5a50dcd5fe39c90418f318b7fcf794c3d1ae0e7fd6ab46de2168d",
+      "bytes": 182
+    },
+    {
+      "path": "pixel-icons/nav_levels.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "8d96e9c1893970bc479690104438aba62042286f5d4b8891088b5b4f1d4d37b2",
+      "bytes": 145
+    },
+    {
+      "path": "pixel-icons/nav_pouch.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "8b25c773d9fe529b94708ded8494e8aaee37e142353abe06319e591e0a927c69",
+      "bytes": 187
+    },
+    {
+      "path": "pixel-icons/state_blocked.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 4,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "7c03599d333ee642241a0f4c2eaff70a0acf9e7070a0c27352602391e071cc8b",
+      "bytes": 255
+    },
+    {
+      "path": "pixel-icons/state_branch.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 4,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "0148e72eecf7dbcaa389176e6203893d0f501e225ebaf81f702be84d9a4663d2",
+      "bytes": 228
+    },
+    {
+      "path": "pixel-icons/state_locked.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "e5d135b3d01eeeeb387fb4ba3673f4b825fcdcfd689e31ab7467847a59daabd1",
+      "bytes": 193
+    },
+    {
+      "path": "pixel-icons/state_target.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "abd67e8e2ea26703b05cf4cc3fff7d393d503ce41895de13a41f6a930a1c9a4f",
+      "bytes": 225
+    },
+    {
+      "path": "pixel-icons/state_valid.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 4,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "b55a2f75dec49518e5eeeef8253937784b7b7d82dd1e9450d95201b10ba40404",
+      "bytes": 193
+    },
+    {
+      "path": "pixel-icons/sys_open.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 4,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "f5a787ec4e0e81b229daede4431eee276ff4a9d168056bab8760d3c9db14ee83",
+      "bytes": 167
+    },
+    {
+      "path": "pixel-icons/sys_restart.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 4,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "dbabe383d12aa26509d67d7794417e710beaca6ea4e8fc0330e73d3470c760f4",
+      "bytes": 215
+    },
+    {
+      "path": "pixel-icons/sys_save.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 5,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "4666ab72d55cf081a657bdd1f1007e0666697c28dd4b30e8c88231e8b853b4ad",
+      "bytes": 198
+    },
+    {
+      "path": "pixel-icons/sys_undo.png",
+      "category": "pixel_icon",
+      "width": 16,
+      "height": 16,
+      "palette_colors": 4,
+      "orphans": 0,
+      "selective_outline": true,
+      "sha256": "959b131c571eaf6a81020f8c050dbe802c982e84f2ea77f6d6404cfcda37a9d0",
+      "bytes": 224
+    },
+    {
+      "path": "hint-cues/hint_pulse_ring.svg",
+      "category": "hint_cue",
+      "sha256": "06c29b2d8f81d2a126635002189b532db501cd564b8d46abc114325d45d2e99b",
+      "bytes": 318
+    },
+    {
+      "path": "hint-cues/hint_pulse_ring.png",
+      "category": "hint_cue",
+      "sha256": "a16324a7840c9d686f95195de1ee4974610e8fb71730c1c81c282299bade04b0",
+      "bytes": 4594
+    },
+    {
+      "path": "hint-cues/hint_spotlight_vignette.svg",
+      "category": "hint_cue",
+      "sha256": "2cfdcdff7b6d7c698c2ec3b332f0cc9d9f06922a4e23f447d92696ccb687b24a",
+      "bytes": 387
+    },
+    {
+      "path": "hint-cues/hint_spotlight_vignette.png",
+      "category": "hint_cue",
+      "sha256": "7f770372284a3e256a599da9481781d2a40d6952a35eaeef033eb23b7fd565e0",
+      "bytes": 3577
+    },
+    {
+      "path": "hint-cues/hint_ghost_tap_01.svg",
+      "category": "hint_cue",
+      "sha256": "9699cf052cdd9c2fd541ebb7b83700183363844caeb7d3dd2b78a760571192fa",
+      "bytes": 463
+    },
+    {
+      "path": "hint-cues/hint_ghost_tap_01.png",
+      "category": "hint_cue",
+      "sha256": "c82e67cac7d2470b27a30436ec8db074bcc643746dd883903b90465b75f83646",
+      "bytes": 2007
+    },
+    {
+      "path": "hint-cues/hint_ghost_tap_02.svg",
+      "category": "hint_cue",
+      "sha256": "f3ce90be789728a4c92afa53ebe1c6678ebd74cc5bc3d3d7ece450250535c168",
+      "bytes": 539
+    },
+    {
+      "path": "hint-cues/hint_ghost_tap_02.png",
+      "category": "hint_cue",
+      "sha256": "0bb77c4b79c5e83c38f15b17b77f8a555fe56578867e0ccab931b7fafb47c955",
+      "bytes": 3545
+    },
+    {
+      "path": "hint-cues/hint_ghost_drag_01.svg",
+      "category": "hint_cue",
+      "sha256": "3dcb06240a2d61d06a59fd8f199820fd59f3c26f61d73bffb9be00266e895264",
+      "bytes": 447
+    },
+    {
+      "path": "hint-cues/hint_ghost_drag_01.png",
+      "category": "hint_cue",
+      "sha256": "56f46fca1f3d12458662eee63682ec710aa536bcabc3dc4ed69fc30749b0d2ea",
+      "bytes": 1957
+    },
+    {
+      "path": "hint-cues/hint_ghost_drag_02.svg",
+      "category": "hint_cue",
+      "sha256": "cb4225d3642dc2a50522910c31bd4ea5c102f4d10445313630bd8f117189b2c5",
+      "bytes": 401
+    },
+    {
+      "path": "hint-cues/hint_ghost_drag_02.png",
+      "category": "hint_cue",
+      "sha256": "a4210ffa2a83ac38cc05d48835b47a38e198e1245c4fd58027d3f5428199f451",
+      "bytes": 2499
+    },
+    {
+      "path": "retention/retention_connected_pending.svg",
+      "category": "retention_component",
+      "sha256": "c01319d72b2ee39c0d57528a9dbac8f0a03ef6bf0f47a362e9318945fbca5499",
+      "bytes": 700
+    },
+    {
+      "path": "retention/retention_connected_pending.png",
+      "category": "retention_component",
+      "sha256": "e9e6a27e51f601939b8ed9cfb7320cadbf3e15000446276f25b7353809a06fe8",
+      "bytes": 4927
+    },
+    {
+      "path": "retention/retention_parked_recovery.svg",
+      "category": "retention_component",
+      "sha256": "b6c11bc474cd49de2170d41b7b0ca0ab353d120c2b9d58d88a4e3fb0004f8750",
+      "bytes": 674
+    },
+    {
+      "path": "retention/retention_parked_recovery.png",
+      "category": "retention_component",
+      "sha256": "5f8b48a9375857add3d61a2657856b8bdcaa294a2cfeffc0043fa6976139a930",
+      "bytes": 4206
+    },
+    {
+      "path": "retention/retention_retained_settled.svg",
+      "category": "retention_component",
+      "sha256": "f0720d28ae7793a321548d6b40f42fe1979694e09d085b262defc7b5eb2de5ee",
+      "bytes": 590
+    },
+    {
+      "path": "retention/retention_retained_settled.png",
+      "category": "retention_component",
+      "sha256": "90d87c4f456be7902c0baaa69c74159e94d3d588c4f395ebfb54b1429030f3ee",
+      "bytes": 3903
+    },
+    {
+      "path": "contact-sheet.png",
+      "category": "contact_sheet",
+      "sha256": "5dd3ffebc98204f2d4433064968c1e15c66c69f04022c54a3945c374f779210a",
+      "bytes": 81294
+    }
+  ]
+}

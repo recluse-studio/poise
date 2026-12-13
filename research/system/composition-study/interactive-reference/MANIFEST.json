@@ -1,0 +1,23 @@
+{
+  "artifact": "Interactive retention reference specimen",
+  "created_at": "2026-11-14T17:29:21.282028+00:00",
+  "status": "implemented_event_checked_live_preview_denied",
+  "files": {
+    "CHECKS.json": "0a09ad28f42220c76ec7015204496f455e89cbf653baad97f98dd4f1f2229ce3",
+    "EVENT_CHECKS.json": "e756aedab53b0863d119fb7cf9f414464a2b95cf69755da0f4f5c4e18f5b6069",
+    "README.md": "9fe1a3eea010b52d0cb1c33b067c376abc59054b28ff35a24cf693e775640df6",
+    "SOURCE_BINDING.json": "b8a0ccc021ea82a889795df5027d6eef15928df0b532e171b9aeb9614762c032",
+    "app.js": "3d517e4c22eafda9baadbb4e221aa8c8c0df13a54718df94c216fe9e82fa5038",
+    "build.mjs": "6effd3360928ded55df542c67837868a036e15ff6b190c6d67c6e00c3564d45f",
+    "bundle.js": "c83b08b840977814581dce577a581be49604e3cf9ccb7eddfb1f1852cfe1446e",
+    "check-events.mjs": "f1082bcc205dc65eba707360889897f3b606b7ece45184d8a4ace135cff7cc92",
+    "controller.mjs": "7d2b4e858c2aca19a0b7ea70c1beccf84b1e97bbcd62c12d86631fbca81f20bc",
+    "specimen.html": "1a69f28488d027f9fa6b4ac923e5cfd7d4ef5b1f8a0496b6712e116655f2c77e",
+    "template.html": "149015d91278b65738e4ceed822015de58a50fe4b4011bb13cd8b7f1bb452fed"
+  },
+  "owner": "Existing wordless-ui / REC-319",
+  "owned_active_resources": [],
+  "handoff": "Source complete; admitted live preview and UI/assistive/participant gates pending",
+  "retention": "Current self-contained deliverable, auditable bundle, source and unique event/denial receipts; review at live acceptance",
+  "reclaimed_storage_claim": null
+}

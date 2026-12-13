@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "system_version": "0.1.0",
+  "status": "implementation_ready_proposal_unvalidated",
+  "rule": "Entries define behavior and semantics, not mandatory icons.",
+  "actions": [
+    {
+      "id": "WUI-A01",
+      "name": "inspect_or_select",
+      "evidence_class": "system_decision",
+      "visual_contract": "The actual object gains a persistent boundary, lift or connection to its details; durable state does not change.",
+      "commit": "one_activation",
+      "cancel": "repeat_or_leave_unless_selection_must_persist",
+      "accessible_contract": ["object_name", "selected_state", "select_action"]
+    },
+    {
+      "id": "WUI-A02",
+      "name": "move_or_place",
+      "evidence_class": "system_decision",
+      "visual_contract": "The object follows the active input or previews movement toward a visibly compatible destination.",
+      "commit": "legal_destination_only",
+      "cancel": "return_to_origin_without_mutation",
+      "accessible_contract": ["object_name", "move_or_place_action", "destination_names", "placement_result"]
+    },
+    {
+      "id": "WUI-A03",
+      "name": "arm_and_target",
+      "evidence_class": "system_decision",
+      "visual_contract": "The source becomes visibly charged and legal targets gain a form or connection relation.",
+      "commit": "activate_legal_target",
+      "cancel": "activate_source_again_or_cancel_action",
+      "accessible_contract": ["armed_state", "target_actions", "cancel_action"]
+    },
+    {
+      "id": "WUI-A04",
+      "name": "advance_or_begin",
+      "evidence_class": "hypothesis",
+      "visual_contract": "The bounded current scene opens into a preview of the prepared next state.",
+      "commit": "separate_activation_after_readiness",
+      "cancel": "remain_in_current_state",
+      "accessible_contract": ["next_phase_name", "ready_state", "begin_action"]
+    },
+    {
+      "id": "WUI-A05",
+      "name": "back_or_cancel",
+      "evidence_class": "system_decision",
+      "visual_contract": "The active object returns to its prior stable position or the prior surface remains visibly available.",
+      "commit": "immediate_when_no_durable_change",
+      "cancel": "not_applicable",
+      "accessible_contract": ["back_or_cancel_action", "focus_restoration"]
+    },
+    {
+      "id": "WUI-A06",
+      "name": "undo_or_redo",
+      "evidence_class": "hypothesis",
+      "visual_contract": "A visible earlier or later snapshot is adjacent to the current state.",
+      "commit": "preview_then_restore_revision",
+      "cancel": "keep_current_revision",
+      "accessible_contract": ["undo_or_redo_action", "revision_identity", "result_announcement"]
+    },
+    {
+      "id": "WUI-A07",
+      "name": "allocate_or_split",
+      "evidence_class": "hypothesis",
+      "visual_contract": "The actual bounded quantity separates between visible destinations and previews both consequences.",
+      "commit": "settle_chosen_distribution",
+      "cancel": "rejoin_original_quantity",
+      "accessible_contract": ["exact_source_amount", "destination_amounts", "consequence_descriptions"]
+    },
+    {
+      "id": "WUI-A08",
+      "name": "pause_or_resume",
+      "evidence_class": "system_decision",
+      "visual_contract": "Progression settles into a stable held state while the same scene remains present.",
+      "commit": "toggle_held_state",
+      "cancel": "not_applicable",
+      "accessible_contract": ["pause_or_resume_action", "paused_state", "focus_restoration"]
+    },
+    {
+      "id": "WUI-A09",
+      "name": "save_or_exit",
+      "evidence_class": "system_decision",
+      "visual_contract": "Current work settles into a retained container before the route closes.",
+      "commit": "exit_after_durable_save_success",
+      "cancel": "retain_work_and_route",
+      "accessible_contract": ["save_action", "saving_state", "saved_or_failed_announcement", "retry_action"]
+    },
+    {
+      "id": "WUI-A10",
+      "name": "reveal_help_or_disclosure",
+      "evidence_class": "sourced_boundary",
+      "visual_contract": "Help or disclosure is secondary and user initiated; required disclosures remain complete.",
+      "commit": "open_help_or_disclosure",
+      "cancel": "return_to_same_state",
+      "accessible_contract": ["help_or_disclosure_name", "dismiss_action", "focus_restoration"]
+    }
+  ],
+  "states": [
+    {
+      "id": "WUI-S01",
+      "name": "available",
+      "visual_contract": "Stable object with adequate target and discoverable focus or touch response.",
+      "forbidden": ["hidden_gesture_only", "hover_only"]
+    },
+    {
+      "id": "WUI-S02",
+      "name": "focused",
+      "visual_contract": "High-contrast boundary or shape change that survives grayscale.",
+      "forbidden": ["remove_platform_focus_for_style", "color_only"]
+    },
+    {
+      "id": "WUI-S03",
+      "name": "selected",
+      "visual_contract": "Persistent relation between chosen object and affected region.",
+      "forbidden": ["momentary_flash_only"]
+    },
+    {
+      "id": "WUI-S04",
+      "name": "preview",
+      "visual_contract": "Ghost, path, split or before-and-after result visible before durable commitment.",
+      "forbidden": ["optimistic_mutation_presented_as_preview"]
+    },
+    {
+      "id": "WUI-S05",
+      "name": "blocked_or_invalid",
+      "visual_contract": "Destination rejects fit, boundary closes or required resource relation remains visibly short; durable state does not change.",
+      "forbidden": ["silent_noop", "red_only_error"]
+    },
+    {
+      "id": "WUI-S06",
+      "name": "armed",
+      "visual_contract": "Source remains charged and legal targets become distinct by form or connection.",
+      "forbidden": ["label_only_mode"]
+    },
+    {
+      "id": "WUI-S07",
+      "name": "committing",
+      "visual_contract": "Short local transition connects preview to accepted state while duplicate input is blocked.",
+      "forbidden": ["indefinite_spinner_without_object"]
+    },
+    {
+      "id": "WUI-S08",
+      "name": "committed",
+      "visual_contract": "New stable arrangement remains visible and queryable.",
+      "forbidden": ["toast_sound_or_haptic_only"]
+    },
+    {
+      "id": "WUI-S09",
+      "name": "complete",
+      "visual_contract": "Terminal composition persists with the next legal route available.",
+      "forbidden": ["celebration_hides_final_state"]
+    },
+    {
+      "id": "WUI-S10",
+      "name": "locked_or_unavailable",
+      "visual_contract": "Physical or spatial barrier distinguishes unavailability while preserving identity where useful.",
+      "forbidden": ["opacity_only"]
+    },
+    {
+      "id": "WUI-S11",
+      "name": "failed_but_recoverable",
+      "visual_contract": "Attempted object and input remain; retry and cancel are available.",
+      "forbidden": ["clear_input", "unrelated_focus_move"]
+    },
+    {
+      "id": "WUI-S12",
+      "name": "destructive_pending",
+      "visual_contract": "Selected object is visibly separated from retained context and the permanent consequence is previewed.",
+      "forbidden": ["single_activation_irreversible_change"]
+    }
+  ],
+  "global_invariants": [
+    "visual_and_accessibility_state_share_one_owner",
+    "no_essential_color_motion_sound_or_haptic_only_state",
+    "no_required_private_icon_legend",
+    "no_written_help_counted_as_wordless_task_success",
+    "required_disclosures_remain_visible",
+    "failed_conversion_restores_visible_writing"
+  ]
+}

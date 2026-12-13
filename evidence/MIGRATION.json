@@ -1,0 +1,3062 @@
+{
+  "revision": "91636cfbb4ac381d1fe7a53f8e93412f35418cd0",
+  "total": 508,
+  "files": [
+    {
+      "source": "HANDOFF.md",
+      "sha256": "9ee5aae25e25cd17ef0336464f1958e05480ba5deb43b036aa350fbbad1776d9",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "HUB_MANIFEST.json",
+      "sha256": "a7e3c121ecad9b6c18d99bb9922ee77571c726e88d1dd551a574f9e5a5efbe61",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "KISHIB-WORKLOG.md",
+      "sha256": "1068ec6d1cf91b0dfa3db48fa7fe0e4e4f7d65292627d222a67f4783f3691468",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "README.md",
+      "sha256": "bca36d9bd3bc2e3cb62cd3d56dbee621b4feb6548d171d1f4b9ddd8bc28cf731",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "UNIFIED_SPEC.md",
+      "sha256": "a725752d81523799dd1794fbda7c30f7ade916e17ebf43904cf13e77f2f3616a",
+      "destination": "UNIFIED_SPEC.md",
+      "role": "adapted"
+    },
+    {
+      "source": "assets/ASSET_MANIFEST.json",
+      "sha256": "a2745eec34f05f747fee42b8b916eea06f75fdab3a0e00f9e2c2a18be2e3fa7e",
+      "destination": "assets/ASSET_MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "assets/contact-sheet.png",
+      "sha256": "5dd3ffebc98204f2d4433064968c1e15c66c69f04022c54a3945c374f779210a",
+      "destination": "assets/contact-sheet.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/explainer/README.md",
+      "sha256": "82895838ac797f6cd2a50b88921be37c96f13a2073e14b26be8db5d894989625",
+      "destination": "assets/explainer/README.md",
+      "role": "adapted"
+    },
+    {
+      "source": "assets/explainer/film/film.js",
+      "sha256": "38d9babb558603b3d3716e735f5b63ca63efbb3dba2d30188dbb2afe46358264",
+      "destination": "assets/explainer/film/film.js",
+      "role": "adapted"
+    },
+    {
+      "source": "assets/explainer/film/index.html",
+      "sha256": "7bce0dbe52e07135c18b61ca0ad34727e198ccd830bfb48589262b4caed9e186",
+      "destination": "assets/explainer/film/index.html",
+      "role": "adapted"
+    },
+    {
+      "source": "assets/explainer/film/render.mjs",
+      "sha256": "7904b76b8f097a5c81c8e33406305e62d58e6e9f4ffd1b973f066b28eba76c62",
+      "destination": "assets/explainer/film/render.mjs",
+      "role": "source"
+    },
+    {
+      "source": "assets/explainer/music/README.md",
+      "sha256": "93a926d9cb01d86336f66448979e9268bb722315326463a508d3db6938925e6c",
+      "destination": "assets/explainer/music/README.md",
+      "role": "adapted"
+    },
+    {
+      "source": "assets/explainer/music/score.py",
+      "sha256": "de08f45bfeb61e146e55b585982160fdac064d47f71dc4c33eb3de8c7b9695fc",
+      "destination": "assets/explainer/music/score.py",
+      "role": "adapted"
+    },
+    {
+      "source": "assets/explainer/music/spectrogram.png",
+      "sha256": "1f96e7dab6e37ed06a8154c5c9492f3a00e1aa1e637c3262ade49ae0f41c8d40",
+      "destination": "assets/explainer/music/spectrogram.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/explainer/sections.json",
+      "sha256": "b0f5204785ecb1f6989e4d60910c34c5e1685a0509746aa49da4cbd507459446",
+      "destination": "assets/explainer/sections.json",
+      "role": "source"
+    },
+    {
+      "source": "assets/explainer/youtube/verify-public.json",
+      "sha256": "f84a860fef602ae10c9b2b7ffbadad7c9a772b9aaf804ddcbce5557c5b04b6d3",
+      "destination": "assets/explainer/youtube/verify-public.json",
+      "role": "source"
+    },
+    {
+      "source": "assets/explainer/youtube/verify.log",
+      "sha256": "f84a860fef602ae10c9b2b7ffbadad7c9a772b9aaf804ddcbce5557c5b04b6d3",
+      "destination": "assets/explainer/youtube/verify.log",
+      "role": "source"
+    },
+    {
+      "source": "assets/explainer/youtube/wordless-explainer.json",
+      "sha256": "077c2c818a1f6629503b28144c0cad5cbec5745615ce4b40e2a271fcf903c69b",
+      "destination": "assets/explainer/youtube/wordless-explainer.json",
+      "role": "adapted"
+    },
+    {
+      "source": "assets/explainer/youtube/wordless-explainer.result",
+      "sha256": "218231cca107d35541c58520a1c77e680a688e07abdde64ce6bf10f769230b8b",
+      "destination": "assets/explainer/youtube/wordless-explainer.result",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_drag_01.png",
+      "sha256": "56f46fca1f3d12458662eee63682ec710aa536bcabc3dc4ed69fc30749b0d2ea",
+      "destination": "assets/hint-cues/hint_ghost_drag_01.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_drag_01.svg",
+      "sha256": "3dcb06240a2d61d06a59fd8f199820fd59f3c26f61d73bffb9be00266e895264",
+      "destination": "assets/hint-cues/hint_ghost_drag_01.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_drag_02.png",
+      "sha256": "a4210ffa2a83ac38cc05d48835b47a38e198e1245c4fd58027d3f5428199f451",
+      "destination": "assets/hint-cues/hint_ghost_drag_02.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_drag_02.svg",
+      "sha256": "cb4225d3642dc2a50522910c31bd4ea5c102f4d10445313630bd8f117189b2c5",
+      "destination": "assets/hint-cues/hint_ghost_drag_02.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_tap_01.png",
+      "sha256": "c82e67cac7d2470b27a30436ec8db074bcc643746dd883903b90465b75f83646",
+      "destination": "assets/hint-cues/hint_ghost_tap_01.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_tap_01.svg",
+      "sha256": "9699cf052cdd9c2fd541ebb7b83700183363844caeb7d3dd2b78a760571192fa",
+      "destination": "assets/hint-cues/hint_ghost_tap_01.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_tap_02.png",
+      "sha256": "0bb77c4b79c5e83c38f15b17b77f8a555fe56578867e0ccab931b7fafb47c955",
+      "destination": "assets/hint-cues/hint_ghost_tap_02.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_ghost_tap_02.svg",
+      "sha256": "f3ce90be789728a4c92afa53ebe1c6678ebd74cc5bc3d3d7ece450250535c168",
+      "destination": "assets/hint-cues/hint_ghost_tap_02.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_pulse_ring.png",
+      "sha256": "a16324a7840c9d686f95195de1ee4974610e8fb71730c1c81c282299bade04b0",
+      "destination": "assets/hint-cues/hint_pulse_ring.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_pulse_ring.svg",
+      "sha256": "06c29b2d8f81d2a126635002189b532db501cd564b8d46abc114325d45d2e99b",
+      "destination": "assets/hint-cues/hint_pulse_ring.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_spotlight_vignette.png",
+      "sha256": "7f770372284a3e256a599da9481781d2a40d6952a35eaeef033eb23b7fd565e0",
+      "destination": "assets/hint-cues/hint_spotlight_vignette.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/hint-cues/hint_spotlight_vignette.svg",
+      "sha256": "2cfdcdff7b6d7c698c2ec3b332f0cc9d9f06922a4e23f447d92696ccb687b24a",
+      "destination": "assets/hint-cues/hint_spotlight_vignette.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/act_connect.png",
+      "sha256": "e54ee30fab72212d6564140592485cae5c3079222938af56d5bb2ba953ea1bc0",
+      "destination": "assets/monoline/png/act_connect.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/act_drag.png",
+      "sha256": "fbf82b7f286521dfc0b5d83e6a16932028f6f5d4a7556ace41a35a25d71452ca",
+      "destination": "assets/monoline/png/act_drag.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/act_hold.png",
+      "sha256": "c0d0f12041e7c137af21fb3d96d467f176fd3911970c6b226343109a14e9f56f",
+      "destination": "assets/monoline/png/act_hold.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/act_inspect.png",
+      "sha256": "fb09b783ef5bf4eccc2a1c033cd6596425380d6300b8f8cebe7f82718521c99b",
+      "destination": "assets/monoline/png/act_inspect.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/act_place.png",
+      "sha256": "7ef6ebb7c3c40d26bc4b7e861eed2315357528cd07bf48bc9d92beb0a70f71e7",
+      "destination": "assets/monoline/png/act_place.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/act_run.png",
+      "sha256": "1983010dc84c365b741d95cd1e0fa61c955ec985a52c4bfcc14dd1e6d80c64cf",
+      "destination": "assets/monoline/png/act_run.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/act_tap.png",
+      "sha256": "949a8725459f847aefb784dd0973df3c4090f1e293e498aa9b09678f43245c41",
+      "destination": "assets/monoline/png/act_tap.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/nav_back.png",
+      "sha256": "6a342010d7de163645441badd4f01b2ec0d63c1fa6c40eba0c30be0755d486fb",
+      "destination": "assets/monoline/png/nav_back.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/nav_close.png",
+      "sha256": "c0c25c85f79cba06c5a6963b76e3db30ccb30bcfc1817795082fb8179b0d0260",
+      "destination": "assets/monoline/png/nav_close.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/nav_door.png",
+      "sha256": "038b523c0845738b2da7752abfc59e0f9bd81b417474b9ebfa9e5393bea10509",
+      "destination": "assets/monoline/png/nav_door.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/nav_levels.png",
+      "sha256": "ffdf513c6371b465bc41bf3b958144658969bf43d385533a9490dece417784fa",
+      "destination": "assets/monoline/png/nav_levels.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/nav_next.png",
+      "sha256": "190d4cf08ef101d9b626e874c4d97bd4f4c96adffe3c19c99332a0b2550eea29",
+      "destination": "assets/monoline/png/nav_next.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/nav_pouch.png",
+      "sha256": "1b74cdbf7084c830dfb7d335499d62b9b44db41fd6e120d6a3a00aeff6b02b3a",
+      "destination": "assets/monoline/png/nav_pouch.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/nav_view.png",
+      "sha256": "2ee4d1b124b5a9e4597d8bf57084de9339e675995c5a6f778a64f9e78325958f",
+      "destination": "assets/monoline/png/nav_view.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/state_blocked.png",
+      "sha256": "9e270156aabe1f73270ba9a61155b48a3985c35a7136a03de0731efcca0e3359",
+      "destination": "assets/monoline/png/state_blocked.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/state_branch.png",
+      "sha256": "f6f6658d98cd652e918d85af216b2972ac30d212bdb5b98967e64cc614cb2e97",
+      "destination": "assets/monoline/png/state_branch.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/state_flow.png",
+      "sha256": "673f91217fffad80f344de2f155de2b797d9061a4f11b34b41417a86a55b7980",
+      "destination": "assets/monoline/png/state_flow.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/state_locked.png",
+      "sha256": "33df1c6c623a5924a9e4955b95f957952254b8f15e83fcd983fbc071c8c3bb71",
+      "destination": "assets/monoline/png/state_locked.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/state_pair.png",
+      "sha256": "3d502c1c0b16db478504c907c4806f765f705c4b5fc811ff70a21620bc3b8aaf",
+      "destination": "assets/monoline/png/state_pair.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/state_target.png",
+      "sha256": "9626f305f944b73d1621aa170d2b12ea2c3cfd4c7f8de0e497c532f0185d441e",
+      "destination": "assets/monoline/png/state_target.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/state_valid.png",
+      "sha256": "e11d602da12ee21d1e8cf98104080e8e538fdae26e9a92184e79ddcbb8e0fdab",
+      "destination": "assets/monoline/png/state_valid.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_hint.png",
+      "sha256": "56153e6f8513d131315af0b8adf41671dfecf8fa328e37f8955547d204f6f234",
+      "destination": "assets/monoline/png/sys_hint.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_motion.png",
+      "sha256": "70d007dabacf41365ca4ce6c27d371cd17a8055d0b1aa3a83deb9cd10c177947",
+      "destination": "assets/monoline/png/sys_motion.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_open.png",
+      "sha256": "d371a9f71fe2e9107d890214d34e012b6b503dee1a1c5a5e0ebf4f9abbfdb589",
+      "destination": "assets/monoline/png/sys_open.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_replay.png",
+      "sha256": "b3fc759de45b1d28e42a9c94330729689b045fc019571509fba6de884732da2c",
+      "destination": "assets/monoline/png/sys_replay.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_restart.png",
+      "sha256": "b0604527371125580b556f3d1a8c2a2d4834690a16c8a6d0d59a72fad7282d0a",
+      "destination": "assets/monoline/png/sys_restart.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_save.png",
+      "sha256": "1c4649352b560b8d2afc6bc0cbf40f55ad0cbf1bd1dc707643e775696fc052ae",
+      "destination": "assets/monoline/png/sys_save.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_sound.png",
+      "sha256": "cbaf6102d9d3a27fe4d65f5034f6474677190eb68e3fda514bfb22eb34a9f0c1",
+      "destination": "assets/monoline/png/sys_sound.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/png/sys_undo.png",
+      "sha256": "99c4cd37f90deb25f0bbae0dd371ff960f860fd31d95fcfdfb06ffe432496f9b",
+      "destination": "assets/monoline/png/sys_undo.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/act_connect.svg",
+      "sha256": "e4d143694fe2f780570fb5e2f0f2b3e57e7f5478b3fe32a83df377a7e862bf78",
+      "destination": "assets/monoline/svg/act_connect.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/act_drag.svg",
+      "sha256": "3b86eee61742abb170bcba0b1a3c78b4f6217aaa2f008dab9e59bd4dbe8f917d",
+      "destination": "assets/monoline/svg/act_drag.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/act_hold.svg",
+      "sha256": "800da5fbcae651cd0f596bed97693e19a7e375b7ba80203c6eaf6950b99b33bd",
+      "destination": "assets/monoline/svg/act_hold.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/act_inspect.svg",
+      "sha256": "d2ef0710ccbabe5b78eb2dee2bf10c2771c85cf651c03d5da36d7e03802fbb8f",
+      "destination": "assets/monoline/svg/act_inspect.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/act_place.svg",
+      "sha256": "540580432c109d44322c5eeeb5497493c5efa2e2bd6f0382d343bc31ca1202a6",
+      "destination": "assets/monoline/svg/act_place.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/act_run.svg",
+      "sha256": "abdf3e08cd8b1e44ce6e621bfdeeb3f7c5674d42e93224c31d23982769739302",
+      "destination": "assets/monoline/svg/act_run.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/act_tap.svg",
+      "sha256": "4c1693db5fbbd3a05bc0715a41da8e45c6f78e9d3b234c6c30fd55bc9023c4f8",
+      "destination": "assets/monoline/svg/act_tap.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/nav_back.svg",
+      "sha256": "a216f2dcd1afc195277ddeed86d58289b5e8fc414cd3d6ad5f3fac4aebf12b3b",
+      "destination": "assets/monoline/svg/nav_back.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/nav_close.svg",
+      "sha256": "7285204e5cda8e8de8ab72351891701f897f886b5df32229b01a5962db4a9435",
+      "destination": "assets/monoline/svg/nav_close.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/nav_door.svg",
+      "sha256": "030378105600257ce76312c6cda05e5be6ced1e7298184ee889b9f97cf04ffa1",
+      "destination": "assets/monoline/svg/nav_door.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/nav_levels.svg",
+      "sha256": "6af595f30d2985b5228b639992ee4742e99e520705b32543bff85a7aed32c921",
+      "destination": "assets/monoline/svg/nav_levels.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/nav_next.svg",
+      "sha256": "2a6a9bb17caf022f160f6ea410aa0b529f6638cd50f32830b838cf90cbe8f144",
+      "destination": "assets/monoline/svg/nav_next.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/nav_pouch.svg",
+      "sha256": "d8a0b4fdead836791a48bc9c72ea5654ac6c9a8341e1caf3d293c0542d45b6e6",
+      "destination": "assets/monoline/svg/nav_pouch.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/nav_view.svg",
+      "sha256": "12628fb9c1420ef6b298424f74dca665399096f342bfb9a9de74040e26cc4f69",
+      "destination": "assets/monoline/svg/nav_view.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/state_blocked.svg",
+      "sha256": "e3d6f4217fae318c78515f6b5824feec07b479fbaf1a4b68df8061f3d83e4506",
+      "destination": "assets/monoline/svg/state_blocked.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/state_branch.svg",
+      "sha256": "ffa21f49b8124ca691bdbd612dffa736355f05a96aef27a2a0e96b7b047915c1",
+      "destination": "assets/monoline/svg/state_branch.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/state_flow.svg",
+      "sha256": "eb8e3f1ed8d14463800500cdaefe32565280e2ca93f279eb44eeecccbe5bdcce",
+      "destination": "assets/monoline/svg/state_flow.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/state_locked.svg",
+      "sha256": "4eed7c4eb9e13315ae624c09f70fd2c0f3bbc8ae281dce9b046f338d3c0bbe59",
+      "destination": "assets/monoline/svg/state_locked.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/state_pair.svg",
+      "sha256": "2178b1046929f3e0a5895f6940e0db96cbc13032ef87f63563ceec0a90ba1226",
+      "destination": "assets/monoline/svg/state_pair.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/state_target.svg",
+      "sha256": "97c4226b1fe99942c07833fdc3319bbdc40a1b40fcfe9ea6121083a54a3a261e",
+      "destination": "assets/monoline/svg/state_target.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/state_valid.svg",
+      "sha256": "56be84292c856aec7dab3f5d8f28c740e35fe01797cd40d5a93ad346043799c9",
+      "destination": "assets/monoline/svg/state_valid.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_hint.svg",
+      "sha256": "a14f1fe9382c5cb42c982d72b3aa3858169ed6af750dc6fb400aa251959df0ef",
+      "destination": "assets/monoline/svg/sys_hint.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_motion.svg",
+      "sha256": "0d5e39189c38d7c64bff4d89681bd159657faba97d813351f768bc9114f55b6c",
+      "destination": "assets/monoline/svg/sys_motion.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_open.svg",
+      "sha256": "fbe9a7e3748a4f437ed58803511715b40a253f4b541339b3b95e152b5d319661",
+      "destination": "assets/monoline/svg/sys_open.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_replay.svg",
+      "sha256": "a279b8cef789abddc182f1159ee5dc749e71ecc81f9fa84d9fe06609a6b6e6ef",
+      "destination": "assets/monoline/svg/sys_replay.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_restart.svg",
+      "sha256": "9d23de16c3add502275bc05f618cd976c79f5870639543e900f999f860786c16",
+      "destination": "assets/monoline/svg/sys_restart.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_save.svg",
+      "sha256": "edbb64a6192ada360b4abbed69b00a2aabe44785d41f588aa117be2759bdd4c0",
+      "destination": "assets/monoline/svg/sys_save.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_sound.svg",
+      "sha256": "b0dd5e133037e7e6710421d2338c06322badd642dffdab21959c4482e81579e2",
+      "destination": "assets/monoline/svg/sys_sound.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/monoline/svg/sys_undo.svg",
+      "sha256": "44649c46b3989d419304e28c3ca080c9b6c2d704bf331a57ba7b1c691311558c",
+      "destination": "assets/monoline/svg/sys_undo.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/act_connect.png",
+      "sha256": "35426c0f2fc3d9a1b99448778095766f817b13dc33036e826d904ed464811f8b",
+      "destination": "assets/pixel-icons/act_connect.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/act_drag.png",
+      "sha256": "0b4f8d4aab70229be15c7fb796354f300000e306450be846251da374a2b23fdf",
+      "destination": "assets/pixel-icons/act_drag.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/act_hold.png",
+      "sha256": "46c2bb3fb3d60d67caab92753a24e767294d83039d603e91f1ff535efc32131b",
+      "destination": "assets/pixel-icons/act_hold.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/act_inspect.png",
+      "sha256": "e4d5488875b4b13a821f6f7e6cb09bf46fd0ecefb0eaf54eb0360cf2995abb44",
+      "destination": "assets/pixel-icons/act_inspect.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/act_place.png",
+      "sha256": "22251c81ea8f9d8eb90e4fbeaa8a1cfc4ac34d99c1ae81c037b99960abb67ac8",
+      "destination": "assets/pixel-icons/act_place.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/act_run.png",
+      "sha256": "e63f16da9f4f23d2cf120d327ea9e2148f87ef5808329b873670965d658bee29",
+      "destination": "assets/pixel-icons/act_run.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/act_tap.png",
+      "sha256": "5ce7ab77812ecd374e3ee23fcd378a2a287828263eb2abc7d555bc9876b68993",
+      "destination": "assets/pixel-icons/act_tap.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/nav_back.png",
+      "sha256": "fbbaadcb19fc28b2492b3bca14a7ff34de546e00f99b1edd765d113759a5130a",
+      "destination": "assets/pixel-icons/nav_back.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/nav_door.png",
+      "sha256": "4456ad8dbfd5a50dcd5fe39c90418f318b7fcf794c3d1ae0e7fd6ab46de2168d",
+      "destination": "assets/pixel-icons/nav_door.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/nav_levels.png",
+      "sha256": "8d96e9c1893970bc479690104438aba62042286f5d4b8891088b5b4f1d4d37b2",
+      "destination": "assets/pixel-icons/nav_levels.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/nav_pouch.png",
+      "sha256": "8b25c773d9fe529b94708ded8494e8aaee37e142353abe06319e591e0a927c69",
+      "destination": "assets/pixel-icons/nav_pouch.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/state_blocked.png",
+      "sha256": "7c03599d333ee642241a0f4c2eaff70a0acf9e7070a0c27352602391e071cc8b",
+      "destination": "assets/pixel-icons/state_blocked.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/state_branch.png",
+      "sha256": "0148e72eecf7dbcaa389176e6203893d0f501e225ebaf81f702be84d9a4663d2",
+      "destination": "assets/pixel-icons/state_branch.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/state_locked.png",
+      "sha256": "e5d135b3d01eeeeb387fb4ba3673f4b825fcdcfd689e31ab7467847a59daabd1",
+      "destination": "assets/pixel-icons/state_locked.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/state_target.png",
+      "sha256": "abd67e8e2ea26703b05cf4cc3fff7d393d503ce41895de13a41f6a930a1c9a4f",
+      "destination": "assets/pixel-icons/state_target.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/state_valid.png",
+      "sha256": "b55a2f75dec49518e5eeeef8253937784b7b7d82dd1e9450d95201b10ba40404",
+      "destination": "assets/pixel-icons/state_valid.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/sys_open.png",
+      "sha256": "f5a787ec4e0e81b229daede4431eee276ff4a9d168056bab8760d3c9db14ee83",
+      "destination": "assets/pixel-icons/sys_open.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/sys_restart.png",
+      "sha256": "dbabe383d12aa26509d67d7794417e710beaca6ea4e8fc0330e73d3470c760f4",
+      "destination": "assets/pixel-icons/sys_restart.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/sys_save.png",
+      "sha256": "4666ab72d55cf081a657bdd1f1007e0666697c28dd4b30e8c88231e8b853b4ad",
+      "destination": "assets/pixel-icons/sys_save.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/pixel-icons/sys_undo.png",
+      "sha256": "959b131c571eaf6a81020f8c050dbe802c982e84f2ea77f6d6404cfcda37a9d0",
+      "destination": "assets/pixel-icons/sys_undo.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/retention/retention_connected_pending.png",
+      "sha256": "e9e6a27e51f601939b8ed9cfb7320cadbf3e15000446276f25b7353809a06fe8",
+      "destination": "assets/retention/retention_connected_pending.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/retention/retention_connected_pending.svg",
+      "sha256": "c01319d72b2ee39c0d57528a9dbac8f0a03ef6bf0f47a362e9318945fbca5499",
+      "destination": "assets/retention/retention_connected_pending.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/retention/retention_parked_recovery.png",
+      "sha256": "5f8b48a9375857add3d61a2657856b8bdcaa294a2cfeffc0043fa6976139a930",
+      "destination": "assets/retention/retention_parked_recovery.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/retention/retention_parked_recovery.svg",
+      "sha256": "b6c11bc474cd49de2170d41b7b0ca0ab353d120c2b9d58d88a4e3fb0004f8750",
+      "destination": "assets/retention/retention_parked_recovery.svg",
+      "role": "source"
+    },
+    {
+      "source": "assets/retention/retention_retained_settled.png",
+      "sha256": "90d87c4f456be7902c0baaa69c74159e94d3d588c4f395ebfb54b1429030f3ee",
+      "destination": "assets/retention/retention_retained_settled.png",
+      "role": "source"
+    },
+    {
+      "source": "assets/retention/retention_retained_settled.svg",
+      "sha256": "f0720d28ae7793a321548d6b40f42fe1979694e09d085b262defc7b5eb2de5ee",
+      "destination": "assets/retention/retention_retained_settled.svg",
+      "role": "source"
+    },
+    {
+      "source": "baseline/APP-PLANS.md",
+      "sha256": "e486c823dc1087ac5b0a299a1e9b7c9e8603bcd16e772b24a57c9ae06c9de613",
+      "destination": "baseline/APP-PLANS.md",
+      "role": "source"
+    },
+    {
+      "source": "baseline/ATMOSPHERE.md",
+      "sha256": "4a4a5a618a377002b5e56703399bc474c33bcd15a641fc787234011ac8f43ee5",
+      "destination": "baseline/ATMOSPHERE.md",
+      "role": "source"
+    },
+    {
+      "source": "baseline/BASELINE.md",
+      "sha256": "5a4999dc3d3b29959c2dd5cdd613babe8c95153faa0619583e543b7a7fb7c290",
+      "destination": "baseline/BASELINE.md",
+      "role": "source"
+    },
+    {
+      "source": "baseline/CALM.md",
+      "sha256": "811575994f43257d4df86f30ed6106059557e0e1ea409e60dcd15b1a451f8c83",
+      "destination": "baseline/CALM.md",
+      "role": "source"
+    },
+    {
+      "source": "baseline/ORIENTATION.md",
+      "sha256": "1a721f62e625a017a9e2c44390c4e7dacfa12f13f482d701e0c5a82aa2303331",
+      "destination": "baseline/ORIENTATION.md",
+      "role": "source"
+    },
+    {
+      "source": "baseline/REBUILD-BRIEF.md",
+      "sha256": "b526d0b7eed48f39531ab2a56a63bc3f8b0ad8207285a921951fecbb28cb432c",
+      "destination": "baseline/REBUILD-BRIEF.md",
+      "role": "adapted"
+    },
+    {
+      "source": "baseline/ROUND3-BRIEF.md",
+      "sha256": "63bffc60a15e9bd74aee0affaf1bfec60413d35437d267d5bf616026a2073670",
+      "destination": "baseline/ROUND3-BRIEF.md",
+      "role": "source"
+    },
+    {
+      "source": "baseline/ROUND4-BRIEF.md",
+      "sha256": "00500ea3a683e2c8baee7410847dcaf4035d8419b0941a00b446c41c56e5f9ec",
+      "destination": "baseline/ROUND4-BRIEF.md",
+      "role": "adapted"
+    },
+    {
+      "source": "baseline/ROUND4.md",
+      "sha256": "5727a83c2aefc2146c1f491e5360f5be38dae8ca3df9d6c5c20bef96e82fb7a5",
+      "destination": "baseline/ROUND4.md",
+      "role": "source"
+    },
+    {
+      "source": "baseline/SOUND-AND-LIGHT.md",
+      "sha256": "2a44d3e5aee263fe514f593f98d50f560d171b33af0eb83acbf55cd8ae9117f0",
+      "destination": "baseline/SOUND-AND-LIGHT.md",
+      "role": "source"
+    },
+    {
+      "source": "design-book/.gitignore",
+      "sha256": "796ed3bab647789e509e9e657a7df120c10759f963154816bb618fa352a2677a",
+      "destination": "book/.gitignore",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/README.md",
+      "sha256": "29cf286e7c47ceaa98643726527eea62123642c66dc61d202a775d779aebc532",
+      "destination": "book/README.md",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/Recluse-Drawings.zip",
+      "sha256": "67167f1782ccb17351bb8b0e86a1e19f25c92c53337793d428585b0bb690d581",
+      "destination": "book/Poise-Drawings.zip",
+      "role": "regenerated"
+    },
+    {
+      "source": "design-book/Recluse-Marks.pdf",
+      "sha256": "7d3637e9f259973a8e0933eed1637fa5ec58097545eabb90b02e9917fd05dd33",
+      "destination": "book/Poise-Marks.pdf",
+      "role": "regenerated"
+    },
+    {
+      "source": "design-book/Wordless-Interfaces.pdf",
+      "sha256": "0e980dd923ca33477184bfea3d789f1d80b74ea0d51fdcb9bbc718c3347fcd48",
+      "destination": "book/Poise.pdf",
+      "role": "regenerated"
+    },
+    {
+      "source": "design-book/build.py",
+      "sha256": "1a390c45e10b930dfb2f2b126f8f0ba6213a1f55f1b6c90925be9226bc1b7a7c",
+      "destination": "book/build.py",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/cover.jpg",
+      "sha256": "9766a80a17e770447ef4f06d538a055ca77f71d6dca31036c93aac2c441a4c09",
+      "destination": "book/cover.jpg",
+      "role": "regenerated"
+    },
+    {
+      "source": "design-book/index.html",
+      "sha256": "bf8bae18d1f3a662b34a8d875f1c04f7252866b0a7f5cf660bf8dd4951448eaa",
+      "destination": "book/index.html",
+      "role": "regenerated"
+    },
+    {
+      "source": "design-book/readings.py",
+      "sha256": "4df4ae55424984425308fd84a55aa2787247ea337f98d5504c5b5cdb66b7da3d",
+      "destination": "book/readings.py",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/bench.js",
+      "sha256": "19334597c453ed2610afe0b8a58699728504e82a3a91a54c1bc43ee9b2fac8fe",
+      "destination": "book/src/bench.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/book.css",
+      "sha256": "a37d0aa4f1617861ba3c7736d02f114ddeab3cdb47a0d9b937b0927afd20b713",
+      "destination": "book/src/book.css",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/chapters.js",
+      "sha256": "b1ccdb6e0a066a9d3a8050d233efe4fa2f2679690743b821ffa0dea58c4a61b3",
+      "destination": "book/src/chapters.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/compact.css",
+      "sha256": "255e5a6c9f86318071704d839cf533a2e00773ee6a6ce3ccbb5a750c9555c5a2",
+      "destination": "book/src/compact.css",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/craft.js",
+      "sha256": "62eb037ae34aa11a8e54be59f64f5f9542c2d59e26d1c66588c1ff3ac333e2e0",
+      "destination": "book/src/craft.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/edition.css",
+      "sha256": "5e5a21cbbc0d2d412c4328a0dca69566a06ff77d4802ffa897dd09b0c964ceb8",
+      "destination": "book/src/edition.css",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/engine.js",
+      "sha256": "64acc0fda2987b9bce29809951f7f02079893ce82781483ed40a50efce438a29",
+      "destination": "book/src/engine.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/field.js",
+      "sha256": "737776ecc26ca551a2a040935353e6d791cc75d2b9ecec64db20beb9e43b3389",
+      "destination": "book/src/field.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/fieldguide.js",
+      "sha256": "1a6b63138af7721198a0c38b51c0fee1bd9d371af58d21443e1ad9c5d80f01e9",
+      "destination": "book/src/fieldguide.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/interaction.css",
+      "sha256": "7ef7538c8cb35e0d8af43188cb6b905265f2ae83feec99150cd7dd1df11bd97a",
+      "destination": "book/src/interaction.css",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/kishib.css",
+      "sha256": "7e02fc98ab75a1c459d378a6ffe13cc40f0dec85416b1febc490348faa5f1e6c",
+      "destination": "book/src/poise.css",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/kishib.js",
+      "sha256": "25b06e4a24cf2abd49d33201c70d2c8c8f3da84c26967f25d63719ea1a2ee346",
+      "destination": "book/src/poise.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/land.js",
+      "sha256": "bf31d4d8ba7710ce255a693a0f5eae17247dd6e1e672f1637eb64239590d592f",
+      "destination": "book/src/land.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/library.js",
+      "sha256": "85cf6931b3bec9a28b9de1673af6bfff67498635e6524b635a24ab6a95b503a9",
+      "destination": "book/src/library.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/light.js",
+      "sha256": "71b2813f95877426e57f924f9f3002471890e29d4e8d1a4fb5a28656e93fe49e",
+      "destination": "book/src/light.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/main.js",
+      "sha256": "66253330ab921e1db766ff5f99453f30c9401c6c66f155f880c07a9855318399",
+      "destination": "book/src/main.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/marks.js",
+      "sha256": "ba228085a481b0c6beb79bb24fe22558e2db3274defe5fe5711437e7ef144c3d",
+      "destination": "book/src/marks.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/optics.js",
+      "sha256": "5e7667a4e218de1067b9560e050c990ffc9b7edf1d2415dd107370cd6a05c5eb",
+      "destination": "book/src/optics.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/pack.js",
+      "sha256": "c996f246011339b13b7677a77b2fe341112b364397adb07d1287ecf2c26bae6f",
+      "destination": "book/src/pack.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/paper.js",
+      "sha256": "4621ab0a7a27ae676acb37a961ab4d5684f0765ae74cc9071c0777eee97a1014",
+      "destination": "book/src/paper.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/parts.js",
+      "sha256": "45d215656bcc1f369d5dd347de62976fe0d2d4763ea59eff071d0992413c33fd",
+      "destination": "book/src/parts.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/plates.css",
+      "sha256": "0d49c2e3718377b2203fdf821386aeaf7082fb90c47f2629b3a313eb673b730a",
+      "destination": "book/src/plates.css",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/practice.css",
+      "sha256": "6b59a69facb0b27bd05c99687a115c7018dfec895fe7dd21d7ba8312086c5d50",
+      "destination": "book/src/practice.css",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/practice.js",
+      "sha256": "92a12d4474c0e4a1fb466a690f913b6ffda684be3062bdddb2276aaec3bbf085",
+      "destination": "book/src/practice.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/press.css",
+      "sha256": "9c10bd41e768d4c7869e83efd2d8d6331273c8a697c1c897556f7b819f03486c",
+      "destination": "book/src/press.css",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/print.js",
+      "sha256": "37ebab965008b6209347d93cbd5fc069a580672a75d571b69c2a7068eb9638e2",
+      "destination": "book/src/print.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/quiet.js",
+      "sha256": "309dfad25591a711c9d1c4ab17704f253278cb34672fd72c620a50921a8b8648",
+      "destination": "book/src/quiet.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/reader.html",
+      "sha256": "47f96853ac1507a52053967b57d25d299e5519dfa63aee131aeab474a3644d4e",
+      "destination": "book/src/reader.html",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/reader.js",
+      "sha256": "b757a35d08b9c193561650ede61b7c889fdbc188d5382a6df247eaaab32f8ee2",
+      "destination": "book/src/reader.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/scenes-live.js",
+      "sha256": "1ccc6ff8d43d4ae508c45c851c0ba013ae04552b90e632b611f4cd0b9f4bce19",
+      "destination": "book/src/scenes-live.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/scenes.js",
+      "sha256": "bdd37edeb6b605cf6e66ab70790c2074514c77b152b9343373e40057395b9d5c",
+      "destination": "book/src/scenes.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/shelf.css",
+      "sha256": "2a4a13b679d249809da5d0f6eb3feeaf01d09f22b65336ecce9bec97e70a6f93",
+      "destination": "book/src/shelf.css",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/specimens.js",
+      "sha256": "a9e647497245f77266c5c904fa3fb8323ada242b7345c0b5775a790643262df2",
+      "destination": "book/src/specimens.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/standards.js",
+      "sha256": "26083fe8bc08341e21f83e6b6266c162dde7a678eb4c30b45dc76fe398aec99a",
+      "destination": "book/src/standards.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/story.js",
+      "sha256": "b1d62a868f4b1c803b886cd66eb0d938a199c5e86e146523c5680e09a2e3cfcc",
+      "destination": "book/src/story.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/studio.css",
+      "sha256": "b9afb14bde3dacd3288b1313f42eea4a221b73bab805b0e4dd8511a92f52234c",
+      "destination": "book/src/studio.css",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/studio.js",
+      "sha256": "63e18669c21ab4ea2b9da0d3812b1e8aea3d37144252f477f46502635e4e273d",
+      "destination": "book/src/studio.js",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/system.css",
+      "sha256": "7c9c61ddf609d79413b7cd02164b440f4bbffc98d278cffaf0611146f680ed77",
+      "destination": "book/src/system.css",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/src/trials.css",
+      "sha256": "37e354fae998e7b242834e99cf865fce410a454afd231ee716a8839d9fd2e689",
+      "destination": "book/src/trials.css",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/trials.js",
+      "sha256": "1c0d668c4c2ba70905e8f18e422b0de09919c2c557204a209d2c7318c106eddd",
+      "destination": "book/src/trials.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/src/ways.js",
+      "sha256": "d9074b09d1842e3ee45f2c77fa9f93345a8e658935c202c41fa6814e2679218c",
+      "destination": "book/src/ways.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/tests/audit.mjs",
+      "sha256": "aae59cc5f5836ddbf772a703b0141d4a181ead84a5038188c85dabd17bd904bc",
+      "destination": "book/tests/audit.mjs",
+      "role": "source"
+    },
+    {
+      "source": "design-book/tests/bench.mjs",
+      "sha256": "a5d031e1f10e13e64ebb307bac68bfcfb48662d3770c827660d61f4cda44126a",
+      "destination": "book/tests/bench.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/browser.mjs",
+      "sha256": "d8de34c933a5300928f659ca0abb0d5832bed21d78f0c7a96dceb2e59d3cf48a",
+      "destination": "book/tests/browser.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/contrast.mjs",
+      "sha256": "0d2fca9394c05b1582ae47898abfe6d88f5d6e010f3ffe862c4d25dbdb9abb75",
+      "destination": "book/tests/contrast.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/controls.mjs",
+      "sha256": "ff4f02281f59a75b970df69041528f45fe55610873565f958e173b3f02a81505",
+      "destination": "book/tests/controls.mjs",
+      "role": "source"
+    },
+    {
+      "source": "design-book/tests/drawings.mjs",
+      "sha256": "70b07fbb8fa8873e49566050c1370ea08169b0425b35a8cb3d9f3b26af6c9836",
+      "destination": "book/tests/drawings.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/edition.py",
+      "sha256": "5e6a467769a67355e7e9c488807250081c9ea3ef8487a48328bb8adbffba8371",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "design-book/tests/general.mjs",
+      "sha256": "06df7da87f823b48296760e5437d98f1e477b369a9fc4f2f330b4df7c2968708",
+      "destination": "book/tests/general.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/harness.mjs",
+      "sha256": "f9665b892922c9481bda46eb2ed64cdffd75bdb5b08157e1bd8ea07dc384ba83",
+      "destination": "book/tests/harness.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/kishib.mjs",
+      "sha256": "249ea649ada6f96a8fa4d69a98158bf812e70403749b127eab96bdd9fd9ad7a6",
+      "destination": "book/tests/poise.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/portable.mjs",
+      "sha256": "896e88021a1a688e8ccf7388e366967f02b506c76e8b2d309030d1ecd307270f",
+      "destination": "book/tests/portable.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/press.mjs",
+      "sha256": "136c2ee5bc74f2f23c2b467b7aded0a942f87151c8e9bf3dea8edb3c91b36044",
+      "destination": "book/tests/press.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/proof.mjs",
+      "sha256": "5b4b6a8cdcd315e00d0c0716d492f4b2d1eae454c2ad7e97e139d16f8d5dd40c",
+      "destination": "book/tests/proof.mjs",
+      "role": "source"
+    },
+    {
+      "source": "design-book/tests/sheets.mjs",
+      "sha256": "cd550f52d25ca13e5a3491736e47953bb052bd3a377c3b22be8a9be3673b36dd",
+      "destination": "book/tests/sheets.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/shelf.mjs",
+      "sha256": "0be6a9504f304d7c4e6ea318648f2013d2f3d1829449c5c3e06acd632a2a8524",
+      "destination": "book/tests/shelf.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "design-book/tests/stories.mjs",
+      "sha256": "9af5c46b1a1e023c3cd1af1c14c1b1dd220d7b2bced24446ab9f3d17067ea52d",
+      "destination": "book/tests/stories.mjs",
+      "role": "source"
+    },
+    {
+      "source": "design-book/tests/turns.mjs",
+      "sha256": "7e1a4854025ef9476a6971b9024c9eaf142d0646a592ff2f5c7531dba75b523c",
+      "destination": "book/tests/turns.mjs",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/Inter-Light.woff2",
+      "sha256": "6ee2d73d12b1510a6927dbe48ded74323a562197b60bc391ccf918d17e4d0074",
+      "destination": "book/vendor/Inter-Light.woff2",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/LibreBodoni-Italic-Variable.ttf",
+      "sha256": "6a9b0c88764dcf6c094653e3c28da045fcebca48734254afdcbfec46b9ab4fcd",
+      "destination": "book/vendor/LibreBodoni-Italic-Variable.ttf",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/LibreBodoni-Variable.ttf",
+      "sha256": "0d543665bd869819ffd7d46608804e245497ba835960832d44be89e561b0c717",
+      "destination": "book/vendor/LibreBodoni-Variable.ttf",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/OFL-Inter.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "destination": "book/vendor/OFL-Inter.txt",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/OFL-Libre-Bodoni.txt",
+      "sha256": "12eb9fc9b38560e364501a7bc86d9de56ff0d50c6b8f359f8320bbb051aa18f7",
+      "destination": "book/vendor/OFL-Libre-Bodoni.txt",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/recluse-spider-mark.png",
+      "sha256": "99f09a91b0a09f146f6bf281ae96232d337cea3a9f19c4b82ebb941ef95d9ccc",
+      "destination": "book/vendor/recluse-spider-mark.png",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/rough-4.6.6.js",
+      "sha256": "6853af8619532f3939b156cd16824d2e14f31e71d3df306ad5558eeafacab194",
+      "destination": "book/vendor/rough-4.6.6.js",
+      "role": "source"
+    },
+    {
+      "source": "design-book/vendor/rough-LICENSE.txt",
+      "sha256": "dca9a392272606ac748ac0976a2a1133f14eef841c27beaa51a844d53c56a09d",
+      "destination": "book/vendor/rough-LICENSE.txt",
+      "role": "source"
+    },
+    {
+      "source": "design-book/verification.json",
+      "sha256": "cfb6a0f972948c007aaa8535cf5fde3f9754f72935be7b596ae2427805c9c2d9",
+      "destination": "book/verification.json",
+      "role": "regenerated"
+    },
+    {
+      "source": "evidence/ACCESSIBILITY_RUNTIME_CHECKS.json",
+      "sha256": "198a4f0f4099339cdb56949843722384069982e14f06a982473978fb15074fef",
+      "destination": "evidence/ACCESSIBILITY_RUNTIME_CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "evidence/DESIGN_SOURCES.json",
+      "sha256": "697127b246dd9159e6bd92f2cd53d6eb3b34271fab9eaa0707d456a88d536456",
+      "destination": "evidence/DESIGN_SOURCES.json",
+      "role": "source"
+    },
+    {
+      "source": "evidence/MICROAPP_READINESS.json",
+      "sha256": "960d73828ecab926f410a960f87a20eadd4d53fade4d3760fcdf67c2838cc43a",
+      "destination": "evidence/MICROAPP_READINESS.json",
+      "role": "adapted"
+    },
+    {
+      "source": "evidence/SOURCE_COVERAGE.json",
+      "sha256": "d98601c78888c06aefc4b9e694f690d4a7c74c0ab830120609ca53df8ae5dfe7",
+      "destination": "evidence/SOURCE_COVERAGE.json",
+      "role": "source"
+    },
+    {
+      "source": "kit/README.md",
+      "sha256": "8c6b860c595da39926d851314703652a13c1879722736ab5237160132a9f16b5",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/SPEC.md",
+      "sha256": "8362bf2bbc9af9c8fe7bd9d098886f124edf341a598fc620952a8fecd774ebb7",
+      "destination": "spec/SPEC.md",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/WORKLOG.md",
+      "sha256": "8202053f75cfb84f6b5d564ecbbce4f47621797f8a540c13316e6606741c7028",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/app-state-matrix.json",
+      "sha256": "7dc5c2dfb14a30dbff7a6ef07e1b3e7076090672c9b281bb33f1a381813d9da0",
+      "destination": "plans/app-state-matrix.json",
+      "role": "source"
+    },
+    {
+      "source": "kit/contact-sheet.png",
+      "sha256": "986f17001e764287d19fdbdaffb66ceed7468ecb140ed4f58982b381ecb278e4",
+      "destination": "research/reference/contact-sheet.png",
+      "role": "source"
+    },
+    {
+      "source": "kit/contact-sheet.svg",
+      "sha256": "731951b80f0f5655aef4e5abc8e2283876552260b030c1cfb32c22b6e3c14f32",
+      "destination": "research/reference/contact-sheet.svg",
+      "role": "source"
+    },
+    {
+      "source": "kit/godot/attention_policy.gd",
+      "sha256": "e9caa6e9ccbab067fdd2586b2e4d8f00c3d868fc6904f3cd420a1c0494ad77d1",
+      "destination": "kits/godot/addons/poise/attention_policy.gd",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/godot/calm_feedback_cue.gd",
+      "sha256": "506ac2fd21293e70ed2377ce68978e238103ae7c4f264c57abb9e75b2bb75802",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/hint_ladder_controller.gd",
+      "sha256": "2ceda1e9d55b95dbbac3ee88136240266ab90ce10e957b67e3774901b45d4728",
+      "destination": "kits/godot/addons/poise/hint_ladder_controller.gd",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/godot/kishib_values.gd",
+      "sha256": "7a02ab29b8303d5a574f507d30af890885343ccbc2e3297030f1ca0673d8f41d",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/line_icon_node.gd",
+      "sha256": "33cca1ef25fc61e301f2c59a1857aec48c50dfe71ca5919acc7c15e040681fbd",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/line_ui_aura.gdshader",
+      "sha256": "a37d36a8fbc6d88ad4fca88be70cd16e36e70f91189a0429bb2a7a123e6276b5",
+      "destination": "research/reference/line_ui_aura.gdshader",
+      "role": "source"
+    },
+    {
+      "source": "kit/godot/line_ui_draw.gd",
+      "sha256": "cb575de7ff6f5de8b547618c9867bf3f4af4bf58d3d6265836570db667d8ff7e",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/line_ui_overlay.gd",
+      "sha256": "cf654178b3fc43ac764c2384aee37e8659426a09bdc106f24753c5ba8622ccbf",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/line_ui_vocab.gd",
+      "sha256": "9ae8b0b58f99ba19d8e01972d261e43adb8e90c00c5c26ef810980bb2d6f4c0a",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/progressive_bottom_bar.gd",
+      "sha256": "7d1d5fac2ed1c000e5580995c9ad985c5c7e129c0099447fcfe353914ec192f7",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/project.godot",
+      "sha256": "9db2dc28196631d2cc0626a206d0519e03bfded06ae6dda2f5150e1757861414",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/retention_state_controller.gd",
+      "sha256": "33b197030496aadf2b8761ea45f6e41aabea55c70ee1953c6abc727f02eb3e9f",
+      "destination": "kits/godot/addons/poise/retention_state_controller.gd",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/godot/tests/test_line_ui_kit.gd",
+      "sha256": "d1625d7b9ac97810ee1d32d1d0c99025aac13b7462d9dbe5b2336656e57a0c60",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/godot/tests/test_stage08_godot_runtime.gd",
+      "sha256": "79ddec7c7e2e0896633a5719d9059daa306b5491532c50a35587cf110b51e74b",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/icons-geometry.json",
+      "sha256": "c79e6828d2638a8b73355aaa62f0514e426717721a24fbe21f2e5ab6e8bddb98",
+      "destination": "spec/poise.json",
+      "role": "unified"
+    },
+    {
+      "source": "kit/kishib/README.md",
+      "sha256": "e817a579ff72a70990a00e5b63bf25ff5bc844691249da6c87d380386e6a8a81",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/kishib/attention.js",
+      "sha256": "c3894678a93d451136b1e5e378bd3f03533faaf8be00104d8dac2b86acca04cd",
+      "destination": "kits/web/src/attention.js",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/kishib/contexts.json",
+      "sha256": "79ac476a460a10232a0cf5b854fb09ad943a95a295543b478848c0b2ba2d6be1",
+      "destination": "spec/contexts.json",
+      "role": "source"
+    },
+    {
+      "source": "kit/kishib/environment.css",
+      "sha256": "37c8217db40ae88b33eaee05c19f37c8a5a8a04b1be2603a752a73cbb3cb4b84",
+      "destination": "kits/web/src/environment.css",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/kishib/environment.js",
+      "sha256": "d608e88f57f6339bd21ed6e17fc46a6f065ffd8c53b57d71718fef1c0ff85acb",
+      "destination": "kits/web/src/environment.js",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/kishib/icons.json",
+      "sha256": "08d72201fdaa46a2e873caeae0a1e4465ab654e15545ef81fba8cc2145e6e90a",
+      "destination": "research/reference/drawings.json",
+      "role": "source"
+    },
+    {
+      "source": "kit/kishib/marks.json",
+      "sha256": "b7321816da65c01f887e8c94ee4569c23f2b3d11c60938e1c32db35efa353ed9",
+      "destination": "spec/atlas.json",
+      "role": "source"
+    },
+    {
+      "source": "kit/kishib/surfaces.css",
+      "sha256": "1dea9afa569a8bebabcd609876bbd651fd411c2e8ec0f36e39e1e5647b58701e",
+      "destination": "kits/web/src/surfaces.css",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/kishib/system.json",
+      "sha256": "bef7ac95bb22b618d4038466df9c2a4f9c585179714a29640c1ff0eea28fd5a5",
+      "destination": "spec/poise.json",
+      "role": "unified"
+    },
+    {
+      "source": "kit/kishib/tokens.css",
+      "sha256": "67dde4257b057c05cb23b66cca26d62d813fdad2813f0f0eba830857b85b184f",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/svg/act_connect.svg",
+      "sha256": "e4d143694fe2f780570fb5e2f0f2b3e57e7f5478b3fe32a83df377a7e862bf78",
+      "destination": "kits/web/marks/act_connect.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/act_drag.svg",
+      "sha256": "3b86eee61742abb170bcba0b1a3c78b4f6217aaa2f008dab9e59bd4dbe8f917d",
+      "destination": "kits/web/marks/act_drag.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/act_hold.svg",
+      "sha256": "800da5fbcae651cd0f596bed97693e19a7e375b7ba80203c6eaf6950b99b33bd",
+      "destination": "kits/web/marks/act_hold.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/act_inspect.svg",
+      "sha256": "d2ef0710ccbabe5b78eb2dee2bf10c2771c85cf651c03d5da36d7e03802fbb8f",
+      "destination": "kits/web/marks/act_inspect.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/act_place.svg",
+      "sha256": "540580432c109d44322c5eeeb5497493c5efa2e2bd6f0382d343bc31ca1202a6",
+      "destination": "kits/web/marks/act_place.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/act_run.svg",
+      "sha256": "abdf3e08cd8b1e44ce6e621bfdeeb3f7c5674d42e93224c31d23982769739302",
+      "destination": "kits/web/marks/act_run.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/act_tap.svg",
+      "sha256": "4c1693db5fbbd3a05bc0715a41da8e45c6f78e9d3b234c6c30fd55bc9023c4f8",
+      "destination": "kits/web/marks/act_tap.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/nav_back.svg",
+      "sha256": "a216f2dcd1afc195277ddeed86d58289b5e8fc414cd3d6ad5f3fac4aebf12b3b",
+      "destination": "kits/web/marks/nav_back.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/nav_close.svg",
+      "sha256": "7285204e5cda8e8de8ab72351891701f897f886b5df32229b01a5962db4a9435",
+      "destination": "kits/web/marks/nav_close.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/nav_door.svg",
+      "sha256": "030378105600257ce76312c6cda05e5be6ced1e7298184ee889b9f97cf04ffa1",
+      "destination": "kits/web/marks/nav_door.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/nav_levels.svg",
+      "sha256": "6af595f30d2985b5228b639992ee4742e99e520705b32543bff85a7aed32c921",
+      "destination": "kits/web/marks/nav_levels.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/nav_next.svg",
+      "sha256": "2a6a9bb17caf022f160f6ea410aa0b529f6638cd50f32830b838cf90cbe8f144",
+      "destination": "kits/web/marks/nav_next.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/nav_pouch.svg",
+      "sha256": "d8a0b4fdead836791a48bc9c72ea5654ac6c9a8341e1caf3d293c0542d45b6e6",
+      "destination": "kits/web/marks/nav_pouch.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/nav_view.svg",
+      "sha256": "12628fb9c1420ef6b298424f74dca665399096f342bfb9a9de74040e26cc4f69",
+      "destination": "kits/web/marks/nav_view.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/state_blocked.svg",
+      "sha256": "e3d6f4217fae318c78515f6b5824feec07b479fbaf1a4b68df8061f3d83e4506",
+      "destination": "kits/web/marks/state_blocked.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/state_branch.svg",
+      "sha256": "ffa21f49b8124ca691bdbd612dffa736355f05a96aef27a2a0e96b7b047915c1",
+      "destination": "kits/web/marks/state_branch.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/state_flow.svg",
+      "sha256": "eb8e3f1ed8d14463800500cdaefe32565280e2ca93f279eb44eeecccbe5bdcce",
+      "destination": "kits/web/marks/state_flow.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/state_locked.svg",
+      "sha256": "4eed7c4eb9e13315ae624c09f70fd2c0f3bbc8ae281dce9b046f338d3c0bbe59",
+      "destination": "kits/web/marks/state_locked.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/state_pair.svg",
+      "sha256": "2178b1046929f3e0a5895f6940e0db96cbc13032ef87f63563ceec0a90ba1226",
+      "destination": "kits/web/marks/state_pair.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/state_target.svg",
+      "sha256": "97c4226b1fe99942c07833fdc3319bbdc40a1b40fcfe9ea6121083a54a3a261e",
+      "destination": "kits/web/marks/state_target.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/state_valid.svg",
+      "sha256": "56be84292c856aec7dab3f5d8f28c740e35fe01797cd40d5a93ad346043799c9",
+      "destination": "kits/web/marks/state_valid.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_hint.svg",
+      "sha256": "a14f1fe9382c5cb42c982d72b3aa3858169ed6af750dc6fb400aa251959df0ef",
+      "destination": "kits/web/marks/sys_hint.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_motion.svg",
+      "sha256": "0d5e39189c38d7c64bff4d89681bd159657faba97d813351f768bc9114f55b6c",
+      "destination": "kits/web/marks/sys_motion.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_open.svg",
+      "sha256": "fbe9a7e3748a4f437ed58803511715b40a253f4b541339b3b95e152b5d319661",
+      "destination": "kits/web/marks/sys_open.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_replay.svg",
+      "sha256": "a279b8cef789abddc182f1159ee5dc749e71ecc81f9fa84d9fe06609a6b6e6ef",
+      "destination": "kits/web/marks/sys_replay.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_restart.svg",
+      "sha256": "9d23de16c3add502275bc05f618cd976c79f5870639543e900f999f860786c16",
+      "destination": "kits/web/marks/sys_restart.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_save.svg",
+      "sha256": "edbb64a6192ada360b4abbed69b00a2aabe44785d41f588aa117be2759bdd4c0",
+      "destination": "kits/web/marks/sys_save.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_sound.svg",
+      "sha256": "b0dd5e133037e7e6710421d2338c06322badd642dffdab21959c4482e81579e2",
+      "destination": "kits/web/marks/sys_sound.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/svg/sys_undo.svg",
+      "sha256": "44649c46b3989d419304e28c3ca080c9b6c2d704bf331a57ba7b1c691311558c",
+      "destination": "kits/web/marks/sys_undo.svg",
+      "role": "regenerated"
+    },
+    {
+      "source": "kit/swift/Package.swift",
+      "sha256": "639f4d1ceaabe90dd34a2a56a37dd4c66f04e944cac19ad8cc8b5cf7a8762968",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/AttentionPolicy.swift",
+      "sha256": "c299348774662e58f2f1da3c2decfb662fa7194efb4b3cbed7f94aa6c91687b0",
+      "destination": "kits/swift/Sources/PoiseKit/AttentionPolicy.swift",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/GeneratedVocab.swift",
+      "sha256": "424b7333fa0a53ae9c02d434c4c6a4f877afbb2fb02f2f2d3ef1cab7c295948e",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/HintLadderController.swift",
+      "sha256": "4bdb68ac4ad65423af7a1b42780c0edee2e7fac09980012012071c3c773ac319",
+      "destination": "kits/swift/Sources/PoiseKit/HintLadderController.swift",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/KishibValues.swift",
+      "sha256": "0b8270be5cf9f7c3002d1471662ea8e7742adc8b29ebf83d42b4bc0f3cd4dfcb",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/LineIconView.swift",
+      "sha256": "4871e49d4a6e422a796c394e9880fe91fcc20f90cde6dab8223762546606dc7a",
+      "destination": "kits/swift/Sources/PoiseKit/LineIconView.swift",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/LineUIOverlayState.swift",
+      "sha256": "fca02cf5c28b2850ea47968da2220a286155d37522b00fb0b10e8b6afbc3f710",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/ProgressiveBottomBar.swift",
+      "sha256": "8ab79def1a1519ebc055393727f81308a4ef5150a804782d1c9aa15170e4aeaf",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/swift/Sources/WordlessLineUI/RetentionStateController.swift",
+      "sha256": "4ef49d2935220b5751b4d2cb66821bb7cd2800956bb0a17ee362d40d003d9fc2",
+      "destination": "kits/swift/Sources/PoiseKit/RetentionStateController.swift",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/swift/Tests/WordlessLineUITests/Stage08RuntimeTests.swift",
+      "sha256": "9002ad74f709b108f1b619772dcb7066cf72a496551a62fbd42091a723845e96",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/swift/Tests/WordlessLineUITests/WordlessLineUITests.swift",
+      "sha256": "9938092cc0f150918321aa57009166be29f375f5cf3b23ae6a44b25aa99eefcb",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage1_vocabulary.py",
+      "sha256": "2bed619b0c954b2c911ecdb3233d27dab636764dfe2b95ad38ae6d4238e3a671",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage2_svg_suite.py",
+      "sha256": "e19ce5080980e8aece7fb9bd2dc6d4a1ad5ecf866c081cc96cad385b142431d6",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage3_workbench.py",
+      "sha256": "caad060fbe365b4ce05b6e3f6be73ce4d5be9f6dd08548db5fdf6b8cbc9800db",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage4_godot_kit.py",
+      "sha256": "74b44d9791182db8f5d788bc4328b3c3c44f10e0df21d220761d10ec04c05691",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage5_swift_kit.py",
+      "sha256": "bbe1e8368bf069ccd4664449b1ade0f6ae7cde7877fd002b8b61633650e0bb53",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage6_conformance.py",
+      "sha256": "b7fb9b4bcdb9b9ff8e1a6dd46f36b2cb6ebf5638ab07f7ab29cfc579844cb09c",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage7_dimloom.py",
+      "sha256": "7d4eaa4556b8b25f24fa24da1853574cde8989c1ab75b2b3ba91d58303f081c5",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage8_games_rollout.py",
+      "sha256": "c041a2dd38368e37dc64fa7790e99f979a4bb4e3ded0e5fce48115b94d5f6281",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tests/test_stage9_veilmote_and_skills.py",
+      "sha256": "ac7ec3a5c7f22f39027f5c2b352ba9b416257fe412e173c577ebbe743d779178",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tools/build_godot_vocab.py",
+      "sha256": "5d80937d4f07aed9e2309e9aba6ec43fe60666c2d282c332cf5cba936d01681c",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tools/build_kishib.py",
+      "sha256": "59a711ce14e02a865cc7936f1698160cb9b9fd5616db485e96142d2a0f8f6957",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tools/build_swift_vocab.py",
+      "sha256": "1a1d5b7df9af63bf8f96521fa5d34db441fb01162abb6b4933bdb0c19be6c6f7",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tools/build_workbench.py",
+      "sha256": "c74cfe03cadefdde56091462ef0bbc39317a13a755e77aa3bd953bbbdeda828f",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tools/check_conformance.py",
+      "sha256": "081b3a7896bbb20d091bed8abe9676af04ccfe01616a42aae086c99ae524df36",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/tools/generate_icons.py",
+      "sha256": "a24e99405a095ac9c67b5c769480e1f39b10131c59761833dcfd73c285a68ab7",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "kit/vocabulary.json",
+      "sha256": "281a89c6f336dc8c75f04a62505ca060008db4c8fea6c78bc1e6682e9fe84195",
+      "destination": "spec/poise.json",
+      "role": "unified"
+    },
+    {
+      "source": "kit/workbench/contrast-report.json",
+      "sha256": "b5821db9b00fc8c24c342305f27b8541271510814d0ab62b8cb71f5bd034b2f4",
+      "destination": "research/reference/contrast-report.json",
+      "role": "adapted"
+    },
+    {
+      "source": "kit/workbench/index.html",
+      "sha256": "4424aadb6cd5f887d04e56c32436881213e8a45aaf7b7b2c09d86cd75490713a",
+      "destination": "book/workbench.html",
+      "role": "regenerated",
+      "backdrops": "assets/backdrops/"
+    },
+    {
+      "source": "kit/workbench/preview-dimloom.png",
+      "sha256": "06db169a605c2a1f27f0b2b1c98cd249bc6697628a4852b969ce6b81a1326bf2",
+      "destination": "research/reference/preview-dimloom.png",
+      "role": "source"
+    },
+    {
+      "source": "plans/app-adoption-matrix.json",
+      "sha256": "014ff2348f90cc72776b2c87b3f5ac0080c925c1d2d7ba6165e5ad0aea3c0e86",
+      "destination": "plans/app-adoption-matrix.json",
+      "role": "adapted"
+    },
+    {
+      "source": "plans/apps/dimloom.md",
+      "sha256": "aaa14eadd15d5fc5ec44e3ec4668d78376d263a6d9cadd8e9cde001b33089b2d",
+      "destination": "plans/apps/dimloom.md",
+      "role": "source"
+    },
+    {
+      "source": "plans/apps/pegwell.md",
+      "sha256": "0dddc519fac6b1432225d18b2d118344d664d79c5402133652a099d5d5658ab6",
+      "destination": "plans/apps/pegwell.md",
+      "role": "source"
+    },
+    {
+      "source": "plans/apps/reedpost.md",
+      "sha256": "afdea0909d3ac80e002578580798e43c46bd445f5443460671ac3e61e1778121",
+      "destination": "plans/apps/reedpost.md",
+      "role": "source"
+    },
+    {
+      "source": "plans/apps/veilmote.md",
+      "sha256": "4ce9e0fa92187acfd70e17d83bd9e04558de8067d36f351c476709299122f783",
+      "destination": "plans/apps/veilmote.md",
+      "role": "source"
+    },
+    {
+      "source": "plans/apps/wellroads.md",
+      "sha256": "54e8a563b83389646a4cc266c2a8a40b5d5924740443db04263f606b9b498695",
+      "destination": "plans/apps/wellroads.md",
+      "role": "source"
+    },
+    {
+      "source": "plans/apps/wiretinker.md",
+      "sha256": "f6304b14abc25286ce3545c757a6b535e1133b7ec03a5e9f6fe54ccd97fd75da",
+      "destination": "plans/apps/wiretinker.md",
+      "role": "source"
+    },
+    {
+      "source": "plans/playbook-cozy-rpgs.md",
+      "sha256": "73e88a5a76aa8a00d74c2bd86b2b2f3a51eedd4568538f961007e5f2119db46c",
+      "destination": "plans/playbook-cozy-rpgs.md",
+      "role": "adapted"
+    },
+    {
+      "source": "plans/playbook-information-instruments.md",
+      "sha256": "2f40dc60e6862d8655fa07c031b798ab18da0522fea4007126fc593342293df9",
+      "destination": "plans/playbook-information-instruments.md",
+      "role": "adapted"
+    },
+    {
+      "source": "plans/playbook-macos-utilities.md",
+      "sha256": "3270fbd5689a791f5771db7c3cfa7b6d36b7ae56872c85b8e8b1b7f405e9e148",
+      "destination": "plans/playbook-macos-utilities.md",
+      "role": "adapted"
+    },
+    {
+      "source": "plans/playbook-puzzle-games.md",
+      "sha256": "660b58980758822dac5622580ef7b5c92e9f0aa81980af9e25a8961e748ef6c4",
+      "destination": "plans/playbook-puzzle-games.md",
+      "role": "adapted"
+    },
+    {
+      "source": "research/CHANGELOG.md",
+      "sha256": "b83a4e3922e02b3eefad3d5954398a4764c4271087c81677c716d295f3983379",
+      "destination": "research/CHANGELOG.md",
+      "role": "source"
+    },
+    {
+      "source": "research/DAILY_RESEARCH_PROTOCOL.md",
+      "sha256": "0c5037a4f02eb8e797fb8ac36d262dd0c674a3de3d1106456f552a01114cb449",
+      "destination": "research/DAILY_RESEARCH_PROTOCOL.md",
+      "role": "source"
+    },
+    {
+      "source": "research/DECISIONS.md",
+      "sha256": "479f8f57b9da6107ba20f215fa00e91e5a6ad8871b3df62532aace4b3d6f33d2",
+      "destination": "research/DECISIONS.md",
+      "role": "source"
+    },
+    {
+      "source": "research/DRAFT_WORKFLOW.md",
+      "sha256": "3b5b94f8883cf50f3c6f1f8088b333cb3489b250a3ad6974e67a6e91c465baef",
+      "destination": "research/DRAFT_WORKFLOW.md",
+      "role": "source"
+    },
+    {
+      "source": "research/README.md",
+      "sha256": "01d8f691f5ff688229285e9dc0033ff22115a50e9c23dd6facee5ecc839918d3",
+      "destination": "research/README.md",
+      "role": "source"
+    },
+    {
+      "source": "research/RESEARCH_CONTRACT.md",
+      "sha256": "64c4871627b95992730c5006e447a13ca58fc1ed317e7e158561948f80ba6242",
+      "destination": "research/RESEARCH_CONTRACT.md",
+      "role": "source"
+    },
+    {
+      "source": "research/WORKLOG.md",
+      "sha256": "3b998d406487f846ccfe015f6a2bd995047eed4d25d50136a1a049aa45084486",
+      "destination": "research/WORKLOG.md",
+      "role": "adapted"
+    },
+    {
+      "source": "research/baseline-manifest.json",
+      "sha256": "4a9effae522b8037719eefd8129fe551fff231eaf3f1a429bcf942a4e969abb7",
+      "destination": "research/baseline-manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "research/content/collection.json",
+      "sha256": "c04e9466bb2d70a9ac24fcb3955060985317d4b050c2f53d939382a073ecafc1",
+      "destination": "research/content/collection.json",
+      "role": "source"
+    },
+    {
+      "source": "research/content/site-map.json",
+      "sha256": "35ab3f3c08223dc0b74bd67e158dbd76454d0d114c25b9474f7d104223cc0d83",
+      "destination": "research/content/site-map.json",
+      "role": "source"
+    },
+    {
+      "source": "research/daily/2026-11-15.json",
+      "sha256": "bcb5cc611b24e888e62a6368c407f7c9b53eeb4eed186e0872e9baab8595df81",
+      "destination": "research/daily/2026-11-15.json",
+      "role": "source"
+    },
+    {
+      "source": "research/daily/2026-11-16.json",
+      "sha256": "e872180a75cf18a0f9e72fccb4590ae5123aa823c703283888b75cddb19595a3",
+      "destination": "research/daily/2026-11-16.json",
+      "role": "source"
+    },
+    {
+      "source": "research/daily/2026-11-17.json",
+      "sha256": "1b16d83e584b4da3a2f01bf5fdc9fbf443b6feb747ab3473db6966c828319425",
+      "destination": "research/daily/2026-11-17.json",
+      "role": "source"
+    },
+    {
+      "source": "research/drafts/2026/2026-11-14-editorial-receipt.md",
+      "sha256": "71409fd5b54fefd7b1a7c316e7b928baa9a40cc211404f71f326458351075e7f",
+      "destination": "research/drafts/2026/2026-11-14-editorial-receipt.md",
+      "role": "adapted"
+    },
+    {
+      "source": "research/drafts/2026/2026-11-14-when-a-wordless-action-has-not-saved.md",
+      "sha256": "53549e577038b8e4b62cb16db9a3b77290d429765cdcafe8cd9ad72833cbadb6",
+      "destination": "research/drafts/2026/2026-11-14-when-a-wordless-action-has-not-saved.md",
+      "role": "source"
+    },
+    {
+      "source": "research/drafts/2026/ARTWORK.md",
+      "sha256": "9065d7b900b85cf227a8f0e2e742caa6f217d687bfdae65f592c1e02dd0fc8ff",
+      "destination": "research/drafts/2026/ARTWORK.md",
+      "role": "adapted"
+    },
+    {
+      "source": "research/drafts/2026/ARTWORK_PROMPT.txt",
+      "sha256": "20561453a56259cd2bba2cde9f3fcd1520369f16aed56f207b1d1481abeee6a7",
+      "destination": "research/drafts/2026/ARTWORK_PROMPT.txt",
+      "role": "source"
+    },
+    {
+      "source": "research/drafts/2026/PACKAGE_CHECKS.json",
+      "sha256": "4512b911cb36fda786a918ed922bd67cd67f07a70ccf40667c9471fabbc04f31",
+      "destination": "research/drafts/2026/PACKAGE_CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/drafts/2026/RELEASE_HANDOFF.md",
+      "sha256": "0512eb439505c7ef6ba52949d52fbade7c2d70d20ab272bfd9a770a07c534595",
+      "destination": "research/drafts/2026/RELEASE_HANDOFF.md",
+      "role": "source"
+    },
+    {
+      "source": "research/drafts/2026/assets/when-a-wordless-action-has-not-saved/when-a-wordless-action-has-not-saved-portrait.png",
+      "sha256": "5761d8328794b496f2abb8f9553a9f00c6610385451d847561ef28009c37a7c5",
+      "destination": "research/drafts/2026/assets/when-a-wordless-action-has-not-saved/when-a-wordless-action-has-not-saved-portrait.png",
+      "role": "source"
+    },
+    {
+      "source": "research/drafts/2026/check-package.mjs",
+      "sha256": "9c2e328e0f0cf2b10a5c0cc27fd021da05930ded05e5db8879af3c4a6e1859c1",
+      "destination": "research/drafts/2026/check-package.mjs",
+      "role": "adapted"
+    },
+    {
+      "source": "research/drafts/README.md",
+      "sha256": "5237388a80f2da893e87bffaae4ed7bb109f28f94f9fb74057c388e75fb1dc14",
+      "destination": "research/drafts/README.md",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/2026-11-14-CHECKS.json",
+      "sha256": "063f75522fe4e6fb92beee7b2de49c8bf2f025e5876a2ea8c70c7543ec0843e9",
+      "destination": "research/evidence/2026-11-14-CHECKS.json",
+      "role": "adapted"
+    },
+    {
+      "source": "research/evidence/2026-11-14-composition-coverage.json",
+      "sha256": "f246c9fe848dae8c5e24eb876f601bf36618ea508ba9df8cc9983bf8d4062a54",
+      "destination": "research/evidence/2026-11-14-composition-coverage.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/2026-11-15-BASE_STATE.json",
+      "sha256": "a3b7dd987df0c217d65e04728bb9e599a33527b2d7148fe5a3abaa7c488d0e4b",
+      "destination": "research/evidence/2026-11-15-BASE_STATE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/2026-11-15-CHECKS.json",
+      "sha256": "125b84a4109def0da609276ac9d7bf2ca9e3c6b62762cd8e866aace901123369",
+      "destination": "research/evidence/2026-11-15-CHECKS.json",
+      "role": "adapted"
+    },
+    {
+      "source": "research/evidence/2026-11-16-BASE_STATE.json",
+      "sha256": "d859dc4c8c784839e69a5ef48f3d4b1ca34aa49f5b3b55f6921562ca3d9fd24a",
+      "destination": "research/evidence/2026-11-16-BASE_STATE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/2026-11-16-CHECKS.json",
+      "sha256": "6003467e962b2525b447fc3f70d9e836d46d0aea1b195c21929f81b26f66e35d",
+      "destination": "research/evidence/2026-11-16-CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/2026-11-17-BASE_STATE.json",
+      "sha256": "72dc5b5462bf63422c923adc4c7d69c372d9801745206d74fbc000bb4cce274e",
+      "destination": "research/evidence/2026-11-17-BASE_STATE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/2026-11-17-CHECKS.json",
+      "sha256": "f42663e6aaed75daf510a4bf0911676f14dc96a0fc63b8ce815c0e11694893ed",
+      "destination": "research/evidence/2026-11-17-CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/BUILD_CHECKS.json",
+      "sha256": "6b3235aa33b8298bfe5157cfdd9d62a524105c2ee0647b3933c9c364d6dfb0be",
+      "destination": "research/evidence/BUILD_CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/INDEPENDENT_REVIEW.md",
+      "sha256": "d469bf0f98456929ed5886e65ac36de6259d2e6a1ad847d2e13f3961624f98c8",
+      "destination": "research/evidence/INDEPENDENT_REVIEW.md",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/RENDER_EVIDENCE.json",
+      "sha256": "bffb5073eaef7b9c4130196ab29fd3fc4ebcd0e4ef32c1bb58c687858ce201c6",
+      "destination": "research/evidence/RENDER_EVIDENCE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/REVIEW_PACKET.md",
+      "sha256": "0534e75c8ee3208d2919a7a2aece452282bb0e01f5a64ec6919da8609a355471",
+      "destination": "research/evidence/REVIEW_PACKET.md",
+      "role": "source"
+    },
+    {
+      "source": "research/evidence/SOURCE_COVERAGE.json",
+      "sha256": "03cf2d1d6f8ce1f218973c5e934357d90ea6b863a77aea688276d5b43d77459f",
+      "destination": "research/evidence/SOURCE_COVERAGE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Calm computing for games and tools/calm_foundations.md",
+      "sha256": "4a3d9118c39ff1e2ca548fc1fc8cd40555b58edbf6f2b602524d41889ece4bbf",
+      "destination": "research/notes/Calm computing for games and tools/calm_foundations.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Calm computing for games and tools/calm_games.md",
+      "sha256": "eeb8ca5e1c2fefec0944e7f49e862663081d584a9b8d2fa7f1be85e950646163",
+      "destination": "research/notes/Calm computing for games and tools/calm_games.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Calm computing for games and tools/calm_tools.md",
+      "sha256": "5bba96f543d1543e7b00a13eec6d042ec1f96c104d6c8d697ba12b2d23bca7a7",
+      "destination": "research/notes/Calm computing for games and tools/calm_tools.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Orientation onboarding screens/notes.md",
+      "sha256": "6c6eb3a7d8f7aa52d1581210d0c3f6611dadda25fa03e822fec45b698dc8349f",
+      "destination": "research/notes/Orientation onboarding screens/notes.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Wordless onboarding and pixel fidelity/child_cognition.md",
+      "sha256": "2a55ae2c1e0436e5c75b0c8d0f7927235984ca89c142718aaa2983dfc8e0df12",
+      "destination": "research/notes/Wordless onboarding and pixel fidelity/child_cognition.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Wordless onboarding and pixel fidelity/game_onboarding.md",
+      "sha256": "d35ee13cdabff81b6f24d20d32604cf70e256b50fd35198375b1d07a35515e4b",
+      "destination": "research/notes/Wordless onboarding and pixel fidelity/game_onboarding.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Wordless onboarding and pixel fidelity/pixel_art_craft.md",
+      "sha256": "de43a60488707f28762f3f8b2a32f80f2ec5b341fba687c206bc012c2a838719",
+      "destination": "research/notes/Wordless onboarding and pixel fidelity/pixel_art_craft.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Wordless onboarding and pixel fidelity/pixel_pipelines.md",
+      "sha256": "53d2f57d9a2f830d8c3ba916e57c4af5a89d566044a0174223dac629481aef85",
+      "destination": "research/notes/Wordless onboarding and pixel fidelity/pixel_pipelines.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Wordless onboarding and pixel fidelity/puzzle_logic_onboarding.md",
+      "sha256": "ba145c1cf073882582a48ef011e30ce1e26d714559f2ebdc7c871e8a2f4f5ba0",
+      "destination": "research/notes/Wordless onboarding and pixel fidelity/puzzle_logic_onboarding.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Wordless onboarding and pixel fidelity/story_game_onboarding.md",
+      "sha256": "eb180ae3d53d3eee0a76812b7dd3ad30a3b3a4c82ac8d4b9999e2fc50cf054c6",
+      "destination": "research/notes/Wordless onboarding and pixel fidelity/story_game_onboarding.md",
+      "role": "source"
+    },
+    {
+      "source": "research/notes/Wordless onboarding and pixel fidelity/wordless_ui_onboarding.md",
+      "sha256": "9dd7f7cb1d58f4abc5c0721e4c8f1a23be51610f9bdb47b6e448baacc7336165",
+      "destination": "research/notes/Wordless onboarding and pixel fidelity/wordless_ui_onboarding.md",
+      "role": "source"
+    },
+    {
+      "source": "research/reports/Calm computing for games and tools.md",
+      "sha256": "38ab566f6925648b276c782c0da597bbcc425cc66e608d85e2826e18ac2ecc52",
+      "destination": "research/reports/Calm computing for games and tools.md",
+      "role": "source"
+    },
+    {
+      "source": "research/reports/Wordless onboarding and pixel fidelity.md",
+      "sha256": "856d6ffc2d8cf7de753e300e040ff062e2ddbf45addc5591099568f21654da04",
+      "destination": "research/reports/Wordless onboarding and pixel fidelity.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research-factory-state.json",
+      "sha256": "0f868868b8ad28dd67405ef689cf990b374ad3e12cf1f8c99f6c0da93e4052a0",
+      "destination": "research/research-factory-state.json",
+      "role": "source"
+    },
+    {
+      "source": "research/research/2026-11-14-save-state.md",
+      "sha256": "99f1c96b55b057cadcf4345d0cb246d769c1bf0dae50c6e4be9e6d594db81dd4",
+      "destination": "research/research/2026-11-14-save-state.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/2026-11-15-search-and-meaning.md",
+      "sha256": "c90bfd1bf1ba2bb370bead5be61edf27bfdfcf349d48bc1dbe4b705b21fe661e",
+      "destination": "research/research/2026-11-15-search-and-meaning.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/2026-11-16-scope-boundaries.md",
+      "sha256": "fee4661f4ee0095319ebe9621ba2314b838e18db713aaa342bd25bcc8985b0d7",
+      "destination": "research/research/2026-11-16-scope-boundaries.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/2026-11-17-relation-and-consequence.md",
+      "sha256": "a61540cca7b915c1017ded65f8acd210a816360754a641892d3099e279652373",
+      "destination": "research/research/2026-11-17-relation-and-consequence.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/2026-12-11-child-motor-platformers-icons.md",
+      "sha256": "6ce6295ca420f4bbfa19106e311de6184769abd6c0e0e1199f0f326da87ebd7b",
+      "destination": "research/research/2026-12-11-child-motor-platformers-icons.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/2026-12-11-stage4-gap-closure.md",
+      "sha256": "a33bfba3fcd6d470ffa7b8d262bc0a114176ad4bcb351f49beacdc3f04acd4dc",
+      "destination": "research/research/2026-12-11-stage4-gap-closure.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/2026-12-12-what-the-child-already-knows.md",
+      "sha256": "abd5c6056acc2fb0f410ad1d72b35dc03740ebba4508f62d0c3f921e84c00a82",
+      "destination": "research/research/2026-12-12-what-the-child-already-knows.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/EXCLUSIONS.md",
+      "sha256": "de5e87e06dec21b6d31aef36f877d59deffa393fc8ed9bc7db61b612f5213d8e",
+      "destination": "research/research/EXCLUSIONS.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/FIRST-PASS-MATRIX.md",
+      "sha256": "3a827b668a0a9171876d72afe9e907e0c032c579982307734d8e6ee6d8a04996",
+      "destination": "research/research/FIRST-PASS-MATRIX.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/RESEARCH_BRIEF.md",
+      "sha256": "9b1caa4d4ed13ff9041216e7f4d583e6a67a989bc4bbebfb126da16b0d0520d1",
+      "destination": "research/research/RESEARCH_BRIEF.md",
+      "role": "source"
+    },
+    {
+      "source": "research/research/cases.json",
+      "sha256": "3bb2a30587f89acfd5cadc5586b20c5dc0ade5611165a96442bdda44022404ad",
+      "destination": "research/research/cases.json",
+      "role": "source"
+    },
+    {
+      "source": "research/research/claims.json",
+      "sha256": "0cc870e57a3659cfe3ab203809ddf02ac0b3bc75e9fad59de0bc0c034aa2867b",
+      "destination": "research/research/claims.json",
+      "role": "source"
+    },
+    {
+      "source": "research/research/glossary.json",
+      "sha256": "67658674ea77d9802f662d5c5cc95e2ac5852e6f74d246999a3bf772d8c375aa",
+      "destination": "research/research/glossary.json",
+      "role": "source"
+    },
+    {
+      "source": "research/research/questions.json",
+      "sha256": "12b0bb811c3e2f31b5805f6e26e82ead681416a31c6788813c2917c9ea435b39",
+      "destination": "research/research/questions.json",
+      "role": "source"
+    },
+    {
+      "source": "research/research/research-impact.json",
+      "sha256": "f7de10775658d252fc7fd7c156df0b04f3f6bd969c84ed84282c3dcae63efc6b",
+      "destination": "research/research/research-impact.json",
+      "role": "source"
+    },
+    {
+      "source": "research/research/sources.json",
+      "sha256": "992a8051bfada8a8818cc5bca0f48eb36487030c8ed93c1c6af57f093284e52f",
+      "destination": "research/research/sources.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/ACTION_MATRIX.md",
+      "sha256": "af7e5bed80984407b401b9f03db1fb28745ae0df4544bf6825f486847001814a",
+      "destination": "research/system/composition-study/ACTION_MATRIX.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/BRIEF.md",
+      "sha256": "6ba8d198b43ad1912a5352a4f3d0730cbebed1431372d7413048b9dc5659f167",
+      "destination": "research/system/composition-study/BRIEF.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/CHECKS.json",
+      "sha256": "fd810af74ccaa60d013f333618a4be32bcf2afee78fdba5bfa7d3625856b40ec",
+      "destination": "research/system/composition-study/CHECKS.json",
+      "role": "adapted"
+    },
+    {
+      "source": "research/system/composition-study/FORM_STUDY.svg",
+      "sha256": "661c6de90866e8bb681107b97c1c5c72f811d33f6e25132a6a7df7457a7c2f5e",
+      "destination": "research/system/composition-study/FORM_STUDY.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/MANIFEST.json",
+      "sha256": "fa51dbd8ab4320b5b191135f7f1fc624ee0c80286c079036d2a27896c3412f98",
+      "destination": "research/system/composition-study/MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/SOURCES.md",
+      "sha256": "15b106ec028802c9f146cb16fcf7558f7314dc524ab8583356f7cb61f94e76c0",
+      "destination": "research/system/composition-study/SOURCES.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/VALIDATION.md",
+      "sha256": "1af85b25d3fc7af508d8f477a0ddaa069eb6817a631af9ef727a456fd1a53d6e",
+      "destination": "research/system/composition-study/VALIDATION.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/CHECKS.json",
+      "sha256": "0a09ad28f42220c76ec7015204496f455e89cbf653baad97f98dd4f1f2229ce3",
+      "destination": "research/system/composition-study/interactive-reference/CHECKS.json",
+      "role": "adapted"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/EVENT_CHECKS.json",
+      "sha256": "e756aedab53b0863d119fb7cf9f414464a2b95cf69755da0f4f5c4e18f5b6069",
+      "destination": "research/system/composition-study/interactive-reference/EVENT_CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/MANIFEST.json",
+      "sha256": "78efc772640851a505eef2ba745be4a38eadbef584dcb1ec0e1d93a5c7ceed36",
+      "destination": "research/system/composition-study/interactive-reference/MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/README.md",
+      "sha256": "9fe1a3eea010b52d0cb1c33b067c376abc59054b28ff35a24cf693e775640df6",
+      "destination": "research/system/composition-study/interactive-reference/README.md",
+      "role": "adapted"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/SOURCE_BINDING.json",
+      "sha256": "b8a0ccc021ea82a889795df5027d6eef15928df0b532e171b9aeb9614762c032",
+      "destination": "research/system/composition-study/interactive-reference/SOURCE_BINDING.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/app.js",
+      "sha256": "3d517e4c22eafda9baadbb4e221aa8c8c0df13a54718df94c216fe9e82fa5038",
+      "destination": "research/system/composition-study/interactive-reference/app.js",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/build.mjs",
+      "sha256": "6effd3360928ded55df542c67837868a036e15ff6b190c6d67c6e00c3564d45f",
+      "destination": "research/system/composition-study/interactive-reference/build.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/bundle.js",
+      "sha256": "c83b08b840977814581dce577a581be49604e3cf9ccb7eddfb1f1852cfe1446e",
+      "destination": "research/system/composition-study/interactive-reference/bundle.js",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/check-events.mjs",
+      "sha256": "f1082bcc205dc65eba707360889897f3b606b7ece45184d8a4ace135cff7cc92",
+      "destination": "research/system/composition-study/interactive-reference/check-events.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/controller.mjs",
+      "sha256": "7d2b4e858c2aca19a0b7ea70c1beccf84b1e97bbcd62c12d86631fbca81f20bc",
+      "destination": "research/system/composition-study/interactive-reference/controller.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/specimen.html",
+      "sha256": "1a69f28488d027f9fa6b4ac923e5cfd7d4ef5b1f8a0496b6712e116655f2c77e",
+      "destination": "research/system/composition-study/interactive-reference/specimen.html",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/interactive-reference/template.html",
+      "sha256": "149015d91278b65738e4ceed822015de58a50fe4b4011bb13cd8b7f1bb452fed",
+      "destination": "research/system/composition-study/interactive-reference/template.html",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/BASE_STATE.json",
+      "sha256": "8d08db35a7c672ac215a0e8134ddc501ef4d01af96df74a772251125d20d606a",
+      "destination": "research/system/composition-study/pixel-review/BASE_STATE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/CHECKS.json",
+      "sha256": "029a0bfb2937e97913d370ec9bee1a337cd9b7bcb8261fb4a3135d34dcd32b40",
+      "destination": "research/system/composition-study/pixel-review/CHECKS.json",
+      "role": "adapted"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/FIXTURES.json",
+      "sha256": "b193b3796e501f635f0f8c8da5c7e4f7163233876291673b67c2581685e34f3a",
+      "destination": "research/system/composition-study/pixel-review/FIXTURES.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/MANIFEST.json",
+      "sha256": "2209fd92c33507d094e029765ec6eff8ac52b35c737f486f3ccee806a51e4c84",
+      "destination": "research/system/composition-study/pixel-review/MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/OWNERSHIP.json",
+      "sha256": "f7cffa1b2b7d760688f9917f051fb83240db658eabf1c633aedbfe5a5ebdec2d",
+      "destination": "research/system/composition-study/pixel-review/OWNERSHIP.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/REVIEW.md",
+      "sha256": "655eaa8da248d44618a095ef82c9d897e71120ec675725218dd4d42c4aeca7e1",
+      "destination": "research/system/composition-study/pixel-review/REVIEW.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-compact-initial.png",
+      "sha256": "11ec87a5bfe3cd6e620580113581e603560667ce60c7a4ce237b9e159756b533",
+      "destination": "research/system/composition-study/pixel-review/combinations-compact-initial.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-compact-initial.svg",
+      "sha256": "605fb5763a04a69aadab91cb202d9ac241f3096c1e3829b70fbc6fb4ac170e39",
+      "destination": "research/system/composition-study/pixel-review/combinations-compact-initial.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-compact.png",
+      "sha256": "b67c32405fdd8f526c56c27674b226878508d78be49c4b3e197fa428f434241e",
+      "destination": "research/system/composition-study/pixel-review/combinations-compact.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-compact.svg",
+      "sha256": "cc12034a87e6eaafecedde1ad21534435adc67925f47b57e3555974cbb0bc65c",
+      "destination": "research/system/composition-study/pixel-review/combinations-compact.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-desktop.png",
+      "sha256": "e14461fb2648b67ea8df2e5073d2d97e606039f6afeb9f9cfaff740d8281314c",
+      "destination": "research/system/composition-study/pixel-review/combinations-desktop.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-desktop.svg",
+      "sha256": "7e52571715974422f1353588d67641ce1adc30fcf668d7bee93e8ceec87ba89f",
+      "destination": "research/system/composition-study/pixel-review/combinations-desktop.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-grayscale.png",
+      "sha256": "e1724341f3b696f7957c01038a09e07a3e40e5fa3720a1018b24328d8b6775d1",
+      "destination": "research/system/composition-study/pixel-review/combinations-grayscale.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/combinations-grayscale.svg",
+      "sha256": "bcaba5dff9d13b20a0aaa1f7bea255f86ca23fda533e0a670f7f46d6fc2dd20b",
+      "destination": "research/system/composition-study/pixel-review/combinations-grayscale.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/original-sheet.png",
+      "sha256": "b23face5a1cf4bf2391356e07521ca74f4e0496f70d91884044c102468d0bbd4",
+      "destination": "research/system/composition-study/pixel-review/original-sheet.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/original-size-atlas.png",
+      "sha256": "fca078cc6294a1e36682ffeec6def716430f97ebb98b09b27f33095326b57ef1",
+      "destination": "research/system/composition-study/pixel-review/original-size-atlas.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/original-size-atlas.svg",
+      "sha256": "998b0bd4ccd47c0ab1874df59ab6044faa71adb549ee17e8dec450c62cddb6f5",
+      "destination": "research/system/composition-study/pixel-review/original-size-atlas.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/phase-study.png",
+      "sha256": "efa2b5dbf9e491282eb9089739bc0536c0a8d589b9ba90f57e414e9baeda782c",
+      "destination": "research/system/composition-study/pixel-review/phase-study.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/phase-study.svg",
+      "sha256": "435df00639f4e2f5124a7d35694e1c8175d6a60561880fab686eda371145d0ad",
+      "destination": "research/system/composition-study/pixel-review/phase-study.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/render-study.mjs",
+      "sha256": "657520e77f0ad4caa7abcccc8deefe96f6eff9fcb5bdc8bd8a911e398c6b9b8e",
+      "destination": "research/system/composition-study/pixel-review/render-study.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/revised-size-atlas.png",
+      "sha256": "830b5d5247191ba9de5ba20b2fcc5627a308853e25397c30150ba95d039d1990",
+      "destination": "research/system/composition-study/pixel-review/revised-size-atlas.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/pixel-review/revised-size-atlas.svg",
+      "sha256": "9d066e9737cb3d1205267c23e87b5ebfb756f81fe501ddc12390da35b5486121",
+      "destination": "research/system/composition-study/pixel-review/revised-size-atlas.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/ADOPTION_DELTA.md",
+      "sha256": "849b091d25bc034d056b047f4501bfb61f1198aabfb134f8bf42f5e0ee41e826",
+      "destination": "research/system/composition-study/retention-candidate/ADOPTION_DELTA.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/BASE_STATE.json",
+      "sha256": "009bd4f40d33a9f05cb8d47d4e05006430bd41f011e16a8f6dad95aa873146f0",
+      "destination": "research/system/composition-study/retention-candidate/BASE_STATE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/CHECKS.json",
+      "sha256": "487fd921629b30b1b558fdd9b844d438056b92b970bb3b9da967bb31ade79bed",
+      "destination": "research/system/composition-study/retention-candidate/CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/MANIFEST.json",
+      "sha256": "9a9b7f79c74aa45525e4b9e33c762d2c01d34ac36b03b21a77899db3efd4d364",
+      "destination": "research/system/composition-study/retention-candidate/MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/MODEL_CHECKS.json",
+      "sha256": "114f47653d2e0c5c4551e0e316980eb760e96bf59b27d452b5e0be920f87232b",
+      "destination": "research/system/composition-study/retention-candidate/MODEL_CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/check-model.mjs",
+      "sha256": "975fcf77b5a99cf843bbef7af0174dc397f96a9942198268de10de21dc5e8ef5",
+      "destination": "research/system/composition-study/retention-candidate/check-model.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/compact.png",
+      "sha256": "a0589f513ddd336a70c872d68567cbb5f60759b63d4fe10bcc5ec005c251b767",
+      "destination": "research/system/composition-study/retention-candidate/compact.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/compact.svg",
+      "sha256": "ed004117ceef108bd6b4a7f8db59d32e0247d1098312505ca5b0ee523be64189",
+      "destination": "research/system/composition-study/retention-candidate/compact.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/dimloom-failed.svg",
+      "sha256": "2b3f7e9ea3e9d50935d7bd636656d328efcc7e18a32684ad156951b6a27c9448",
+      "destination": "research/system/composition-study/retention-candidate/dimloom-failed.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/dimloom-pending.svg",
+      "sha256": "a139e3f1f29d969a0f645f4e8c0f9f89c05f8a6971e46d546caee7e1d33bb2d5",
+      "destination": "research/system/composition-study/retention-candidate/dimloom-pending.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/games-grayscale.png",
+      "sha256": "843ed62e74772cf40d55bf587e87382aabf42631572726bcd0ff5a9c0a6f9541",
+      "destination": "research/system/composition-study/retention-candidate/games-grayscale.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/games-grayscale.svg",
+      "sha256": "de9cdfb9076e555d57d8b51c81714790a519932dfd1d95ba4008274c3e9be57d",
+      "destination": "research/system/composition-study/retention-candidate/games-grayscale.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/games.png",
+      "sha256": "7bbe459a106bad742ce732501ed972d93771b6f111f5191fd3df6cab43886b4c",
+      "destination": "research/system/composition-study/retention-candidate/games.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/games.svg",
+      "sha256": "1cecc4c2df8a13cc13a434f706d236278dbf42dd81ea56a123650b166c949dab",
+      "destination": "research/system/composition-study/retention-candidate/games.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/model.mjs",
+      "sha256": "b2a7b2a555205f6fc92d5b8b2bbdda374670c12a657546022143665b34d487c6",
+      "destination": "research/system/composition-study/retention-candidate/model.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/pegwell-failed.svg",
+      "sha256": "ff3358df1ae693e1efff8344b51d7a92bb746c0790ae3494af72169a7bd75295",
+      "destination": "research/system/composition-study/retention-candidate/pegwell-failed.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/pegwell-pending.svg",
+      "sha256": "a9c4b345530d4102d5628f70b30bc78f2aebd03ff13f5b9318661a634432f998",
+      "destination": "research/system/composition-study/retention-candidate/pegwell-pending.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/productivity-grayscale.png",
+      "sha256": "6b802e6e154f81d1b58d4e6b6449db4f761f576efde50926b39458f78d0490f4",
+      "destination": "research/system/composition-study/retention-candidate/productivity-grayscale.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/productivity-grayscale.svg",
+      "sha256": "7b28f70709f830de1fca6220b6fd6f5cd18c4963cdcde87dc4e94227ac00c707",
+      "destination": "research/system/composition-study/retention-candidate/productivity-grayscale.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/productivity.png",
+      "sha256": "a0b27c56e2a1f78b33202c7ad7551b9baf2f628bc139756eb6d4f483e8d50161",
+      "destination": "research/system/composition-study/retention-candidate/productivity.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/productivity.svg",
+      "sha256": "38aa04d2c55c852427b7347e06c97abb9def317af6b6965b46992f361b9940d8",
+      "destination": "research/system/composition-study/retention-candidate/productivity.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/render.mjs",
+      "sha256": "8b1c584370b641cfd147ffd569a9b78199d5ece04d1095c8e2f3a5a12af40412",
+      "destination": "research/system/composition-study/retention-candidate/render.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/sizes.png",
+      "sha256": "5c867f835e6023089db8859b4ca10510684af83e9218b27362b0ed26847c01cc",
+      "destination": "research/system/composition-study/retention-candidate/sizes.png",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/sizes.svg",
+      "sha256": "15196b75370e0c3ff8abd633812bdde3e3719a6742e32e46e9e742bea4c15eec",
+      "destination": "research/system/composition-study/retention-candidate/sizes.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/task-copy-failed.svg",
+      "sha256": "28104e1a7e47e634f0dff2cef14a8369f6663e064c5477863631b89765f189cc",
+      "destination": "research/system/composition-study/retention-candidate/task-copy-failed.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/task-copy-pending.svg",
+      "sha256": "1921a587b273bfcf916960e822ee245c62d008397db9dc6824b6647aaa206602",
+      "destination": "research/system/composition-study/retention-candidate/task-copy-pending.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/task-move-failed.svg",
+      "sha256": "24a0d975e133dc47279ee8a447629fd583076d03820bc1524468ecf60ccb4d3f",
+      "destination": "research/system/composition-study/retention-candidate/task-move-failed.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/composition-study/retention-candidate/task-move-pending.svg",
+      "sha256": "644c29f600231364b35d875e1fec7aff6124d2b8d05dab3e0faea10f13ab2c2f",
+      "destination": "research/system/composition-study/retention-candidate/task-move-pending.svg",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/CONTRACT.md",
+      "sha256": "d8f544f96cea5b5efacd11e351d423ea360f5b7ab323adf1fb866d7950234f57",
+      "destination": "research/system/reference/CONTRACT.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/MANIFEST.json",
+      "sha256": "42115aba9ad6e23054932249be64e697c117c1091f0c6d086a3894fcfc0c55ab",
+      "destination": "research/system/reference/MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/README.md",
+      "sha256": "56df1fcf1f596e2eec84bcf2a2229e2b7795c8e773c985a0b933697af1cb2a1a",
+      "destination": "research/system/reference/README.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/SOURCE_BINDING.md",
+      "sha256": "1565f16203af1e9bad27e8b19f4a1661a30b8e32cb4cfb4f85a0bfe17fdfe1d9",
+      "destination": "research/system/reference/SOURCE_BINDING.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/app.mjs",
+      "sha256": "3f78ede70bcf1c3688a5e4763645e47cb887b9eadcaf634dabee5d6505e3e2b9",
+      "destination": "research/system/reference/app.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/evidence/INTERACTION_CHECKS.json",
+      "sha256": "772c4357414ba599907cca96b68f473c171b46a65ff92b4752da8c2e85824ea0",
+      "destination": "research/system/reference/evidence/INTERACTION_CHECKS.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/index.html",
+      "sha256": "74b492308e0b795a446cdcf396ada9e01bae8982e91d7dccf982af5a01348d14",
+      "destination": "research/system/reference/index.html",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/reference-core.mjs",
+      "sha256": "536a281a479b9a1bcafb2db906e898195b64d592041b1df794f61e5315cbe3be",
+      "destination": "research/system/reference/reference-core.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/styles.css",
+      "sha256": "b032cd7303e951d4fa3a05a9a1b6e42af4a46514a641e5eb0985d75bcdd8d858",
+      "destination": "research/system/reference/styles.css",
+      "role": "source"
+    },
+    {
+      "source": "research/system/reference/tests/reference-core.test.mjs",
+      "sha256": "30419674227d6a27364bf3a43c6f2645230228f0d303574231ca722df9bdb638",
+      "destination": "research/system/reference/tests/reference-core.test.mjs",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.0/CARD_SYSTEM.md",
+      "sha256": "b3a52d16393fd0df6e55fc989e20e723c18646f2171041865085eec777d5511a",
+      "destination": "research/system/v0.1.0/CARD_SYSTEM.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.0/CONTRACT.md",
+      "sha256": "bdfc09633c0b53c0697837c06337dc5bd018b8e628bcde610bdf22ca93433f85",
+      "destination": "research/system/v0.1.0/CONTRACT.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.0/INFINI_WIZARD_HANDOFF.md",
+      "sha256": "8a0ba3cc194d997cd41a8ce9b768b3792f182f8f4b4ba01dcdbae0cb5c527037",
+      "destination": "research/system/v0.1.0/INFINI_WIZARD_HANDOFF.md",
+      "role": "adapted"
+    },
+    {
+      "source": "research/system/v0.1.0/INFINI_WIZARD_UI_INVENTORY.json",
+      "sha256": "ff11f6cc8c4548e3933461f92d9524400c1f25817957bcaa5662a09c7b83d875",
+      "destination": "research/system/v0.1.0/INFINI_WIZARD_UI_INVENTORY.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.0/MANIFEST.json",
+      "sha256": "cfba3f00257cf67d4e958c13bcdbe77ca0734ffa40a996d788f606821ebb5013",
+      "destination": "research/system/v0.1.0/MANIFEST.json",
+      "role": "adapted"
+    },
+    {
+      "source": "research/system/v0.1.0/MINIMUM_ADOPTION_CONTRACT.md",
+      "sha256": "4e48da0fa37d31c24c77a79feb13cc61a16a18d725b240129a70f30f9de8d5e6",
+      "destination": "research/system/v0.1.0/MINIMUM_ADOPTION_CONTRACT.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.0/VOCABULARY.json",
+      "sha256": "31c6ff1e535ed533d10119ca89fe0a4e9ef3e93c1d3ec098360db639d4a671c0",
+      "destination": "research/system/v0.1.0/VOCABULARY.json",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.1/ADOPTION_CHECKLIST.md",
+      "sha256": "32ef5637182dd0cc46cbd05ad28cceacee6edaa43a54f6a41361a758a0157a21",
+      "destination": "research/system/v0.1.1/ADOPTION_CHECKLIST.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.1/ADOPTION_DELTA.md",
+      "sha256": "63918afc44f8f2a5300f0415ad9003d4a9fce50cd65fd30bc76c399d09451270",
+      "destination": "research/system/v0.1.1/ADOPTION_DELTA.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.1/AMENDMENT.md",
+      "sha256": "164f04a5ebf34346a436c02aa85e57ab5319def51d68ceea218674db5e44ab79",
+      "destination": "research/system/v0.1.1/AMENDMENT.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.1/MANIFEST.json",
+      "sha256": "f34848b60a5bc1e98aeb4d9aa9b0666c02b2c2fba0dd357b8465e95f4a76f644",
+      "destination": "research/system/v0.1.1/MANIFEST.json",
+      "role": "adapted"
+    },
+    {
+      "source": "research/system/v0.1.1/PILOT_RECORD.md",
+      "sha256": "e85e36de03746b910ed0461ddc691019520a7d99ec68b4be658a335cec75bf00",
+      "destination": "research/system/v0.1.1/PILOT_RECORD.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.2/ADOPTION_HANDOFF.md",
+      "sha256": "590bd39d69777fc715608fafb4a9d4c6c27720674e5d8ae2a4d2c3097dcc6354",
+      "destination": "research/system/v0.1.2/ADOPTION_HANDOFF.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.2/AMENDMENT.md",
+      "sha256": "ada70ec9abd8f0f0b895ff6444a59edb9912e9c1105ef6108ffc90aae51243ab",
+      "destination": "research/system/v0.1.2/AMENDMENT.md",
+      "role": "source"
+    },
+    {
+      "source": "research/system/v0.1.2/MANIFEST.json",
+      "sha256": "bdec96e94aa29ad0c9b8ecdd59db2bd663d3c94e696a7c5cc71c8de7144ce524",
+      "destination": "research/system/v0.1.2/MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/2026-11-09-cloud/BASE_STATE.json",
+      "sha256": "82bf9723f71e11f1a0e6a8f6d37bacf6a4530e4da1b49be76b67af3ced017b54",
+      "destination": "research/transfer/2026-11-09-cloud/BASE_STATE.json",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/2026-11-09-cloud/CLOUD_GUIDE.md",
+      "sha256": "607995a8252297a3916fd8dbf69c3d20da88380e7e3cf7fb7192eceb5d4eae57",
+      "destination": "research/transfer/2026-11-09-cloud/CLOUD_GUIDE.md",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/2026-11-09-cloud/MANIFEST.json",
+      "sha256": "a8a01378ca8958a4b218e5c12a112b625e097904737536f97cbb388c5b239f94",
+      "destination": "research/transfer/2026-11-09-cloud/MANIFEST.json",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/2026-11-09-cloud/PAYLOAD.sha256",
+      "sha256": "f5c6521ca80cf298b1011741428944a6f6011da60ced79f4e53b89a6e8378402",
+      "destination": "research/transfer/2026-11-09-cloud/PAYLOAD.sha256",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/2026-11-09-cloud/RETURN_PROTOCOL.md",
+      "sha256": "79b35abfe593f98033ad9dba77e2d19b1d08d8b7b40174220eada6ff9190e40f",
+      "destination": "research/transfer/2026-11-09-cloud/RETURN_PROTOCOL.md",
+      "role": "adapted"
+    },
+    {
+      "source": "research/transfer/2026-11-09-cloud/SOURCE_NOTE-NASA-STD-3001.md",
+      "sha256": "841b42292b4526075ecbfd423ed4babd35336249248f77910a73bd6be8477fd9",
+      "destination": "research/transfer/2026-11-09-cloud/SOURCE_NOTE-NASA-STD-3001.md",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/LIBRARY_RECEIPT.json",
+      "sha256": "00b54f157d4eb5b0c39d49aeb3f94b7989eff831bd56c426ee442c9a44522baa",
+      "destination": "research/transfer/LIBRARY_RECEIPT.json",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/PACKET.sha256",
+      "sha256": "269307434d72f92c16318599f2611b7f7b87646f34020932e2e5a613f0e7fb4f",
+      "destination": "research/transfer/PACKET.sha256",
+      "role": "source"
+    },
+    {
+      "source": "research/transfer/wordless-ui-cloud-packet-2026-11-09-v1.sha256",
+      "sha256": "a348dcb2b4d8a54160f76d3f1ee6143da9965cef641cbdca2c01939ffb7d747a",
+      "destination": "research/transfer/wordless-ui-cloud-packet-2026-11-09-v1.sha256",
+      "role": "source"
+    },
+    {
+      "source": "spec-crosswalk.json",
+      "sha256": "e911993fb91be34b05ee269c2a42c7b865f42592c80fb0fdfaa59f002ff7ca1a",
+      "destination": "spec/crosswalk.json",
+      "role": "adapted"
+    },
+    {
+      "source": "tests/fixtures/bad_icon_id/triggers.json",
+      "sha256": "6df6c7924274d9738539e25d18cbffc4f792cb6405d0e6f22615c4d8667b0600",
+      "destination": "tests/fixtures/bad_icon_id/triggers.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/bad_icon_id/wordless_manifest.json",
+      "sha256": "aa4e6864b6814abe734adc936e6505073ec6baec39e0283dc06147811f5e8386",
+      "destination": "tests/fixtures/bad_icon_id/wordless_manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/missing_accessible_name/triggers.json",
+      "sha256": "f12e20b38b84e571c448882b956641fdbfa38e2e984593ed4e178099dc2131c2",
+      "destination": "tests/fixtures/missing_accessible_name/triggers.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/missing_accessible_name/wordless_manifest.json",
+      "sha256": "ffe37ee06110c7d05c7d09f64f4e9c7a80963f5ed821b60a6f40ba5f6dd47612",
+      "destination": "tests/fixtures/missing_accessible_name/wordless_manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/multiple_looping_cues/triggers.json",
+      "sha256": "aa6627756daf8cdda5ae18c62fc08b6174ca2c7cb432082cdde2e8bc53f5d7f8",
+      "destination": "tests/fixtures/multiple_looping_cues/triggers.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/multiple_looping_cues/wordless_manifest.json",
+      "sha256": "a3822a84ff2dd86be004c403c1b7b3abe5f9d860811ad1acd305fc0086981a1a",
+      "destination": "tests/fixtures/multiple_looping_cues/wordless_manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/over_symbol_budget/triggers.json",
+      "sha256": "ea6b7f9f9cfb6353719b9830dbdc5db8edf214db30a6a3f8ac1f91addb0986f4",
+      "destination": "tests/fixtures/over_symbol_budget/triggers.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/over_symbol_budget/wordless_manifest.json",
+      "sha256": "277facd52ab98c9e1dbb3df06b02700432a2577de27951b66722126ba570409a",
+      "destination": "tests/fixtures/over_symbol_budget/wordless_manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/shared_editor/wordless_manifest.json",
+      "sha256": "1843a9e8dd26265992fdbf0fc58ed30e559288033aab018b87ef3fb1f8762bdf",
+      "destination": "tests/fixtures/shared_editor/wordless_manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/small_target_and_prose/triggers.json",
+      "sha256": "b30625c170920feba527580e5faf991eb11973ce629ac60fea72fd0b48e50844",
+      "destination": "tests/fixtures/small_target_and_prose/triggers.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/small_target_and_prose/wordless_manifest.json",
+      "sha256": "53b288b769ddcd21d6a10e996e41f652e2f5e525d87eb3dc7668ecd12eab11e0",
+      "destination": "tests/fixtures/small_target_and_prose/wordless_manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/valid_godot_app/triggers.json",
+      "sha256": "ea06f675f28fcdc1e86104e9702cfb5da36951fdc93bba19f4dfd5e62d690e91",
+      "destination": "tests/fixtures/valid_godot_app/triggers.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/fixtures/valid_godot_app/wordless_manifest.json",
+      "sha256": "5cc5fce4c39cb2f78a1ef52ab0ec571081e1b575293d8c8a979f6c87e69f237e",
+      "destination": "tests/fixtures/valid_godot_app/wordless_manifest.json",
+      "role": "source"
+    },
+    {
+      "source": "tests/installed_toolbar.gd",
+      "sha256": "bb5167dd8e8a9d832bdec481e0e96714b8890a9e9c8a0417578f3bb5ac724fd9",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/kishib_attention.cjs",
+      "sha256": "79f2fd356104640e7e5d275a36c68687421435ce0448161e073ffed8378f1844",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage01_hub_inventory.py",
+      "sha256": "5d138d87335f505db640fa3621f7d06a29183d455f659d8ec9f993f8d1c9766b",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage02_migration_integrity.py",
+      "sha256": "47fce8201ad8eb72c73e6ed6827c3966c2b36511216a8615e6f93ce06110416c",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage03_kit_and_spec.py",
+      "sha256": "ce4e82c7f87917062dca3b4ab4b4c66774e9a9f673120d7c163a00b560cbe46a",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage04_research_expansion.py",
+      "sha256": "4341b83639ac0ba4a031c2ce02a883aa8a4abe715b6817ee1f916fed6c010f9b",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage05_accessibility_runtime.py",
+      "sha256": "c33bb1b563c78e34d427fa473706e5f5b43189407242134848c28c1e869cef5d",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage06_app_plans.py",
+      "sha256": "e63d6283512140242f8fac756cf69879ee8afa507451e2521dc3412069bbf247",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage07_asset_fidelity.py",
+      "sha256": "15f94ee3e2bdce6bea51e96b26f87d5a5d69be7ff896a0d2bc23138f03f6c950",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage08_runtime_kits.py",
+      "sha256": "648da70eae1c25d14056a0193ad1e88f8b8b6d48bcb1969616a081f990393994",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage09_conformance_cli.py",
+      "sha256": "3597f7b03396895681398d7639745abd1bdf971cc472c6eec8dfb3c64c1c1d2a",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tests/test_stage10_system.py",
+      "sha256": "4c82b24e65d55970f333d2527c32796f9613ad0dd4a9111a16572eaeeb208ab6",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tools/build_asset_library.py",
+      "sha256": "8f930c1d1e672cbf3b2f67981c5ecbad53cd8ff1089fa1c4f3580754b7e8dec6",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tools/build_hub_manifest.py",
+      "sha256": "28e05c3f07f498a09bd6cfd2f0b53b226e2fd517ae3d7647547949b171cd08ba",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tools/build_readiness.py",
+      "sha256": "50a209e9898acaa7ce3a82be1742ce210d21eee58b51eb1029c417d4d4fcdb4d",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tools/build_source_coverage.py",
+      "sha256": "e8876f1343c0141a8c5d69d9ba23cede7b891d6a3dce1961778bc158864f8158",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tools/collect_kishib.mjs",
+      "sha256": "3be6a76e9adaa32a4f2a7f8d463b7388fc0f76005183135e739503544d7228fa",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tools/run_accessibility_harness.mjs",
+      "sha256": "ba17a9bef10d157b7e610e11dd9d1396f2a5457713ebe355d3204fe8e124978e",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    },
+    {
+      "source": "tools/wordless_check.py",
+      "sha256": "c3e0b7d3befe9920246c13257f0bce1f9b586f9222fca403e37564ec0bc9ad7c",
+      "destination": "cli/poise_cli/profiles.py",
+      "role": "adapted"
+    },
+    {
+      "source": "tools/wordless_sync.py",
+      "sha256": "da3ae1f0fa6a937a458902dd2d15eeb778d4c579f30ea749008656c9acd9b7b4",
+      "destination": null,
+      "role": "historical tooling or receipt"
+    }
+  ],
+  "roles": {
+    "adapted": 85,
+    "historical tooling or receipt": 60,
+    "regenerated": 36,
+    "source": 324,
+    "unified": 3
+  }
+}

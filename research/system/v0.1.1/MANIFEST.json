@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "system_id": "wordless-ui",
+  "system_version": "0.1.1",
+  "created_at": "2026-11-10",
+  "status": "pixel_grounded_amendment_human_unvalidated",
+  "base": {
+    "version": "0.1.0",
+    "manifest_path": "system/v0.1.0/MANIFEST.json",
+    "manifest_sha256": "cfba3f00257cf67d4e958c13bcdbe77ca0734ffa40a996d788f606821ebb5013",
+    "mutation": "none"
+  },
+  "deliverables": [
+    {
+      "path": "system/v0.1.1/AMENDMENT.md",
+      "sha256": "164f04a5ebf34346a436c02aa85e57ab5319def51d68ceea218674db5e44ab79",
+      "role": "versioned_contract_amendment"
+    },
+    {
+      "path": "system/v0.1.1/ADOPTION_CHECKLIST.md",
+      "sha256": "32ef5637182dd0cc46cbd05ad28cceacee6edaa43a54f6a41361a758a0157a21",
+      "role": "reusable_adoption_checks"
+    },
+    {
+      "path": "system/v0.1.1/PILOT_RECORD.md",
+      "sha256": "e85e36de03746b910ed0461ddc691019520a7d99ec68b4be658a335cec75bf00",
+      "role": "first_product_pixel_record"
+    },
+    {
+      "path": "system/v0.1.1/ADOPTION_DELTA.md",
+      "sha256": "63918afc44f8f2a5300f0415ad9003d4a9fce50cd65fd30bc76c399d09451270",
+      "role": "consumer_upgrade_summary"
+    }
+  ],
+  "external_evidence": {
+    "root": "~/Infini-Wizard/docs/implementation/evidence/redesign/visual-admission-2026-11-10",
+    "read_only": true,
+    "items": [
+      {
+        "path": "assessment.json",
+        "sha256": "5bee6f41bb6ba7c94b4e3b4aeb75bc7a681d8980b2a570c0b1cc5863f82ff344"
+      },
+      {
+        "path": "journey/map-choice.png",
+        "sha256": "567ed720a2a91f3d20a8abf74b5f7b07549161b4104eb545641656ad25a6dde5"
+      },
+      {
+        "path": "journey/map-preview.png",
+        "sha256": "b20e383934ba68856dbfd4c27273786e3276c74368cf01ed36293a0f38a50f14"
+      },
+      {
+        "path": "journey/selected-map.png",
+        "sha256": "6f6df62a508832b3a1dd2846118d4c8f50e003b52da17c3623be76962e47a76a"
+      }
+    ],
+    "product_source_sha256_reported": "b858a1286996176f0e835c808efbac08c17854db959188a9ce7bf21a9ae587fc",
+    "evidence_levels": ["fixture_wiring", "pixel_observed"],
+    "not_established": ["physical_input", "live_wave", "remaining_state_visuals", "human_comprehension", "native_accessibility", "ios"]
+  },
+  "map_count_correction": {
+    "supersedes": "v0.1.0 150-minimum/300-stretch proposal",
+    "required_intent": "ten-to-twenty-times more meaningfully different playable maps or equivalent generator breadth",
+    "old_observation": "five chapter identities and three visual arrangements with unchanged tactical geometry",
+    "counting_rule": "decision-bearing layout differences only",
+    "recommended_generator_audit_sample": 30,
+    "sample_status": "review_hypothesis_not_total_map_requirement"
+  },
+  "infini_wizard": {
+    "owner_thread": "01a1c5be-8e55-7555-866b-e50133446df6",
+    "checkout_mutation": "none",
+    "foreground_or_gpu_slot_claimed": false
+  },
+  "computer_use_observation": {
+    "result": "AXError.cannotComplete",
+    "specific_permission_prompt_observed": false,
+    "retry_or_bypass": "none"
+  },
+  "publication_and_schedule_changes": "none",
+  "worktree_created": false
+}

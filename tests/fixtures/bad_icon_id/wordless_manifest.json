@@ -1,0 +1,7 @@
+{
+  "app": "FixtureBadIconID",
+  "platform": "ios",
+  "reduce_motion_fallback": true,
+  "symbols": ["nav.back"],
+  "controls": [{"id": "back", "icon": "nav.back", "accessible_name": "Back", "target_size_pt": 64}]
+}

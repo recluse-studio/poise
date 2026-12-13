@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "inventory_id": "IW-WUI-UI-01",
+  "system_version": "0.1.0",
+  "observed_at": "2026-11-10",
+  "source_revision": "f61fe98aef2413cc18584896c5339daf5eff0381",
+  "authority_boundary": "Observed source inventory for the Infini-Wizard owner. Current product source and Drew's latest direction outrank stale rows.",
+  "classification_values": [
+    "wordless_target",
+    "mixed",
+    "content_text",
+    "required_text",
+    "not_yet_ready"
+  ],
+  "global_states": [
+    "normal",
+    "focused",
+    "selected",
+    "preview",
+    "blocked",
+    "armed",
+    "committing",
+    "committed",
+    "complete",
+    "disabled",
+    "loading",
+    "failed_recoverable",
+    "destructive_pending",
+    "native_overlay_open",
+    "backgrounded"
+  ],
+  "routes": [
+    {
+      "route_id": "main-menu",
+      "observed_states": ["startup_loading", "new_only", "new_and_continue", "afterledger_unlocked", "storage_read_failure"],
+      "classification": "mixed",
+      "wordless_target": "New ledger, continue ledger, world choice, settings entry and local-ledger entry use product-object cards.",
+      "cards": ["IW-C01", "IW-C02", "IW-C03"],
+      "text_boundary": "Title/premise may remain brand or narrative content during the first slice; storage failure remains written.",
+      "semantic_minimum": ["Start new ledger", "Continue saved run", "Settings", "Local ledger", "Afterledger", "startup availability", "storage error"]
+    },
+    {
+      "route_id": "world-choice",
+      "observed_states": ["not_present_in_inspected_source", "loading_pool", "three_or_more_choices", "selected_preview", "generator_failure", "no_valid_recipe"],
+      "classification": "wordless_target",
+      "wordless_target": "At least three actual map miniatures from the 150–300 accepted recipe pool communicate world, destinations, paths, hazards, sockets and traversal consequence before selection.",
+      "cards": ["IW-C03", "IW-C14"],
+      "text_boundary": "Exact generated-map failure may remain written until a reliable object-level recovery exists.",
+      "semantic_minimum": ["world/map name", "origins", "destination", "path count", "hazards", "difficulty characteristics", "selected state", "choose action"]
+    },
+    {
+      "route_id": "settings",
+      "observed_states": ["normal", "gore_on_off", "mute_on_off", "haptics_on_off", "reset_pending", "preference_save_failure"],
+      "classification": "mixed",
+      "wordless_target": "Toggle objects may later use paired physical states with exact semantic values.",
+      "cards": [],
+      "text_boundary": "Privacy, credits, reset warning and preference-save failure remain visible text. Do not convert in the minimum slice.",
+      "semantic_minimum": ["toggle names", "on/off values", "Reset local data", "Cancel reset", "Back", "save failure"]
+    },
+    {
+      "route_id": "privacy",
+      "observed_states": ["policy", "return"],
+      "classification": "required_text",
+      "wordless_target": "None. Keep the policy inspectable and operable.",
+      "cards": [],
+      "text_boundary": "All policy content remains visible text.",
+      "semantic_minimum": ["Privacy", "policy sections", "Return to settings"]
+    },
+    {
+      "route_id": "credits",
+      "observed_states": ["credits", "licence_text_present", "licence_file_missing", "return"],
+      "classification": "required_text",
+      "wordless_target": "None. Keep credits, provenance and licences inspectable.",
+      "cards": [],
+      "text_boundary": "All credits and licence content remain visible text.",
+      "semantic_minimum": ["Credits", "art provenance", "font licence", "engine notices", "Return to settings"]
+    },
+    {
+      "route_id": "leaderboard",
+      "observed_states": ["empty", "populated", "return"],
+      "classification": "content_text",
+      "wordless_target": "A later data-display profile may use aligned tracks and run objects, but exact score/depth/time remain available.",
+      "cards": [],
+      "text_boundary": "Run records and exact values remain content until separately validated.",
+      "semantic_minimum": ["Local ledger", "empty state", "score", "depth", "duration", "final message", "Return"]
+    },
+    {
+      "route_id": "prologue",
+      "observed_states": ["panels_1_to_5", "next", "begin", "return"],
+      "classification": "content_text",
+      "wordless_target": "Panel navigation may later use spatial sequence; story remains narrative content.",
+      "cards": [],
+      "text_boundary": "Prologue writing remains visible content.",
+      "semantic_minimum": ["panel position", "story", "Next", "Begin defense", "Return"]
+    },
+    {
+      "route_id": "afterledger",
+      "observed_states": ["locked", "home_kept", "open_door", "inheritance", "begin", "return"],
+      "classification": "mixed",
+      "wordless_target": "Inherited-world objects and map cards can express the carried modifier in a later slice.",
+      "cards": ["IW-C01", "IW-C03"],
+      "text_boundary": "Exact modifier remains visible until its consequence card passes comprehension.",
+      "semantic_minimum": ["ending inherited", "modifier", "Begin inherited ledger", "Return"]
+    },
+    {
+      "route_id": "read",
+      "observed_states": ["story_playing", "prepare_disabled", "prepare_ready", "reduced_motion"],
+      "classification": "mixed",
+      "wordless_target": "Battlefield and first path become the next action object; readiness and transition do not require the PREPARE label.",
+      "cards": ["IW-C03", "IW-C06"],
+      "text_boundary": "Wave story and speaker remain narrative content; exact family/counter relationship remains until a tested object relation replaces it.",
+      "semantic_minimum": ["wave", "speaker", "story", "family", "counter", "lane count", "Prepare defenses", "ready state"]
+    },
+    {
+      "route_id": "prepare",
+      "observed_states": ["no_tower_selected", "tower_selected", "socket_empty", "socket_occupied", "socket_disabled_lane", "insufficient_ink", "ready_to_begin"],
+      "classification": "wordless_target",
+      "wordless_target": "Actual tower cards, sockets, ink tokens, placement preview, blocked relation, Manuscript/Counsel entries and begin threshold communicate preparation.",
+      "cards": ["IW-C04", "IW-C05", "IW-C06", "IW-C13"],
+      "text_boundary": "Exact cost remains spoken and may retain numerals if grouped ink fails. Manuscript and Counsel destination names remain semantic.",
+      "semantic_minimum": ["tower role", "cost", "ink available", "socket location", "occupancy", "level", "legal/blocked", "Begin defense", "Manuscript", "Counsel"]
+    },
+    {
+      "route_id": "socket-action",
+      "observed_states": ["empty_build", "occupied_upgrade", "occupied_replace", "max_level", "commit_failure", "cancel"],
+      "classification": "wordless_target",
+      "wordless_target": "Current tower and candidate tower appear in before/after cards with grouped cost and legal fit; commit/cancel remain distinct.",
+      "cards": ["IW-C04", "IW-C05", "IW-C13"],
+      "text_boundary": "Exact commit failure remains written until the object/resource relation is sufficient.",
+      "semantic_minimum": ["socket", "tower role", "level", "build", "upgrade", "replace", "cost", "failure reason", "cancel"]
+    },
+    {
+      "route_id": "defend",
+      "observed_states": ["normal", "enemy_focused", "cast_available", "cast_armed", "cast_cancel", "no_charges", "ward_targets", "boss_phase", "orin_offer", "blocked_socket_receipt", "phase_transition"],
+      "classification": "wordless_target",
+      "wordless_target": "Direct battlefield objects expose focus, spell arming, legal targets, Ward destinations, boss offers, blocked sockets and stable results without a textual target list as the primary route.",
+      "cards": ["IW-C07", "IW-C08", "IW-C09", "IW-C13"],
+      "text_boundary": "Exact boss offer consequences remain text-required until their visual consequence cards pass the destructive/consequential threshold.",
+      "semantic_minimum": ["phase", "resources", "enemy identity", "lane", "health", "armor", "focused", "spell", "charges", "armed", "legal targets", "Ward lane", "boss phase", "offer consequences", "blocked socket"]
+    },
+    {
+      "route_id": "account",
+      "observed_states": ["boss_sequence_step_1", "boss_sequence_step_2", "choice_preview", "send_half", "keep_all", "pending_acknowledgement"],
+      "classification": "mixed",
+      "wordless_target": "Treasure, home/family and power destinations preview both allocations before commitment; completed account settles into the ledger.",
+      "cards": ["IW-C10", "IW-C13"],
+      "text_boundary": "Narrative news remains content. Exact amounts/consequences remain semantic and visible if token grouping fails.",
+      "semantic_minimum": ["treasure available", "sent", "carried", "family consequence", "power consequence", "choice", "acknowledge", "Descend"]
+    },
+    {
+      "route_id": "descend",
+      "observed_states": ["account_acknowledged", "transitioning", "next_wave_read"],
+      "classification": "wordless_target",
+      "wordless_target": "Settled ledger and opening destination connect the completed account to the next map/wave state.",
+      "cards": ["IW-C03", "IW-C10"],
+      "text_boundary": "Next-wave narrative remains content.",
+      "semantic_minimum": ["account complete", "descending", "next wave"]
+    },
+    {
+      "route_id": "pause",
+      "observed_states": ["paused", "resume", "settings", "saving", "save_failed", "save_and_quit"],
+      "classification": "mixed",
+      "wordless_target": "Held scene and ledger-close cards express pause/resume and save/exit.",
+      "cards": ["IW-C11", "IW-C12"],
+      "text_boundary": "Save failure remains visible exact recovery text.",
+      "semantic_minimum": ["paused", "Resume", "Settings", "Save and quit", "saving", "saved", "failure", "retry"]
+    },
+    {
+      "route_id": "manuscript",
+      "observed_states": ["accepted", "no_preview", "preview_selected", "accept", "reject", "undo_disabled", "undo_available", "redo_disabled", "redo_available", "prose_editing", "prose_save"],
+      "classification": "content_text",
+      "wordless_target": "Later controls may use before/after revision cards, but clauses and free prose are the product content.",
+      "cards": [],
+      "text_boundary": "Rules sentence, effect explanation and free prose remain visible text.",
+      "semantic_minimum": ["version", "accepted clause", "preview clause", "effect", "accept", "reject", "undo", "redo", "free prose", "save", "return"]
+    },
+    {
+      "route_id": "counsel",
+      "observed_states": ["empty_history", "message_history", "prompt_empty", "prompt_entered", "answer", "proposal", "accept", "reject", "offline_or_unavailable"],
+      "classification": "content_text",
+      "wordless_target": "Later accept/reject preview can share Manuscript revision cards; conversation remains text content.",
+      "cards": [],
+      "text_boundary": "Prompt, replies, proposal clause and effect remain visible text.",
+      "semantic_minimum": ["Counsel", "message author", "message", "prompt", "Ask", "Propose clause", "proposal", "accept", "reject", "return", "unavailable"]
+    },
+    {
+      "route_id": "ending",
+      "observed_states": ["home_kept", "open_door", "inheritance", "return"],
+      "classification": "mixed",
+      "wordless_target": "Ending world composition and stable consequence may carry the outcome; return uses the ledger/door grammar.",
+      "cards": ["IW-C01", "IW-C03"],
+      "text_boundary": "Ending narrative and final message remain content.",
+      "semantic_minimum": ["ending identity", "final message", "Return to menu"]
+    },
+    {
+      "route_id": "game-over",
+      "observed_states": ["cohesion_break", "return"],
+      "classification": "mixed",
+      "wordless_target": "Broken home/seal composition persists with the recoverable return route.",
+      "cards": ["IW-C01", "IW-C14"],
+      "text_boundary": "Exact failure message may remain visible.",
+      "semantic_minimum": ["game over", "cause", "final state", "Return to menu"]
+    },
+    {
+      "route_id": "native-overlay",
+      "observed_states": ["closed", "opening", "open", "dismissed", "unsupported_fallback"],
+      "classification": "required_text",
+      "wordless_target": "Underlying Godot input and focus pause correctly; native controls follow platform semantics.",
+      "cards": [],
+      "text_boundary": "Platform-required labels and disclosures remain.",
+      "semantic_minimum": ["overlay identity", "available actions", "dismiss", "focus restoration", "unsupported state"]
+    },
+    {
+      "route_id": "background-and-quit",
+      "observed_states": ["focus_lost", "paused_for_focus_loss", "checkpoint_saving", "checkpoint_saved", "checkpoint_failed", "quit_cancelled"],
+      "classification": "required_text",
+      "wordless_target": "IW-C11 and IW-C12 provide stable visual state, but exact failure remains inspectable.",
+      "cards": ["IW-C11", "IW-C12"],
+      "text_boundary": "Checkpoint failure and recovery remain written.",
+      "semantic_minimum": ["paused", "saving", "saved", "failure", "retry", "cancel"]
+    }
+  ],
+  "completeness_rule": "Every player-visible route and state remains in this inventory even when it is content_text or required_text. Conversion is not complete by omission."
+}

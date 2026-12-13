@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-16",
+  "checked_at": "2026-11-16T14:53:08.811080+00:00",
+  "status": "PASS_SOURCE_RECORDS_AND_PRESERVATION",
+  "factory_validation": "PASS: 32 sources, 21 claims, 16 cases, 20 questions, 15 impacts, 15 terms; zero errors/warnings",
+  "coverage_status": "OPEN",
+  "coverage_errors": [],
+  "coverage_warnings": [],
+  "prior_ledger_prefixes_preserved": {
+    "sources.json": {
+      "count": 30,
+      "sha256": "942e7a61ed86a879c41522b71d43e137cbf910d2bf5c1a6ccc87be53c824d85a"
+    },
+    "research-impact.json": {
+      "count": 14,
+      "sha256": "21c27ca44d3cb00b7dbddecf06d489d5226b3e7911c87ec6e7b262a11cbfd44f"
+    },
+    "questions.json": {
+      "count": 19,
+      "sha256": "fb7f6e47d94bee67160b4d9217b934b4034b5d13532b96bf76be629195500ae9"
+    },
+    "glossary.json": {
+      "count": 15,
+      "sha256": "a1162f7e339a4d3e673d5cf24d9dae92d9dcf1c6418344d73f3eaea6c3d3bdb4"
+    },
+    "cases.json": {
+      "count": 15,
+      "sha256": "bb69b2df05913ff9e4f32f2faf9cb704490b1481ce247467f008181e81beda89"
+    },
+    "claims.json": {
+      "count": 20,
+      "sha256": "24c283dd59b0ab482bed336e07def313208be711410e111fe00aca4d8cccc670"
+    }
+  },
+  "system_files_unchanged": 94,
+  "manifest_entries_verified": 85,
+  "artifact_sha256": {
+    "research/2026-11-16-scope-boundaries.md": "fee4661f4ee0095319ebe9621ba2314b838e18db713aaa342bd25bcc8985b0d7",
+    "research/sources.json": "d7ac87f019a4cb8a83b00c15ada6b6c75f4d9c3c6cffa265cbaff94e52fd2f53",
+    "research/claims.json": "068f013021c37342c5b3af3877061759651def3d9bd5bccdb76aa393ca1c7762",
+    "research/cases.json": "4bcedb6d64f049f0db6445fdc02250aabbd9768d419571c85206defc7c076302",
+    "research/questions.json": "0c0424cdf58bc6c28fd190fb1e2b894da4a575fd831bfca4626d31f388764d25",
+    "research/research-impact.json": "1f7ab9dbc52bf08ea8197c3511c194dcf523c63659adf60012c31825eb1106bf",
+    "evidence/SOURCE_COVERAGE.json": "f89877a6fd5a0b2850bdf42d6f5b87ba633106416b949270126581260d3d64c7"
+  },
+  "performed": [
+    "Primary PDF decisive text and WAI sections read",
+    "Ledger append and read-back",
+    "Source coverage and factory checks",
+    "Prior rows and system hashes verified"
+  ],
+  "not_performed": [
+    "PDF pixel review: screenshot request returned no usable inspected image",
+    "No preview, DOM, alternate route, engine or product test",
+    "No assistive-client or participant validation"
+  ],
+  "resource_ownership": "No engine, renderer, browser, native GUI or heavy-resource lease used.",
+  "hygiene": "Retain dated source/provenance/checks on existing LaCie project. No cleanup of unrelated files or reclaimed-space claim.",
+  "pipeline": "Current owner delegation and REC-345 checked; Kafka locks empty; operate-pipelines/COORDINATOR capability boundaries read. No dispatch or authority change."
+}

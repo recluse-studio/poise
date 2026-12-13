@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "project_id": "wordless-ui",
+  "title": "Wordless UI",
+  "subject": "Designing user interfaces and user experiences for small digital applications without visible words, while preserving accessible names and equivalent nonvisual operation",
+  "entry_mode": "init",
+  "project_root": ".",
+  "created_at": "2026-11-08T13:38:30Z",
+  "updated_at": "2026-11-17T14:24:54.713827+00:00",
+  "current_phase": "source_grounding",
+  "terminal_state": "in_progress",
+  "next_safe_action": "Seek exact consequence/transfer evidence for Q018; no preview or participant gate bypass. Nov17 receipt governs daily dedup.",
+  "phases": {
+    "contract": {
+      "status": "complete",
+      "evidence": [
+        "RESEARCH_CONTRACT.md"
+      ],
+      "note": "Atlas contract, lanes, acceptance crosswalk and publication boundary compiled on 2026-11-08.",
+      "blocking_condition": null,
+      "updated_at": "2026-11-08T13:52:31Z"
+    },
+    "source_grounding": {
+      "status": "active",
+      "evidence": [
+        "research/sources.json",
+        "research/claims.json",
+        "research/cases.json",
+        "research/questions.json",
+        "research/research-impact.json",
+        "research/glossary.json",
+        "research/FIRST-PASS-MATRIX.md",
+        "research/RESEARCH_BRIEF.md",
+        "evidence/SOURCE_COVERAGE.json",
+        "system/composition-study/BRIEF.md",
+        "system/composition-study/SOURCES.md",
+        "system/composition-study/CHECKS.json",
+        "research/2026-11-15-search-and-meaning.md",
+        "daily/2026-11-15.json",
+        "research/2026-11-16-scope-boundaries.md",
+        "research/2026-11-17-relation-and-consequence.md"
+      ],
+      "note": "Nov15 sole daily pass adds S030/C020/K015/Q019: separate compact localization, operation choice and retained-state prediction. Prior rendered studies and event-checked specimen are preserved; live preview was denied and no live or participant evidence added. Article release remains stopped.",
+      "blocking_condition": null,
+      "updated_at": "2026-11-16T14:52:29.109741+00:00"
+    },
+    "site_production": {
+      "status": "pending",
+      "evidence": [],
+      "note": null,
+      "blocking_condition": null,
+      "updated_at": "2026-11-08T13:38:30Z"
+    },
+    "independent_review": {
+      "status": "pending",
+      "evidence": [],
+      "note": null,
+      "blocking_condition": null,
+      "updated_at": "2026-11-08T13:38:30Z"
+    },
+    "publication": {
+      "status": "pending",
+      "evidence": [],
+      "note": null,
+      "blocking_condition": null,
+      "updated_at": "2026-11-08T13:38:30Z"
+    },
+    "live_proof": {
+      "status": "pending",
+      "evidence": [],
+      "note": null,
+      "blocking_condition": null,
+      "updated_at": "2026-11-08T13:38:30Z"
+    }
+  },
+  "adopted_paths": [],
+  "created_paths": [
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "RESEARCH_CONTRACT.md",
+    "baseline-manifest.json",
+    "content/collection.json",
+    "content/site-map.json",
+    "evidence/BUILD_CHECKS.json",
+    "evidence/INDEPENDENT_REVIEW.md",
+    "evidence/RENDER_EVIDENCE.json",
+    "evidence/REVIEW_PACKET.md",
+    "evidence/SOURCE_COVERAGE.json",
+    "research/EXCLUSIONS.md",
+    "research/RESEARCH_BRIEF.md",
+    "research/cases.json",
+    "research/claims.json",
+    "research/glossary.json",
+    "research/questions.json",
+    "research/research-impact.json",
+    "research/sources.json"
+  ],
+  "history": [
+    {
+      "at": "2026-11-08T13:38:30Z",
+      "operation": "init",
+      "phase": "contract",
+      "detail": "Established factory state for Designing user interfaces and user experiences for small digital applications without visible words, while preserving accessible names and equivalent nonvisual operation."
+    },
+    {
+      "at": "2026-11-08T13:52:31Z",
+      "operation": "complete",
+      "phase": "contract",
+      "detail": "Atlas contract, lanes, acceptance crosswalk and publication boundary compiled on 2026-11-08."
+    },
+    {
+      "at": "2026-11-08T13:52:31Z",
+      "operation": "activate",
+      "phase": "source_grounding",
+      "detail": "Phase activated."
+    },
+    {
+      "at": "2026-11-11T15:48:00Z",
+      "operation": "daily_source_pass",
+      "phase": "source_grounding",
+      "detail": "Accepted WUI-S021 through WUI-S023 and qualified WUI-C017: motion may bridge bounded object correspondence, but static consequence, reduced-motion equivalence and product-level falsification remain required."
+    },
+    {
+      "at": "2026-11-14T14:13:27.831288+00:00",
+      "operation": "explicit_scope_continuation",
+      "phase": "source_grounding",
+      "detail": "Added source-grounded compact composition study from Drew’s original-form and Pentagram/Vignelli directions; not a duplicate daily pass or article."
+    },
+    {
+      "at": "2026-11-15T10:55:06.297806+00:00",
+      "operation": "daily_source_pass",
+      "phase": "source_grounding",
+      "detail": "Nov15 America/Chicago: source-grounded task-specific evaluation proposal C020; no consumer mutation or new comprehension claim."
+    },
+    {
+      "at": "2026-11-16T14:52:29.109741+00:00",
+      "operation": "daily_source_pass",
+      "phase": "source_grounding",
+      "detail": "Nov16 S031–S032/C021/K016: compact scope binding and explicit affected/unaffected object prediction; untested adaptation."
+    },
+    {
+      "at": "2026-11-17T14:24:54.713827+00:00",
+      "operation": "daily_source_pass",
+      "phase": "source_grounding",
+      "detail": "Nov17 S033/C022/K017: process interpretation versus exact operation consequence; Q018 remains active."
+    }
+  ]
+}

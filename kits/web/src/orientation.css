@@ -1,0 +1,116 @@
+/* This layer owns only the wordless scene. The book's type and figures stay outside it. */
+[data-poise-wordless] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  background: var(--poise-ground);
+  color: var(--poise-bone);
+  isolation: isolate;
+  --poise-tile-side: clamp(88px, min(43vmin, 24vh), var(--poise-tile));
+}
+[data-poise-wordless][hidden], #poise-reading[hidden] { display: none !important; }
+[data-poise-wordless] :is(button,[role="button"]) {
+  position: relative;
+  appearance: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-poise-wordless] :is(button,[role="button"]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+[data-poise-wordless] svg { display: block; pointer-events: none; }
+[data-poise-wordless] [data-poise-tile] {
+  width: var(--poise-tile-side);
+  height: var(--poise-tile-side);
+  border-radius: var(--poise-sheet);
+}
+[data-poise-tile]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: var(--poise-wash);
+  border-radius: inherit;
+  transition: opacity var(--poise-settle) var(--poise-settleCurve);
+}
+[data-poise-tile] svg { width: min(44%, var(--poise-glyph)); height: min(44%, var(--poise-glyph)); opacity: var(--poise-rest); }
+[data-step="waiting"]:not([data-still="true"]) [data-poise-tile] svg {
+  animation: poise-wait var(--poise-breath) var(--poise-breathCurve) infinite;
+}
+@keyframes poise-wait { 0%, 100% { opacity: var(--poise-breathLow); } 50% { opacity: var(--poise-active); } }
+[data-step="committed"] [data-poise-tile] svg:first-child { opacity: var(--poise-active); }
+[data-step="committed"] [data-poise-tile] svg:last-child {
+  position: absolute;
+  width: min(22%, var(--poise-glyph)/2);
+  height: min(22%, var(--poise-glyph)/2);
+  bottom: 4%;
+}
+[data-poise-wordless]:is([data-step="committed"],[data-hint="1"],[data-hint="2"],[data-hint="3"]) [data-poise-tile]::before,
+[data-poise-tile]:is(:focus-visible,:hover)::before { opacity: var(--poise-liftedWash); }
+[data-poise-wordless][data-phase="answer"] [data-poise-tile]::before {
+  opacity: var(--poise-pressWash);
+  transition: opacity var(--poise-answer) var(--poise-answerCurve);
+}
+[data-poise-wordless][data-still="true"] [data-poise-tile]::before { transition: none; }
+[data-poise-wordless][data-still="true"] [data-poise-tile] svg { animation: none; opacity: 1; }
+[data-poise-wordless] [data-poise-index] {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  top: max(12px, env(safe-area-inset-top));
+  width: var(--poise-touch);
+  height: var(--poise-touch);
+  border-radius: var(--poise-field);
+  color: var(--poise-mid);
+}
+[data-poise-index] svg { width: 26px; height: 26px; }
+[data-poise-wordless] [data-poise-index]:is(:hover,:focus-visible) { color: var(--poise-bone); }
+[data-poise-hint] {
+  display: flex;
+  gap: 12px;
+  position: absolute;
+  top: calc(50% + var(--poise-tile-side)/2 + 16px);
+  color: var(--poise-mid);
+}
+[data-poise-hint] svg { width: 28px; height: 28px; }
+[data-poise-wordless] [role="status"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-poise-wordless] [data-poise-tile] svg { animation: none; opacity: 1; }
+  [data-poise-wordless] [data-poise-tile]::before { transition: none; }
+}
+html.contrast [data-poise-wordless] {
+  --poise-wash: var(--poise-contrastWash);
+  --poise-liftedWash: var(--poise-contrastWash);
+  --poise-breathLow: var(--poise-contrastLow);
+}
+@media (prefers-contrast: more) {
+  [data-poise-wordless] { --poise-wash: var(--poise-contrastWash); --poise-liftedWash: var(--poise-contrastWash); --poise-breathLow: var(--poise-contrastLow); --poise-mid: var(--poise-bone); }
+}
+@media (forced-colors: active) {
+  [data-poise-wordless] { color: CanvasText; background: Canvas; }
+  [data-poise-wordless] :is(button,[role="button"]) { color: ButtonText; }
+  [data-poise-wordless] :is(button,[role="button"]):focus-visible { outline-color: Highlight; }
+}
+@media print { [data-poise-wordless] { display: none; } }

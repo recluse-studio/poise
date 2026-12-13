@@ -1,0 +1,396 @@
+{
+  "status": "PASS_MODEL_ONLY",
+  "fixtures": [
+    {
+      "fixture": "Pegwell",
+      "status": "PASS",
+      "assertions": [
+        "Failure preserves working and retained snapshots",
+        "Duplicate begin is idempotent",
+        "Retry has new attempt ID without replaying edit",
+        "Stale attempt acknowledgement ignored",
+        "Current acknowledgement retains attempted revision",
+        "Late current-attempt acknowledgement does not certify newer work",
+        "Retry after another edit targets current revision",
+        "Distinct exact semantics"
+      ],
+      "states": {
+        "pending": {
+          "working": {
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": "1035332760"
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "sequence": 1,
+          "phase": "pending"
+        },
+        "failed": {
+          "working": {
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": "1035332760"
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "sequence": 1,
+          "phase": "failed"
+        },
+        "retry": {
+          "working": {
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": "1035332760"
+          },
+          "attempt": {
+            "id": 2,
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "sequence": 2,
+          "phase": "pending"
+        },
+        "saved": {
+          "working": {
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "retained": {
+            "revision": 1,
+            "snapshot": "1035330200"
+          },
+          "attempt": null,
+          "sequence": 2,
+          "phase": "retained"
+        }
+      }
+    },
+    {
+      "fixture": "Dimloom",
+      "status": "PASS",
+      "assertions": [
+        "Failure preserves working and retained snapshots",
+        "Duplicate begin is idempotent",
+        "Retry has new attempt ID without replaying edit",
+        "Stale attempt acknowledgement ignored",
+        "Current acknowledgement retains attempted revision",
+        "Late current-attempt acknowledgement does not certify newer work",
+        "Retry after another edit targets current revision",
+        "Distinct exact semantics"
+      ],
+      "states": {
+        "pending": {
+          "working": {
+            "revision": 1,
+            "snapshot": 0
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": 145536
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": 0
+          },
+          "sequence": 1,
+          "phase": "pending"
+        },
+        "failed": {
+          "working": {
+            "revision": 1,
+            "snapshot": 0
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": 145536
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": 0
+          },
+          "sequence": 1,
+          "phase": "failed"
+        },
+        "retry": {
+          "working": {
+            "revision": 1,
+            "snapshot": 0
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": 145536
+          },
+          "attempt": {
+            "id": 2,
+            "revision": 1,
+            "snapshot": 0
+          },
+          "sequence": 2,
+          "phase": "pending"
+        },
+        "saved": {
+          "working": {
+            "revision": 1,
+            "snapshot": 0
+          },
+          "retained": {
+            "revision": 1,
+            "snapshot": 0
+          },
+          "attempt": null,
+          "sequence": 2,
+          "phase": "retained"
+        }
+      }
+    },
+    {
+      "fixture": "Task move",
+      "status": "PASS",
+      "assertions": [
+        "Failure preserves working and retained snapshots",
+        "Duplicate begin is idempotent",
+        "Retry has new attempt ID without replaying edit",
+        "Stale attempt acknowledgement ignored",
+        "Current acknowledgement retains attempted revision",
+        "Late current-attempt acknowledgement does not certify newer work",
+        "Retry after another edit targets current revision",
+        "Distinct exact semantics"
+      ],
+      "states": {
+        "pending": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": [
+              true,
+              false
+            ]
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "sequence": 1,
+          "phase": "pending"
+        },
+        "failed": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": [
+              true,
+              false
+            ]
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "sequence": 1,
+          "phase": "failed"
+        },
+        "retry": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": [
+              true,
+              false
+            ]
+          },
+          "attempt": {
+            "id": 2,
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "sequence": 2,
+          "phase": "pending"
+        },
+        "saved": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 1,
+            "snapshot": [
+              false,
+              true
+            ]
+          },
+          "attempt": null,
+          "sequence": 2,
+          "phase": "retained"
+        }
+      }
+    },
+    {
+      "fixture": "Task copy",
+      "status": "PASS",
+      "assertions": [
+        "Failure preserves working and retained snapshots",
+        "Duplicate begin is idempotent",
+        "Retry has new attempt ID without replaying edit",
+        "Stale attempt acknowledgement ignored",
+        "Current acknowledgement retains attempted revision",
+        "Late current-attempt acknowledgement does not certify newer work",
+        "Retry after another edit targets current revision",
+        "Distinct exact semantics"
+      ],
+      "states": {
+        "pending": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": [
+              true,
+              false
+            ]
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "sequence": 1,
+          "phase": "pending"
+        },
+        "failed": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": [
+              true,
+              false
+            ]
+          },
+          "attempt": {
+            "id": 1,
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "sequence": 1,
+          "phase": "failed"
+        },
+        "retry": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 0,
+            "snapshot": [
+              true,
+              false
+            ]
+          },
+          "attempt": {
+            "id": 2,
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "sequence": 2,
+          "phase": "pending"
+        },
+        "saved": {
+          "working": {
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "retained": {
+            "revision": 1,
+            "snapshot": [
+              true,
+              true
+            ]
+          },
+          "attempt": null,
+          "sequence": 2,
+          "phase": "retained"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "No storage I/O",
+    "No user interaction",
+    "No assistive client or participant test"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-17",
+  "timezone": "America/Chicago",
+  "status": "complete",
+  "owner_thread": "01a1bb5d-324d-77e4-8b10-105235372007",
+  "tracker": "REC-345",
+  "started_at": "2026-11-17T14:22:46.646343+00:00",
+  "coordinator_thread": "6afae79d-8018-8191-9c37-a86831a8c01c",
+  "dedup_key": "wordless-ui:daily:2026-11-17:America/Chicago",
+  "question": "Q018: does a directional relation specify move versus copy, or only invite a process interpretation?",
+  "preflight": "No Nov17 receipt/comment; Nov16 complete; current owner delegation; empty Kafka locks.",
+  "wake_instruction": "Skip while active or complete; do not reclaim by elapsed time.",
+  "completed_at": "2026-11-17T14:26:00.502957+00:00",
+  "result_paths": [
+    "research/2026-11-17-relation-and-consequence.md",
+    "evidence/2026-11-17-CHECKS.json"
+  ],
+  "result_sha256": {
+    "research/2026-11-17-relation-and-consequence.md": "a61540cca7b915c1017ded65f8acd210a816360754a641892d3099e279652373",
+    "evidence/2026-11-17-CHECKS.json": "f42663e6aaed75daf510a4bf0911676f14dc96a0fc63b8ce815c0e11694893ed"
+  },
+  "linear_comment_id": "cfd667ef-29b5-4a1c-98a0-0d69b21ec0d1",
+  "linear_readback": "confirmed",
+  "accepted_ids": [
+    "WUI-S033",
+    "WUI-C022",
+    "WUI-K017",
+    "WUI-I016"
+  ],
+  "existing_question_advanced": "WUI-Q018"
+}

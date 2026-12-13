@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "system_id": "wordless-ui",
+  "system_version": "0.1.0",
+  "created_at": "2026-11-10",
+  "status": "minimum_adoption_ready_unvalidated",
+  "deliverables": [
+    {
+      "path": "system/v0.1.0/CONTRACT.md",
+      "sha256": "bdfc09633c0b53c0697837c06337dc5bd018b8e628bcde610bdf22ca93433f85",
+      "role": "system_contract"
+    },
+    {
+      "path": "system/v0.1.0/VOCABULARY.json",
+      "sha256": "31c6ff1e535ed533d10119ca89fe0a4e9ef3e93c1d3ec098360db639d4a671c0",
+      "role": "machine_readable_action_and_state_vocabulary"
+    },
+    {
+      "path": "system/v0.1.0/MINIMUM_ADOPTION_CONTRACT.md",
+      "sha256": "4e48da0fa37d31c24c77a79feb13cc61a16a18d725b240129a70f30f9de8d5e6",
+      "role": "minimum_product_implementation_contract"
+    },
+    {
+      "path": "system/v0.1.0/CARD_SYSTEM.md",
+      "sha256": "b3a52d16393fd0df6e55fc989e20e723c18646f2171041865085eec777d5511a",
+      "role": "visual_action_consequence_and_map_card_contract"
+    },
+    {
+      "path": "system/v0.1.0/INFINI_WIZARD_UI_INVENTORY.json",
+      "sha256": "ff11f6cc8c4548e3933461f92d9524400c1f25817957bcaa5662a09c7b83d875",
+      "role": "complete_observed_player_facing_state_inventory"
+    },
+    {
+      "path": "system/v0.1.0/INFINI_WIZARD_HANDOFF.md",
+      "sha256": "8a0ba3cc194d997cd41a8ce9b768b3792f182f8f4b4ba01dcdbae0cb5c527037",
+      "role": "bounded_product_adoption_handoff"
+    }
+  ],
+  "research_base": {
+    "sources": 17,
+    "claims": 15,
+    "cases": 10,
+    "coverage_status": "OPEN",
+    "structural_validation": "PASS"
+  },
+  "infini_wizard_observation": {
+    "checkout": "~/Infini-Wizard",
+    "repository_head": "f61fe98aef2413cc18584896c5339daf5eff0381",
+    "owner_thread": "01a1bb5f-a3cf-76e4-a953-56c53bf18017",
+    "current_gate": "old_campaign_stopped_without_pass",
+    "mutation_status": "none_read_only",
+    "adoption_hold": "none; the owner may begin revised product work after reconciling current live edits and recording the stopped campaign"
+  },
+  "publication_and_schedule_changes": "none",
+  "worktree_created": false
+}

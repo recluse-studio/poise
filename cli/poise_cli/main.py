@@ -1,0 +1,77 @@
+"""Poise versioned kit delivery and conformance checks."""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import sys
+from . import __version__
+from .audit import audit
+from .bundle import KIT_DIRS, sync
+from .profiles import audit_app, audit_general
+
+
+def main(argv=None) -> int:
+    parser=argparse.ArgumentParser(prog="poise",description=__doc__)
+    parser.add_argument("--version",action="version",version="Poise "+__version__)
+    commands=parser.add_subparsers(dest="command",required=True)
+    add=commands.add_parser("sync",help="Install versioned kits and agent instructions")
+    add.add_argument("path",type=Path,nargs="?")
+    add.add_argument("--target",type=Path)
+    add.add_argument("--runtime",choices=[*KIT_DIRS,"all"],default="all")
+    add.add_argument("--version",default=__version__)
+    add.add_argument("--dry-run",action="store_true")
+    add.add_argument("--force",action="store_true",help="Replace locally edited managed files")
+    for group in ("hints","retention","pixels"):
+        add.add_argument("--include-"+group,action="store_true")
+    check=commands.add_parser("check",help="Check a UI, a decision brief or an adoption profile")
+    check.add_argument("path",type=Path,nargs="?")
+    check.add_argument("--app-dir",type=Path)
+    check.add_argument("--brief",type=Path)
+    check.add_argument("--profile",choices=["wordless","general","microapp"],default="wordless")
+    check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
+    check.add_argument("--json",action="store_true")
+    check.add_argument("--output",type=Path)
+    args=parser.parse_args(argv)
+    try:
+        if args.command=="sync":
+            if args.version!=__version__:
+                raise ValueError(f"This CLI carries {__version__}. Use the matching release for {args.version}.")
+            if args.path and args.target:
+                parser.error("Choose one target directory")
+            runtimes=KIT_DIRS.keys() if args.runtime=="all" else [args.runtime]
+            extras=[k for k,v in {"hint-cues":args.include_hints,"retention":args.include_retention,
+                                  "pixel-icons":args.include_pixels}.items() if v]
+            return sync(args.path or args.target or Path.cwd(),runtimes,extras,__version__,args.dry_run,args.force)
+        if sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
+            parser.error("Choose one input")
+        path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
+        if args.brief or args.profile=="general":
+            result=audit_general(path,args.platform or "web",bool(args.brief))
+        elif args.profile=="microapp":
+            if args.platform not in ("ios","macos",None):
+                parser.error("Use ios or macos for the microapp profile")
+            result=audit_app(path,args.platform or "ios")
+        else:
+            result=audit(path)
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
+        if args.command=="sync":
+            print(f"Poise sync failed. {error}",file=sys.stderr)
+            return 2
+        result={"status":"fail","checks":{},"violation_count":1,
+                "violations":[{"rule_id":"INVALID_INPUT","path":str(path),"message":str(error)}]}
+    result["version"]=__version__
+    data=json.dumps(result,indent=2,ensure_ascii=False)+"\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        args.output.write_text(data,encoding="utf-8")
+    if args.json:
+        print(data,end="")
+    else:
+        print(f"Poise {__version__} | {result['status'].upper()} | {len(result['violations'])} violations")
+        for problem in result["violations"]:
+            print(f"{problem['path']} [{problem['rule_id']}] {problem['message']}")
+    return 0 if result["status"]=="pass" else 1
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

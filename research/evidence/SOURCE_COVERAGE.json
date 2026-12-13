@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-17T14:24:55Z",
+  "status": "OPEN",
+  "counts": {
+    "sources": 33,
+    "accepted_sources": 33,
+    "directly_inspected_accepted_sources": 31,
+    "claims": 22,
+    "accepted_or_qualified_claims": 20,
+    "accepted_or_qualified_claims_with_eligible_support": 20,
+    "cases": 17,
+    "questions": 20,
+    "closed_or_superseded_questions": 2,
+    "unresolved_questions": 0,
+    "blocked_questions": 0
+  },
+  "source_breakdowns": {
+    "role": {
+      "authoritative_institutional_guidance": 1,
+      "authoritative_platform_guidance": 6,
+      "authoritative_technical_analysis": 1,
+      "authoritative_technical_guidance": 1,
+      "governing_standard_guidance": 9,
+      "primary_design_precedent": 3,
+      "primary_empirical_research": 2,
+      "primary_framework": 1,
+      "primary_perceptual_research": 1,
+      "primary_project_record": 1,
+      "primary_system_specification": 1,
+      "scholarly_analysis": 6
+    },
+    "type": {
+      "accessibility_authoring_practice": 2,
+      "conference_research_article": 1,
+      "design_principles": 1,
+      "design_system_guidance": 1,
+      "government_design_system_guidance": 1,
+      "government_research_report": 1,
+      "human_factors_standard": 1,
+      "human_interface_guideline": 3,
+      "official_accessibility_guidance": 7,
+      "original_project_account": 2,
+      "original_published_work": 2,
+      "original_research_article": 1,
+      "peer_reviewed_research_article": 6,
+      "peer_reviewed_review_article": 1,
+      "platform_api_documentation": 1,
+      "platform_user_guide": 1,
+      "repository_design_brief": 1
+    },
+    "access": {
+      "abstract": 2,
+      "decisive_partial": 12,
+      "full_text": 19
+    },
+    "eligibility": {
+      "claim_support": 17,
+      "context_only": 2,
+      "qualified_support": 14
+    },
+    "status": {
+      "accepted": 33
+    }
+  },
+  "claim_breakdowns": {
+    "type": {
+      "accessibility_and_motion": 1,
+      "accessibility_requirement": 2,
+      "control_display_adaptation": 1,
+      "design_framework": 1,
+      "empirical_comprehension": 1,
+      "empirical_graphical_perception": 1,
+      "evaluation_method": 1,
+      "framework_boundary": 1,
+      "institutional_design_guidance": 1,
+      "interaction_hypothesis": 1,
+      "nonverbal_instruction_hypothesis": 1,
+      "platform_feedback_guidance": 1,
+      "project_design_rule": 1,
+      "project_scope": 1,
+      "qualified_behavioral_adaptation": 1,
+      "qualified_design_hypothesis": 4,
+      "qualified_motion_continuity_adaptation": 1,
+      "speech_input_accessibility_boundary": 1
+    },
+    "status": {
+      "accepted": 4,
+      "draft": 2,
+      "qualified": 16
+    },
+    "confidence": {
+      "high": 4,
+      "low": 6,
+      "medium": 12
+    }
+  },
+  "active_lanes": [
+    {
+      "lane_id": "L01",
+      "claim_ids": [
+        "WUI-C001",
+        "WUI-C009",
+        "WUI-C014"
+      ],
+      "question_ids": [
+        "WUI-Q001"
+      ],
+      "question_states": [
+        "closed"
+      ]
+    },
+    {
+      "lane_id": "L02",
+      "claim_ids": [
+        "WUI-C002",
+        "WUI-C004",
+        "WUI-C005",
+        "WUI-C010",
+        "WUI-C013",
+        "WUI-C019",
+        "WUI-C020",
+        "WUI-C021",
+        "WUI-C022"
+      ],
+      "question_ids": [
+        "WUI-Q002",
+        "WUI-Q018",
+        "WUI-Q019",
+        "WUI-Q020"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L03",
+      "claim_ids": [
+        "WUI-C003",
+        "WUI-C005",
+        "WUI-C006",
+        "WUI-C010",
+        "WUI-C011",
+        "WUI-C012",
+        "WUI-C015",
+        "WUI-C016",
+        "WUI-C017",
+        "WUI-C018",
+        "WUI-C019",
+        "WUI-C020",
+        "WUI-C021",
+        "WUI-C022"
+      ],
+      "question_ids": [
+        "WUI-Q003",
+        "WUI-Q017"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L04",
+      "claim_ids": [
+        "WUI-C005",
+        "WUI-C008",
+        "WUI-C011",
+        "WUI-C017",
+        "WUI-C018",
+        "WUI-C019",
+        "WUI-C020",
+        "WUI-C021",
+        "WUI-C022"
+      ],
+      "question_ids": [
+        "WUI-Q004"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L05",
+      "claim_ids": [
+        "WUI-C002",
+        "WUI-C007"
+      ],
+      "question_ids": [
+        "WUI-Q005"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L06",
+      "claim_ids": [
+        "WUI-C001",
+        "WUI-C002",
+        "WUI-C003",
+        "WUI-C006",
+        "WUI-C009",
+        "WUI-C012",
+        "WUI-C016",
+        "WUI-C017",
+        "WUI-C018"
+      ],
+      "question_ids": [
+        "WUI-Q006",
+        "WUI-Q015"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L07",
+      "claim_ids": [
+        "WUI-C004",
+        "WUI-C009",
+        "WUI-C013",
+        "WUI-C016",
+        "WUI-C019"
+      ],
+      "question_ids": [
+        "WUI-Q007"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L08",
+      "claim_ids": [
+        "WUI-C004",
+        "WUI-C013"
+      ],
+      "question_ids": [
+        "WUI-Q008"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L09",
+      "claim_ids": [
+        "WUI-C011",
+        "WUI-C015"
+      ],
+      "question_ids": [
+        "WUI-Q009"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L10",
+      "claim_ids": [
+        "WUI-C008"
+      ],
+      "question_ids": [
+        "WUI-Q010"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L11",
+      "claim_ids": [
+        "WUI-C006",
+        "WUI-C008",
+        "WUI-C017"
+      ],
+      "question_ids": [
+        "WUI-Q011",
+        "WUI-Q016"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L12",
+      "claim_ids": [
+        "WUI-C003",
+        "WUI-C012",
+        "WUI-C015"
+      ],
+      "question_ids": [
+        "WUI-Q012"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L13",
+      "claim_ids": [
+        "WUI-C004",
+        "WUI-C005",
+        "WUI-C007",
+        "WUI-C010",
+        "WUI-C013",
+        "WUI-C016",
+        "WUI-C017",
+        "WUI-C018",
+        "WUI-C019"
+      ],
+      "question_ids": [
+        "WUI-Q013"
+      ],
+      "question_states": [
+        "active"
+      ]
+    },
+    {
+      "lane_id": "L14",
+      "claim_ids": [
+        "WUI-C014",
+        "WUI-C019"
+      ],
+      "question_ids": [
+        "WUI-Q014"
+      ],
+      "question_states": [
+        "closed"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "question",
+      "record_id": "WUI-Q002",
+      "gap": "First pass establishes that consistency and evaluation are separate. Formal construction evidence remains incomplete."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q003",
+      "gap": "Separate inspection from commitment, preserve a visible state change, expose cancel/retry, and provide non-gesture alternatives; direct evidence is still incomplete."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q004",
+      "gap": "The first pass supports discrete relation testing but does not yet close a diagram vocabulary."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q005",
+      "gap": "Aligned position and length are the first qualified candidates for comparison; context, units and nonvisual data still need a semantic route."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q006",
+      "gap": "Names, roles, values, non-color cues, target size, gesture alternatives, reduced motion and multimodal feedback are established; complete implementation invariants remain open."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q007",
+      "gap": "A directly inspected medical study demonstrates separable knowledge and culture failures, with a narrow sample. Broader software evidence remains open."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q008",
+      "gap": "Collins establishes the need for detection, meaning and behavioral evaluation; route-specific application evidence is still incomplete."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q009",
+      "gap": "NASA's current crew-interface standard supports compatible movement, accepted-input feedback, detents and range stops. Their use in a visually wordless consumer app remains a qualified adaptation, and the standard's own label requirements prevent any universal no-text claim."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q010",
+      "gap": "Before/action/after is a working hypothesis; current instruction sources are discovery leads only."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q011",
+      "gap": "Purposeful state transitions are permitted only with stable final states and reduced-motion equivalence; comprehension benefit remains unproved."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q012",
+      "gap": "Current platform guidance supports sparing event-linked reinforcement and equivalent visual/programmatic cues; a vocabulary is not yet evidenced."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q013",
+      "gap": "Ask meaning and intended action without leading choices, run the task, record errors/recovery, and scale the battery to consequence. Thresholds and sampling remain open."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q015",
+      "gap": "Use a concise localized accessible name and only necessary alternate input labels, then expose a platform-supported discovery route such as item-name or number overlays. Treat that route as nonvisual/access-mode language, not evidence that the visual mark is understood. Runtime and participant evidence remain open."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q016",
+      "gap": "Use brief motion only when it exposes correspondence among a small number of stable objects. Preserve an inspectable final state and a bounded static before/after, trail or history when comparison or interruption matters. In reduced motion, replace travel with source/destination emphasis and the same persistent consequence; more stages are not automatically clearer."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q017",
+      "gap": "Separate working and retained revisions; keep actual object continuity and exact recovery. The comparison design remains a hypothesis pending native and participant checks."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q018",
+      "gap": "Precedents justify explicit construction and grouping constraints, not acceptance of ideograms. Object-grounded composition is a candidate; 24-action collision matrix and proposed validation exist."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q019",
+      "gap": "Live-preview denial and participant/assistive gates remain; no bypass authorized by this research pass."
+    },
+    {
+      "kind": "question",
+      "record_id": "WUI-Q020",
+      "gap": "Existing preview denial and participant gates remain; no runtime route authorized."
+    }
+  ],
+  "counterevidence": [
+    {
+      "claim_id": "WUI-C001",
+      "claim_status": "accepted",
+      "counterevidence": "A visible label is often more discoverable for sighted users and is recommended by many design systems; hidden naming solves assistive identification, not visual comprehension.",
+      "limitations": "Correct naming does not prove correct role, state, focus order, action or assistive-technology output."
+    },
+    {
+      "claim_id": "WUI-C002",
+      "claim_status": "accepted",
+      "counterevidence": "Color remains useful as a redundant cue and may be the fastest cue for some users; the claim does not call for removing it.",
+      "limitations": "A second cue can still be too subtle, too small or semantically unclear and must be tested at actual size."
+    },
+    {
+      "claim_id": "WUI-C003",
+      "claim_status": "qualified",
+      "counterevidence": "Too many simultaneous cues can become noisy, fatiguing or confusing; routine events may need quiet local feedback rather than every modality.",
+      "limitations": "The sources recommend a pattern but do not assign universal cue mappings or prove comprehension in a specific app."
+    },
+    {
+      "claim_id": "WUI-C004",
+      "claim_status": "qualified",
+      "counterevidence": "Some long-established symbols and direct depictions do transfer well within particular populations and tasks; the evidence does not show that all icons fail cross-culturally.",
+      "limitations": "The principal empirical study is medical, two-country and modest in sample size, with limited education data; app populations need their own tests."
+    },
+    {
+      "claim_id": "WUI-C005",
+      "claim_status": "qualified",
+      "counterevidence": "A symbol may need contextual adaptation or may not transfer from an RPG to a productivity app; forced uniformity can preserve the wrong meaning.",
+      "limitations": "No shared vocabulary has yet been implemented or tested across applications."
+    },
+    {
+      "claim_id": "WUI-C006",
+      "claim_status": "qualified",
+      "counterevidence": "Animation can obscure a change when it is too fast, too complex, peripheral or interrupted; a discrete before/after state may be clearer.",
+      "limitations": "The cited design systems do not supply comprehension outcomes for a particular custom transition."
+    },
+    {
+      "claim_id": "WUI-C007",
+      "claim_status": "qualified",
+      "counterevidence": "The authors call the ordering a framework rather than a precise prescription, and some tasks prioritize pattern, part-to-whole impression or compactness over exact comparison.",
+      "limitations": "This first pass needs a fuller extraction of the original participant/task record and newer replications before broad adoption."
+    },
+    {
+      "claim_id": "WUI-C009",
+      "claim_status": "accepted",
+      "counterevidence": "The framework itself uses the name Universal Design and seeks the broadest practicable use; the boundary concerns claims of achieved comprehension, not the aspiration.",
+      "limitations": "The principles are not a controlled study and do not define a product-specific acceptance test."
+    },
+    {
+      "claim_id": "WUI-C010",
+      "claim_status": "qualified",
+      "counterevidence": "Frequent expert workflows and conventional media controls can benefit from icons, and the same GOV.UK guidance acknowledges scanning benefits in familiar case-working systems.",
+      "limitations": "Institutional guidance is not a controlled experiment and reflects the risk profile of public services."
+    },
+    {
+      "claim_id": "WUI-C012",
+      "claim_status": "qualified",
+      "counterevidence": "Device settings, hardware, environment and sensory differences can remove or alter the cue; overuse diminishes meaning.",
+      "limitations": "The sources do not prove a universal tactile or auditory vocabulary."
+    },
+    {
+      "claim_id": "WUI-C013",
+      "claim_status": "qualified",
+      "counterevidence": "A full battery may be disproportionate for a decorative or reversible low-risk mark; the method should scale with consequence.",
+      "limitations": "Neither source supplies a ready-made protocol for every app, disability or input method."
+    },
+    {
+      "claim_id": "WUI-C014",
+      "claim_status": "accepted",
+      "counterevidence": "Some foundational vocabulary may ultimately be shared across RPG and productivity contexts, but that transfer has not been demonstrated.",
+      "limitations": "This is an operational scope record, not a usability finding."
+    },
+    {
+      "claim_id": "WUI-C015",
+      "claim_status": "qualified",
+      "counterevidence": "The same NASA standard requires labels for many interface items. A visually wordless dial may leave purpose, units or step size unclear, and a screen cannot reproduce physical resistance or a mechanical stop.",
+      "limitations": "This is a transfer from a safety-critical spaceflight standard, not consumer-app usability evidence. It does not prove symbol comprehension, discoverability or a preferred visual form."
+    },
+    {
+      "claim_id": "WUI-C016",
+      "claim_status": "qualified",
+      "counterevidence": "A system overlay may cover the visual design, introduce words or numbers, expose duplicate or poor names, or fail to recognize a custom-rendered control. For a frequent, consequential or collision-prone action, a persistent visible label may still be the safer design.",
+      "limitations": "The sources establish standards guidance and Apple platform mechanisms, not human comprehension, cross-platform parity, localization quality or behavior in the current app engine. No participant or device test was performed in this pass."
+    },
+    {
+      "claim_id": "WUI-C017",
+      "claim_status": "qualified",
+      "counterevidence": "Animation can be the fastest presentation for a clean, small transition, and an accumulating trail or before/after strip can add clutter. Heavy staging, many moving objects and reversing paths can make tracking worse rather than better.",
+      "limitations": "The empirical sources test statistical graphics, not the proposed game or productivity interactions. No app, device, assistive-technology or participant test was performed, and no universal duration or staging count is supported."
+    },
+    {
+      "claim_id": "WUI-C018",
+      "claim_status": "qualified",
+      "counterevidence": "Extra comparison panels can be mistaken for goals or undo previews; confirmation on every ordinary edit adds friction. A reference without storage must not show fictional retention.",
+      "limitations": "No persistence, native access or participant test executed. The sources do not prescribe a two-revision visual design or prove it comprehensible."
+    },
+    {
+      "claim_id": "WUI-C019",
+      "claim_status": "qualified",
+      "counterevidence": "Reduction can hide a large learned dictionary; the same compound may fit several actions. Consistent typography and labelled wayfinding do not resolve that ambiguity.",
+      "limitations": "No novice, participant, assistive-stack, rendered form or device test performed in this continuation."
+    },
+    {
+      "claim_id": "WUI-C020",
+      "claim_status": "qualified",
+      "counterevidence": "Relative array context can change performance advantages; familiar trained mappings need not predict novice or transfer outcomes. Expansion may add search and focus costs.",
+      "limitations": "No direct source experiment on our compositions or retained revisions; no new runtime, participant, cultural or assistive evidence."
+    },
+    {
+      "claim_id": "WUI-C021",
+      "claim_status": "qualified",
+      "counterevidence": "Competing proximity, nested regions or depth may change grouping. A box may suggest a folder or completed state; a programmatic group label may not be announced.",
+      "limitations": "No quantitative app evidence, novice/cultural test or live implementation. Sources do not prove our grammar."
+    },
+    {
+      "claim_id": "WUI-C022",
+      "claim_status": "qualified",
+      "counterevidence": "Familiar operations may work compactly; expanded object panels may add clutter. Direction alone has multiple plausible meanings.",
+      "limitations": "No direct experiment on our grammar; no participant, native or assistive test. Mechanical descriptions do not measure correct app use."
+    }
+  ],
+  "conflicts": [],
+  "open_question_ids": [
+    "WUI-Q002",
+    "WUI-Q003",
+    "WUI-Q004",
+    "WUI-Q005",
+    "WUI-Q006",
+    "WUI-Q007",
+    "WUI-Q008",
+    "WUI-Q009",
+    "WUI-Q010",
+    "WUI-Q011",
+    "WUI-Q012",
+    "WUI-Q013",
+    "WUI-Q015",
+    "WUI-Q016",
+    "WUI-Q017",
+    "WUI-Q018",
+    "WUI-Q019",
+    "WUI-Q020"
+  ],
+  "errors": [],
+  "warnings": [],
+  "saturation_basis": "OPEN: process-reading evidence does not establish exact composed operations or cross-cultural/accessible use.",
+  "semantic_review_required": [
+    "source authority and fit",
+    "corpus representativeness",
+    "claim interpretation and qualification",
+    "counterevidence sufficiency",
+    "lane saturation"
+  ]
+}

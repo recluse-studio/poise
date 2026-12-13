@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-11-14T13:55:39.983Z",
+  "status": "PASS_SOURCE_PACKAGE_ONLY",
+  "article_slot": "2026-11-13 weekly text-less article",
+  "article_status": "draft",
+  "dimensions": {
+    "height": 1536,
+    "width": 1024
+  },
+  "png_bytes": 1316652,
+  "source_ids": [
+    "WUI-S024",
+    "WUI-S025"
+  ],
+  "claim_id": "WUI-C018",
+  "checks": [
+    "Actual blog parser and frontmatter validation",
+    "Draft status and no fabricated review fields",
+    "First tag and curated kinds",
+    "Cover-path mapping and PNG ratio",
+    "Prepared asset equals generated master",
+    "Both citations resolve to directly inspected source records",
+    "Claim remains qualified"
+  ],
+  "shared_output_observation": [
+    {
+      "path": "blog/index.html",
+      "observed_sha256": "8b9361b0699507237744edbb9e0835c0098b869c055b602ea40065fdcd6bc0b3",
+      "current_sha256": "8b9361b0699507237744edbb9e0835c0098b869c055b602ea40065fdcd6bc0b3",
+      "unchanged": true
+    },
+    {
+      "path": "blog/all/index.html",
+      "observed_sha256": "c1cf7208367df68643c8987c48e0d4d39c6c03cfdb40d1cba640fa9a14ebdc3b",
+      "current_sha256": "c1cf7208367df68643c8987c48e0d4d39c6c03cfdb40d1cba640fa9a14ebdc3b",
+      "unchanged": true
+    },
+    {
+      "path": "blog/feed.xml",
+      "observed_sha256": "cb37f6538044482e12db5d25d88b0ec7abf4d26582ed7b061fb0494c6cf7e227",
+      "current_sha256": "cb37f6538044482e12db5d25d88b0ec7abf4d26582ed7b061fb0494c6cf7e227",
+      "unchanged": true
+    },
+    {
+      "path": "blog/semantic-model.json",
+      "observed_sha256": "19fc84aca30c1005ab3803cc19f79e5abf626e8825404efc959fb5e660f90845",
+      "current_sha256": "19fc84aca30c1005ab3803cc19f79e5abf626e8825404efc959fb5e660f90845",
+      "unchanged": true
+    },
+    {
+      "path": "sitemap.xml",
+      "observed_sha256": "3d5c5b307c90a2ae110fa2f744b0dce9f847d61323b4f724b24ef14ec8d75a29",
+      "current_sha256": "3d5c5b307c90a2ae110fa2f744b0dce9f847d61323b4f724b24ef14ec8d75a29",
+      "unchanged": true
+    },
+    {
+      "path": "assets/js/blog.js",
+      "observed_sha256": "ed6c8b8bcb0cf3e3ce8f35707e449cffd5c88a1ff7f7fdb56641ff9779ec949e",
+      "current_sha256": "ed6c8b8bcb0cf3e3ce8f35707e449cffd5c88a1ff7f7fdb56641ff9779ec949e",
+      "unchanged": true
+    }
+  ],
+  "package_sha256": {
+    "2026-11-14-when-a-wordless-action-has-not-saved.md": "53549e577038b8e4b62cb16db9a3b77290d429765cdcafe8cd9ad72833cbadb6",
+    "assets/when-a-wordless-action-has-not-saved/when-a-wordless-action-has-not-saved-portrait.png": "5761d8328794b496f2abb8f9553a9f00c6610385451d847561ef28009c37a7c5",
+    "ARTWORK.md": "9065d7b900b85cf227a8f0e2e742caa6f217d687bfdae65f592c1e02dd0fc8ff",
+    "ARTWORK_PROMPT.txt": "20561453a56259cd2bba2cde9f3fcd1520369f16aed56f207b1d1481abeee6a7",
+    "RELEASE_HANDOFF.md": "0512eb439505c7ef6ba52949d52fbade7c2d70d20ab272bfd9a770a07c534595",
+    "check-package.mjs": "9c2e328e0f0cf2b10a5c0cc27fd021da05930ded05e5db8879af3c4a6e1859c1"
+  },
+  "editorial_review": "Manual review recorded in the editorial receipt; this script does not judge prose, image meaning or source interpretation.",
+  "not_run": [
+    "Canonical routing or stamping",
+    "Blog/full-site build",
+    "Browser/card/social rendering",
+    "Keyboard, reduced-motion and zoom checks",
+    "Commit/push/deployment",
+    "Public URL verification"
+  ],
+  "release_state": "Pending existing release owner reconciliation; no shared blog file mutated"
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Wordless: the Recluse design system for onboarding and play</title>
+<!--
+  A 600-second explainer, 4 December 2026. film.js draws every picture from one number, the time in
+  seconds, in the Icon-only Woodland language: black ground, bone line icons, a dim wood, serif captions.
+  Real app footage plays inside line-drawn devices. Serve only the restored study directory
+  on 127.0.0.1. It includes local copies of the icons and footage. Add ?t=120 to start there; space
+  pauses; the arrows step five seconds. ?capture is used by render.mjs.
+-->
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; transform-origin: 0 0; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="film" width="1920" height="1080"></canvas></div>
+<script src="film.js"></script>
+</body>
+</html>

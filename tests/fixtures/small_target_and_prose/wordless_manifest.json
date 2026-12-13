@@ -1,0 +1,7 @@
+{
+  "app": "FixtureSmallTargetAndProse",
+  "platform": "ios",
+  "reduce_motion_fallback": true,
+  "symbols": ["act.tap"],
+  "controls": [{"id": "tiny", "icon": "act.tap", "accessible_name": "Tap", "target_size_pt": 32}]
+}

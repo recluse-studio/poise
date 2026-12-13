@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "spec_version": "2.0.0",
+  "profile": "microapp",
+  "vocabulary_ref": "spec/vocabulary.json",
+  "max_symbols_per_app": 8,
+  "apps": {
+    "Dimloom": {
+      "archetype": "puzzle_game",
+      "platform": "iOS / macOS (Godot)",
+      "playbook": "plans/playbook-puzzle-games.md",
+      "onboarding_plan": "plans/apps/dimloom.md",
+      "persistence_mode": "not_applicable",
+      "symbols": [
+        {"icon_id": "nav.door", "accessible_name": "Studio door and help", "role": "button", "placement": "top_left"},
+        {"icon_id": "state.target", "accessible_name": "Lit lens target", "role": "indicator", "placement": "world_overlay"},
+        {"icon_id": "act.tap", "accessible_name": "Toggle lens", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "act.hold", "accessible_name": "Hold to preview lens footprint", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "state.valid", "accessible_name": "Plate solved", "role": "status", "placement": "world_overlay"},
+        {"icon_id": "sys.undo", "accessible_name": "Undo last lens toggle", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "sys.restart", "accessible_name": "Restart plate", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "nav.levels", "accessible_name": "Plate map", "role": "button", "placement": "bottom_bar"}
+      ],
+      "progressive_disclosure": [
+        {"step": 1, "revealed_icons": ["nav.door", "state.target"], "unlock_condition": "Open on the lit lens of Plate 1"},
+        {"step": 2, "revealed_icons": ["act.tap"], "unlock_condition": "Select a lens or ask how it works"},
+        {"step": 3, "revealed_icons": ["sys.undo", "state.valid"], "unlock_condition": "Change a lens and check the tray"},
+        {"step": 4, "revealed_icons": ["nav.levels"], "unlock_condition": "Complete Plate 1"},
+        {"step": 5, "revealed_icons": ["act.hold"], "unlock_condition": "Inspect the linked lenses on Plate 2"},
+        {"step": 6, "revealed_icons": ["sys.restart"], "unlock_condition": "Make a second move on the same plate"}
+      ],
+      "hint_scope": "chosen_lesson",
+      "hint_ladder": [
+        {"step": 0, "delay_s": 0.0, "trigger": "trig.first_look", "icon": "nav.door", "movement": "move.still", "aura": "aura.ambient"},
+        {"step": 1, "delay_s": 10.0, "wrong_attempts": 3, "trigger": "trig.invite_primary", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 2, "delay_s": 18.0, "trigger": "trig.show_goal", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 3, "delay_s": 26.0, "trigger": "trig.demo_gesture", "icon": "act.hold", "movement": "move.still", "aura": "aura.inviting"}
+      ]
+    },
+    "Pegwell": {
+      "archetype": "puzzle_game",
+      "platform": "iOS / macOS (Godot)",
+      "playbook": "plans/playbook-puzzle-games.md",
+      "onboarding_plan": "plans/apps/pegwell.md",
+      "persistence_mode": "not_applicable",
+      "symbols": [
+        {"icon_id": "nav.door", "accessible_name": "Studio door and help", "role": "button", "placement": "top_left"},
+        {"icon_id": "state.target", "accessible_name": "Legal peg jump target", "role": "indicator", "placement": "world_overlay"},
+        {"icon_id": "act.drag", "accessible_name": "Drag peg to jump", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "act.tap", "accessible_name": "Tap peg then destination hole", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "state.valid", "accessible_name": "Board solved", "role": "status", "placement": "world_overlay"},
+        {"icon_id": "sys.undo", "accessible_name": "Undo last jump", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "sys.restart", "accessible_name": "Restart board", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "nav.levels", "accessible_name": "Board collection", "role": "button", "placement": "bottom_bar"}
+      ],
+      "progressive_disclosure": [
+        {"step": 1, "revealed_icons": ["nav.door", "state.target"], "unlock_condition": "Open on a three-hole fragment"},
+        {"step": 2, "revealed_icons": ["act.tap", "act.drag"], "unlock_condition": "Select a peg or request a demonstration"},
+        {"step": 3, "revealed_icons": ["sys.undo", "state.valid"], "unlock_condition": "Complete a legal jump and check the fragment"},
+        {"step": 4, "revealed_icons": ["nav.levels"], "unlock_condition": "Solve the first fragment"},
+        {"step": 5, "revealed_icons": ["sys.restart"], "unlock_condition": "Make two jumps or reach a dead end"}
+      ],
+      "hint_scope": "chosen_lesson",
+      "hint_ladder": [
+        {"step": 0, "delay_s": 0.0, "trigger": "trig.first_look", "icon": "nav.door", "movement": "move.still", "aura": "aura.ambient"},
+        {"step": 1, "delay_s": 10.0, "wrong_attempts": 3, "trigger": "trig.invite_primary", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 2, "delay_s": 18.0, "trigger": "trig.show_goal", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 3, "delay_s": 26.0, "trigger": "trig.demo_gesture", "icon": "act.drag", "movement": "move.still", "aura": "aura.inviting"}
+      ]
+    },
+    "Wiretinker": {
+      "archetype": "puzzle_game",
+      "platform": "iOS / macOS (Godot)",
+      "playbook": "plans/playbook-puzzle-games.md",
+      "onboarding_plan": "plans/apps/wiretinker.md",
+      "persistence_mode": "not_applicable",
+      "symbols": [
+        {"icon_id": "nav.door", "accessible_name": "Studio door and help", "role": "button", "placement": "top_left"},
+        {"icon_id": "state.target", "accessible_name": "Active circuit terminal", "role": "indicator", "placement": "world_overlay"},
+        {"icon_id": "act.connect", "accessible_name": "Connect wire between terminals", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "act.run", "accessible_name": "Run circuit signal", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "state.valid", "accessible_name": "Lamp goal satisfied", "role": "status", "placement": "world_overlay"},
+        {"icon_id": "nav.pouch", "accessible_name": "Parts tray", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "sys.undo", "accessible_name": "Undo wiring step", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "sys.restart", "accessible_name": "Reset circuit", "role": "button", "placement": "bottom_bar"}
+      ],
+      "progressive_disclosure": [
+        {"step": 1, "revealed_icons": ["nav.door", "state.target"], "unlock_condition": "Open on a single switch and lamp"},
+        {"step": 2, "revealed_icons": ["state.valid"], "unlock_condition": "Complete the first circuit"},
+        {"step": 3, "revealed_icons": ["act.connect", "act.run"], "unlock_condition": "Open the second circuit"},
+        {"step": 4, "revealed_icons": ["sys.undo"], "unlock_condition": "Change a connection"},
+        {"step": 5, "revealed_icons": ["nav.pouch"], "unlock_condition": "Reach the first circuit with loose parts"},
+        {"step": 6, "revealed_icons": ["sys.restart"], "unlock_condition": "Make two wiring edits"}
+      ],
+      "hint_scope": "chosen_lesson",
+      "hint_ladder": [
+        {"step": 0, "delay_s": 0.0, "trigger": "trig.first_look", "icon": "nav.door", "movement": "move.still", "aura": "aura.ambient"},
+        {"step": 1, "delay_s": 10.0, "wrong_attempts": 3, "trigger": "trig.invite_primary", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 2, "delay_s": 18.0, "trigger": "trig.show_goal", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 3, "delay_s": 26.0, "trigger": "trig.demo_gesture", "icon": "act.connect", "movement": "move.still", "aura": "aura.inviting"}
+      ]
+    },
+    "Wellroads": {
+      "archetype": "cozy_rpg",
+      "platform": "iOS / macOS (Godot)",
+      "playbook": "plans/playbook-cozy-rpgs.md",
+      "onboarding_plan": "plans/apps/wellroads.md",
+      "persistence_mode": "not_applicable",
+      "symbols": [
+        {"icon_id": "nav.door", "accessible_name": "Studio door and help", "role": "button", "placement": "top_left"},
+        {"icon_id": "state.target", "accessible_name": "Roadside well landmark", "role": "indicator", "placement": "world_overlay"},
+        {"icon_id": "state.branch", "accessible_name": "Choose road fork", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "act.drag", "accessible_name": "Trace route along road", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "act.inspect", "accessible_name": "Inspect keepsake", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "nav.pouch", "accessible_name": "Keepsake satchel", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "nav.levels", "accessible_name": "Road map", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "nav.back", "accessible_name": "Step back one scene", "role": "button", "placement": "bottom_bar"}
+      ],
+      "progressive_disclosure": [
+        {"step": 1, "revealed_icons": ["nav.door", "state.target"], "unlock_condition": "Arrive beside the first well"},
+        {"step": 2, "revealed_icons": ["state.branch", "act.drag"], "unlock_condition": "Reach the first fork"},
+        {"step": 3, "revealed_icons": ["nav.pouch", "act.inspect"], "unlock_condition": "Collect the first keepsake"},
+        {"step": 4, "revealed_icons": ["nav.levels", "nav.back"], "unlock_condition": "Complete the first stop"}
+      ],
+      "hint_scope": "chosen_lesson",
+      "hint_ladder": [
+        {"step": 0, "delay_s": 0.0, "trigger": "trig.first_look", "icon": "nav.door", "movement": "move.still", "aura": "aura.ambient"},
+        {"step": 1, "delay_s": 10.0, "wrong_attempts": 3, "trigger": "trig.invite_primary", "icon": "state.branch", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 2, "delay_s": 18.0, "trigger": "trig.show_goal", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 3, "delay_s": 26.0, "trigger": "trig.demo_gesture", "icon": "act.drag", "movement": "move.still", "aura": "aura.inviting"}
+      ]
+    },
+    "Reedpost": {
+      "archetype": "cozy_rpg",
+      "platform": "iOS / macOS (Godot)",
+      "playbook": "plans/playbook-cozy-rpgs.md",
+      "onboarding_plan": "plans/apps/reedpost.md",
+      "persistence_mode": "not_applicable",
+      "symbols": [
+        {"icon_id": "nav.door", "accessible_name": "Studio door and help", "role": "button", "placement": "top_left"},
+        {"icon_id": "state.target", "accessible_name": "Pier postbox destination", "role": "indicator", "placement": "world_overlay"},
+        {"icon_id": "act.place", "accessible_name": "Deliver parcel to dock", "role": "button", "placement": "world_overlay"},
+        {"icon_id": "state.flow", "accessible_name": "Inlet current direction", "role": "indicator", "placement": "world_overlay"},
+        {"icon_id": "state.valid", "accessible_name": "Parcel delivered", "role": "status", "placement": "world_overlay"},
+        {"icon_id": "nav.pouch", "accessible_name": "Mail satchel", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "nav.levels", "accessible_name": "Inlet route map", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "sys.sound", "accessible_name": "Toggle audio and voice", "role": "switch", "placement": "help_drawer"}
+      ],
+      "progressive_disclosure": [
+        {"step": 1, "revealed_icons": ["nav.door", "state.target"], "unlock_condition": "Open at the first pier"},
+        {"step": 2, "revealed_icons": ["sys.sound"], "unlock_condition": "Open the studio door by choice"},
+        {"step": 3, "revealed_icons": ["act.place", "state.flow"], "unlock_condition": "Pick up the first parcel"},
+        {"step": 4, "revealed_icons": ["state.valid"], "unlock_condition": "Deliver the parcel to its matching pier"},
+        {"step": 5, "revealed_icons": ["nav.pouch", "nav.levels"], "unlock_condition": "Begin a commission with several parcels"}
+      ],
+      "hint_scope": "chosen_lesson",
+      "hint_ladder": [
+        {"step": 0, "delay_s": 0.0, "trigger": "trig.first_look", "icon": "nav.door", "movement": "move.still", "aura": "aura.ambient"},
+        {"step": 1, "delay_s": 10.0, "wrong_attempts": 3, "trigger": "trig.invite_primary", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 2, "delay_s": 18.0, "trigger": "trig.show_goal", "icon": "state.target", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 3, "delay_s": 26.0, "trigger": "trig.demo_gesture", "icon": "act.place", "movement": "move.still", "aura": "aura.inviting"}
+      ]
+    },
+    "Veilmote": {
+      "archetype": "macos_utility",
+      "platform": "macOS (SwiftUI)",
+      "playbook": "plans/playbook-macos-utilities.md",
+      "onboarding_plan": "plans/apps/veilmote.md",
+      "persistence_mode": "working_vs_retained",
+      "symbols": [
+        {"icon_id": "nav.door", "accessible_name": "Studio door and help", "role": "button", "placement": "top_left"},
+        {"icon_id": "sys.open", "accessible_name": "Open photograph", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "act.drag", "accessible_name": "Drag to redact region", "role": "button", "placement": "canvas_overlay"},
+        {"icon_id": "sys.undo", "accessible_name": "Undo last redaction box", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "sys.save", "accessible_name": "Save redacted copy", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "act.inspect", "accessible_name": "Inspect saved copy", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "nav.back", "accessible_name": "Return to editing", "role": "button", "placement": "bottom_bar"},
+        {"icon_id": "state.valid", "accessible_name": "Saved copy confirmed", "role": "status", "placement": "canvas_overlay"}
+      ],
+      "progressive_disclosure": [
+        {"step": 1, "revealed_icons": ["nav.door", "sys.open"], "unlock_condition": "Open an empty document window"},
+        {"step": 2, "revealed_icons": ["act.drag"], "unlock_condition": "Load a copy onto the canvas"},
+        {"step": 3, "revealed_icons": ["sys.undo", "sys.save"], "unlock_condition": "Apply the first mask"},
+        {"step": 4, "revealed_icons": ["state.valid"], "unlock_condition": "Receive a successful reply for this export"},
+        {"step": 5, "revealed_icons": ["act.inspect", "nav.back"], "unlock_condition": "Open the confirmed copy for inspection"}
+      ],
+      "hint_scope": "chosen_lesson",
+      "hint_ladder": [
+        {"step": 0, "delay_s": 0.0, "trigger": "trig.first_look", "icon": "nav.door", "movement": "move.still", "aura": "aura.ambient"},
+        {"step": 1, "delay_s": 10.0, "wrong_attempts": 3, "trigger": "trig.invite_primary", "icon": "sys.open", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 2, "delay_s": 18.0, "trigger": "trig.show_goal", "icon": "act.inspect", "movement": "move.still", "aura": "aura.inviting"},
+        {"step": 3, "delay_s": 26.0, "trigger": "trig.demo_gesture", "icon": "act.drag", "movement": "move.still", "aura": "aura.inviting"}
+      ]
+    }
+  }
+}

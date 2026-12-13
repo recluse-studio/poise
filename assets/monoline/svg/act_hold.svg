@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="Hold">
+  <title>act.hold</title>
+  <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" stroke-width="0"/>
+  <path d="M 12 5.2 L 13.16 5.3 L 14.29 5.6 L 15.34 6.08 L 16.31 6.74 L 17.14 7.55 L 17.82 8.49 L 18.34 9.54 L 18.67 10.65 L 18.8 11.81 L 18.73 12.97 L 18.47 14.11 L 18.01 15.18 L 17.38 16.16 L 16.59 17.01 L 15.67 17.72 L 14.64 18.27 L 13.53 18.62 L 12.38 18.79 L 11.22 18.75 L 10.08 18.52 L 8.99 18.1 L 8 17.5 L 7.12 16.73 L 6.38 15.83 L 5.81 14.82 L 5.42 13.72 L 5.22 12.57 L 5.23 11.41" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="12" y1="3.6" x2="12" y2="5.2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+</svg>

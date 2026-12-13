@@ -1,0 +1,11 @@
+{
+  "app": "FixtureBadIconID",
+  "kit": "godot",
+  "vocabulary_version": "1.0.0",
+  "first_look_stillness_s": 1.8,
+  "visible_ui_strings": [],
+  "onboarding_sequence": ["trig.first_look", "trig.invite_primary", "trig.success_settle"],
+  "bindings": [
+    {"state_id": "bad", "icon": "bogus.icon", "trigger": "trig.first_look", "movement": "move.still", "aura": "aura.ambient"}
+  ]
+}

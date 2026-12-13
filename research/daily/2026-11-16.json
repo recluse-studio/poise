@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-16",
+  "timezone": "America/Chicago",
+  "status": "complete",
+  "owner_thread": "01a1bb5d-324d-77e4-8b10-105235372007",
+  "coordinator_thread": "6afb1771-f964-8191-9768-6d83f8202004",
+  "tracker": "REC-345",
+  "started_at": "2026-11-16T14:50:25.413292+00:00",
+  "dedup_key": "wordless-ui:daily:2026-11-16:America/Chicago",
+  "question": "Can common-region boundaries disambiguate which actual objects a compact batch operation affects?",
+  "preflight": "No Nov16 receipt or Linear comment; Nov15 complete. Current owner delegation; Kafka locks inspected.",
+  "wake_instruction": "Skip duplicate while in_progress or complete; do not reclaim by elapsed time.",
+  "result_paths": [
+    "research/2026-11-16-scope-boundaries.md",
+    "evidence/2026-11-16-CHECKS.json"
+  ],
+  "completed_at": "2026-11-16T14:53:37.662767+00:00",
+  "result_sha256": {
+    "research/2026-11-16-scope-boundaries.md": "fee4661f4ee0095319ebe9621ba2314b838e18db713aaa342bd25bcc8985b0d7",
+    "evidence/2026-11-16-CHECKS.json": "6003467e962b2525b447fc3f70d9e836d46d0aea1b195c21929f81b26f66e35d"
+  },
+  "linear_comment_id": "ebb63206-97e6-4659-b8fb-fa080b549638",
+  "linear_readback": "confirmed",
+  "accepted_ids": [
+    "WUI-S031",
+    "WUI-S032",
+    "WUI-C021",
+    "WUI-K016",
+    "WUI-Q020",
+    "WUI-I015"
+  ]
+}

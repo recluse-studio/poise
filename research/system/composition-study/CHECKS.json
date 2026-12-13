@@ -1,0 +1,125 @@
+{
+  "checked_at": "2026-11-14T14:15:48.616857+00:00",
+  "factory_validation": {
+    "status": "PASS",
+    "project": "../kafka/research/wordless-ui",
+    "counts": {
+      "sources": 29,
+      "claims": 19,
+      "cases": 14,
+      "questions": 18,
+      "impacts": 13,
+      "glossary": 15,
+      "content_entries": 0,
+      "extensions": 0
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "coverage_status": "OPEN",
+  "coverage_errors": [],
+  "coverage_warnings": [],
+  "study_manifest_sha256": "fa51dbd8ab4320b5b191135f7f1fc624ee0c80286c079036d2a27896c3412f98",
+  "preserved_files": {
+    "research/wordless-ui/system/v0.1.1/ADOPTION_DELTA.md": "63918afc44f8f2a5300f0415ad9003d4a9fce50cd65fd30bc76c399d09451270",
+    "research/wordless-ui/system/v0.1.1/PILOT_RECORD.md": "e85e36de03746b910ed0461ddc691019520a7d99ec68b4be658a335cec75bf00",
+    "research/wordless-ui/system/v0.1.1/ADOPTION_CHECKLIST.md": "32ef5637182dd0cc46cbd05ad28cceacee6edaa43a54f6a41361a758a0157a21",
+    "research/wordless-ui/system/v0.1.1/MANIFEST.json": "f34848b60a5bc1e98aeb4d9aa9b0666c02b2c2fba0dd357b8465e95f4a76f644",
+    "research/wordless-ui/system/v0.1.1/AMENDMENT.md": "164f04a5ebf34346a436c02aa85e57ab5319def51d68ceea218674db5e44ab79",
+    "research/wordless-ui/system/v0.1.0/VOCABULARY.json": "31c6ff1e535ed533d10119ca89fe0a4e9ef3e93c1d3ec098360db639d4a671c0",
+    "research/wordless-ui/system/v0.1.0/INFINI_WIZARD_UI_INVENTORY.json": "ff11f6cc8c4548e3933461f92d9524400c1f25817957bcaa5662a09c7b83d875",
+    "research/wordless-ui/system/v0.1.0/MINIMUM_ADOPTION_CONTRACT.md": "4e48da0fa37d31c24c77a79feb13cc61a16a18d725b240129a70f30f9de8d5e6",
+    "research/wordless-ui/system/v0.1.0/CONTRACT.md": "bdfc09633c0b53c0697837c06337dc5bd018b8e628bcde610bdf22ca93433f85",
+    "research/wordless-ui/system/v0.1.0/CARD_SYSTEM.md": "b3a52d16393fd0df6e55fc989e20e723c18646f2171041865085eec777d5511a",
+    "research/wordless-ui/system/v0.1.0/MANIFEST.json": "cfba3f00257cf67d4e958c13bcdbe77ca0734ffa40a996d788f606821ebb5013",
+    "research/wordless-ui/system/v0.1.0/INFINI_WIZARD_HANDOFF.md": "8a0ba3cc194d997cd41a8ce9b768b3792f182f8f4b4ba01dcdbae0cb5c527037",
+    "research/wordless-ui/system/reference/reference-core.mjs": "536a281a479b9a1bcafb2db906e898195b64d592041b1df794f61e5315cbe3be",
+    "research/wordless-ui/system/reference/index.html": "74b492308e0b795a446cdcf396ada9e01bae8982e91d7dccf982af5a01348d14",
+    "research/wordless-ui/system/reference/styles.css": "b032cd7303e951d4fa3a05a9a1b6e42af4a46514a641e5eb0985d75bcdd8d858",
+    "research/wordless-ui/system/reference/SOURCE_BINDING.md": "1565f16203af1e9bad27e8b19f4a1661a30b8e32cb4cfb4f85a0bfe17fdfe1d9",
+    "research/wordless-ui/system/reference/CONTRACT.md": "d8f544f96cea5b5efacd11e351d423ea360f5b7ab323adf1fb866d7950234f57",
+    "research/wordless-ui/system/reference/README.md": "56df1fcf1f596e2eec84bcf2a2229e2b7795c8e773c985a0b933697af1cb2a1a",
+    "research/wordless-ui/system/reference/MANIFEST.json": "42115aba9ad6e23054932249be64e697c117c1091f0c6d086a3894fcfc0c55ab",
+    "research/wordless-ui/system/reference/app.mjs": "3f78ede70bcf1c3688a5e4763645e47cb887b9eadcaf634dabee5d6505e3e2b9",
+    "research/wordless-ui/system/reference/evidence/INTERACTION_CHECKS.json": "772c4357414ba599907cca96b68f473c171b46a65ff92b4752da8c2e85824ea0",
+    "research/wordless-ui/system/reference/tests/reference-core.test.mjs": "30419674227d6a27364bf3a43c6f2645230228f0d303574231ca722df9bdb638",
+    "research/wordless-ui/system/v0.1.2/MANIFEST.json": "bdec96e94aa29ad0c9b8ecdd59db2bd663d3c94e696a7c5cc71c8de7144ce524",
+    "research/wordless-ui/system/v0.1.2/ADOPTION_HANDOFF.md": "590bd39d69777fc715608fafb4a9d4c6c27720674e5d8ae2a4d2c3097dcc6354",
+    "research/wordless-ui/system/v0.1.2/AMENDMENT.md": "ada70ec9abd8f0f0b895ff6444a59edb9912e9c1105ef6108ffc90aae51243ab"
+  },
+  "preserved_count": 25,
+  "svg_check": "PASS_XML_ONLY_NO_RENDER",
+  "relative_links": [
+    "BRIEF.md -> SOURCES.md",
+    "BRIEF.md -> VALIDATION.md"
+  ],
+  "article_package_preserved": true,
+  "blog_output_observation": [
+    {
+      "path": "blog/index.html",
+      "sha256": "8b9361b0699507237744edbb9e0835c0098b869c055b602ea40065fdcd6bc0b3",
+      "unchanged_since_package_check": true
+    },
+    {
+      "path": "blog/all/index.html",
+      "sha256": "c1cf7208367df68643c8987c48e0d4d39c6c03cfdb40d1cba640fa9a14ebdc3b",
+      "unchanged_since_package_check": true
+    },
+    {
+      "path": "blog/feed.xml",
+      "sha256": "cb37f6538044482e12db5d25d88b0ec7abf4d26582ed7b061fb0494c6cf7e227",
+      "unchanged_since_package_check": true
+    },
+    {
+      "path": "blog/semantic-model.json",
+      "sha256": "19fc84aca30c1005ab3803cc19f79e5abf626e8825404efc959fb5e660f90845",
+      "unchanged_since_package_check": true
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "3d5c5b307c90a2ae110fa2f744b0dce9f847d61323b4f724b24ef14ec8d75a29",
+      "unchanged_since_package_check": true
+    },
+    {
+      "path": "assets/js/blog.js",
+      "sha256": "ed6c8b8bcb0cf3e3ce8f35707e449cffd5c88a1ff7f7fdb56641ff9779ec949e",
+      "unchanged_since_package_check": true
+    }
+  ],
+  "remaining_limits": [
+    "SVG rendering or pixel inspection",
+    "New working interaction",
+    "Participant or native accessibility/device tests",
+    "Public release"
+  ],
+  "linear_comments": {
+    "REC-319": "0ae9f18f-d5d1-42ec-bb84-6bdb4f6e8f2e",
+    "REC-345": "8ef388e4-9bec-4dbb-bcd5-b35d2facd79f",
+    "REC-346": "3c701fa7-d8dc-4028-b543-3c2d83a98902"
+  },
+  "programme_files_sha256": {
+    "WORKLOG.md": "65b5c5e709120f1d4a838200e713f866aa312f71b869011bf24ea54faf4087b4",
+    "RESEARCH_CONTRACT.md": "64c4871627b95992730c5006e447a13ca58fc1ed317e7e158561948f80ba6242",
+    "DECISIONS.md": "479f8f57b9da6107ba20f215fa00e91e5a6ad8871b3df62532aace4b3d6f33d2",
+    "DAILY_RESEARCH_PROTOCOL.md": "32a9473fac5e7951fdf6e52004961a9db5f808a665acbfeb0dc30c1f0416faf6",
+    "README.md": "1eab84b0ee9d8f63505b33b9127f38157da1167ea539397c2caef79e90a3959a",
+    "research-factory-state.json": "a918526658d55977b62ad5ab8502a16c378fce8e9736f7a3e6108ce01f191390",
+    "research/cases.json": "0b295e8b5e1578f14c1a2d960ace330639fac22465099be07f248baa72ae1fcf",
+    "research/claims.json": "ed7850520b062892c6cd6817d5f696c75dac7acf22f87fe846eea21260fa48fa",
+    "research/glossary.json": "860d1692b11960100222eaa156eb5900a4c7d952fbe4b9629f3c4bcbc8a2bc87",
+    "research/questions.json": "a5487debe99df2677123c2cada4ecc029ce3d237a6e433df2ecdbe813f4201b6",
+    "research/research-impact.json": "3724e95958fd34adb2c1b4e769ed7e2d058a4c6684673fe4d1c6e87f37cf4213",
+    "research/sources.json": "a1b482d9ed960fc61cb32efb3b84930c07716da24230f180a3359dcdca30bc23",
+    "research/RESEARCH_BRIEF.md": "0cc49999b2c3c6e4bd845eac94039fbe1d815aec43540951a289066c5a64cb2c"
+  },
+  "hygiene": {
+    "skill": "~/.codex/skills/digital-hygiene/SKILL.md",
+    "external_mount": "/Volumes/LaCie",
+    "device": "/dev/disk7s1",
+    "observed_available_1024_blocks": 3700000000,
+    "storage_reclaimed_claim": null,
+    "bounded_scratch": "Coverage stdout verified into evidence/2026-11-14-composition-coverage.json; temporary copy removed. This is retention, not reclaimed-space evidence.",
+    "processes_started_by_study": [],
+    "retention_review": "Keep originals, proposal and receipts for the next composition comparison; review publication staging after the authorized release."
+  }
+}

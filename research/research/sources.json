@@ -1,0 +1,3567 @@
+[
+  {
+    "source_id": "WUI-S001",
+    "citation": "W3C Accessibility Guidelines Working Group. Understanding Success Criterion 1.1.1: Non-text Content. WCAG 2.2 Understanding Docs, updated 2026.",
+    "title": "Understanding SC 1.1.1: Non-text Content",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "2026",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:20:00Z",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "web accessibility conformance interpretation",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "International web guidance; platform application still requires technology-specific verification.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Official W3C explanation of WCAG 2.2 Success Criterion 1.1.1 and documented sufficient techniques.",
+    "locators": [
+      "Success Criterion; Controls, Input; Intent; Key Terms: name and label"
+    ],
+    "establishes": "Non-text controls need names that describe their purpose, and non-text information needs an equivalent text alternative even when that name is not visually displayed.",
+    "does_not_establish": "It does not prove that any particular icon is understandable or that an implementation works with a specific assistive technology.",
+    "limitations": "Understanding documents are informative guidance around the normative WCAG criterion; native-app implementation needs platform testing.",
+    "verification_method": "Inspected the current W3C page, criterion text, intent, techniques and definitions directly.",
+    "supports_claim_ids": [
+      "WUI-C001"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S002",
+    "citation": "W3C Accessibility Guidelines Working Group. Understanding Success Criterion 1.4.1: Use of Color. WCAG 2.2 Understanding Docs, updated 2025.",
+    "title": "Understanding SC 1.4.1: Use of Color",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "2025-09-16",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:20:00Z",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "web accessibility conformance interpretation",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "International web guidance; the perceptual boundary applies beyond the web but conformance language is web-specific.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Official W3C explanation of WCAG 2.2 Success Criterion 1.4.1.",
+    "locators": [
+      "Success Criterion; Intent; notes on lightness and visible alternatives"
+    ],
+    "establishes": "Color cannot be the only visual means that carries information, action, response or distinction; another visible cue is required.",
+    "does_not_establish": "It does not prescribe one specific shape, pattern or value treatment for every state.",
+    "limitations": "The criterion addresses color perception specifically; programmatic semantics are covered elsewhere.",
+    "verification_method": "Inspected the current W3C page and criterion text directly.",
+    "supports_claim_ids": [
+      "WUI-C002"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S003",
+    "citation": "W3C Accessibility Guidelines Working Group. Understanding Success Criterion 2.3.3: Animation from Interactions. WCAG 2.2 Understanding Docs, updated 2025.",
+    "title": "Understanding SC 2.3.3: Animation from Interactions",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "2025-09-16",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:21:00Z",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "web accessibility conformance interpretation",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "International web guidance, with an explicit user-preference route.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Official W3C explanation of the WCAG motion-animation criterion and reduced-motion techniques.",
+    "locators": [
+      "Success Criterion; Intent; sufficient techniques C39 and SCR40"
+    ],
+    "establishes": "Nonessential interaction-triggered motion needs a way to be disabled, including support for a reduced-motion preference.",
+    "does_not_establish": "It does not show that motion improves comprehension or define which state transition an animation should depict.",
+    "limitations": "This is a Level AAA criterion and is specific to motion animation, not every opacity or color change.",
+    "verification_method": "Inspected the current W3C page, criterion, intent, examples and techniques directly.",
+    "supports_claim_ids": [
+      "WUI-C006"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S004",
+    "citation": "W3C Web Accessibility Initiative. Providing Accessible Names and Descriptions. ARIA Authoring Practices Guide.",
+    "title": "Providing Accessible Names and Descriptions",
+    "creators": [
+      "W3C Web Accessibility Initiative"
+    ],
+    "published_at": "2026",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:22:00Z",
+    "source_role": "authoritative_technical_guidance",
+    "source_type": "accessibility_authoring_practice",
+    "discipline_or_method": "accessible name computation and authoring patterns",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Web semantics; native controls use corresponding accessibility APIs.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Official WAI-ARIA authoring guidance with explicit button-naming examples and calculation rules.",
+    "locators": [
+      "What ARE Accessible Names and Descriptions?; Naming with a String Attribute Via aria-label; Accessible Name Guidance by Role"
+    ],
+    "establishes": "A short programmatic accessible name can label an icon-only control without becoming visible text, and button content is insufficient when it carries no usable name.",
+    "does_not_establish": "An ARIA attribute alone does not establish correct interaction, platform support or tested assistive-technology output.",
+    "limitations": "Overriding descendant content can hide it from assistive technology; the computed result must be tested.",
+    "verification_method": "Inspected the APG explanation, examples, warnings and role table directly.",
+    "supports_claim_ids": [
+      "WUI-C001"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S005",
+    "citation": "Apple. Accessibility. Human Interface Guidelines, current guidance retrieved 8 November 2026.",
+    "title": "Accessibility",
+    "creators": [
+      "Apple"
+    ],
+    "published_at": "2025-06-09",
+    "publisher": "Apple Developer",
+    "stable_url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:24:00Z",
+    "source_role": "authoritative_platform_guidance",
+    "source_type": "human_interface_guideline",
+    "discipline_or_method": "native platform accessibility design guidance",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Apple platforms and their accessibility technologies.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "qualified_support",
+    "authority_basis": "Current official Apple design guidance, including the 2025 change log and platform-specific control sizing.",
+    "locators": [
+      "Hearing; Mobility; Cognitive; change log dated June 9, 2025"
+    ],
+    "establishes": "Apple recommends labels for assistive technologies, alternatives to gestures, visual cues in addition to audio, haptics in addition to sound, sufficiently sized controls and reduced-motion behavior.",
+    "does_not_establish": "It does not prove any custom wordless UI is usable, nor does it replace testing with VoiceOver, Voice Control, Switch Control and keyboard input.",
+    "limitations": "The page is JavaScript-rendered; decisive sections were inspected through Apple’s indexed current documentation rather than a complete static page capture.",
+    "verification_method": "Inspected current indexed sections and change log; recorded exact platform recommendations and boundaries.",
+    "supports_claim_ids": [
+      "WUI-C003",
+      "WUI-C012"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S006",
+    "citation": "Connell, Bettye Rose, et al. The Principles of Universal Design, Version 2.0. Center for Universal Design, NC State University, 1 April 1997.",
+    "title": "The Principles of Universal Design",
+    "creators": [
+      "Bettye Rose Connell",
+      "Mike Jones",
+      "Ron Mace",
+      "Jim Mueller",
+      "Abir Mullick",
+      "Elaine Ostroff",
+      "Jon Sanford",
+      "Ed Steinfeld",
+      "Molly Story",
+      "Gregg Vanderheiden"
+    ],
+    "published_at": "1997-04-01",
+    "publisher": "Center for Universal Design, NC State University",
+    "stable_url": "https://design.ncsu.edu/research/center-for-universal-design/",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:25:00Z",
+    "source_role": "primary_framework",
+    "source_type": "design_principles",
+    "discipline_or_method": "universal design working-group framework",
+    "region_codes": [
+      "US",
+      "GLOBAL"
+    ],
+    "region_context": "Developed in the United States for broad environments, products and communications; not an empirical universal-comprehension study.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "NC State hosts the original Version 2.0 principles and authorship record.",
+    "locators": [
+      "Principle Three: Simple and Intuitive Use; Principle Four: Perceptible Information; Principle Five: Tolerance for Error; closing scope note"
+    ],
+    "establishes": "Universal design asks for flexibility, redundant modes, perceptible information and tolerance for error, and explicitly notes that usability principles do not replace cultural, gender, engineering or environmental considerations.",
+    "does_not_establish": "It does not prove that one visual vocabulary will work for all people or that visible words should be removed.",
+    "limitations": "The principles are heuristics, not a tested conformance standard or substitute for participatory research.",
+    "verification_method": "Inspected the complete NC State principles, guidelines, authorship and scope note directly.",
+    "supports_claim_ids": [
+      "WUI-C003",
+      "WUI-C009"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S007",
+    "citation": "Zender, Mike, and Amy Cassedy. ‘(mis)understanding: icon comprehension in different cultural contexts.’ Visible Language 48.1 (2014): 68–95.",
+    "title": "(mis)understanding: icon comprehension in different cultural contexts",
+    "creators": [
+      "Mike Zender",
+      "Amy Cassedy"
+    ],
+    "published_at": "2014-04-01",
+    "publisher": "Visible Language, University of Cincinnati",
+    "stable_url": "https://journals.uc.edu/index.php/vl/article/download/5880/4744/7557",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:26:00Z",
+    "source_role": "scholarly_analysis",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "open-ended cross-cultural icon comprehension study",
+    "region_codes": [
+      "US",
+      "TZ"
+    ],
+    "region_context": "Fifty-four medical icons tested with 40 participants in rural Tanzania and 51 in the United States, divided by advanced medical training.",
+    "languages": [
+      "en",
+      "sw"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Directly inspected peer-reviewed article with method, sample, results, limitation and design implications.",
+    "locators": [
+      "pp. 70–76 method and sample",
+      "p. 92 limitation",
+      "pp. 92–94 discussion and significance"
+    ],
+    "establishes": "For this medical icon set, many failures tracked unfamiliar domain knowledge and some tracked cultural metaphor or learned signs; the authors recommend open-ended meaning/action tests and participatory redesign.",
+    "does_not_establish": "It does not estimate all cultures, all icons, consumer software or all disability groups, and it does not show that removing words fixes comprehension.",
+    "limitations": "The authors did not collect education level beyond presence or absence of advanced medical training; the two-country sample and medical domain limit generalization.",
+    "verification_method": "Inspected the full 34-page issue PDF, including method, sample, results, author-stated limitation and recommendations.",
+    "supports_claim_ids": [
+      "WUI-C004",
+      "WUI-C013"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S008",
+    "citation": "Collins, Belinda Lowenhaupt. The Development and Evaluation of Effective Symbol Signs. NBS Building Science Series 141. National Bureau of Standards, May 1982.",
+    "title": "The Development and Evaluation of Effective Symbol Signs",
+    "creators": [
+      "Belinda Lowenhaupt Collins"
+    ],
+    "published_at": "1982-05",
+    "publisher": "U.S. National Bureau of Standards",
+    "stable_url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-44543cb0c4a466327ffd2e420fe38f67/pdf/GOVPUB-C13-44543cb0c4a466327ffd2e420fe38f67.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:27:00Z",
+    "source_role": "authoritative_technical_analysis",
+    "source_type": "government_research_report",
+    "discipline_or_method": "literature review and experimental-evaluation synthesis for symbol signs",
+    "region_codes": [
+      "US",
+      "GLOBAL"
+    ],
+    "region_context": "United States report reviewing highway, machinery, public-information, hazard and safety symbol research, including international standardization concerns.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Directly inspected U.S. government technical report with cases, methods and explicit evaluation boundaries.",
+    "locators": [
+      "pp. 1–2 overview",
+      "pp. 11–26 development of effective symbols",
+      "pp. 73–80 summary and evaluation issues"
+    ],
+    "establishes": "A symbol system needs graphic design and evaluation with intended users; graphic consistency or understandability alone does not establish total effectiveness, which also involves detection, discrimination, recognition, salience and behavior.",
+    "does_not_establish": "Its 1982 review does not establish current platform behavior, present-day cultural comprehension or success of any new app icon.",
+    "limitations": "The report predates contemporary digital interfaces and accessibility APIs; many reviewed studies were context-specific.",
+    "verification_method": "Inspected the full government PDF, including overview, design/evaluation sections and conclusion.",
+    "supports_claim_ids": [
+      "WUI-C004",
+      "WUI-C005",
+      "WUI-C013"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S009",
+    "citation": "Cleveland, William S., and Robert McGill. ‘Graphical Perception and Graphical Methods for Analyzing Scientific Data.’ Science 229.4716 (1985): 828–833. DOI: 10.1126/science.229.4716.828.",
+    "title": "Graphical Perception and Graphical Methods for Analyzing Scientific Data",
+    "creators": [
+      "William S. Cleveland",
+      "Robert McGill"
+    ],
+    "published_at": "1985-08-30",
+    "publisher": "Science",
+    "stable_url": "https://doi.org/10.1126/science.229.4716.828",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:28:00Z",
+    "source_role": "scholarly_analysis",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "experimental graphical-perception synthesis",
+    "region_codes": [
+      "US"
+    ],
+    "region_context": "Laboratory graphical-perception work; task and participant context require closer extraction in a later pass.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "qualified_support",
+    "authority_basis": "Author-uploaded full-text rendering and publisher DOI record expose the ordering, experiments, cautions and application sections.",
+    "locators": [
+      "pp. 828–833; Table 1; Application of the Ordering to Data Display"
+    ],
+    "establishes": "The authors’ experiments and synthesis order some elementary visual comparison tasks by accuracy and recommend encodings that use more accurate tasks, while treating the ordering as a framework rather than a precise prescription.",
+    "does_not_establish": "It does not establish that every bar chart beats every alternative or that an unlabeled graph is interpretable without context and accessible data.",
+    "limitations": "This first pass has not yet extracted complete participant and task details from the original 1984 experiment; the claim remains qualified and narrow.",
+    "verification_method": "Inspected DOI metadata and the author-uploaded article text, including the elementary-task list, caveat, ordering and application section.",
+    "supports_claim_ids": [
+      "WUI-C007"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S010",
+    "citation": "Government Digital Service. Images. GOV.UK Design System, current guidance retrieved 8 November 2026.",
+    "title": "Images",
+    "creators": [
+      "Government Digital Service"
+    ],
+    "published_at": "2023-03",
+    "publisher": "GOV.UK Design System",
+    "stable_url": "https://design-system.service.gov.uk/styles/images/",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:29:00Z",
+    "source_role": "authoritative_institutional_guidance",
+    "source_type": "government_design_system_guidance",
+    "discipline_or_method": "service-design practice and accessibility guidance",
+    "region_codes": [
+      "GB"
+    ],
+    "region_context": "Government service interfaces, where errors and misunderstanding can carry high costs.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Current official GOV.UK Design System guidance for service teams, with explicit icon and image boundaries.",
+    "locators": [
+      "Icons; Avoid images that contain text; Text in charts, diagrams and complex images; Alt text"
+    ],
+    "establishes": "GOV.UK warns that a single icon can carry different meanings, recommends visible labels in most cases, and requires equivalent information for complex images.",
+    "does_not_establish": "It does not prove that all icon-only interaction fails or prohibit an experimental wordless app with stronger evidence and equivalent access.",
+    "limitations": "This is institutional design guidance, not a controlled cross-cultural experiment; its risk posture reflects government services.",
+    "verification_method": "Inspected the complete official guidance and its icon, illustration, chart and alt-text sections.",
+    "supports_claim_ids": [
+      "WUI-C010"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S011",
+    "citation": "Google. Animated icons. Material Design 2.",
+    "title": "Animated icons",
+    "creators": [
+      "Google Material Design"
+    ],
+    "published_at": "2018",
+    "publisher": "Google",
+    "stable_url": "https://m2.material.io/design/iconography/animated-icons.html",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:30:00Z",
+    "source_role": "authoritative_platform_guidance",
+    "source_type": "design_system_guidance",
+    "discipline_or_method": "icon motion patterns",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Material Design 2 guidance; not the only current Android design route.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Official design-system documentation with explicit state-transition examples and timing bands.",
+    "locators": [
+      "Usage; Transitions; States; Duration"
+    ],
+    "establishes": "Material guidance uses animation to connect two icon states and reinforce a change, with consistent durations for similar complexity.",
+    "does_not_establish": "It does not show that animation alone communicates the state or that the examples are accessible to people who reduce motion.",
+    "limitations": "This is design guidance rather than outcome research and must be combined with reduced-motion and non-motion equivalents.",
+    "verification_method": "Inspected the official page’s usage, transition, state and timing guidance directly.",
+    "supports_claim_ids": [
+      "WUI-C006"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S012",
+    "citation": "Apple. Feedback. Human Interface Guidelines, current guidance retrieved 8 November 2026.",
+    "title": "Feedback",
+    "creators": [
+      "Apple"
+    ],
+    "published_at": "2026",
+    "publisher": "Apple Developer",
+    "stable_url": "https://developer.apple.com/design/human-interface-guidelines/feedback",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:31:00Z",
+    "source_role": "authoritative_platform_guidance",
+    "source_type": "human_interface_guideline",
+    "discipline_or_method": "multimodal interface feedback guidance",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Apple platforms.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Current official Apple guidance describing feedback purposes, significance and multiple delivery modes.",
+    "locators": [
+      "Introduction; Best practices; watchOS platform considerations"
+    ],
+    "establishes": "Feedback should match the significance of the event, use multiple accessible modes where useful, stay near the affected object when possible and reserve interruption for consequential conditions.",
+    "does_not_establish": "It does not assign a universal sound or haptic pattern to success, failure or danger.",
+    "limitations": "Platform guidance expresses recommended practice, not measured comprehension for a specific app or population.",
+    "verification_method": "Inspected the official feedback page and its best-practice sections directly.",
+    "supports_claim_ids": [
+      "WUI-C003",
+      "WUI-C012"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S013",
+    "citation": "Tversky, Barbara, Julie Bauer Morrison, and Mireille Bétrancourt. ‘Animation: can it facilitate?’ International Journal of Human-Computer Studies 57.4 (2002): 247–262. DOI: 10.1006/ijhc.2002.1017.",
+    "title": "Animation: can it facilitate?",
+    "creators": [
+      "Barbara Tversky",
+      "Julie Bauer Morrison",
+      "Mireille Bétrancourt"
+    ],
+    "published_at": "2002-10",
+    "publisher": "International Journal of Human-Computer Studies",
+    "stable_url": "https://doi.org/10.1006/ijhc.2002.1017",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:32:00Z",
+    "source_role": "scholarly_analysis",
+    "source_type": "peer_reviewed_review_article",
+    "discipline_or_method": "review of static and animated graphics research",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Review spans graphical learning studies; individual study populations require later extraction.",
+    "languages": [
+      "en"
+    ],
+    "access": "abstract",
+    "eligibility": "context_only",
+    "authority_basis": "Publisher abstract states the congruence and apprehension principles and the review’s central caution.",
+    "locators": [
+      "Publisher abstract"
+    ],
+    "establishes": "Discovery lead: animation is not automatically superior to equivalent static graphics and can be too fast or complex to apprehend.",
+    "does_not_establish": "Abstract access cannot support detailed claims about individual studies or effect sizes.",
+    "limitations": "Full text was not directly inspected in this pass; no accepted claim depends on it.",
+    "verification_method": "Inspected publisher metadata and abstract only.",
+    "supports_claim_ids": [],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S014",
+    "citation": "Martin, Cortney V., and Tonya L. Smith-Jackson. ‘Analysis of Assembly Instructions for Children: The Good, the Bad, and the Ugly.’ Proceedings of the Human Factors and Ergonomics Society Annual Meeting 49.18 (2005). DOI: 10.1177/154193120504901811.",
+    "title": "Analysis of Assembly Instructions for Children: The Good, the Bad, and the Ugly",
+    "creators": [
+      "Cortney V. Martin",
+      "Tonya L. Smith-Jackson"
+    ],
+    "published_at": "2005-09",
+    "publisher": "Human Factors and Ergonomics Society",
+    "stable_url": "https://doi.org/10.1177/154193120504901811",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:33:00Z",
+    "source_role": "scholarly_analysis",
+    "source_type": "conference_research_article",
+    "discipline_or_method": "exploratory secondary analysis of assembly instructions and ratings",
+    "region_codes": [
+      "US"
+    ],
+    "region_context": "Children’s assembly products and online retailer reviews.",
+    "languages": [
+      "en"
+    ],
+    "access": "abstract",
+    "eligibility": "context_only",
+    "authority_basis": "Publisher abstract identifies method, exploratory status and associated instruction features.",
+    "locators": [
+      "Publisher abstract"
+    ],
+    "establishes": "Discovery lead: pictorial assembly instructions vary substantially and need more direct evidence about sequence, action diagrams and error performance.",
+    "does_not_establish": "The abstract and correlational method cannot establish causal design rules for adult software onboarding.",
+    "limitations": "Full text was not accessible in this pass; product ratings are not direct comprehension tests.",
+    "verification_method": "Inspected publisher metadata and abstract only.",
+    "supports_claim_ids": [],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S015",
+    "citation": "Kafka Workbench. Shared wordless RPG language. Repository authority recorded 8 November 2026.",
+    "title": "Shared wordless RPG language",
+    "creators": [
+      "Drew Wiberg",
+      "Kafka Workbench"
+    ],
+    "published_at": "2026-11-08",
+    "publisher": "Recluse Studio / Kafka Workbench",
+    "stable_url": "https://linear.app/reclusestudio/issue/REC-319/design-shared-wordless-rpg-language",
+    "local_path": ".agents/skills/recluse-cozy-rpg/references/wordless-language.md",
+    "retrieved_at": "2026-11-08T13:34:00Z",
+    "source_role": "primary_project_record",
+    "source_type": "repository_design_brief",
+    "discipline_or_method": "current project requirements and proof boundary",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Recluse Studio RPG development; not public research or a tested symbol system.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Current repo-owned design brief and linked Linear issue define the accepted internal scope and limits.",
+    "locators": [
+      "Scope and current evidence; Reuse meanings and behavior; Proof before acceptance; Work record"
+    ],
+    "establishes": "The existing RPG work requires one reusable interaction and diagram vocabulary, accessible names behind the visual surface, and comprehension checks, while explicitly stating that no icon sheet, implementation or test result yet exists.",
+    "does_not_establish": "It does not establish a vocabulary for productivity apps, a universal language or completed implementation.",
+    "limitations": "This is a design requirement, not independent evidence of usability.",
+    "verification_method": "Inspected the current repository file and REC-319 description and relations directly.",
+    "supports_claim_ids": [
+      "WUI-C005",
+      "WUI-C014"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S016",
+    "citation": "Apple. Motion. Human Interface Guidelines, current guidance retrieved 8 November 2026.",
+    "title": "Motion",
+    "creators": [
+      "Apple"
+    ],
+    "published_at": "2026",
+    "publisher": "Apple Developer",
+    "stable_url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+    "local_path": null,
+    "retrieved_at": "2026-11-08T13:35:00Z",
+    "source_role": "authoritative_platform_guidance",
+    "source_type": "human_interface_guideline",
+    "discipline_or_method": "native interface motion guidance",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Apple platforms, including spatial interfaces.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Current official Apple guidance on purposeful, optional, brief and precise motion.",
+    "locators": [
+      "Best practices; Providing feedback"
+    ],
+    "establishes": "Apple recommends purposeful and optional motion, warns against motion as the sole carrier, and suggests brief feedback animation with alternatives such as haptics and audio.",
+    "does_not_establish": "It does not prove that a particular transition is understood or safe for every person.",
+    "limitations": "Design guidance requires device- and user-specific testing and may change with platform revisions.",
+    "verification_method": "Inspected the official current page’s best-practice and feedback sections directly.",
+    "supports_claim_ids": [
+      "WUI-C006"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S017",
+    "citation": "NASA. NASA-STD-3001 Volume 2, Revision B: Human Factors, Habitability, and Environmental Health, section 10.0 Crew Interfaces. Current official web rendering retrieved 9 November 2026.",
+    "title": "10.0 Crew Interfaces — NASA-STD-3001 Volume 2",
+    "creators": [
+      "National Aeronautics and Space Administration"
+    ],
+    "published_at": "2026",
+    "publisher": "NASA",
+    "stable_url": "https://www.nasa.gov/reference/10-0-crew-interfaces-vol-2/",
+    "local_path": "transfer/2026-11-09-cloud/SOURCE_NOTE-NASA-STD-3001.md",
+    "retrieved_at": "2026-11-09T00:00:00Z",
+    "source_role": "governing_standard_guidance",
+    "source_type": "human_factors_standard",
+    "discipline_or_method": "spaceflight control-display human factors",
+    "region_codes": [
+      "US"
+    ],
+    "region_context": "Crew interfaces for human spaceflight systems; adaptation to consumer software is not direct evidence of consumer usability.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "NASA's current official rendering states requirements for control feedback, movement compatibility, discrete detents, range stops and control-state indication.",
+    "locators": [
+      "V2 10022",
+      "V2 10032",
+      "V2 10034",
+      "V2 10078",
+      "V2 10079"
+    ],
+    "establishes": "Spaceflight controls require timely positive indication of accepted input, compatible control-display movement, detents for discrete steps and clear stops at functional range limits.",
+    "does_not_establish": "It does not establish that a visually wordless consumer control is discoverable, that simulated resistance equals physical force, or that labels can be removed safely.",
+    "limitations": "The standard addresses safety-critical crew systems and elsewhere requires labels for many interface items. Digital haptics, sound and visible snapping are adaptations that need platform and user testing.",
+    "verification_method": "Inspected NASA's official current web rendering directly and recorded the numbered requirements and counter-boundary in a local source note.",
+    "supports_claim_ids": [
+      "WUI-C015"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S018",
+    "citation": "W3C Accessibility Guidelines Working Group. Understanding Success Criterion 2.5.3: Label in Name. WCAG 2.2 Understanding Docs, updated 4 October 2026; retrieved 10 November 2026.",
+    "title": "Understanding SC 2.5.3: Label in Name",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "2026-10-04",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+    "local_path": null,
+    "retrieved_at": "2026-11-10T15:06:25Z",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "speech-input accessibility and accessible-name matching",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "International web accessibility guidance; native-app adaptation needs platform-specific verification.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "The current official W3C explanation states the speech-input purpose, scope and non-applicability boundary of WCAG 2.2 SC 2.5.3.",
+    "locators": [
+      "In Brief, lines 24–31",
+      "Intent, lines 39–48",
+      "Accessible Name and Description Computation specification, lines 102–112",
+      "Benefits, lines 119–122"
+    ],
+    "establishes": "People using speech input commonly speak a control's visible text label; a mismatch between that label and the accessible name can make the attempted command fail or create a hidden command. Context can be placed in an accessible description without changing the name.",
+    "does_not_establish": "The criterion explicitly does not apply when no visible text label exists. It therefore does not establish how a person discovers the spoken name of a visually wordless control or that an icon-only control is usable.",
+    "limitations": "The Understanding document is informative guidance around the normative criterion and addresses web content. It does not validate a particular icon, native implementation, localization or speech-recognition result.",
+    "verification_method": "Inspected the official current page directly, including the criterion, intent, no-visible-label note, mismatch failure mechanism, description boundary and benefits.",
+    "supports_claim_ids": [
+      "WUI-C016"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S019",
+    "citation": "Apple. accessibilityInputLabels(_:). SwiftUI Developer Documentation. Current documentation retrieved 10 November 2026.",
+    "title": "accessibilityInputLabels(_:)",
+    "creators": [
+      "Apple"
+    ],
+    "published_at": "2026",
+    "publisher": "Apple Developer",
+    "stable_url": "https://developer.apple.com/documentation/swiftui/view/accessibilityinputlabels%28_%3A%29",
+    "local_path": null,
+    "retrieved_at": "2026-11-10T15:06:25Z",
+    "source_role": "authoritative_platform_guidance",
+    "source_type": "platform_api_documentation",
+    "discipline_or_method": "native speech-input and keyboard-access API",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Apple platforms and SwiftUI; other frameworks need equivalent API verification.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "qualified_support",
+    "authority_basis": "Apple's current API documentation defines alternate input labels and identifies Voice Control and Full Keyboard Access as consumers of them.",
+    "locators": [
+      "Overview: Sets alternate input labels with which users identify a view",
+      "Discussion: descending order of importance",
+      "Discussion: Voice Control and Full Keyboard Access",
+      "Note: accessibility label remains referable when no input labels are specified"
+    ],
+    "establishes": "SwiftUI can expose localized alternate input labels used by Voice Control and Full Keyboard Access; without alternates, the accessibility label remains the name by which the view can be referred to.",
+    "does_not_establish": "It does not show that a person knows which phrase to speak, that labels work identically in every language, or that a non-SwiftUI game engine exposes the same behavior.",
+    "limitations": "The page is JavaScript-rendered; the current indexed official API record supplied the decisive overview, discussion and note. Runtime behavior, collisions and localization require device testing.",
+    "verification_method": "Inspected Apple's current indexed API documentation and recorded the overview, discussion and fallback note rather than inferring behavior from the method name.",
+    "supports_claim_ids": [
+      "WUI-C016"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S020",
+    "citation": "Apple. Change Voice Control settings for accessibility on Mac. Mac User Guide, current guide retrieved 10 November 2026.",
+    "title": "Change Voice Control settings for accessibility on Mac",
+    "creators": [
+      "Apple"
+    ],
+    "published_at": "2026",
+    "publisher": "Apple Support",
+    "stable_url": "https://support.apple.com/guide/mac-help/change-voice-control-settings-spc002/mac",
+    "local_path": null,
+    "retrieved_at": "2026-11-10T15:06:25Z",
+    "source_role": "authoritative_platform_guidance",
+    "source_type": "platform_user_guide",
+    "discipline_or_method": "speech-input operation and system overlays",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Apple Voice Control on macOS; commands and availability vary by platform version, language and locale.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "qualified_support",
+    "authority_basis": "Apple's current user guide documents the supported item-name, number and grid overlays and the commands used to reveal them.",
+    "locators": [
+      "Voice Control settings table: Overlay",
+      "Voice Control settings table: Show hints",
+      "Commands table: Commands list",
+      "Vocabulary table: Vocabulary list"
+    ],
+    "establishes": "Voice Control can continuously show item names, numbers or a numbered grid, giving users a system-level route to reveal addressable controls; the platform also exposes command and vocabulary lists.",
+    "does_not_establish": "An overlay does not make the underlying wordless visual language understandable, and it does not prove that every custom control is exposed as an item or named usefully.",
+    "limitations": "This is platform operating guidance, not a comprehension study. Overlay appearance, commands and language support may differ across versions and locales.",
+    "verification_method": "Inspected Apple's current indexed Mac User Guide table and recorded the overlay, command-list and vocabulary options. A subsequent direct page open returned HTTP 429, so the record is limited to the decisive indexed sections rather than claimed as a complete page capture.",
+    "supports_claim_ids": [
+      "WUI-C016"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S021",
+    "citation": "Heer, Jeffrey, and George G. Robertson. ‘Animated Transitions in Statistical Data Graphics.’ IEEE Transactions on Visualization and Computer Graphics 13, no. 6 (2007): 1240–1247. https://doi.org/10.1109/TVCG.2007.70539.",
+    "title": "Animated Transitions in Statistical Data Graphics",
+    "creators": [
+      "Jeffrey Heer",
+      "George G. Robertson"
+    ],
+    "published_at": "2007",
+    "publisher": "IEEE Transactions on Visualization and Computer Graphics",
+    "stable_url": "https://idl.cs.washington.edu/files/2007-AnimatedTransitions-InfoVis.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-11-11T15:48:00Z",
+    "source_role": "scholarly_analysis",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "information visualization; two controlled graphical-perception experiments",
+    "region_codes": [
+      "US"
+    ],
+    "region_context": "Twenty-four adults from the Puget Sound area who were familiar with common data graphics; desktop displays at 1600 × 1200.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "The directly inspected peer-reviewed paper reports controlled object-tracking and value-estimation experiments comparing immediate static, animated and staged transitions.",
+    "locators": [
+      "pp. 1244–1245, §5 and Figure 6",
+      "p. 1245, Figure 7",
+      "p. 1246, §6, especially the staging trade-offs"
+    ],
+    "establishes": "In the tested data-graphic transitions, animation reduced object-tracking error relative to an immediate static change. Staging sometimes helped, but separate short stages increased tracking error for one scatter-plot change and heavy staging increased error for stacked-bar and donut changes.",
+    "does_not_establish": "The experiments do not show that animation explains an unfamiliar game rule, substitutes for labels, works for every interface transition, or remains beneficial after interruption, on compact displays or for disabled users.",
+    "limitations": "The sample was small, familiar with data graphics and tested on large desktop displays. The stimuli were statistical graphics, not games or productivity controls, and reduced-motion conditions were not studied.",
+    "verification_method": "Inspected the full author-hosted PDF, including participant and display details, both experiment procedures, Figures 6–8, reported significance tests and the authors’ discussion of staging failures.",
+    "supports_claim_ids": [
+      "WUI-C017"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S022",
+    "citation": "Robertson, George G., Roland Fernandez, Danyel Fisher, Bongshin Lee, and John T. Stasko. ‘Effectiveness of Animation in Trend Visualization.’ IEEE Transactions on Visualization and Computer Graphics 14, no. 6 (2008): 1325–1332. https://doi.org/10.1109/TVCG.2008.125.",
+    "title": "Effectiveness of Animation in Trend Visualization",
+    "creators": [
+      "George G. Robertson",
+      "Roland Fernandez",
+      "Danyel Fisher",
+      "Bongshin Lee",
+      "John T. Stasko"
+    ],
+    "published_at": "2008",
+    "publisher": "IEEE Transactions on Visualization and Computer Graphics",
+    "stable_url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tvcg2008-trendvis.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-11-11T15:48:00Z",
+    "source_role": "scholarly_analysis",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "information visualization; mixed controlled study of animated and static trend displays",
+    "region_codes": [
+      "US"
+    ],
+    "region_context": "Thirty-six adults across separate analysis and presentation groups; desktop and projected displays; 18- and 80-country datasets.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "The directly inspected peer-reviewed paper compares animation with static traces and small multiples for analytical and presentation tasks, retaining task time, accuracy and preference results.",
+    "locators": [
+      "pp. 1328–1329, §§5.1–5.5",
+      "pp. 1329–1330, §5.6 and Figures 4–5",
+      "pp. 1330–1331, §§5.7–6"
+    ],
+    "establishes": "Small multiples were more accurate than animation overall in the tested trend tasks. Animation was faster for presentation but slowest for analysis; in analysis, small multiples and traces were faster. Participants reported losing moving points, especially with larger or reversing trajectories, and static views supported inspection without replay.",
+    "does_not_establish": "The paper does not show that static small multiples are always superior, that a brief one-object interface transition is harmful, or that the same effects occur in a puzzle or task board.",
+    "limitations": "The study concerns multidimensional trend analysis, includes color-coded country data and trained scatter-plot users, and does not test assistive technology, reduced motion or wordless controls.",
+    "verification_method": "Inspected the full Microsoft Research PDF, including datasets, tasks, 18-person analysis and 18-person presentation groups, interaction controls, statistical results, participant reports and conclusion.",
+    "supports_claim_ids": [
+      "WUI-C017"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S023",
+    "citation": "W3C Accessibility Guidelines Working Group. ‘Understanding Success Criterion 2.3.3: Animation from Interactions.’ WCAG 2.2 Understanding Docs. Retrieved 11 November 2026.",
+    "title": "Understanding SC 2.3.3: Animation from Interactions",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "2026",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+    "local_path": null,
+    "retrieved_at": "2026-11-11T15:48:00Z",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "interaction-triggered motion accessibility",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "International web accessibility guidance; native applications require platform-specific implementation checks.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "The current official W3C explanation states the purpose, motion-disable condition and vestibular-harm basis of WCAG 2.2 SC 2.3.3.",
+    "locators": [
+      "Success Criterion, lines 31–33",
+      "Intent and Note, lines 34–42",
+      "Benefits, lines 44–48"
+    ],
+    "establishes": "Interaction-triggered motion animation must be disableable at WCAG 2.2 Level AAA unless it is essential to the functionality or information. W3C advises avoiding unnecessary motion, supporting user preferences and providing a way to turn nonessential motion off because it can cause distraction, dizziness, headaches and nausea.",
+    "does_not_establish": "The guidance does not decide which product transition is essential, prove that one reduced-motion substitute conveys the same relation, or provide a comprehension result for a particular interface.",
+    "limitations": "The Understanding document is informative guidance around the normative success criterion and addresses web content. Native-product behavior and equivalence still require direct testing.",
+    "verification_method": "Inspected the current official page, including the criterion, intent, vestibular-harm note, recommended reduction routes and examples.",
+    "supports_claim_ids": [
+      "WUI-C017"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S024",
+    "citation": "W3C Accessibility Guidelines Working Group. Understanding SC 4.1.3: Status Messages. WCAG 2.2 Understanding Docs. Retrieved 14 November 2026.",
+    "title": "Understanding SC 4.1.3: Status Messages",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "undated living guidance; inspected 2026-11-14",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+    "local_path": null,
+    "retrieved_at": "2026-11-14T13:16:14.693533+00:00",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "accessibility requirements and informative explanation",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Web accessibility guidance; native applications require platform-specific proof.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Official explanation of the named WCAG 2.2 criterion; normative criterion distinguished from informative guidance.",
+    "locators": [
+      "Intent",
+      "Non-textual status content",
+      "Removal of status text",
+      "Other uses of live regions or alerts"
+    ],
+    "establishes": "Status can be exposed without taking focus, including non-textual cues. Completion and announcement burden need attention.",
+    "does_not_establish": "Storage guarantees, visual comprehension or target-population task performance.",
+    "limitations": "Same institutional authority as the other source in this pass; not independent empirical corroboration.",
+    "verification_method": "Directly opened official page and inspected named sections; exact bounded passages in research/2026-11-14-save-state.md.",
+    "supports_claim_ids": [
+      "WUI-C018"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S025",
+    "citation": "W3C Accessibility Guidelines Working Group. Understanding SC 3.3.4: Error Prevention (Legal, Financial, Data). WCAG 2.2 Understanding Docs. Retrieved 14 November 2026.",
+    "title": "Understanding SC 3.3.4: Error Prevention (Legal, Financial, Data)",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "undated living guidance; inspected 2026-11-14",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+    "local_path": null,
+    "retrieved_at": "2026-11-14T13:16:14.693533+00:00",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "accessibility requirements and informative explanation",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Web accessibility guidance; native applications require platform-specific proof.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Official explanation of the named WCAG 2.2 criterion; normative criterion distinguished from informative guidance.",
+    "locators": [
+      "Success Criterion: Reversible, Checked, Confirmed",
+      "Intent: paragraph beginning When referring to modification or deletion"
+    ],
+    "establishes": "Safeguards for consequential submissions do not require confirmation of every ordinary save.",
+    "does_not_establish": "Storage guarantees, visual comprehension or target-population task performance.",
+    "limitations": "Same institutional authority as the other source in this pass; not independent empirical corroboration.",
+    "verification_method": "Directly opened official page and inspected named sections; exact bounded passages in research/2026-11-14-save-state.md.",
+    "supports_claim_ids": [
+      "WUI-C018"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S026",
+    "citation": "Pentagram, Michael Bierut. MIT Media Lab. Pentagram. Retrieved 14 November 2026.",
+    "title": "MIT Media Lab",
+    "creators": [
+      "Pentagram",
+      "Michael Bierut"
+    ],
+    "published_at": "undated project account; retrieved 2026-11-14",
+    "publisher": "Pentagram",
+    "stable_url": "https://www.pentagram.com/work/mit-media-lab/",
+    "local_path": null,
+    "retrieved_at": "2026-11-14T14:09:43.628331+00:00",
+    "source_role": "primary_design_precedent",
+    "source_type": "original_project_account",
+    "discipline_or_method": "graphic identity system",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Specific authored design/system precedent; no cross-population inference.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "claim_support",
+    "authority_basis": "Original designer or governing organization; Vignelli original publication supplied by its authoritative RIT archive.",
+    "locators": [
+      "Project description: paragraphs beginning Pentagram has designed and Using the same underlying grid; following Helvetica paragraph"
+    ],
+    "establishes": "The project account describes an identity family constructed on a common grid.",
+    "does_not_establish": "Successful interpretation of our proposed compact interface grammar.",
+    "limitations": "No action comprehension, learning transfer or usability result; requested image mb_mitmedialab_07.jpg returned HTTP 403 and was not inspected.",
+    "verification_method": "Direct original-source text inspection; precise attribution, locators and access limits in system/composition-study/SOURCES.md.",
+    "supports_claim_ids": [
+      "WUI-C019"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S027",
+    "citation": "Pentagram, PentaCityGroup. WalkNYC. Pentagram. Retrieved 14 November 2026.",
+    "title": "WalkNYC",
+    "creators": [
+      "Pentagram",
+      "PentaCityGroup"
+    ],
+    "published_at": "2013 project; account retrieved 2026-11-14",
+    "publisher": "Pentagram",
+    "stable_url": "https://www.pentagram.com/work/walknyc/story",
+    "local_path": null,
+    "retrieved_at": "2026-11-14T14:09:43.628331+00:00",
+    "source_role": "primary_design_precedent",
+    "source_type": "original_project_account",
+    "discipline_or_method": "pedestrian wayfinding",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Specific authored design/system precedent; no cross-population inference.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "claim_support",
+    "authority_basis": "Original designer or governing organization; Vignelli original publication supplied by its authoritative RIT archive.",
+    "locators": [
+      "Project account: consortium, two-map kiosks, heads-up orientation, icons and Helvetica DOT paragraphs; caption on 18 pt. Helvetica DOT"
+    ],
+    "establishes": "The project account coordinates orientation, context, landmarks and graphic construction.",
+    "does_not_establish": "Successful interpretation of our proposed compact interface grammar.",
+    "limitations": "Labelled wayfinding is not wordless interaction proof. Reported pedestrian testing lacks evaluable methods here. Image mb-walknyc-09.jpg returned HTTP 403; no pixel finding.",
+    "verification_method": "Direct original-source text inspection; precise attribution, locators and access limits in system/composition-study/SOURCES.md.",
+    "supports_claim_ids": [
+      "WUI-C019"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S028",
+    "citation": "Massimo Vignelli. The Vignelli Canon. RIT Vignelli Center archive. Retrieved 14 November 2026.",
+    "title": "The Vignelli Canon",
+    "creators": [
+      "Massimo Vignelli"
+    ],
+    "published_at": "undated archived digital edition; retrieved 2026-11-14",
+    "publisher": "RIT Vignelli Center archive",
+    "stable_url": "https://www.rit.edu/vignellicenter/sites/rit.edu.vignellicenter/files/documents/The%20Vignelli%20Canon.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-11-14T14:09:43.628331+00:00",
+    "source_role": "primary_design_precedent",
+    "source_type": "original_published_work",
+    "discipline_or_method": "design theory and practice",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Specific authored design/system precedent; no cross-population inference.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "claim_support",
+    "authority_basis": "Original designer or governing organization; Vignelli original publication supplied by its authoritative RIT archive.",
+    "locators": [
+      "Semantics pp.10–11; Syntactics pp.12–13; Pragmatics p.14; Ambiguity p.20",
+      "Grids, Margins, Columns and Modules pp.40–41; Typefaces, The Basic Ones pp.54–55; printed page numbers"
+    ],
+    "establishes": "The author distinguishes meaning, consistency and intelligible communication and advocates disciplined economy.",
+    "does_not_establish": "Successful interpretation of our proposed compact interface grammar.",
+    "limitations": "Design philosophy, not empirical consumer-interface evidence. Decisive sections only; no complete-book or plate-level inspection claim.",
+    "verification_method": "Direct original-source text inspection; precise attribution, locators and access limits in system/composition-study/SOURCES.md.",
+    "supports_claim_ids": [
+      "WUI-C019"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S029",
+    "citation": "Blissymbolics Communication International. Fundamental Rules of Blissymbolics. Blissymbolics Communication International. Retrieved 14 November 2026.",
+    "title": "Fundamental Rules of Blissymbolics",
+    "creators": [
+      "Blissymbolics Communication International"
+    ],
+    "published_at": "2004-09-28 rules text; June 2020 revision notice",
+    "publisher": "Blissymbolics Communication International",
+    "stable_url": "https://www.blissymbolics.org/images/bliss-fundamental-rules-2020-06-16.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-11-14T14:09:43.628331+00:00",
+    "source_role": "primary_system_specification",
+    "source_type": "original_published_work",
+    "discipline_or_method": "compositional AAC language specification",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "Specific authored design/system precedent; no cross-population inference.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "claim_support",
+    "authority_basis": "Original designer or governing organization; Vignelli original publication supplied by its authoritative RIT archive.",
+    "locators": [
+      "Clauses 3.2–3.6, 5.2, 6.4, 8.2.1, 8.7, 8.10–8.10.2; printed pp.2–3,9–10,12,19–22"
+    ],
+    "establishes": "The specification makes combination, grouping, precision and variation explicit.",
+    "does_not_establish": "Successful interpretation of our proposed compact interface grammar.",
+    "limitations": "A learned AAC language does not establish cold comprehension or transfer of proposed consumer controls. No copied characters or plate-level inspection claim.",
+    "verification_method": "Direct original-source text inspection; precise attribution, locators and access limits in system/composition-study/SOURCES.md.",
+    "supports_claim_ids": [
+      "WUI-C019"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S030",
+    "citation": "McDougall, S. J. P., de Bruijn, O., & Curry, M. B. (2000). Exploring the effects of icon characteristics on user performance: The role of icon concreteness, complexity, and distinctiveness. Journal of Experimental Psychology: Applied, 6(4), 291–306. DOI 10.1037//1076-898X.6.4.291.",
+    "title": "Exploring the effects of icon characteristics on user performance: The role of icon concreteness, complexity, and distinctiveness",
+    "creators": [
+      "Siné J. P. McDougall",
+      "Oscar de Bruijn",
+      "Martin B. Curry"
+    ],
+    "published_at": "2000-12",
+    "publisher": "American Psychological Association",
+    "stable_url": "https://www.academia.edu/14747360/Exploring_the_effects_of_icon_characteristics_on_user_performance_The_role_of_icon_concreteness_complexity_and_distinctiveness",
+    "local_path": null,
+    "retrieved_at": "2026-11-15T10:55:06.297806+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "original_research_article",
+    "discipline_or_method": "controlled icon search, function matching and contextual distinctiveness experiments",
+    "region_codes": [
+      "GB"
+    ],
+    "region_context": "University of Wales Swansea volunteer samples; not cross-cultural evidence.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "claim_support",
+    "authority_basis": "Original authored research text; publication metadata corroborated by Bournemouth University author bibliography.",
+    "locators": [
+      "pp.293–295 Experiment 1 Method/Procedure/Results",
+      "pp.295–296 Experiment 2 Method/Accuracy/Figure 3",
+      "p.302 Table 3 and pp.302–303 Experiment 5 results",
+      "pp.291,294 Table 1 covariation limits"
+    ],
+    "establishes": "Task demand, practice and surrounding arrays qualify performance; bounded facts are transcribed as paraphrases in 2026-11-15-search-and-meaning.md.",
+    "does_not_establish": "Interpretation of our compact combinations, saved-state semantics, cross-cultural or assistive-client comprehension.",
+    "limitations": "Single older laboratory paper; OCR decisive sections, not PDF plates; no independent replication.",
+    "verification_method": "Original methods/results text inspected via web; exact locators and access limits in daily note.",
+    "supports_claim_ids": [
+      "WUI-C020"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S031",
+    "citation": "Common Region: A New Principle of Perceptual Grouping. Cognitive Psychology 24, 436–447. DOI 10.1016/0010-0285(92)90014-S.",
+    "title": "Common Region: A New Principle of Perceptual Grouping",
+    "creators": [
+      "Stephen E. Palmer"
+    ],
+    "published_at": "1992",
+    "publisher": "Academic Press",
+    "stable_url": "https://e-edu.nbu.bg/mod/resource/view.php?id=598321",
+    "local_path": null,
+    "retrieved_at": "2026-11-16T14:52:29.109741+00:00",
+    "source_role": "primary_perceptual_research",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "perceptual grouping demonstrations",
+    "region_codes": [
+      "US"
+    ],
+    "region_context": "No cross-population inference.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "qualified_support",
+    "authority_basis": "Original authored article",
+    "locators": [
+      "Printed pp.438–439 Demonstrations of Common Region, Fig.2",
+      "Printed pp.442–443 Effects of Multiple Regions, Fig.5"
+    ],
+    "establishes": "Bounded perceptual demonstrations and explicit competing-factor limits; precise paraphrase in 2026-11-16-scope-boundaries.md.",
+    "does_not_establish": "Correct interpretation of our compact selection/operation/persistence grammar.",
+    "limitations": "Demonstration-based historical paper; no quantified app test, original-form interpretation or cross-cultural evidence. Decisive PDF text, no inspected pixels.",
+    "verification_method": "Direct original text inspection with exact section locators; no runtime or participant test.",
+    "supports_claim_ids": [
+      "WUI-C021"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S032",
+    "citation": "W3C WAI. Grouping Controls. Forms Tutorial. Updated 27 March 2026.",
+    "title": "Grouping Controls",
+    "creators": [
+      "W3C Web Accessibility Initiative"
+    ],
+    "published_at": "2026-03-27",
+    "publisher": "W3C",
+    "stable_url": "https://www.w3.org/WAI/tutorials/forms/grouping/",
+    "local_path": null,
+    "retrieved_at": "2026-11-16T14:52:29.109741+00:00",
+    "source_role": "governing_standard_guidance",
+    "source_type": "accessibility_authoring_practice",
+    "discipline_or_method": "accessible form grouping",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "No cross-population inference.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "qualified_support",
+    "authority_basis": "Governing accessibility body",
+    "locators": [
+      "Overview",
+      "Associating related controls with fieldset",
+      "Related fields: screen-reader note",
+      "Associating related controls with WAI-ARIA"
+    ],
+    "establishes": "Visual and programmatic grouping plus limitations of relying on legend announcement; exact sections in daily note.",
+    "does_not_establish": "Correct interpretation of our compact selection/operation/persistence grammar.",
+    "limitations": "Authoring guidance, not behavioral or runtime proof. Forms semantics require adaptation to actual control type.",
+    "verification_method": "Direct original text inspection with exact section locators; no runtime or participant test.",
+    "supports_claim_ids": [
+      "WUI-C021"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S033",
+    "citation": "Heiser, J., & Tversky, B. (2006). Arrows in Comprehending and Producing Mechanical Diagrams. Cognitive Science 30, 581–592. DOI 10.1207/s15516709cog0000_70.",
+    "title": "Arrows in Comprehending and Producing Mechanical Diagrams",
+    "creators": [
+      "Julie Heiser",
+      "Barbara Tversky"
+    ],
+    "published_at": "2006",
+    "publisher": "Cognitive Science Society",
+    "stable_url": "https://www.tc.columbia.edu/faculty/bt2158/faculty-profile/files/sincomprehendingandproducingmechanicaldiagrams.PDF",
+    "local_path": null,
+    "retrieved_at": "2026-11-17T14:24:54.713827+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "Mechanical diagram description and production experiments",
+    "region_codes": [
+      "US"
+    ],
+    "region_context": "Stanford introductory psychology samples; no cross-cultural generalization.",
+    "languages": [
+      "en"
+    ],
+    "access": "decisive_partial",
+    "eligibility": "qualified_support",
+    "authority_basis": "Original authored research supplied by author university repository.",
+    "locators": [
+      "pp.584–585 §§2.1–2.4",
+      "pp.586–589 §§3.1–3.4 and Table 2",
+      "p.590 §4 General discussion"
+    ],
+    "establishes": "Functional description/production tendency and explicit contextual ambiguity; bounded counts/means in daily note.",
+    "does_not_establish": "Exact operation, source-removal, copying or retention interpretation in our UI.",
+    "limitations": "Single paper, related laboratory experiments; no app or accessibility evidence. Extracted inferential-statistic inconsistencies not relied upon.",
+    "verification_method": "Original methods/results/discussion text inspected directly; no figure pixel review.",
+    "supports_claim_ids": [
+      "WUI-C022"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S034",
+    "citation": "W3C Accessibility Guidelines Working Group. Understanding Success Criterion 2.5.7: Dragging Movements (Level AA). WCAG 2.2 Understanding Docs, 2026.",
+    "title": "Understanding SC 2.5.7: Dragging Movements",
+    "creators": [
+      "W3C Accessibility Guidelines Working Group"
+    ],
+    "published_at": "2026",
+    "publisher": "World Wide Web Consortium",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+    "local_path": null,
+    "retrieved_at": "2026-12-11T23:55:00Z",
+    "source_role": "governing_standard_guidance",
+    "source_type": "official_accessibility_guidance",
+    "discipline_or_method": "web accessibility conformance interpretation",
+    "region_codes": [
+      "GLOBAL"
+    ],
+    "region_context": "International accessibility standard; applies to pointer-operated drag interactions independent of keyboard access.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "claim_support",
+    "authority_basis": "Official W3C WCAG 2.2 Level AA explanation of SC 2.5.7, including intent, examples, sufficient technique G219 and failure F108.",
+    "locators": [
+      "Success Criterion; Intent; Relationship to keyboard accessibility requirements; Examples; Sufficient Techniques (G219); Failures (F108)"
+    ],
+    "establishes": "Any non-essential dragging operation—including task-board moves, selection rectangles, range sliders, and connecting lines—must have an equivalent single-pointer non-dragging alternative (such as tap-to-select plus tap-to-place/move/corner), evaluated independently from keyboard access.",
+    "does_not_establish": "It does not prove that a visually wordless move/copy or scope-selection affordance is comprehensible to first-time users without testing.",
+    "limitations": "Governs pointer operability rather than semantic clarity between move and copy; native touch/mouse apps must verify custom gesture handlers against the same single-pointer principle.",
+    "verification_method": "Inspected the full W3C WCAG 2.2 Understanding SC 2.5.7 page directly, including intent, examples, G219 and F108.",
+    "supports_claim_ids": [
+      "WUI-C023"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S035",
+    "citation": "Lujie, Deng, Chunhua Lin, Qiong Liao, and Shuicai Qiu. 'The effects of icon design features on user perception and preference: A case study of icons for Covid-19.' PLOS ONE 19.9 (2024): e0305290. DOI: 10.1371/journal.pone.0305290 (PMC11371222).",
+    "title": "The effects of icon design features on user perception and preference: A case study of icons for Covid-19",
+    "creators": [
+      "Deng Lujie",
+      "Chunhua Lin",
+      "Qiong Liao",
+      "Shuicai Qiu"
+    ],
+    "published_at": "2024-09-03",
+    "publisher": "PLOS ONE",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11371222/",
+    "local_path": null,
+    "retrieved_at": "2026-12-11T23:55:00Z",
+    "source_role": "primary_empirical_research",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "appropriateness ranking test, 7-point semantic differential rating, Friedman test and factor analysis",
+    "region_codes": [
+      "CN",
+      "GLOBAL"
+    ],
+    "region_context": "120 official icons collected from 24 agencies worldwide; evaluated by N=223 participants (68.2% aged 18–45, 82.9% college/graduate education).",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Peer-reviewed PLOS ONE study reporting internal reliability (Cronbach's alpha 0.868–0.987 across Communication Effectiveness, Visual Design Perception, and Semantic Distance) and ranking comparisons across icon design types.",
+    "locators": [
+      "Abstract; Icons of the study; Ranking test; Subjective rating test; Results of the icon ranking test; Table 3"
+    ],
+    "establishes": "Concrete image-based icons and combination icons pairing concrete action scenes with established modifiers (prohibition/check) consistently outranked minimalist or generalized silhouettes; six perceptual dimensions—Interesting, Simple, Familiar, Recognizable, Concrete, and Close semantic distance—governed perceived icon effectiveness.",
+    "does_not_establish": "It does not prove objective cold-start comprehension accuracy for unfamiliar software command combinations or guarantee transfer across older or less-educated populations.",
+    "limitations": "Relies on appropriateness ranking and subjective semantic ratings rather than open-ended comprehension or interactive software task performance; sample skewed young and college-educated; article notes a 2025 PLOS ONE correction (PMC12279123).",
+    "verification_method": "Inspected the full open-access PMC11371222 text, methods, participant demographics, ranking results and Table 3 reliability statistics directly.",
+    "supports_claim_ids": [
+      "WUI-C024"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S036",
+    "citation": "Ambrosecchia, Marianna, Barbara F. M. Marino, Luiz G. Gawryszewski, and Lucia Riggio. 'Spatial stimulus-response compatibility and affordance effects are not ruled by the same mechanisms.' Frontiers in Human Neuroscience 9 (2015): 283. DOI: 10.3389/fnhum.2015.00283 (PMC4435042).",
+    "title": "Spatial stimulus-response compatibility and affordance effects are not ruled by the same mechanisms",
+    "creators": [
+      "Marianna Ambrosecchia",
+      "Barbara F. M. Marino",
+      "Luiz G. Gawryszewski",
+      "Lucia Riggio"
+    ],
+    "published_at": "2015-05-18",
+    "publisher": "Frontiers in Human Neuroscience",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4435042/",
+    "local_path": null,
+    "retrieved_at": "2026-12-11T23:55:00Z",
+    "source_role": "primary_empirical_research",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "three behavioral reaction-time transfer-of-practice experiments (N=24, N=28, N=28)",
+    "region_codes": [
+      "IT"
+    ],
+    "region_context": "Right-handed undergraduate participants in Italy performing spatial SRC and intact/broken-handle object orientation judgments.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Peer-reviewed experimental dissociation showing incompatible spatial SRC practice eliminates broken-handle correspondence (5–6 ms, p=0.5) while intact-handle affordance persists (478 vs 505 ms, p<0.001; Correspondence x Handle F(1,52)=17.97, p<0.01).",
+    "locators": [
+      "Abstract; Introduction; Materials and Methods (Experiments 1–3); Experiment 2 vs. Experiment 3; General Discussion"
+    ],
+    "establishes": "Spatial stimulus-response compatibility (location alignment) and object-handle action affordance are governed by distinct, competing mechanisms: violating functional graspability (broken handle) collapses the correspondence into a retrainable spatial Simon effect, whereas an intact actionable handle resists incompatible spatial practice.",
+    "does_not_establish": "It does not quantify touch-target error rates or prove that skeuomorphic handles improve comprehension in flat digital consumer controls.",
+    "limitations": "Laboratory two-key reaction-time tasks with grayscale photographs of four household vessels in right-handed students; adaptation to consumer UI controls remains a hypothesis needing direct task testing.",
+    "verification_method": "Inspected the full open-access PMC4435042 text, experimental designs, ANOVA statistics and General Discussion directly.",
+    "supports_claim_ids": [
+      "WUI-C025"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S037",
+    "citation": "Zou, Qiaoling, Wanyu Zheng, Xinyan Jiang, and Dongning Li. 'Spatial Guidance Overrides Dynamic Saliency in VR: An Eye-Tracking Study on Gestalt Grouping Mechanisms and Visual Attention Patterns.' Journal of Eye Movement Research 18.5 (2025): 37. DOI: 10.3390/jemr18050037 (PMC12452573).",
+    "title": "Spatial Guidance Overrides Dynamic Saliency in VR: An Eye-Tracking Study on Gestalt Grouping Mechanisms and Visual Attention Patterns",
+    "creators": [
+      "Qiaoling Zou",
+      "Wanyu Zheng",
+      "Xinyan Jiang",
+      "Dongning Li"
+    ],
+    "published_at": "2025-08-25",
+    "publisher": "Journal of Eye Movement Research",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12452573/",
+    "local_path": null,
+    "retrieved_at": "2026-12-11T23:55:00Z",
+    "source_role": "primary_empirical_research",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "eye-tracking experiment (N=42, 40 valid datasets) evaluating Gestalt proximity, similarity, continuity, closure and common fate",
+    "region_codes": [
+      "CN"
+    ],
+    "region_context": "Controlled eye-tracking study in a non-narrative 360-degree VR scene with fixed camera position.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Peer-reviewed eye-tracking evidence comparing Total Fixation Duration, Fixation Count, Saccade Action Count, and Time to First Fixation across Gestalt-grouped AOIs (Tables 3–4).",
+    "locators": [
+      "Abstract; Section 3.6; Section 4.1–4.3; Table 3; Table 4"
+    ],
+    "establishes": "Closed spatial endpoints (AOI1 vs AOI4 TFD diff=5176.5 ms, p<0.001, d=3.45) and continuous linear structures (AOI3 vs AOI4 SAC diff=3.35, p<0.001, d=2.52) directed gaze far more reliably than isolated dynamic motion; similarity without spatial association failed to group attention (TFD diff=91.3 ms, p=0.998).",
+    "does_not_establish": "It does not directly test 2D productivity batch-selection boundaries or prove error-free scope interpretation without interactive task trials.",
+    "limitations": "Non-narrative VR viewing study without interactive selection tasks; provides qualified perceptual grounds for preferring explicit spatial closure and continuous paths over motion-only or similarity-only cues.",
+    "verification_method": "Inspected the full open-access PMC12452573 text, methodology, Tables 3–4 and Results directly.",
+    "supports_claim_ids": [
+      "WUI-C026"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S038",
+    "citation": "Eriksson, Per Erik, Thorbjörn Swenberg, Xiaoyun Zhao, and Yvonne Eriksson. 'How gaze time on screen impacts the efficacy of visual instructions.' Heliyon 4.6 (2018): e00660. DOI: 10.1016/j.heliyon.2018.e00660 (PMC6040259).",
+    "title": "How gaze time on screen impacts the efficacy of visual instructions",
+    "creators": [
+      "Per Erik Eriksson",
+      "Thorbjörn Swenberg",
+      "Xiaoyun Zhao",
+      "Yvonne Eriksson"
+    ],
+    "published_at": "2018-06-25",
+    "publisher": "Heliyon",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6040259/",
+    "local_path": null,
+    "retrieved_at": "2026-12-11T23:55:00Z",
+    "source_role": "primary_empirical_research",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "mixed-methods eye-tracking and physical assembly experiment (N=57 across three wordless POV instruction formats)",
+    "region_codes": [
+      "SE"
+    ],
+    "region_context": "Swedish university participants assembling a 10-connection-point solar toy from text-free, audio-free visual instructions designed on information equivalence.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Peer-reviewed empirical comparison of wordless Structural Diagram (N=17), single-page Action Diagram (N=20), and Live Action Video (N=20) on build errors, build time, and gaze time on screen (Tables 1–2).",
+    "locators": [
+      "Abstract; Section 2.3 Materials; Section 2.8; Section 3.1–3.2; Table 1; Table 2; Section 4.2–4.4"
+    ],
+    "establishes": "Across information-equivalent wordless assembly instructions, between-group ANOVA showed no statistically significant error or time difference (errors F(2,54)=1.233, p=0.299; time F(2,54)=2.344, p=0.106), while descriptive means favored Live Action Video (1.70 errors) and whole-object Structural Diagram (2.06 errors, 222.4 s) over the step-by-step Action Diagram (2.85 errors, 298.1 s); higher gaze time shortened Structural Diagram build time (r=-0.73, p<0.05) but could not rescue a weak step-by-step action diagram.",
+    "does_not_establish": "It does not prove that video or structural diagrams universally beat step-by-step strips across all software tasks or remove the need for interactive error recovery.",
+    "limitations": "Small per-group sample sizes (N=17–20), high variance, one physical toy task, and optional re-consultation time during assembly was not measured; directly upgrades the WUI-S013/WUI-S014 abstract-only leads with full-text empirical evidence.",
+    "verification_method": "Inspected the full open-access PMC6040259 text, stimuli design, ANOVA/correlation results, Tables 1–2 and Discussion directly.",
+    "supports_claim_ids": [
+      "WUI-C027"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S039",
+    "citation": "Varkentin, Ekaterina, Irina R. Brich, Ulrike Sünkel, Anna-Katharina von Thaler, Gerhard W. Eschweiler, and Markus Huff. 'Inference generation in older adults: Comparing pictorial and textual comprehension in the context of cognitive decline.' Memory & Cognition 54.1 (2025/2026): 27–44. DOI: 10.3758/s13421-025-01736-7 (PMC12864196).",
+    "title": "Inference generation in older adults: Comparing pictorial and textual comprehension in the context of cognitive decline",
+    "creators": [
+      "Ekaterina Varkentin",
+      "Irina R. Brich",
+      "Ulrike Sünkel",
+      "Anna-Katharina von Thaler",
+      "Gerhard W. Eschweiler",
+      "Markus Huff"
+    ],
+    "published_at": "2025-07-18",
+    "publisher": "Memory & Cognition",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864196/",
+    "local_path": null,
+    "retrieved_at": "2026-12-11T23:55:00Z",
+    "source_role": "primary_empirical_research",
+    "source_type": "peer_reviewed_research_article",
+    "discipline_or_method": "preregistered frequentist GLMM and Bayesian comparison of 3-panel pictorial vs textual bridging-inference comprehension (N=143, ages 62–86)",
+    "region_codes": [
+      "DE"
+    ],
+    "region_context": "German older-adult cohort (ages 62–86) from the TREND study.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Preregistered peer-reviewed study reporting both frequentist likelihood-ratio tests and Bayes factors for codality (chi2(1)=4.25, p=.039; BF=11.24 over education) and age x codality interaction (chi2(1)=7.18, p=.007; BF=3.58).",
+    "locators": [
+      "Abstract; Results; Table 1; Table 2; Narrative comprehension, age and codality"
+    ],
+    "establishes": "Pictorial three-panel narratives were comprehended better overall than matched textual narratives across education levels, but a reliable age-by-codality interaction showed the pictorial advantage attenuates with advancing age while textual comprehension remains resilient.",
+    "does_not_establish": "It does not test interactive software icons or establish a fixed age cutoff where wordless controls fail.",
+    "limitations": "Three-panel narrative bridging-inference task in German older adults (62–86); establishes an age-inclusivity boundary caution requiring older-adult sampling and accessible text/help escape hatches in wordless apps.",
+    "verification_method": "Inspected the full open-access PMC12864196 text, GLMM Tables 1–2 and Bayesian analysis directly.",
+    "supports_claim_ids": [
+      "WUI-C028"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S040",
+    "citation": "Anthony et al.. Designing Smarter Touch-Based Interfaces for Educational Contexts. Author manuscript.",
+    "title": "Designing Smarter Touch-Based Interfaces for Educational Contexts",
+    "creators": [
+      "Anthony et al."
+    ],
+    "published_at": null,
+    "publisher": "Author manuscript",
+    "stable_url": "https://lisa-anthony.com/wp-content/uploads/2013/04/anthony-et-al-jpuc2013.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Figures 5–7, target task",
+    "region_codes": [],
+    "region_context": "Touch acquisition, no release threshold or isolated ten-year estimate.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Author manuscript — primary empirical research",
+    "locators": [
+      "Figures 5–7, target task"
+    ],
+    "establishes": "The 7–10 group had difficulty even at the second-smallest size. Most inset edge misses landed in the gutter.",
+    "does_not_establish": "Touch acquisition, no release threshold or isolated ten-year estimate.",
+    "limitations": "Touch acquisition, no release threshold or isolated ten-year estimate.",
+    "verification_method": "Inspected the linked original text at Figures 5–7, target task.",
+    "supports_claim_ids": [
+      "WUI-C029"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S041",
+    "citation": "I. Scott MacKenzie. Fitts’ Law as a Research and Design Tool in Human-Computer Interaction. Human–Computer Interaction.",
+    "title": "Fitts’ Law as a Research and Design Tool in Human-Computer Interaction",
+    "creators": [
+      "I. Scott MacKenzie"
+    ],
+    "published_at": null,
+    "publisher": "Human–Computer Interaction",
+    "stable_url": "https://www.yorku.ca/mack/hci1992.html",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "methodological_article",
+    "source_type": "methodological_article",
+    "discipline_or_method": "Index of difficulty, Shannon formulation",
+    "region_codes": [],
+    "region_context": "Model formulation alone gives no child movement times.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Human–Computer Interaction — methodological article",
+    "locators": [
+      "Index of difficulty, Shannon formulation"
+    ],
+    "establishes": "The Shannon index uses the logarithm to base two of one plus movement amplitude divided by width.",
+    "does_not_establish": "Model formulation alone gives no child movement times.",
+    "limitations": "Model formulation alone gives no child movement times.",
+    "verification_method": "Inspected the linked original text at Index of difficulty, Shannon formulation.",
+    "supports_claim_ids": [
+      "WUI-C029"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S042",
+    "citation": "Stolz et al.. Relative age effects in the German Motor Test, ages 9–10. Frontiers in Psychology.",
+    "title": "Relative age effects in the German Motor Test, ages 9–10",
+    "creators": [
+      "Stolz et al."
+    ],
+    "published_at": null,
+    "publisher": "Frontiers in Psychology",
+    "stable_url": "https://publikationen.bibliothek.kit.edu/1000193075/180871860",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Results pp. 5–6, Table 2, age and BMI regression",
+    "region_codes": [
+      "DE"
+    ],
+    "region_context": "German gross motor battery cannot estimate touch precision.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Frontiers in Psychology — primary empirical research",
+    "locators": [
+      "Results pp. 5–6, Table 2, age and BMI regression"
+    ],
+    "establishes": "Age-ten mean totals were 855.1 for boys and 854.1 for girls. The pooled adjusted coefficient favored boys.",
+    "does_not_establish": "German gross motor battery cannot estimate touch precision.",
+    "limitations": "German gross motor battery cannot estimate touch precision.",
+    "verification_method": "Inspected the linked original text at Results pp. 5–6, Table 2, age and BMI regression.",
+    "supports_claim_ids": [
+      "WUI-C030"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S043",
+    "citation": "Smits-Engelsman et al.. Do Girls Have an Advantage Compared to Boys When Their Motor Skills Are Tested Using the Movement Assessment Battery for Children, 2nd Edition?. Children.",
+    "title": "Do Girls Have an Advantage Compared to Boys When Their Motor Skills Are Tested Using the Movement Assessment Battery for Children, 2nd Edition?",
+    "creators": [
+      "Smits-Engelsman et al."
+    ],
+    "published_at": null,
+    "publisher": "Children",
+    "stable_url": "https://www.mdpi.com/2227-9067/10/7/1159",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "§3.2, Tables 3–4",
+    "region_codes": [],
+    "region_context": "Retrospective pooled 7–10 band without causal attribution.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Children — primary empirical research",
+    "locators": [
+      "§3.2, Tables 3–4"
+    ],
+    "establishes": "Girls led on manual and balance items and boys on aiming and catching across band two. Several contrasts disappeared in the African subset.",
+    "does_not_establish": "Retrospective pooled 7–10 band without causal attribution.",
+    "limitations": "Retrospective pooled 7–10 band without causal attribution.",
+    "verification_method": "Inspected the linked original text at §3.2, Tables 3–4.",
+    "supports_claim_ids": [
+      "WUI-C030"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S044",
+    "citation": "Rodriguez-Andres et al.. A Virtual Object-Location Task for Children. Frontiers in Psychology.",
+    "title": "A Virtual Object-Location Task for Children",
+    "creators": [
+      "Rodriguez-Andres et al."
+    ],
+    "published_at": null,
+    "publisher": "Frontiers in Psychology",
+    "stable_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.00451/full",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Participants and Table 3, VOL score versus average speed",
+    "region_codes": [],
+    "region_context": "Small right-handed sample and multiple comparisons. A null test cannot establish equivalence.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Frontiers in Psychology — primary empirical research",
+    "locators": [
+      "Participants and Table 3, VOL score versus average speed"
+    ],
+    "establishes": "In 52 children aged 5–12 the reported gender comparison differed for speed (p=.04) and location score (p=.57). Gaming experience varied with speed.",
+    "does_not_establish": "Small right-handed sample and multiple comparisons. A null test cannot establish equivalence.",
+    "limitations": "Small right-handed sample and multiple comparisons. A null test cannot establish equivalence.",
+    "verification_method": "Inspected the linked original text at Participants and Table 3, VOL score versus average speed.",
+    "supports_claim_ids": [
+      "WUI-C030"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S045",
+    "citation": "Chen et al.. Evaluation of children’s cognitive load in processing and storage of their spatial working memory. Frontiers in Psychology.",
+    "title": "Evaluation of children’s cognitive load in processing and storage of their spatial working memory",
+    "creators": [
+      "Chen et al."
+    ],
+    "published_at": null,
+    "publisher": "Frontiers in Psychology",
+    "stable_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.918048/full",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Experiment 2, mixed design and accuracy results",
+    "region_codes": [
+      "TW"
+    ],
+    "region_context": "Adjacent age and laboratory span task, no icon budget.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Frontiers in Psychology — primary empirical research",
+    "locators": [
+      "Experiment 2, mixed design and accuracy results"
+    ],
+    "establishes": "Among 72 Taiwanese eleven-year-olds, harder interleaved processing and larger sets reduced spatial storage performance.",
+    "does_not_establish": "Adjacent age and laboratory span task, no icon budget.",
+    "limitations": "Adjacent age and laboratory span task, no icon budget.",
+    "verification_method": "Inspected the linked original text at Experiment 2, mixed design and accuracy results.",
+    "supports_claim_ids": [
+      "WUI-C031"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S046",
+    "citation": "Weisberg, Choi and Sobel. Of Blickets, Butterflies, and Baby Dinosaurs. Frontiers in Psychology.",
+    "title": "Of Blickets, Butterflies, and Baby Dinosaurs",
+    "creators": [
+      "Weisberg, Choi and Sobel"
+    ],
+    "published_at": null,
+    "publisher": "Frontiers in Psychology",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477103/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Experiments 1 and 3, age thirds and discussion",
+    "region_codes": [],
+    "region_context": "The domain changed and transfer to a game remains open.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Frontiers in Psychology — primary empirical research",
+    "locators": [
+      "Experiments 1 and 3, age thirds and discussion"
+    ],
+    "establishes": "The oldest group succeeded above chance in both initial diagnostic tasks. No age group cleared chance for dinosaur classification.",
+    "does_not_establish": "The domain changed and transfer to a game remains open.",
+    "limitations": "The domain changed and transfer to a game remains open.",
+    "verification_method": "Inspected the linked original text at Experiments 1 and 3, age thirds and discussion.",
+    "supports_claim_ids": [
+      "WUI-C031"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S047",
+    "citation": "Crone et al.. A heart rate analysis of developmental change in feedback processing and rule shifting from childhood to early adulthood. Journal of Experimental Child Psychology.",
+    "title": "A heart rate analysis of developmental change in feedback processing and rule shifting from childhood to early adulthood",
+    "creators": [
+      "Crone et al."
+    ],
+    "published_at": null,
+    "publisher": "Journal of Experimental Child Psychology",
+    "stable_url": "https://pure.eur.nl/ws/portalfiles/portal/46732580/PSY-2006-005.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Results on perseveration and cardiac slowing, pp. 107–111",
+    "region_codes": [],
+    "region_context": "Sorting rules differ from steering a piece.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Journal of Experimental Child Psychology — primary empirical research",
+    "locators": [
+      "Results on perseveration and cardiac slowing, pp. 107–111"
+    ],
+    "establishes": "Ages 8–10 registered rule-change feedback yet averaged 6.6 perseverative errors versus 4.0 at 16–18.",
+    "does_not_establish": "Sorting rules differ from steering a piece.",
+    "limitations": "Sorting rules differ from steering a piece.",
+    "verification_method": "Inspected the linked original text at Results on perseveration and cardiac slowing, pp. 107–111.",
+    "supports_claim_ids": [
+      "WUI-C032"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S048",
+    "citation": "Gentzler et al.. Children’s Responses to Cognitive Challenge and Links to Self-reported Rumination. Cognition and Emotion.",
+    "title": "Children’s Responses to Cognitive Challenge and Links to Self-reported Rumination",
+    "creators": [
+      "Gentzler et al."
+    ],
+    "published_at": null,
+    "publisher": "Cognition and Emotion",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529205/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Solvable puzzles following challenge, results and limitations",
+    "region_codes": [],
+    "region_context": "Selected family-risk sample, no diagnosis from idle time.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Cognition and Emotion — primary empirical research",
+    "locators": [
+      "Solvable puzzles following challenge, results and limitations"
+    ],
+    "establishes": "Negative self-statements and slower solving were associated with higher self-reported rumination.",
+    "does_not_establish": "Selected family-risk sample, no diagnosis from idle time.",
+    "limitations": "Selected family-risk sample, no diagnosis from idle time.",
+    "verification_method": "Inspected the linked original text at Solvable puzzles following challenge, results and limitations.",
+    "supports_claim_ids": [
+      "WUI-C032"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S049",
+    "citation": "Marek Bogdan. The Lighting of INSIDE. Playdead.",
+    "title": "The Lighting of INSIDE",
+    "creators": [
+      "Marek Bogdan"
+    ],
+    "published_at": null,
+    "publisher": "Playdead",
+    "stable_url": "https://blog.playdead.com/articles/the_lighting_of_inside/lighting_of_inside.html",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Opening discussion of camera and lighting detail",
+    "region_codes": [],
+    "region_context": "Developer intent without gaze data.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Playdead — developer account",
+    "locators": [
+      "Opening discussion of camera and lighting detail"
+    ],
+    "establishes": "Known camera positions allowed manual control of lighting detail around gameplay and story focus.",
+    "does_not_establish": "Developer intent without gaze data.",
+    "limitations": "Developer intent without gaze data.",
+    "verification_method": "Inspected the linked original text at Opening discussion of camera and lighting detail.",
+    "supports_claim_ids": [
+      "WUI-C031"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S050",
+    "citation": "Yacht Club Games. Specter of Torment Level Design Deep Dive 2/5. Yacht Club Games.",
+    "title": "Specter of Torment Level Design Deep Dive 2/5",
+    "creators": [
+      "Yacht Club Games"
+    ],
+    "published_at": null,
+    "publisher": "Yacht Club Games",
+    "stable_url": "https://www.yachtclubgames.com/blog/specter-of-torment-level-design-deep-dive-2-5/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "First Grapps room and alternative entrance timings",
+    "region_codes": [],
+    "region_context": "Prior skill makes this a poor direct novice benchmark.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Yacht Club Games — developer account",
+    "locators": [
+      "First Grapps room and alternative entrance timings"
+    ],
+    "establishes": "Scroll timing, color contrast and a low ceiling constrain the first encounter after movement training.",
+    "does_not_establish": "Prior skill makes this a poor direct novice benchmark.",
+    "limitations": "Prior skill makes this a poor direct novice benchmark.",
+    "verification_method": "Inspected the linked original text at First Grapps room and alternative entrance timings.",
+    "supports_claim_ids": [
+      "WUI-C031"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S051",
+    "citation": "Maddy Thorson. Celeste & Forgiveness. Maddy Makes Games.",
+    "title": "Celeste & Forgiveness",
+    "creators": [
+      "Maddy Thorson"
+    ],
+    "published_at": null,
+    "publisher": "Maddy Makes Games",
+    "stable_url": "https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Sections 1–3 on jump timing and corner correction",
+    "region_codes": [],
+    "region_context": "Timing tolerance supplies no spatial capture radius.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Maddy Makes Games — developer account",
+    "locators": [
+      "Sections 1–3 on jump timing and corner correction"
+    ],
+    "establishes": "Late and early jump inputs can succeed around departure and landing.",
+    "does_not_establish": "Timing tolerance supplies no spatial capture radius.",
+    "limitations": "Timing tolerance supplies no spatial capture radius.",
+    "verification_method": "Inspected the linked original text at Sections 1–3 on jump timing and corner correction.",
+    "supports_claim_ids": [
+      "WUI-C029"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S052",
+    "citation": "IBM. UI icons design. IBM Design Language.",
+    "title": "UI icons design",
+    "creators": [
+      "IBM"
+    ],
+    "published_at": null,
+    "publisher": "IBM Design Language",
+    "stable_url": "https://www.ibm.com/design/language/iconography/ui-icons/design/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "Grid, stroke weight and corners",
+    "region_codes": [],
+    "region_context": "Institutional craft guidance cannot establish recognition.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "IBM Design Language — design documentation",
+    "locators": [
+      "Grid, stroke weight and corners"
+    ],
+    "establishes": "IBM describes alignment and consistency of apparent weight within a size.",
+    "does_not_establish": "Institutional craft guidance cannot establish recognition.",
+    "limitations": "Institutional craft guidance cannot establish recognition.",
+    "verification_method": "Inspected the linked original text at Grid, stroke weight and corners.",
+    "supports_claim_ids": [
+      "WUI-C033"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S053",
+    "citation": "W3C WAI. Understanding SC 1.4.11 Non-text Contrast. WCAG 2.2 Understanding.",
+    "title": "Understanding SC 1.4.11 Non-text Contrast",
+    "creators": [
+      "W3C WAI"
+    ],
+    "published_at": null,
+    "publisher": "WCAG 2.2 Understanding",
+    "stable_url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "Intent, threshold and UI components",
+    "region_codes": [],
+    "region_context": "Exceptions apply. This is a review benchmark for the kit, no native conformance finding.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "WCAG 2.2 Understanding — design documentation",
+    "locators": [
+      "Intent, threshold and UI components"
+    ],
+    "establishes": "Necessary visual information for covered controls and states requires at least 3:1 against adjacent colors without rounding up.",
+    "does_not_establish": "Exceptions apply. This is a review benchmark for the kit, no native conformance finding.",
+    "limitations": "Exceptions apply. This is a review benchmark for the kit, no native conformance finding.",
+    "verification_method": "Inspected the linked original text at Intent, threshold and UI components.",
+    "supports_claim_ids": [
+      "WUI-C033"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S054",
+    "citation": "Tabler. Tabler Icons. Tabler.",
+    "title": "Tabler Icons",
+    "creators": [
+      "Tabler"
+    ],
+    "published_at": null,
+    "publisher": "Tabler",
+    "stable_url": "https://tabler.io/icons",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "Grid and stroke overview",
+    "region_codes": [],
+    "region_context": "Grid dimensions do not establish equal visual mass.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Tabler — design documentation",
+    "locators": [
+      "Grid and stroke overview"
+    ],
+    "establishes": "The project specifies a 24-unit grid and two-pixel stroke.",
+    "does_not_establish": "Grid dimensions do not establish equal visual mass.",
+    "limitations": "Grid dimensions do not establish equal visual mass.",
+    "verification_method": "Inspected the linked original text at Grid and stroke overview.",
+    "supports_claim_ids": [
+      "WUI-C033"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S055",
+    "citation": "Tailwind Labs. Heroicons. GitHub.",
+    "title": "Heroicons",
+    "creators": [
+      "Tailwind Labs"
+    ],
+    "published_at": null,
+    "publisher": "GitHub",
+    "stable_url": "https://github.com/tailwindlabs/heroicons",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "README React and Vue import sizes",
+    "region_codes": [],
+    "region_context": "Variants provide design comparisons only.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "GitHub — design documentation",
+    "locators": [
+      "README React and Vue import sizes"
+    ],
+    "establishes": "Families include 24 outline and solid and 20 and 16 solid.",
+    "does_not_establish": "Variants provide design comparisons only.",
+    "limitations": "Variants provide design comparisons only.",
+    "verification_method": "Inspected the linked original text at README React and Vue import sizes.",
+    "supports_claim_ids": [
+      "WUI-C033"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S056",
+    "citation": "Phosphor Icons. Phosphor Core. GitHub.",
+    "title": "Phosphor Core",
+    "creators": [
+      "Phosphor Icons"
+    ],
+    "published_at": null,
+    "publisher": "GitHub",
+    "stable_url": "https://github.com/phosphor-icons/core",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "README assets directory",
+    "region_codes": [],
+    "region_context": "Weight alone may fail to distinguish state.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "GitHub — design documentation",
+    "locators": [
+      "README assets directory"
+    ],
+    "establishes": "Core organizes vector assets by weight.",
+    "does_not_establish": "Weight alone may fail to distinguish state.",
+    "limitations": "Weight alone may fail to distinguish state.",
+    "verification_method": "Inspected the linked original text at README assets directory.",
+    "supports_claim_ids": [
+      "WUI-C033"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S057",
+    "citation": "Google. Material Symbols guide. Google Fonts.",
+    "title": "Material Symbols guide",
+    "creators": [
+      "Google"
+    ],
+    "published_at": null,
+    "publisher": "Google Fonts",
+    "stable_url": "https://developers.google.com/fonts/docs/material_symbols",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "License and variable axes, optical size",
+    "region_codes": [],
+    "region_context": "Font metrics cannot set hit area.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Google Fonts — design documentation",
+    "locators": [
+      "License and variable axes, optical size"
+    ],
+    "establishes": "Google gives an Apache 2.0 license and distinguishes optical size from fill, weight and grade.",
+    "does_not_establish": "Font metrics cannot set hit area.",
+    "limitations": "Font metrics cannot set hit area.",
+    "verification_method": "Inspected the linked original text at License and variable axes, optical size.",
+    "supports_claim_ids": [
+      "WUI-C033",
+      "WUI-C034"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S058",
+    "citation": "Paweł Kuna. Tabler Icons MIT license. Tabler.",
+    "title": "Tabler Icons MIT license",
+    "creators": [
+      "Paweł Kuna"
+    ],
+    "published_at": null,
+    "publisher": "Tabler",
+    "stable_url": "https://raw.githubusercontent.com/tabler/tabler-icons/main/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "Grant and notice condition",
+    "region_codes": [],
+    "region_context": "Applies to licensed project material only.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Tabler — license",
+    "locators": [
+      "Grant and notice condition"
+    ],
+    "establishes": "Commercial sale permitted with notice obligations for copies or substantial portions.",
+    "does_not_establish": "Applies to licensed project material only.",
+    "limitations": "Applies to licensed project material only.",
+    "verification_method": "Inspected the linked original text at Grant and notice condition.",
+    "supports_claim_ids": [
+      "WUI-C034"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S059",
+    "citation": "Tailwind Labs. Heroicons MIT license. Tailwind Labs.",
+    "title": "Heroicons MIT license",
+    "creators": [
+      "Tailwind Labs"
+    ],
+    "published_at": null,
+    "publisher": "Tailwind Labs",
+    "stable_url": "https://raw.githubusercontent.com/tailwindlabs/heroicons/master/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "Grant and notice condition",
+    "region_codes": [],
+    "region_context": "No clearance of unrelated brand rights.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Tailwind Labs — license",
+    "locators": [
+      "Grant and notice condition"
+    ],
+    "establishes": "Commercial sale permitted with notice obligations for copies or substantial portions.",
+    "does_not_establish": "No clearance of unrelated brand rights.",
+    "limitations": "No clearance of unrelated brand rights.",
+    "verification_method": "Inspected the linked original text at Grant and notice condition.",
+    "supports_claim_ids": [
+      "WUI-C034"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S060",
+    "citation": "Phosphor Icons. Phosphor Core MIT license. Phosphor Icons.",
+    "title": "Phosphor Core MIT license",
+    "creators": [
+      "Phosphor Icons"
+    ],
+    "published_at": null,
+    "publisher": "Phosphor Icons",
+    "stable_url": "https://raw.githubusercontent.com/phosphor-icons/core/main/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "Grant and notice condition",
+    "region_codes": [],
+    "region_context": "Scope limited to the covered repository.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Phosphor Icons — license",
+    "locators": [
+      "Grant and notice condition"
+    ],
+    "establishes": "Commercial sale permitted with notice obligations for copies or substantial portions.",
+    "does_not_establish": "Scope limited to the covered repository.",
+    "limitations": "Scope limited to the covered repository.",
+    "verification_method": "Inspected the linked original text at Grant and notice condition.",
+    "supports_claim_ids": [
+      "WUI-C034"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S061",
+    "citation": "Apache Software Foundation. Apache License 2.0. Apache Software Foundation.",
+    "title": "Apache License 2.0",
+    "creators": [
+      "Apache Software Foundation"
+    ],
+    "published_at": null,
+    "publisher": "Apache Software Foundation",
+    "stable_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T01:09:44.887653+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "Sections 2–4 and 6",
+    "region_codes": [],
+    "region_context": "Application to Material Symbols depends on Google’s project declaration.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Apache Software Foundation — license",
+    "locators": [
+      "Sections 2–4 and 6"
+    ],
+    "establishes": "Commercial distribution permitted under the grant with redistribution conditions and trademark limits.",
+    "does_not_establish": "Application to Material Symbols depends on Google’s project declaration.",
+    "limitations": "Application to Material Symbols depends on Google’s project declaration.",
+    "verification_method": "Inspected the linked original text at Sections 2–4 and 6.",
+    "supports_claim_ids": [
+      "WUI-C034"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S062",
+    "citation": "Cassidy, Read & MacKenzie. FittsFarm. INTERACT.",
+    "title": "FittsFarm",
+    "creators": [
+      "Cassidy, Read & MacKenzie"
+    ],
+    "published_at": null,
+    "publisher": "INTERACT",
+    "stable_url": "https://www.yorku.ca/mack/interact2019.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "§3.1–2 and Fig. 6",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Cassidy, Read & MacKenzie · INTERACT",
+    "locators": [
+      "§3.1–2 and Fig. 6"
+    ],
+    "establishes": "In 28 children aged eight and nine, small destination errors reached 20.6% by finger and 15.2% by stylus. Mean movement times did not differ significantly.",
+    "does_not_establish": "Cued tablet trials cannot establish unaided discovery or native point sizes.",
+    "limitations": "Cued tablet trials cannot establish unaided discovery or native point sizes.",
+    "verification_method": "Read the linked text at §3.1–2 and Fig. 6 and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C035"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S063",
+    "citation": "Kori Inkpen. Drag-and-Drop versus Point-and-Click Mouse Interaction Styles for Children. ACM TOCHI.",
+    "title": "Drag-and-Drop versus Point-and-Click Mouse Interaction Styles for Children",
+    "creators": [
+      "Kori Inkpen"
+    ],
+    "published_at": null,
+    "publisher": "ACM TOCHI",
+    "stable_url": "https://cise.ufl.edu/research/lok/teaching/hcif06/papers/dndvspnc-inkpen.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Experiment II, Table II and p. 20 of PDF",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Kori Inkpen · ACM TOCHI",
+    "locators": [
+      "Experiment II, Table II and p. 20 of PDF"
+    ],
+    "establishes": "In the mouse comparison with ages 9–13, one drop error cost 2404 ms versus 468 ms under different recovery rules.",
+    "does_not_establish": "Recovery behavior and technique varied together.",
+    "limitations": "Recovery behavior and technique varied together.",
+    "verification_method": "Read the linked text at Experiment II, Table II and p. 20 of PDF and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C035"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S064",
+    "citation": "Remington, Cartwright-Finch & Lavie. I can see clearly now. Frontiers in Human Neuroscience.",
+    "title": "I can see clearly now",
+    "creators": [
+      "Remington, Cartwright-Finch & Lavie"
+    ],
+    "published_at": null,
+    "publisher": "Frontiers in Human Neuroscience",
+    "stable_url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2014.00229/full",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Results, awareness by load, 9–10",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Remington, Cartwright-Finch & Lavie · Frontiers in Human Neuroscience",
+    "locators": [
+      "Results, awareness by load, 9–10"
+    ],
+    "establishes": "Thirteen of 24 reported the unexpected item at low load versus zero of 20 at intermediate load.",
+    "does_not_establish": "Unexpected item, fixation and cross discrimination differ from voluntary help.",
+    "limitations": "Unexpected item, fixation and cross discrimination differ from voluntary help.",
+    "verification_method": "Read the linked text at Results, awareness by load, 9–10 and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C036"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S065",
+    "citation": "Fandakova & Gruber. States of curiosity and interest enhance memory differently in adolescents and in children. Developmental Science.",
+    "title": "States of curiosity and interest enhance memory differently in adolescents and in children",
+    "creators": [
+      "Fandakova & Gruber"
+    ],
+    "published_at": null,
+    "publisher": "Developmental Science",
+    "stable_url": "https://orca.cardiff.ac.uk/id/eprint/132276/2/Fandakova-2020-States-of-curiosity-and-interest-en%20%281%29.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "§2.3.4 and recall results",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Fandakova & Gruber · Developmental Science",
+    "locators": [
+      "§2.3.4 and recall results"
+    ],
+    "establishes": "Higher initial curiosity accompanied better trivia recall in both age groups.",
+    "does_not_establish": "Ages 10–12 pooled for children. Recall differs from solving a mechanism.",
+    "limitations": "Ages 10–12 pooled for children. Recall differs from solving a mechanism.",
+    "verification_method": "Read the linked text at §2.3.4 and recall results and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C039"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S066",
+    "citation": "Mueller & Dweck. Praise for Intelligence Can Undermine Children’s Motivation and Performance. JPSP.",
+    "title": "Praise for Intelligence Can Undermine Children’s Motivation and Performance",
+    "creators": [
+      "Mueller & Dweck"
+    ],
+    "published_at": null,
+    "publisher": "JPSP",
+    "stable_url": "https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Study 1, postfailure persistence and discussion",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Mueller & Dweck · JPSP",
+    "locators": [
+      "Study 1, postfailure persistence and discussion"
+    ],
+    "establishes": "Fifth graders praised for intelligence showed less persistence after setbacks than those praised for effort.",
+    "does_not_establish": "Adult verbal evaluations after success differ from interface signals.",
+    "limitations": "Adult verbal evaluations after success differ from interface signals.",
+    "verification_method": "Read the linked text at Study 1, postfailure persistence and discussion and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C039"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S067",
+    "citation": "Sivagnanasunderam et al.. Handedness throughout the lifespan. Frontiers in Psychology.",
+    "title": "Handedness throughout the lifespan",
+    "creators": [
+      "Sivagnanasunderam et al."
+    ],
+    "published_at": null,
+    "publisher": "Frontiers in Psychology",
+    "stable_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.01556/full",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Experiment 1, pegboards and discussion",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Sivagnanasunderam et al. · Frontiers in Psychology",
+    "locators": [
+      "Experiment 1, pegboards and discussion"
+    ],
+    "establishes": "The child-inclusive experiment found age effects and no significant sex difference in peg performance.",
+    "does_not_establish": "Small age bands. Physical pegs differ from glass.",
+    "limitations": "Small age bands. Physical pegs differ from glass.",
+    "verification_method": "Read the linked text at Experiment 1, pegboards and discussion and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C037"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S068",
+    "citation": "van Tetering et al.. Sex Differences in the Performance of 7–12 Year Olds on a Mental Rotation Task and the Relation With Arithmetic Performance. Frontiers in Psychology.",
+    "title": "Sex Differences in the Performance of 7–12 Year Olds on a Mental Rotation Task and the Relation With Arithmetic Performance",
+    "creators": [
+      "van Tetering et al."
+    ],
+    "published_at": null,
+    "publisher": "Frontiers in Psychology",
+    "stable_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.00107/full",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Results, total mistakes by age group",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "van Tetering et al. · Frontiers in Psychology",
+    "locators": [
+      "Results, total mistakes by age group"
+    ],
+    "establishes": "Among 729 retained children the younger group showed a small sex effect on errors and the older group no significant difference.",
+    "does_not_establish": "Age ten straddles the grouping. Exclusions constrain generalization.",
+    "limitations": "Age ten straddles the grouping. Exclusions constrain generalization.",
+    "verification_method": "Read the linked text at Results, total mistakes by age group and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C037"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S069",
+    "citation": "McDougall & Isherwood. What’s in a name? The role of graphics, functions, and their interrelationships in icon identification. Behavior Research Methods.",
+    "title": "What’s in a name? The role of graphics, functions, and their interrelationships in icon identification",
+    "creators": [
+      "McDougall & Isherwood"
+    ],
+    "published_at": null,
+    "publisher": "Behavior Research Methods",
+    "stable_url": "https://link.springer.com/content/pdf/10.3758/BRM.41.2.325.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Identification experiment, response time regressions and Table 4",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "McDougall & Isherwood · Behavior Research Methods",
+    "locators": [
+      "Identification experiment, response time regressions and Table 4"
+    ],
+    "establishes": "Early identification time was strongly associated with semantic distance. Function familiarity mattered more with practice.",
+    "does_not_establish": "29 adult completers. Item regressions cannot establish child error rates.",
+    "limitations": "29 adult completers. Item regressions cannot establish child error rates.",
+    "verification_method": "Read the linked text at Identification experiment, response time regressions and Table 4 and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C043"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S070",
+    "citation": "Saam Pahlavan. Disorder Dev Diary #2: To Teach. Game Developer.",
+    "title": "Disorder Dev Diary #2: To Teach",
+    "creators": [
+      "Saam Pahlavan"
+    ],
+    "published_at": null,
+    "publisher": "Game Developer",
+    "stable_url": "https://www.gamedeveloper.com/design/disorder-dev-diary-2-to-teach",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "World switch wall, jump and delayed hint",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Saam Pahlavan · Game Developer",
+    "locators": [
+      "World switch wall, jump and delayed hint"
+    ],
+    "establishes": "An input prompt and safe change of terrain preceded a combined jump. Backtracking prompted a contingent hint.",
+    "does_not_establish": "Developer observation without child denominators.",
+    "limitations": "Developer observation without child denominators.",
+    "verification_method": "Read the linked text at World switch wall, jump and delayed hint and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C040"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S071",
+    "citation": "Alex Vilassak. How to communicate with your players without using text. Game Developer.",
+    "title": "How to communicate with your players without using text",
+    "creators": [
+      "Alex Vilassak"
+    ],
+    "published_at": null,
+    "publisher": "Game Developer",
+    "stable_url": "https://www.gamedeveloper.com/design/how-to-communicate-with-your-players-without-using-text",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "OVIVO dots, pause and optional hints",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Alex Vilassak · Game Developer",
+    "locators": [
+      "OVIVO dots, pause and optional hints"
+    ],
+    "establishes": "Collectibles indicated route and progress. Repeated deaths could reveal optional guidance.",
+    "does_not_establish": "Collecting can itself motivate movement.",
+    "limitations": "Collecting can itself motivate movement.",
+    "verification_method": "Read the linked text at OVIVO dots, pause and optional hints and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C041"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S072",
+    "citation": "Ari Gibson & William Pellen. How to design a great Metroidvania map. PC Gamer.",
+    "title": "How to design a great Metroidvania map",
+    "creators": [
+      "Ari Gibson & William Pellen"
+    ],
+    "published_at": null,
+    "publisher": "PC Gamer",
+    "stable_url": "https://www.pcgamer.com/how-to-design-a-great-metroidvania-map/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Gibson on getting lost and upgrades",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Ari Gibson & William Pellen · PC Gamer",
+    "locators": [
+      "Gibson on getting lost and upgrades"
+    ],
+    "establishes": "The designers accepted detours through a coherent world away from the next upgrade.",
+    "does_not_establish": "Interview about exploration, with no comprehension comparison.",
+    "limitations": "Interview about exploration, with no comprehension comparison.",
+    "verification_method": "Read the linked text at Gibson on getting lost and upgrades and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C041"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S073",
+    "citation": "Thomas Mahler. Designing the gorgeous Metroidvania Ori and the Will of the Wisps. Game Developer.",
+    "title": "Designing the gorgeous Metroidvania Ori and the Will of the Wisps",
+    "creators": [
+      "Thomas Mahler"
+    ],
+    "published_at": null,
+    "publisher": "Game Developer",
+    "stable_url": "https://www.gamedeveloper.com/design/q-a-designing-the-gorgeous-metroidvania-i-ori-and-the-will-of-the-wisps-i-",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Niwen objects reacting to movement",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Thomas Mahler · Game Developer",
+    "locators": [
+      "Niwen objects reacting to movement"
+    ],
+    "establishes": "Hundreds of objects were rigged to respond to Ori.",
+    "does_not_establish": "Responsiveness does not establish perceived interactivity.",
+    "limitations": "Responsiveness does not establish perceived interactivity.",
+    "verification_method": "Read the linked text at Niwen objects reacting to movement and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C036"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S074",
+    "citation": "Ashley Ringrose. How Playtesting Improved Moving Out. PlayStation Blog.",
+    "title": "How Playtesting Improved Moving Out",
+    "creators": [
+      "Ashley Ringrose"
+    ],
+    "published_at": null,
+    "publisher": "PlayStation Blog",
+    "stable_url": "https://blog.playstation.com/2020/04/27/how-playtesting-improved-moving-out-out-on-ps4-today/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Photocopier and co-throw",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Ashley Ringrose · PlayStation Blog",
+    "locators": [
+      "Photocopier and co-throw"
+    ],
+    "establishes": "An unexpected cooperative attempt informed a new capability.",
+    "does_not_establish": "Cooperative moving game outside platformers.",
+    "limitations": "Cooperative moving game outside platformers.",
+    "verification_method": "Read the linked text at Photocopier and co-throw and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C042"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S075",
+    "citation": "Yacht Club Games. Specter of Torment Level Design Deep Dive 3/5. Yacht Club Games.",
+    "title": "Specter of Torment Level Design Deep Dive 3/5",
+    "creators": [
+      "Yacht Club Games"
+    ],
+    "published_at": null,
+    "publisher": "Yacht Club Games",
+    "stable_url": "https://www.yachtclubgames.com/blog/specter-of-torment-level-design-deep-dive-3-5/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Pickups and Difficulty Spikes",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Yacht Club Games · Yacht Club Games",
+    "locators": [
+      "Pickups and Difficulty Spikes"
+    ],
+    "establishes": "The team revisited pickup placement and difficulty during refinement.",
+    "does_not_establish": "Designer review differs from novice outcomes.",
+    "limitations": "Designer review differs from novice outcomes.",
+    "verification_method": "Read the linked text at Pickups and Difficulty Spikes and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C040"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S076",
+    "citation": "Lucide contributors. Lucide design language. Lucide.",
+    "title": "Lucide design language",
+    "creators": [
+      "Lucide contributors"
+    ],
+    "published_at": null,
+    "publisher": "Lucide",
+    "stable_url": "https://lucide.dev/guide/design/icon-design-guide",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "Spacing and diagonal alignment",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Lucide contributors · Lucide",
+    "locators": [
+      "Spacing and diagonal alignment"
+    ],
+    "establishes": "The guide specifies two pixels between distinct elements and warns of apparent widening on off-grid diagonals.",
+    "does_not_establish": "Family-specific construction advice.",
+    "limitations": "Family-specific construction advice.",
+    "verification_method": "Read the linked text at Spacing and diagonal alignment and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C044"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S077",
+    "citation": "Lucide contributors. Lucide license. Lucide.",
+    "title": "Lucide license",
+    "creators": [
+      "Lucide contributors"
+    ],
+    "published_at": null,
+    "publisher": "Lucide",
+    "stable_url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "ISC grant and Feather appendix",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Lucide contributors · Lucide",
+    "locators": [
+      "ISC grant and Feather appendix"
+    ],
+    "establishes": "ISC permits paid use under notice conditions and identifies inherited MIT works.",
+    "does_not_establish": "Check inherited terms for the individual work.",
+    "limitations": "Check inherited terms for the individual work.",
+    "verification_method": "Read the linked text at ISC grant and Feather appendix and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C045"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S078",
+    "citation": "Feather contributors. Feather. Feather.",
+    "title": "Feather",
+    "creators": [
+      "Feather contributors"
+    ],
+    "published_at": null,
+    "publisher": "Feather",
+    "stable_url": "https://github.com/feathericons/feather",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "README introduction",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Feather contributors · Feather",
+    "locators": [
+      "README introduction"
+    ],
+    "establishes": "A 24-unit grid frames an intentionally simple family.",
+    "does_not_establish": "No discriminability ranking.",
+    "limitations": "No discriminability ranking.",
+    "verification_method": "Read the linked text at README introduction and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C044"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S079",
+    "citation": "Feather contributors. Feather license. Feather.",
+    "title": "Feather license",
+    "creators": [
+      "Feather contributors"
+    ],
+    "published_at": null,
+    "publisher": "Feather",
+    "stable_url": "https://raw.githubusercontent.com/feathericons/feather/main/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "MIT grant and notice",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Feather contributors · Feather",
+    "locators": [
+      "MIT grant and notice"
+    ],
+    "establishes": "Commercial use and sale permitted with notice for covered copies.",
+    "does_not_establish": "Only covered Feather material.",
+    "limitations": "Only covered Feather material.",
+    "verification_method": "Read the linked text at MIT grant and notice and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C045"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S080",
+    "citation": "Radix contributors. Radix Icons. Radix.",
+    "title": "Radix Icons",
+    "creators": [
+      "Radix contributors"
+    ],
+    "published_at": null,
+    "publisher": "Radix",
+    "stable_url": "https://www.radix-ui.com/icons",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "Library introduction",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Radix contributors · Radix",
+    "locators": [
+      "Library introduction"
+    ],
+    "establishes": "A 15 by 15 construction system.",
+    "does_not_establish": "Different drawing grid from Recluse.",
+    "limitations": "Different drawing grid from Recluse.",
+    "verification_method": "Read the linked text at Library introduction and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C044"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S081",
+    "citation": "Radix contributors. Radix Icons license. Radix.",
+    "title": "Radix Icons license",
+    "creators": [
+      "Radix contributors"
+    ],
+    "published_at": null,
+    "publisher": "Radix",
+    "stable_url": "https://raw.githubusercontent.com/radix-ui/icons/master/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "MIT grant and notice",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Radix contributors · Radix",
+    "locators": [
+      "MIT grant and notice"
+    ],
+    "establishes": "MIT permits sale subject to retaining notices.",
+    "does_not_establish": "Only covered Radix works.",
+    "limitations": "Only covered Radix works.",
+    "verification_method": "Read the linked text at MIT grant and notice and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C045"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S082",
+    "citation": "Bootstrap contributors. Bootstrap Icons. Bootstrap.",
+    "title": "Bootstrap Icons",
+    "creators": [
+      "Bootstrap contributors"
+    ],
+    "published_at": null,
+    "publisher": "Bootstrap",
+    "stable_url": "https://icons.getbootstrap.com/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "Library introduction and filters",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Bootstrap contributors · Bootstrap",
+    "locators": [
+      "Library introduction and filters"
+    ],
+    "establishes": "The collection offers SVG and font formats and includes a brand category.",
+    "does_not_establish": "Brand identification does not imply permission to use trademarks.",
+    "limitations": "Brand identification does not imply permission to use trademarks.",
+    "verification_method": "Read the linked text at Library introduction and filters and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C044"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S083",
+    "citation": "Bootstrap contributors. Bootstrap Icons license. Bootstrap.",
+    "title": "Bootstrap Icons license",
+    "creators": [
+      "Bootstrap contributors"
+    ],
+    "published_at": null,
+    "publisher": "Bootstrap",
+    "stable_url": "https://raw.githubusercontent.com/twbs/icons/main/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "MIT grant and notice",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Bootstrap contributors · Bootstrap",
+    "locators": [
+      "MIT grant and notice"
+    ],
+    "establishes": "The MIT grant includes commercial redistribution subject to notices.",
+    "does_not_establish": "Applies to licensed material only.",
+    "limitations": "Applies to licensed material only.",
+    "verification_method": "Read the linked text at MIT grant and notice and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C045"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S084",
+    "citation": "Remix Design. Remix Icon License v1.0. Remix Design.",
+    "title": "Remix Icon License v1.0",
+    "creators": [
+      "Remix Design"
+    ],
+    "published_at": null,
+    "publisher": "Remix Design",
+    "stable_url": "https://raw.githubusercontent.com/Remix-Design/RemixIcon/master/License",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "§§1 and 3, January 2026",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Remix Design · Remix Design",
+    "locators": [
+      "§§1 and 3, January 2026"
+    ],
+    "establishes": "The current terms restrict standalone sales and icon library distribution.",
+    "does_not_establish": "Exclusion from a permissive list does not prohibit ordinary commercial embedding.",
+    "limitations": "Exclusion from a permissive list does not prohibit ordinary commercial embedding.",
+    "verification_method": "Read the linked text at §§1 and 3, January 2026 and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C045"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S085",
+    "citation": "Pentagram. Children’s Museum of Pittsburgh and MuseumLab. Pentagram.",
+    "title": "Children’s Museum of Pittsburgh and MuseumLab",
+    "creators": [
+      "Pentagram"
+    ],
+    "published_at": null,
+    "publisher": "Pentagram",
+    "stable_url": "https://www.pentagram.com/work/childrens-museum-of-pittsburgh-and-museumlab/story",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "original_project_account",
+    "source_type": "original_project_account",
+    "discipline_or_method": "Directional wayfinding and corners",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Pentagram · Pentagram",
+    "locators": [
+      "Directional wayfinding and corners"
+    ],
+    "establishes": "Directional graphics continue around building corners.",
+    "does_not_establish": "Built signage includes additional context.",
+    "limitations": "Built signage includes additional context.",
+    "verification_method": "Read the linked text at Directional wayfinding and corners and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C042"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S086",
+    "citation": "Pentagram. National Museum of Qatar. Pentagram.",
+    "title": "National Museum of Qatar",
+    "creators": [
+      "Pentagram"
+    ],
+    "published_at": null,
+    "publisher": "Pentagram",
+    "stable_url": "https://www.pentagram.com/work/national-museum-of-qatar",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "original_project_account",
+    "source_type": "original_project_account",
+    "discipline_or_method": "Signage, wayfinding and typefaces",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Pentagram · Pentagram",
+    "locators": [
+      "Signage, wayfinding and typefaces"
+    ],
+    "establishes": "Bespoke pictograms accompany typography.",
+    "does_not_establish": "No isolated icon test.",
+    "limitations": "No isolated icon test.",
+    "verification_method": "Read the linked text at Signage, wayfinding and typefaces and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C042"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S087",
+    "citation": "Davidson et al.. Development of cognitive control and executive functions from 4 to 13 years. Neuropsychologia.",
+    "title": "Development of cognitive control and executive functions from 4 to 13 years",
+    "creators": [
+      "Davidson et al."
+    ],
+    "published_at": null,
+    "publisher": "Neuropsychologia",
+    "stable_url": "https://devcogneuro.com/Publications/Davidsonetal-directional%20Stroop-2006.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Accuracy, six versus two rules and Dots conditions",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Davidson et al. · Neuropsychologia",
+    "locators": [
+      "Accuracy, six versus two rules and Dots conditions"
+    ],
+    "establishes": "Beginning at ten, additional arbitrary mappings cost more accuracy than consistent same-side inhibition in this comparison.",
+    "does_not_establish": "Timing and task specific. No toolbar capacity derived.",
+    "limitations": "Timing and task specific. No toolbar capacity derived.",
+    "verification_method": "Read the linked text at Accuracy, six versus two rules and Dots conditions and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C038"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S088",
+    "citation": "Cooke & Woollard. Visual literacy and how children use icons. University of Southampton repository.",
+    "title": "Visual literacy and how children use icons",
+    "creators": [
+      "Cooke & Woollard"
+    ],
+    "published_at": null,
+    "publisher": "University of Southampton repository",
+    "stable_url": "https://eprints.soton.ac.uk/55253/01/chapter9-1.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Sample and brush size exploration",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Cooke & Woollard · University of Southampton repository",
+    "locators": [
+      "Sample and brush size exploration"
+    ],
+    "establishes": "Young children explained brush controls after guided exploration.",
+    "does_not_establish": "Ages 4 years 10 months to 5 years 6 months. Prompting confounds independent comprehension.",
+    "limitations": "Ages 4 years 10 months to 5 years 6 months. Prompting confounds independent comprehension.",
+    "verification_method": "Read the linked text at Sample and brush size exploration and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C043"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S089",
+    "citation": "Ingersson & Kubincová. Skeuomorphic vs. Flat Design Icons – Ease of Use, Recognition and Preference of Children Aged 7–9. Jönköping University.",
+    "title": "Skeuomorphic vs. Flat Design Icons – Ease of Use, Recognition and Preference of Children Aged 7–9",
+    "creators": [
+      "Ingersson & Kubincová"
+    ],
+    "published_at": null,
+    "publisher": "Jönköping University",
+    "stable_url": "https://www.flatisbad.com/publications/Kubincov%C3%A1%2C%20Ingesson%20%282021%29%20%E2%80%9CThey%20don%E2%80%99t%20look%20real%3B%20they%20are%20not%20nice%E2%80%9D.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Thesis, experiments 1–3 and §4.2",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Ingersson & Kubincová · Jönköping University",
+    "locators": [
+      "Thesis, experiments 1–3 and §4.2"
+    ],
+    "establishes": "Children preferred realistic depictions in 89 of 100 paired choices. Task click differences did not reach significance.",
+    "does_not_establish": "Twenty children aged 7–9, repeated judgments, student thesis.",
+    "limitations": "Twenty children aged 7–9, repeated judgments, student thesis.",
+    "verification_method": "Read the linked text at Thesis, experiments 1–3 and §4.2 and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C043"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S090",
+    "citation": "Andrew Shouldice. The creation of Tunic’s invaluable in-game manual. PlayStation Blog.",
+    "title": "The creation of Tunic’s invaluable in-game manual",
+    "creators": [
+      "Andrew Shouldice"
+    ],
+    "published_at": null,
+    "publisher": "PlayStation Blog",
+    "stable_url": "https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Page collection and physicality",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Andrew Shouldice · PlayStation Blog",
+    "locators": [
+      "Page collection and physicality"
+    ],
+    "establishes": "Illustrations, secrets and maps accumulate as collectible pages in an invented language.",
+    "does_not_establish": "A deliberately opaque reference in an adventure game.",
+    "limitations": "A deliberately opaque reference in an adventure game.",
+    "verification_method": "Read the linked text at Page collection and physicality and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C041"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S091",
+    "citation": "Woodward et al.. Tablets, Tabletops, and Smartphones. University of Florida manuscript.",
+    "title": "Tablets, Tabletops, and Smartphones",
+    "creators": [
+      "Woodward et al."
+    ],
+    "published_at": null,
+    "publisher": "University of Florida manuscript",
+    "stable_url": "https://openreview.net/pdf/2692a5fe10a6c6fdfbe92240095af52e5cbe5d73.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "§§5.1–5.2, Holdovers",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Woodward et al. · University of Florida manuscript",
+    "locators": [
+      "§§5.1–5.2, Holdovers"
+    ],
+    "establishes": "178 of 6097 tabletop touches fell near a previous target, versus 357 of 3624 in Experiment 1.",
+    "does_not_establish": "Only two ten-year-olds on tabletop. Hardware and procedures differ.",
+    "limitations": "Only two ten-year-olds on tabletop. Hardware and procedures differ.",
+    "verification_method": "Read the linked text at §§5.1–5.2, Holdovers and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C035"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S092",
+    "citation": "Waugh et al.. Development of Crowding Distance in Children Is Faster and Later Than Visual Acuity and Better Predicts Reading Performance. IOVS.",
+    "title": "Development of Crowding Distance in Children Is Faster and Later Than Visual Acuity and Better Predicts Reading Performance",
+    "creators": [
+      "Waugh et al."
+    ],
+    "published_at": null,
+    "publisher": "IOVS",
+    "stable_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13170733/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "Methods and age functions for acuity and crowding",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Waugh et al. · IOVS",
+    "locators": [
+      "Methods and age functions for acuity and crowding"
+    ],
+    "establishes": "In 227 children and 40 adults, central letter acuity and flanked identification approached adult levels at different ages.",
+    "does_not_establish": "Optotypes differ from icons and peripheral search.",
+    "limitations": "Optotypes differ from icons and peripheral search.",
+    "verification_method": "Read the linked text at Methods and age functions for acuity and crowding and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C036"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S093",
+    "citation": "Gilligan et al.. The use of discrimination scaling tasks: A novel perspective on the development of spatial scaling in children. Author manuscript.",
+    "title": "The use of discrimination scaling tasks: A novel perspective on the development of spatial scaling in children",
+    "creators": [
+      "Gilligan et al."
+    ],
+    "published_at": null,
+    "publisher": "Author manuscript",
+    "stable_url": "https://psyc.bbk.ac.uk/dnl/wp-content/uploads/sites/10/2025/07/Gilligan_etal_2018.pdf",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "primary_empirical_research",
+    "source_type": "primary_empirical_research",
+    "discipline_or_method": "§2 and accuracy by age and acuity",
+    "region_codes": [],
+    "region_context": "See source sample and setting in the accompanying review.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Gilligan et al. · Author manuscript",
+    "locators": [
+      "§2 and accuracy by age and acuity"
+    ],
+    "establishes": "At ten the coarse versus fine map accuracy contrast remained significant, t(61) = 7.032.",
+    "does_not_establish": "One London school. The analysis excluded 32 of 386 for below-chance unscaled performance.",
+    "limitations": "One London school. The analysis excluded 32 of 386 for below-chance unscaled performance.",
+    "verification_method": "Read the linked text at §2 and accuracy by age and acuity and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C038"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S094",
+    "citation": "Iconoir contributors. Iconoir library. Iconoir.",
+    "title": "Iconoir library",
+    "creators": [
+      "Iconoir contributors"
+    ],
+    "published_at": null,
+    "publisher": "Iconoir",
+    "stable_url": "https://iconoir.com/",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "design_documentation",
+    "source_type": "design_documentation",
+    "discipline_or_method": "Size and stroke controls",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Iconoir contributors · Iconoir",
+    "locators": [
+      "Size and stroke controls"
+    ],
+    "establishes": "The displayed controls pair 24 with 1.5.",
+    "does_not_establish": "Coincident settings give no reason to reproduce contours.",
+    "limitations": "Coincident settings give no reason to reproduce contours.",
+    "verification_method": "Read the linked text at Size and stroke controls and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C044"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S095",
+    "citation": "Iconoir contributors. Iconoir license. Iconoir.",
+    "title": "Iconoir license",
+    "creators": [
+      "Iconoir contributors"
+    ],
+    "published_at": null,
+    "publisher": "Iconoir",
+    "stable_url": "https://raw.githubusercontent.com/iconoir-icons/iconoir/main/LICENSE",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "license",
+    "source_type": "license",
+    "discipline_or_method": "MIT grant and notice",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Iconoir contributors · Iconoir",
+    "locators": [
+      "MIT grant and notice"
+    ],
+    "establishes": "MIT permits commercial reuse under notice conditions.",
+    "does_not_establish": "Applies only to the covered collection.",
+    "limitations": "Applies only to the covered collection.",
+    "verification_method": "Read the linked text at MIT grant and notice and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C045"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S096",
+    "citation": "Joar Jakobsson & James Therrien. Crafting the complex, chaotic ecosystem of Rain World. Game Developer.",
+    "title": "Crafting the complex, chaotic ecosystem of Rain World",
+    "creators": [
+      "Joar Jakobsson & James Therrien"
+    ],
+    "published_at": null,
+    "publisher": "Game Developer",
+    "stable_url": "https://www.gamedeveloper.com/design/crafting-the-complex-chaotic-ecosystem-of-i-rain-world-i-",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Interview passages on food and offscreen shelter",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "en"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Joar Jakobsson & James Therrien · Game Developer",
+    "locators": [
+      "Interview passages on food and offscreen shelter"
+    ],
+    "establishes": "Creatures pursue independent needs outside the player’s view.",
+    "does_not_establish": "A simulated world does not establish an instructional cue.",
+    "limitations": "A simulated world does not establish an instructional cue.",
+    "verification_method": "Read the linked text at Interview passages on food and offscreen shelter and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C046"
+    ],
+    "status": "accepted"
+  },
+  {
+    "source_id": "WUI-S097",
+    "citation": "Conrad Roset. Entrevista a Conrad Roset, creador de GRIS. Mundo Deportivo.",
+    "title": "Entrevista a Conrad Roset, creador de GRIS",
+    "creators": [
+      "Conrad Roset"
+    ],
+    "published_at": null,
+    "publisher": "Mundo Deportivo",
+    "stable_url": "https://www.mundodeportivo.com/videojuegos/20190123/461468537231/conrad-roset-gris-nomada-studio-entrevista.html",
+    "local_path": null,
+    "retrieved_at": "2026-12-12T16:30:25.922813+00:00",
+    "source_role": "developer_account",
+    "source_type": "developer_account",
+    "discipline_or_method": "Opening concept and question on death and combat",
+    "region_codes": [],
+    "region_context": "Project-specific material.",
+    "languages": [
+      "es"
+    ],
+    "access": "full_text",
+    "eligibility": "qualified_support",
+    "authority_basis": "Conrad Roset · Mundo Deportivo",
+    "locators": [
+      "Opening concept and question on death and combat"
+    ],
+    "establishes": "Roset describes adversity as a puzzle within a design without death.",
+    "does_not_establish": "Creative intent cannot establish absence of every prompt.",
+    "limitations": "Creative intent cannot establish absence of every prompt.",
+    "verification_method": "Read the linked text at Opening concept and question on death and combat and separated the recorded result from the proposed application.",
+    "supports_claim_ids": [
+      "WUI-C046"
+    ],
+    "status": "accepted"
+  }
+]

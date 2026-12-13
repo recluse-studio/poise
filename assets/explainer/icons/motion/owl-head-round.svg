@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ecebe6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<style>.m { transform-origin: 12px 12px; } .m { animation: r 3.2s ease-in-out infinite; } @keyframes r { 0%, 20% { transform: rotate(0); } 70%, 100% { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<g class="a"><g class="m"><path d="M5 4L7.500 6.200C8.800 5.400 10.300 5 12 5s3.200.4 4.500 1.200L19 4v8c0 4.400-3.100 8-7 8s-7-3.600-7-8z"/><circle cx="8.900" cy="11" r="2.400"/><circle cx="15.100" cy="11" r="2.400"/><circle cx="8.9" cy="11" r="0.8" fill="#ecebe6" stroke="none"/><circle cx="15.1" cy="11" r="0.8" fill="#ecebe6" stroke="none"/><path d="M12 13.600l-1 1.800h2z"/></g></g>
+</svg>

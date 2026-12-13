@@ -1,0 +1,609 @@
+[
+  {
+    "question_id": "WUI-Q001",
+    "question": "What is the exact boundary between a visually wordless surface and the semantic language exposed through accessibility APIs, voice control and documentation?",
+    "lane_id": "L01",
+    "depends_on": [],
+    "decision_gated": "Definition used by every case and draft.",
+    "state": "closed",
+    "evidence_sought": "W3C non-text and accessible-name guidance plus current project direction.",
+    "closing_observation": "Wordless applies to the ordinary visual surface. Programmatic names, roles, values, descriptions and nonvisual output remain required.",
+    "current_answer": "Use ‘visually wordless’ as the precise term. Never erase semantic names or developer documentation.",
+    "blocking_condition": null,
+    "reopen_if": "Drew changes the scope or a platform cannot provide equivalent nonvisual semantics."
+  },
+  {
+    "question_id": "WUI-Q002",
+    "question": "Which formal properties keep a reusable icon family distinct and legible at small sizes without making graphic consistency stand in for comprehension?",
+    "lane_id": "L02",
+    "depends_on": [
+      "WUI-Q001"
+    ],
+    "decision_gated": "Shared vocabulary specification.",
+    "state": "active",
+    "evidence_sought": "Contemporary icon legibility studies, symbol standards, small-size perception and platform component guidance.",
+    "closing_observation": null,
+    "current_answer": "First pass establishes that consistency and evaluation are separate. Formal construction evidence remains incomplete.",
+    "blocking_condition": null,
+    "reopen_if": "A candidate vocabulary or platform target is selected."
+  },
+  {
+    "question_id": "WUI-Q003",
+    "question": "How can a person discover, preview, commit, cancel and recover from an action without visible labels?",
+    "lane_id": "L03",
+    "depends_on": [
+      "WUI-Q001",
+      "WUI-Q002"
+    ],
+    "decision_gated": "Core interaction grammar for small apps.",
+    "state": "active",
+    "evidence_sought": "Direct manipulation, reversible action, error prevention, gesture alternatives, state preview and confirmation research.",
+    "closing_observation": null,
+    "current_answer": "Separate inspection from commitment, preserve a visible state change, expose cancel/retry, and provide non-gesture alternatives; direct evidence is still incomplete.",
+    "blocking_condition": null,
+    "reopen_if": "A concrete app task fails or introduces a new action class."
+  },
+  {
+    "question_id": "WUI-Q004",
+    "question": "Which visual forms reliably express order, containment, direction, dependency, cause and before/action/after relations?",
+    "lane_id": "L04",
+    "depends_on": [
+      "WUI-Q002"
+    ],
+    "decision_gated": "Diagram grammar used in play and help.",
+    "state": "active",
+    "evidence_sought": "Diagram cognition, information design, procedural graphics and tested arrow/relation conventions.",
+    "closing_observation": null,
+    "current_answer": "The first pass supports discrete relation testing but does not yet close a diagram vocabulary.",
+    "blocking_condition": null,
+    "reopen_if": "A new relation cannot be composed from accepted primitives."
+  },
+  {
+    "question_id": "WUI-Q005",
+    "question": "Which visual encodings support exact and approximate quantitative tasks without visible labels?",
+    "lane_id": "L05",
+    "depends_on": [
+      "WUI-Q001"
+    ],
+    "decision_gated": "Wordless data-display patterns for productivity apps.",
+    "state": "active",
+    "evidence_sought": "Full graphical-perception studies, replications, uncertainty visualization and accessible-data alternatives.",
+    "closing_observation": null,
+    "current_answer": "Aligned position and length are the first qualified candidates for comparison; context, units and nonvisual data still need a semantic route.",
+    "blocking_condition": null,
+    "reopen_if": "New tasks require trend, distribution, uncertainty or part-to-whole judgments."
+  },
+  {
+    "question_id": "WUI-Q006",
+    "question": "What accessibility invariants must every visually wordless interaction preserve?",
+    "lane_id": "L06",
+    "depends_on": [
+      "WUI-Q001"
+    ],
+    "decision_gated": "Acceptance checklist for implementations.",
+    "state": "active",
+    "evidence_sought": "WCAG, platform accessibility APIs, keyboard/voice/switch guidance, cognitive accessibility and user testing with disabled people.",
+    "closing_observation": null,
+    "current_answer": "Names, roles, values, non-color cues, target size, gesture alternatives, reduced motion and multimodal feedback are established; complete implementation invariants remain open.",
+    "blocking_condition": null,
+    "reopen_if": "A new platform or interaction modality enters scope."
+  },
+  {
+    "question_id": "WUI-Q007",
+    "question": "How do domain knowledge, cultural metaphor, learned signs and technology familiarity alter icon comprehension?",
+    "lane_id": "L07",
+    "depends_on": [
+      "WUI-Q002"
+    ],
+    "decision_gated": "Cross-cultural test and adaptation method.",
+    "state": "active",
+    "evidence_sought": "Multi-country icon studies beyond medicine, local scholarship, language/literacy distinctions and participatory methods.",
+    "closing_observation": null,
+    "current_answer": "A directly inspected medical study demonstrates separable knowledge and culture failures, with a narrow sample. Broader software evidence remains open.",
+    "blocking_condition": null,
+    "reopen_if": "A candidate icon depends on a metaphor, obsolete object or specialized technology."
+  },
+  {
+    "question_id": "WUI-Q008",
+    "question": "What can public wayfinding teach app navigation about glanceability, route continuity, destination and recovery?",
+    "lane_id": "L08",
+    "depends_on": [
+      "WUI-Q002",
+      "WUI-Q003"
+    ],
+    "decision_gated": "Navigation and location grammar.",
+    "state": "active",
+    "evidence_sought": "Wayfinding studies, transportation symbol tests, environmental graphics and route-recovery cases.",
+    "closing_observation": null,
+    "current_answer": "Collins establishes the need for detection, meaning and behavioral evaluation; route-specific application evidence is still incomplete.",
+    "blocking_condition": null,
+    "reopen_if": "An app has more than one level, branch or return route."
+  },
+  {
+    "question_id": "WUI-Q009",
+    "question": "Which physical control properties—mapping, detent, shape, force, boundary and persistent state—translate usefully to flat interfaces?",
+    "lane_id": "L09",
+    "depends_on": [
+      "WUI-Q003"
+    ],
+    "decision_gated": "Direct-manipulation and feedback patterns.",
+    "state": "active",
+    "evidence_sought": "Human factors, industrial design, control-display compatibility and accessible hardware studies.",
+    "closing_observation": null,
+    "current_answer": "NASA-STD-3001 supports compatible movement, detents and range stops; WUI-S036 (Ambrosecchia et al., 2015) further dissociates spatial SRC from intact-handle action affordance, motivating controls whose spatial axis and intact interactive grip agree (WUI-C025, WUI-K020). Consumer flat-screen task testing remains open.",
+    "blocking_condition": null,
+    "reopen_if": "Consumer control-display studies, accessible hardware evidence or direct task tests change the current adaptation."
+  },
+  {
+    "question_id": "WUI-Q010",
+    "question": "How should a one-time task be taught without words while preserving pace, error recognition and recovery?",
+    "lane_id": "L10",
+    "depends_on": [
+      "WUI-Q004",
+      "WUI-Q003"
+    ],
+    "decision_gated": "Onboarding and repair sequence.",
+    "state": "active",
+    "evidence_sought": "Full pictorial-instruction studies, IKEA-style primary objects, procedural learning and novice task tests.",
+    "closing_observation": null,
+    "current_answer": "Upgraded WUI-S013/S014 discovery leads with full-text empirical evidence: WUI-S038 (Eriksson et al., 2018) shows whole-object structural views and POV demonstration descriptively outperformed fragmented action strips on wordless assembly, and WUI-S039 (Varkentin et al., 2025/2026) shows pictorial inference advantage narrows with advancing age (62–86). Anchor onboarding on the live workspace with optional POV cue and accessible help (WUI-C027, WUI-C028, WUI-K022).",
+    "blocking_condition": null,
+    "reopen_if": "A task requires force, timing, hidden state or safety information."
+  },
+  {
+    "question_id": "WUI-Q011",
+    "question": "When does animation make a state relation easier to apprehend, and what static or reduced-motion form preserves the same meaning?",
+    "lane_id": "L11",
+    "depends_on": [
+      "WUI-Q004",
+      "WUI-Q006"
+    ],
+    "decision_gated": "Motion grammar and reduced-motion fallback.",
+    "state": "active",
+    "evidence_sought": "Full animation-comprehension review, interaction motion studies and motion-sensitivity guidance.",
+    "closing_observation": null,
+    "current_answer": "Purposeful state transitions require stable final states and reduced-motion equivalence. WUI-S037 (Zou et al., 2025) shows closed spatial endpoints and continuous paths organize attention better than isolated dynamic motion, and WUI-S038 (Eriksson et al., 2018) supports brief POV motion only as a complement to a clear structural view (WUI-C026, WUI-C027).",
+    "blocking_condition": null,
+    "reopen_if": "A proposed animation carries information not present in the static state."
+  },
+  {
+    "question_id": "WUI-Q012",
+    "question": "Which sound and haptic patterns can reinforce selection, commitment, warning and completion without becoming a private code?",
+    "lane_id": "L12",
+    "depends_on": [
+      "WUI-Q003",
+      "WUI-Q006"
+    ],
+    "decision_gated": "Multimodal feedback vocabulary.",
+    "state": "active",
+    "evidence_sought": "Haptic perception, auditory icon, earcon, sensory substitution and platform-specific studies.",
+    "closing_observation": null,
+    "current_answer": "Current platform guidance supports sparing event-linked reinforcement and equivalent visual/programmatic cues; a vocabulary is not yet evidenced.",
+    "blocking_condition": null,
+    "reopen_if": "A device or user setting removes a cue or a test shows ambiguity."
+  },
+  {
+    "question_id": "WUI-Q013",
+    "question": "What minimum test earns adoption of a symbol, sequence or feedback pattern?",
+    "lane_id": "L13",
+    "depends_on": [
+      "WUI-Q002",
+      "WUI-Q003"
+    ],
+    "decision_gated": "Programme acceptance and revision method.",
+    "state": "active",
+    "evidence_sought": "ISO-style open-ended comprehension protocols, task performance, error severity, transfer, accessibility and target-population sampling.",
+    "closing_observation": null,
+    "current_answer": "Ask meaning and intended action without leading choices, run the task, record errors/recovery, and scale the battery to consequence. Thresholds and sampling remain open.",
+    "blocking_condition": null,
+    "reopen_if": "A standard or new evidence supplies a stronger threshold or method."
+  },
+  {
+    "question_id": "WUI-Q014",
+    "question": "How should accepted findings become small-app interactions and weekly public-facing arguments without overstating evidence?",
+    "lane_id": "L14",
+    "depends_on": [
+      "WUI-Q001",
+      "WUI-Q013"
+    ],
+    "decision_gated": "Case record and weekly publication format.",
+    "state": "closed",
+    "evidence_sought": "Current Recluse blog contract, research-commentary guidance, explicit recurring-publication authority and public verification requirements.",
+    "closing_observation": "Every adaptation records visible behavior, semantic equivalent, limitation and test; each weekly synthesis may publish only after editorial, evidence, artwork, accessibility, build, scoped-release and public-URL checks pass.",
+    "current_answer": "Use the case and impact ledgers plus DRAFT_WORKFLOW.md. Put text-less first in frontmatter; the first substantive article establishes the visible tag through the existing compiler, not a placeholder.",
+    "blocking_condition": null,
+    "reopen_if": "The blog schema, tag mechanism, deployment path or publication authority changes."
+  },
+  {
+    "question_id": "WUI-Q015",
+    "question": "How can a visually wordless control remain discoverable and operable to a person who issues spoken commands when there is no visible label to say?",
+    "lane_id": "L06",
+    "depends_on": [
+      "WUI-Q001",
+      "WUI-Q003",
+      "WUI-Q013"
+    ],
+    "decision_gated": "Speech-input naming, localization and discovery requirements for wordless controls.",
+    "state": "active",
+    "evidence_sought": "Current speech-input standards, platform naming APIs, overlay behavior, localization evidence and direct device/user tests.",
+    "closing_observation": null,
+    "current_answer": "Use a concise localized accessible name and only necessary alternate input labels, then expose a platform-supported discovery route such as item-name or number overlays. Treat that route as nonvisual/access-mode language, not evidence that the visual mark is understood. Runtime and participant evidence remain open.",
+    "blocking_condition": null,
+    "reopen_if": "A supported platform lacks a discoverable naming route, custom controls are omitted, names collide or localized speech tests fail."
+  },
+  {
+    "question_id": "WUI-Q016",
+    "question": "When does motion help a person follow a wordless state change, and what static residue must remain when motion is reduced, missed or revisited?",
+    "lane_id": "L11",
+    "depends_on": [
+      "WUI-Q003",
+      "WUI-Q006",
+      "WUI-Q013"
+    ],
+    "decision_gated": "Motion, reduced-motion and persistent-consequence contract for bounded game and productivity actions.",
+    "state": "active",
+    "evidence_sought": "Controlled transition and object-tracking studies, static-versus-animated comparison, vestibular-accessibility requirements, and direct app tests under interruption and reduced motion.",
+    "closing_observation": null,
+    "current_answer": "Use brief motion only when it exposes correspondence among a small number of stable objects. Preserve an inspectable final state and a bounded static before/after, trail or history when comparison or interruption matters. In reduced motion, replace travel with source/destination emphasis and the same persistent consequence; more stages are not automatically clearer.",
+    "blocking_condition": null,
+    "reopen_if": "Target-user or product-runtime evidence shows that another static representation better preserves cause, destination and recovery, or that the retained residue creates unacceptable clutter."
+  },
+  {
+    "question_id": "WUI-Q017",
+    "question": "How can an app distinguish an accepted action from its pending, failed or confirmed retention without hiding failure or interrupting every action?",
+    "lane_id": "L03",
+    "depends_on": [
+      "WUI-Q003",
+      "WUI-Q013",
+      "WUI-Q016"
+    ],
+    "decision_gated": "Persistence and recovery adoption contract.",
+    "state": "active",
+    "evidence_sought": "Accessible status guidance, real persistence boundaries and target-user predictions after safe failure.",
+    "closing_observation": null,
+    "current_answer": "Separate working and retained revisions; keep actual object continuity and exact recovery. The comparison design remains a hypothesis pending native and participant checks.",
+    "blocking_condition": null,
+    "reopen_if": "Storage, input or comprehension evidence contradicts the proposed relation."
+  },
+  {
+    "question_id": "WUI-Q018",
+    "question": "Can a small original compositional grammar transfer to unfamiliar game and productivity actions without obscuring actual object, scope, phase or consequence?",
+    "lane_id": "L02",
+    "depends_on": [
+      "WUI-Q003",
+      "WUI-Q015",
+      "WUI-Q016",
+      "WUI-Q017"
+    ],
+    "decision_gated": "Adoption of a compact shared visual grammar beyond the actual-object reference.",
+    "state": "active",
+    "evidence_sought": "Original design/system precedents plus matched A/B/C tests of unseen combinations, novice meaning, cultural variation, learning burden and accessible operation.",
+    "closing_observation": null,
+    "current_answer": "WUI-S035 (Lujie et al., 2024) supports concrete object-action depictions paired with established modifiers over minimalist silhouettes (WUI-C024, WUI-K019), while WUI-S039 (Varkentin et al., 2025/2026) warns that pictorial inference advantage narrows in older adults (WUI-C028). Cold-start software combination tests remain required before adopting abstract ideograms.",
+    "blocking_condition": null,
+    "reopen_if": "Current form families cannot express consequential distinctions or test evidence favors the actual-object baseline.",
+    "daily_evidence": [
+      {
+        "date": "2026-11-17",
+        "source_ids": [
+          "WUI-S033"
+        ],
+        "claim_ids": [
+          "WUI-C022"
+        ],
+        "case_ids": [
+          "WUI-K017"
+        ],
+        "finding": "A process reading is insufficient; test exact source/destination and identity consequences. Question remains active."
+      }
+    ]
+  },
+  {
+    "question_id": "WUI-Q019",
+    "question": "Can compact recovery composition preserve correct operation and retained-state interpretation while reducing search cost compared with expanded actual-object presentation?",
+    "lane_id": "L02",
+    "depends_on": [
+      "WUI-Q018",
+      "WUI-Q017",
+      "WUI-Q013"
+    ],
+    "decision_gated": "Whether compact recovery can stand alone without misleading action or restart predictions.",
+    "state": "active",
+    "evidence_sought": "Direct combination-interpretation evidence and matched productivity comparison, with untrained and held-out transfer plus separate accessible operation.",
+    "closing_observation": null,
+    "current_answer": "WUI-S034 (WCAG 2.2 SC 2.5.7) mandates single-pointer non-dragging equivalents for move/copy and recovery interactions independent of keyboard access (WUI-C023, WUI-K018). Tap-select plus tap-commit preserves preview/commit separation; live participant comparison remains open.",
+    "blocking_condition": "Live-preview denial and participant/assistive gates remain; no bypass authorized by this research pass.",
+    "reopen_if": "New direct evidence or consequential confusion changes the comparison or requires visible language."
+  },
+  {
+    "question_id": "WUI-Q020",
+    "question": "Can a compact scope boundary reliably identify all and only the objects affected by a composed operation?",
+    "lane_id": "L02",
+    "depends_on": [
+      "WUI-Q018",
+      "WUI-Q019"
+    ],
+    "decision_gated": "Compact batch-operation scope adoption.",
+    "state": "active",
+    "evidence_sought": "Matched actual-object versus compact scope comparisons with conflict conditions and accessible equivalents.",
+    "closing_observation": null,
+    "current_answer": "WUI-S037 (Zou et al., 2025) motivates explicit closed spatial boundaries and continuous connectors over similarity-only or motion-only grouping (WUI-C026, WUI-K021), and WUI-S034 requires a single-pointer non-drag selection alternative (WUI-C023, WUI-K018). 2D interactive conflict tests remain open.",
+    "blocking_condition": "Existing preview denial and participant gates remain; no runtime route authorized.",
+    "reopen_if": "Scope, operation or saved-state collisions appear."
+  },
+  {
+    "question_id": "WUI-Q021",
+    "question": "Can a wider socket reduce first misses at ten without wrong placements?",
+    "lane_id": "L13",
+    "depends_on": [
+      "WUI-Q003",
+      "WUI-Q013"
+    ],
+    "decision_gated": "A missed release after a correct prediction",
+    "state": "active",
+    "evidence_sought": "Compare a single socket at fixed travel with and without extra capture space. Separate pickup and release offsets.",
+    "closing_observation": null,
+    "current_answer": "WUI-C029 motivates WUI-K023. A wider region may silently steal a neighboring drop.",
+    "blocking_condition": "No child trials or assistive validation of this proposal. Existing participation gates apply.",
+    "reopen_if": "Reject on any extra unintended commitment or no reduction in first misses."
+  },
+  {
+    "question_id": "WUI-Q022",
+    "question": "Do both input paths preserve shelf choice across device experience at ten?",
+    "lane_id": "L13",
+    "depends_on": [
+      "WUI-Q006",
+      "WUI-Q013"
+    ],
+    "decision_gated": "A slower route to the correct shelf",
+    "state": "active",
+    "evidence_sought": "Let children file a card by drag or by selecting the card and then the shelf. Record destination choice, completion time and input history separately.",
+    "closing_observation": null,
+    "current_answer": "WUI-C030 motivates WUI-K024. A practiced player may move quickly to the wrong shelf.",
+    "blocking_condition": "No child trials or assistive validation of this proposal. Existing participation gates apply.",
+    "reopen_if": "Revise if a path loses correct placements or requires a timed response."
+  },
+  {
+    "question_id": "WUI-Q023",
+    "question": "Does a persistent visible relationship survive a new layout without hints?",
+    "lane_id": "L10",
+    "depends_on": [
+      "WUI-Q010",
+      "WUI-Q018"
+    ],
+    "decision_gated": "Move the gate after the first success",
+    "state": "active",
+    "evidence_sought": "Keep a matching gate in view as the player operates a switch. Move both after one success and compare against a transient demonstration.",
+    "closing_observation": null,
+    "current_answer": "WUI-C031 motivates WUI-K025. A bright switch can attract a tap without teaching what changes.",
+    "blocking_condition": "No child trials or assistive validation of this proposal. Existing participation gates apply.",
+    "reopen_if": "Redesign if players repeat the old location or cannot predict which gate changes."
+  },
+  {
+    "question_id": "WUI-Q024",
+    "question": "Can players self-correct after a mismatch without losing an intended action?",
+    "lane_id": "L10",
+    "depends_on": [
+      "WUI-Q010"
+    ],
+    "decision_gated": "Retry a rejected placement",
+    "state": "active",
+    "evidence_sought": "Show contact, candidate fit and final placement separately. Preserve completed pieces and provide immediate retry and exit.",
+    "closing_observation": null,
+    "current_answer": "WUI-C032 motivates WUI-K026. Planning can resemble inactivity and a new cue can interrupt it.",
+    "blocking_condition": "No child trials or assistive validation of this proposal. Existing participation gates apply.",
+    "reopen_if": "Revise if hints interrupt correct attempts or repeated identical errors persist after feedback."
+  },
+  {
+    "question_id": "WUI-Q025",
+    "question": "Can children predict the exact retained state of undo and restart before use?",
+    "lane_id": "L06",
+    "depends_on": [
+      "WUI-Q002",
+      "WUI-Q019"
+    ],
+    "decision_gated": "Separate undo from restart",
+    "state": "active",
+    "evidence_sought": "Compare original sys.undo and sys.restart at shipping size against a preview showing exactly what returns. Ask which pieces will remain.",
+    "closing_observation": null,
+    "current_answer": "WUI-C033 motivates WUI-K027. Two curved contours can look different yet predict the same reset.",
+    "blocking_condition": "No child trials or assistive validation of this proposal. Existing participation gates apply.",
+    "reopen_if": "Reject a pair if either action is mistaken for the other or essential cues disappear under reduced motion."
+  },
+  {
+    "question_id": "WUI-Q026",
+    "question": "Can independent artwork communicate return without borrowing a reference contour?",
+    "lane_id": "L14",
+    "depends_on": [
+      "WUI-Q002",
+      "WUI-Q018"
+    ],
+    "decision_gated": "Draw an original return control",
+    "state": "active",
+    "evidence_sought": "Close reference sheets and draw nav.back from a room transition. Compare against nav.close using an original room preview.",
+    "closing_observation": null,
+    "current_answer": "WUI-C034 motivates WUI-K028. A permissive grant gives no evidence that the child can distinguish exit from back.",
+    "blocking_condition": "No child trials or assistive validation of this proposal. Existing participation gates apply.",
+    "reopen_if": "Replace a derivative-looking sketch or any pair that invites an unintended exit."
+  },
+  {
+    "question_id": "WUI-Q027",
+    "question": "Would a second destination tap avoid repeating a correct pickup?",
+    "lane_id": "L03",
+    "depends_on": [
+      "WUI-Q021"
+    ],
+    "decision_gated": "Keep the belt selected",
+    "state": "active",
+    "evidence_sought": "After an empty release retain the loose belt and expose Cancel and the two named pulleys via keyboard and switch.",
+    "closing_observation": null,
+    "current_answer": "WUI-C035 motivates WUI-K029. A second contact may belong to the old target. Retained mode may surprise a new action.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Drop retention if unintended placements rise or cancellation becomes harder."
+  },
+  {
+    "question_id": "WUI-Q028",
+    "question": "Can a stationary socket change remain legible during a busy crossing?",
+    "lane_id": "L11",
+    "depends_on": [
+      "WUI-Q010"
+    ],
+    "decision_gated": "Keep the receiver visible",
+    "state": "active",
+    "evidence_sought": "Quiet the reeds around the socket and leave its new contour visible. Announce socket occupied once.",
+    "closing_observation": null,
+    "current_answer": "WUI-C036 motivates WUI-K030. Stillness can remove the only evidence of causal order.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Restore a user-controlled replay if order becomes unclear."
+  },
+  {
+    "question_id": "WUI-Q029",
+    "question": "Does orientation change route choice before any physical reach?",
+    "lane_id": "L13",
+    "depends_on": [
+      "WUI-Q022"
+    ],
+    "decision_gated": "Turn the board without changing the task",
+    "state": "active",
+    "evidence_sought": "Keep the board upright when swapping the parts tray. Offer directional focus and named locations.",
+    "closing_observation": null,
+    "current_answer": "WUI-C037 motivates WUI-K031. An experienced player may prefer automatic rotation.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Offer optional rotation if orientation changes remove more errors than they cause."
+  },
+  {
+    "question_id": "WUI-Q030",
+    "question": "Can a full-size goal separate matching errors from rule errors?",
+    "lane_id": "L04",
+    "depends_on": [
+      "WUI-Q023"
+    ],
+    "decision_gated": "Enlarge the goal without moving it",
+    "state": "active",
+    "evidence_sought": "Keep one fixed landmark and show the same socket in both states. Provide a spoken relation and a static comparison.",
+    "closing_observation": null,
+    "current_answer": "WUI-C038 motivates WUI-K032. Overlay can conceal the piece beneath it.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Remove overlay if it hides a competing destination or gives away the puzzle."
+  },
+  {
+    "question_id": "WUI-Q031",
+    "question": "Does showing the failed connection give a reason to retry?",
+    "lane_id": "L10",
+    "depends_on": [
+      "WUI-Q024"
+    ],
+    "decision_gated": "Show the slack belt",
+    "state": "active",
+    "evidence_sought": "Keep the turning wheel and the slack belt visible together. Describe both states on demand.",
+    "closing_observation": null,
+    "current_answer": "WUI-C039 motivates WUI-K033. Some children want direct help immediately.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Make help more prominent if repeat attempts reveal no new state."
+  },
+  {
+    "question_id": "WUI-Q032",
+    "question": "Can a player apply the switch away from the first wall?",
+    "lane_id": "L10",
+    "depends_on": [
+      "WUI-Q010"
+    ],
+    "decision_gated": "Teach the crossing in two rooms",
+    "state": "active",
+    "evidence_sought": "Allow switching from firm ground before adding a crossing. Offer a stepwise switch and move sequence.",
+    "closing_observation": null,
+    "current_answer": "WUI-C040 motivates WUI-K034. A blocked route can encourage guessing by elimination.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Redesign if performance follows the original position after the terrain changes."
+  },
+  {
+    "question_id": "WUI-Q033",
+    "question": "Does the path remain legible on a return trip?",
+    "lane_id": "L08",
+    "depends_on": [
+      "WUI-Q003"
+    ],
+    "decision_gated": "Keep a route after the dots are gone",
+    "state": "active",
+    "evidence_sought": "Leave fixed landmarks after collection and a named return route with an ordered destination list.",
+    "closing_observation": null,
+    "current_answer": "WUI-C041 motivates WUI-K035. A permanent trail may remove a desired discovery.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Reserve persistent paths for exits if they spoil optional searches."
+  },
+  {
+    "question_id": "WUI-Q034",
+    "question": "Does a second hand mean cooperation or obstruction?",
+    "lane_id": "L08",
+    "depends_on": [
+      "WUI-Q003"
+    ],
+    "decision_gated": "Carry the crate around a corner",
+    "state": "active",
+    "evidence_sought": "Keep both grips visible across the turn. Offer named Join and Release actions with static partner state.",
+    "closing_observation": null,
+    "current_answer": "WUI-C042 motivates WUI-K036. Two touches may belong to one player.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Require separate confirmation if touch count misidentifies a partner."
+  },
+  {
+    "question_id": "WUI-Q035",
+    "question": "Can a child predict brush width without changing the picture?",
+    "lane_id": "L02",
+    "depends_on": [
+      "WUI-Q002"
+    ],
+    "decision_gated": "Choose the brush before the first stroke",
+    "state": "active",
+    "evidence_sought": "Show a disposable sample stroke beside the brush. Announce width and allow a reversible single-step adjustment.",
+    "closing_observation": null,
+    "current_answer": "WUI-C043 motivates WUI-K037. A sample can look like an unwanted edit.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Separate sample from canvas if children try to erase it."
+  },
+  {
+    "question_id": "WUI-Q036",
+    "question": "Does the return path still read beside Close at the smallest size?",
+    "lane_id": "L02",
+    "depends_on": [
+      "WUI-Q025"
+    ],
+    "decision_gated": "Inspect an original return arrow at actual size",
+    "state": "active",
+    "evidence_sought": "Check an independently drawn contour beside its neighbor and name the destination for voice access.",
+    "closing_observation": null,
+    "current_answer": "WUI-C044 motivates WUI-K038. Pixel alignment alone cannot specify the destination.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Use an actual room thumbnail when direction is clear and destination is wrong."
+  },
+  {
+    "question_id": "WUI-Q037",
+    "question": "Which families meet the permissive reference criterion?",
+    "lane_id": "L02",
+    "depends_on": [
+      "WUI-Q026"
+    ],
+    "decision_gated": "Keep only construction notes",
+    "state": "active",
+    "evidence_sought": "Retain source URLs and observations only. Draw from the app’s own states and author names independently.",
+    "closing_observation": null,
+    "current_answer": "WUI-C045 motivates WUI-K039. A project grant may exclude third-party marks.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Recheck terms if distribution changes or material is proposed for reuse."
+  },
+  {
+    "question_id": "WUI-Q038",
+    "question": "Can the player distinguish a living obstacle from a command?",
+    "lane_id": "L10",
+    "depends_on": [
+      "WUI-Q010"
+    ],
+    "decision_gated": "Let the bird pass",
+    "state": "active",
+    "evidence_sought": "Let the bird seek shelter while a fixed perch marks where to wait. Offer a named wait action and static occupied state.",
+    "closing_observation": null,
+    "current_answer": "WUI-C046 motivates WUI-K040. Players can mistake incidental flight for a route.",
+    "blocking_condition": "Application remains a design proposal. No Recluse participant outcomes.",
+    "reopen_if": "Remove incidental flight from the lesson if players chase it instead of reading the perch."
+  }
+]

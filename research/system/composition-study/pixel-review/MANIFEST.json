@@ -1,0 +1,32 @@
+{
+  "artifact": "Composition pixel review",
+  "revision": "study-1-static",
+  "created_at": "2026-11-14T14:50:07.569024+00:00",
+  "status": "rendered_review_human_unvalidated",
+  "files": {
+    "BASE_STATE.json": "8d08db35a7c672ac215a0e8134ddc501ef4d01af96df74a772251125d20d606a",
+    "CHECKS.json": "029a0bfb2937e97913d370ec9bee1a337cd9b7bcb8261fb4a3135d34dcd32b40",
+    "FIXTURES.json": "b193b3796e501f635f0f8c8da5c7e4f7163233876291673b67c2581685e34f3a",
+    "OWNERSHIP.json": "f7cffa1b2b7d760688f9917f051fb83240db658eabf1c633aedbfe5a5ebdec2d",
+    "REVIEW.md": "655eaa8da248d44618a095ef82c9d897e71120ec675725218dd4d42c4aeca7e1",
+    "combinations-compact-initial.png": "11ec87a5bfe3cd6e620580113581e603560667ce60c7a4ce237b9e159756b533",
+    "combinations-compact-initial.svg": "605fb5763a04a69aadab91cb202d9ac241f3096c1e3829b70fbc6fb4ac170e39",
+    "combinations-compact.png": "b67c32405fdd8f526c56c27674b226878508d78be49c4b3e197fa428f434241e",
+    "combinations-compact.svg": "cc12034a87e6eaafecedde1ad21534435adc67925f47b57e3555974cbb0bc65c",
+    "combinations-desktop.png": "e14461fb2648b67ea8df2e5073d2d97e606039f6afeb9f9cfaff740d8281314c",
+    "combinations-desktop.svg": "7e52571715974422f1353588d67641ce1adc30fcf668d7bee93e8ceec87ba89f",
+    "combinations-grayscale.png": "e1724341f3b696f7957c01038a09e07a3e40e5fa3720a1018b24328d8b6775d1",
+    "combinations-grayscale.svg": "bcaba5dff9d13b20a0aaa1f7bea255f86ca23fda533e0a670f7f46d6fc2dd20b",
+    "original-sheet.png": "b23face5a1cf4bf2391356e07521ca74f4e0496f70d91884044c102468d0bbd4",
+    "original-size-atlas.png": "fca078cc6294a1e36682ffeec6def716430f97ebb98b09b27f33095326b57ef1",
+    "original-size-atlas.svg": "998b0bd4ccd47c0ab1874df59ab6044faa71adb549ee17e8dec450c62cddb6f5",
+    "phase-study.png": "efa2b5dbf9e491282eb9089739bc0536c0a8d589b9ba90f57e414e9baeda782c",
+    "phase-study.svg": "435df00639f4e2f5124a7d35694e1c8175d6a60561880fab686eda371145d0ad",
+    "render-study.mjs": "657520e77f0ad4caa7abcccc8deefe96f6eff9fcb5bdc8bd8a911e398c6b9b8e",
+    "revised-size-atlas.png": "830b5d5247191ba9de5ba20b2fcc5627a308853e25397c30150ba95d039d1990",
+    "revised-size-atlas.svg": "9d066e9737cb3d1205267c23e87b5ebfb756f81fe501ddc12390da35b5486121"
+  },
+  "prior_study_changed": false,
+  "released_contracts_changed": false,
+  "new_runtime_or_comprehension_proof": false
+}

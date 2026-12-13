@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" role="img" aria-label="Tap">
+  <title>act.tap</title>
+  <circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none" stroke-width="0"/>
+  <circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M 16.36 5.77 L 16.66 6 L 16.96 6.24 L 17.24 6.49 L 17.51 6.76 L 17.76 7.04 L 18 7.34 L 18.23 7.64 L 18.44 7.96 L 18.63 8.28 L 18.81 8.62 L 18.97 8.96 L 19.11 9.31 L 19.23 9.67 L 19.34 10.03 L 19.43 10.4 L 19.5 10.77 L 19.55 11.15 L 19.59 11.53 L 19.6 11.91 L 19.59 12.28 L 19.57 12.66 L 19.53 13.04 L 19.47 13.41 L 19.39 13.78 L 19.29 14.15 L 19.17 14.51 L 19.04 14.86 L 18.89 15.21" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 7.64 18.23 L 7.34 18 L 7.04 17.76 L 6.76 17.51 L 6.49 17.24 L 6.24 16.96 L 6 16.66 L 5.77 16.36 L 5.56 16.04 L 5.37 15.72 L 5.19 15.38 L 5.03 15.04 L 4.89 14.69 L 4.77 14.33 L 4.66 13.97 L 4.57 13.6 L 4.5 13.23 L 4.45 12.85 L 4.41 12.47 L 4.4 12.09 L 4.41 11.72 L 4.43 11.34 L 4.47 10.96 L 4.53 10.59 L 4.61 10.22 L 4.71 9.85 L 4.83 9.49 L 4.96 9.14 L 5.11 8.79" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-17",
+  "checked_at": "2026-11-17T14:25:30.323376+00:00",
+  "status": "PASS_SOURCE_RECORDS_AND_PRESERVATION",
+  "factory_validation": "PASS: 33 sources, 22 claims, 17 cases, 20 questions, 16 impacts, 15 terms; no errors/warnings",
+  "coverage_status": "OPEN",
+  "coverage_errors": [],
+  "coverage_warnings": [],
+  "prior_ledger_preservation": "All prior fields identical; sole permitted addition is Q018 daily_evidence for Nov17. New source/claim/case/impact rows appended.",
+  "system_files_unchanged": 94,
+  "manifest_entries_verified": 85,
+  "artifact_sha256": {
+    "research/2026-11-17-relation-and-consequence.md": "a61540cca7b915c1017ded65f8acd210a816360754a641892d3099e279652373",
+    "research/sources.json": "806dd165ca3013ad0bd3644108e1dd3a316b1b52c7494b2d9266ed8c1e0853d6",
+    "research/claims.json": "1440343da00c9de6f6d5b2fdeeabc8d7ac9c6aab32247ef3b0ca8fd3958caa9f",
+    "research/cases.json": "e9e651e9a104144ed65da2abd159420df39779fc775ec772fb45431507dfa0fb",
+    "research/questions.json": "357c1060c0c254a25873518f1cdbe646d5efe1492e72505de8e1a80dc6d035ed",
+    "research/research-impact.json": "b3c7eab5f39e043fd8260a21fdbe4e59f648dc663fb4f20465c9e187e111447b",
+    "evidence/SOURCE_COVERAGE.json": "03cf2d1d6f8ce1f218973c5e934357d90ea6b863a77aea688276d5b43d77459f"
+  },
+  "performed": [
+    "Original article methods/results/discussion text inspection",
+    "Saved-record readback, coverage and factory validation",
+    "Baseline ledger and system manifest hash checks"
+  ],
+  "not_performed": [
+    "No figure pixel review",
+    "No preview, alternate route, DOM, native or assistive-client test",
+    "No participant or cross-cultural study",
+    "No engine, product mutation, publication or metered inference"
+  ],
+  "heavy_runtime_slot": "Not claimed or used",
+  "holds": "Preview, publication, native, system-dialog and participant holds preserved. No REC-312 revival, Infini frozen-source or Enterprise changes.",
+  "hygiene": "Dated research and unique receipts retained on verified LaCie project; no unrelated cleanup or storage-reclamation claim."
+}

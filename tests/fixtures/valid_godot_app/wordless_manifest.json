@@ -1,0 +1,14 @@
+{
+  "app": "FixtureValidGodot",
+  "platform": "ios",
+  "reduce_motion_fallback": true,
+  "visible_ui_strings": [],
+  "symbols": ["nav.back", "sys.undo", "sys.restart", "sys.hint", "act.tap", "sys.sound"],
+  "controls": [
+    {"id": "back", "icon": "nav.back", "accessible_name": "Back", "target_size_pt": 64},
+    {"id": "undo", "icon": "sys.undo", "accessible_name": "Undo last move", "target_size_pt": 64},
+    {"id": "restart", "icon": "sys.restart", "accessible_name": "Restart puzzle", "target_size_pt": 64},
+    {"id": "hint", "icon": "sys.hint", "accessible_name": "Show hint", "target_size_pt": 64},
+    {"id": "sound", "icon": "sys.sound", "accessible_name": "Toggle sound", "target_size_pt": 60}
+  ]
+}

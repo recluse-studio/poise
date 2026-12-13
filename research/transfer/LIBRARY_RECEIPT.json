@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "packet_id": "wordless-ui-cloud-2026-11-09-v1",
+  "library_path": "/wordless-ui-cloud-packet-2026-11-09-v1.tar.gz",
+  "library_file_id": "libfile_10ae641988e481919aa1f33bbb25ffd0",
+  "file_id": "file_00000000d3c481f596fd305d6b82185d",
+  "library_version": 2,
+  "size_bytes": 47603,
+  "sha256": "d88c375360aa5a38ef39eb2e638ef786f92343fbb563ebb040c6aca6b6d9e901",
+  "upload_status": "succeeded",
+  "library_listing_verified": true,
+  "library_listing_verified_at": "2026-11-09T12:10:56Z",
+  "local_version_xattr_applied": true,
+  "external_connectors_accessed": false,
+  "companion_checksum": {
+    "library_path": "/wordless-ui-cloud-packet-2026-11-09-v1.sha256",
+    "library_file_id": "libfile_5b158ff2698c8191a9ce1a21d8ad6b73",
+    "file_id": "file_00000000224881f5a10ed86469c31659",
+    "library_version": 0,
+    "size_bytes": 112,
+    "local_version_xattr_applied": true
+  }
+}

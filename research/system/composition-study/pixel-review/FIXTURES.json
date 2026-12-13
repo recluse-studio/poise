@@ -1,0 +1,69 @@
+{
+  "pegwell": {
+    "id": "PW16",
+    "move": {
+      "from": 11,
+      "over": 10,
+      "to": 9
+    },
+    "visible_indices": [
+      9,
+      10,
+      11
+    ],
+    "coordinates": [
+      {
+        "column": 3,
+        "row": 2
+      },
+      {
+        "column": 4,
+        "row": 2
+      },
+      {
+        "column": 5,
+        "row": 2
+      }
+    ],
+    "before": [
+      false,
+      true,
+      true
+    ],
+    "after": [
+      true,
+      false,
+      false
+    ],
+    "full_before": "1035332760",
+    "full_after": "1035330200"
+  },
+  "dimloom": {
+    "before": 145536,
+    "after": 0,
+    "press": 12
+  },
+  "productivity": {
+    "status": "concept fixture, no production app claim",
+    "move": {
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        false,
+        true
+      ]
+    },
+    "copy": {
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ]
+    }
+  }
+}

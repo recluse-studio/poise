@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Recluse Wordless Interaction Reference</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="reference" class="reference" data-mode="pegwell" aria-label="Recluse wordless puzzle interaction reference">
+    <aside class="identity-rail" aria-label="Reference mechanic">
+      <button class="identity-button is-active" id="choose-pegwell" type="button" aria-label="Show Pegwell jump reference" aria-pressed="true">
+        <span class="peg-identity" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="help-label">Pegwell</span>
+      </button>
+      <button class="identity-button" id="choose-dimloom" type="button" aria-label="Show Dimloom lens reference" aria-pressed="false">
+        <span class="lens-identity" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="help-label">Dimloom</span>
+      </button>
+      <div class="rail-spacer" aria-hidden="true"></div>
+      <button class="identity-button reference-help" id="open-help" type="button" aria-label="Open interaction explanation and accessibility settings">
+        <span class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="help-label">Explain</span>
+      </button>
+    </aside>
+
+    <section class="play-surface" aria-labelledby="surface-name">
+      <header class="surface-header">
+        <div class="material-seal" aria-hidden="true"><span></span></div>
+        <div>
+          <h1 id="surface-name" class="sr-only">Pegwell jump reference</h1>
+          <p class="help-label surface-title" id="visible-surface-name">Pegwell · jump relation</p>
+        </div>
+        <div class="state-beads" id="state-beads" aria-hidden="true">
+          <i class="is-current"></i><i></i><i></i><i></i>
+        </div>
+      </header>
+
+      <div class="board-frame">
+        <div id="board" class="board peg-board" role="group" aria-label="Pegwell reference tray"></div>
+        <svg id="relation-overlay" class="relation-overlay" aria-hidden="true"></svg>
+        <div id="completion-halo" class="completion-halo" aria-hidden="true"></div>
+      </div>
+
+      <div class="decision-dock" id="decision-dock" aria-label="Preview decision" hidden>
+        <button id="cancel-preview" class="state-card before-card" type="button" aria-label="Cancel preview and keep the current state">
+          <span class="mini-state" aria-hidden="true"></span>
+          <span class="help-label">Keep</span>
+        </button>
+        <div class="decision-channel" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button id="commit-preview" class="state-card after-card" type="button" aria-label="Commit the previewed consequence">
+          <span class="mini-state" aria-hidden="true"></span>
+          <span class="help-label">Commit</span>
+        </button>
+      </div>
+
+      <footer class="surface-tools">
+        <button id="recover" class="recovery-tool" type="button" aria-label="Undo the last committed consequence" disabled>
+          <span class="history-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="help-label">Undo</span>
+        </button>
+        <div id="visual-status" class="visual-status" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p id="live-status" class="sr-only" aria-live="polite">Pegwell reference ready.</p>
+      </footer>
+    </section>
+
+    <aside class="grammar-panel" aria-label="Object relationship consequence sequence">
+      <div class="grammar-spine" aria-hidden="true"></div>
+      <figure class="grammar-step" data-step="object">
+        <div class="grammar-visual object-visual" aria-hidden="true"></div>
+        <figcaption class="help-label">Object</figcaption>
+      </figure>
+      <figure class="grammar-step" data-step="relation">
+        <div class="grammar-visual relation-visual" aria-hidden="true"></div>
+        <figcaption class="help-label">Relationship</figcaption>
+      </figure>
+      <figure class="grammar-step" data-step="consequence">
+        <div class="grammar-visual consequence-visual" aria-hidden="true"></div>
+        <figcaption class="help-label">Consequence</figcaption>
+      </figure>
+      <figure class="grammar-step" data-step="recovery">
+        <div class="grammar-visual recovery-visual" aria-hidden="true"></div>
+        <figcaption class="help-label">Recovery</figcaption>
+      </figure>
+    </aside>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog" class="help-sheet">
+      <header>
+        <div class="folio-mark large" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <h2 id="help-title">The object carries the instruction</h2>
+          <p>The same sequence governs both puzzles: inspect an object, reveal the relation it controls, preview the exact changed state, then commit or return. Undo restores the previous state.</p>
+        </div>
+      </header>
+      <div class="help-sequence" aria-label="Interaction sequence">
+        <div><span class="help-object" aria-hidden="true"></span><strong>Inspect</strong><p>Focus and visual selection stay on the same object.</p></div>
+        <div><span class="help-relation" aria-hidden="true"></span><strong>Preview</strong><p>The affected objects and destination remain visible at usable size.</p></div>
+        <div><span class="help-consequence" aria-hidden="true"></span><strong>Commit</strong><p>The after-state is the control. No private glyph is required.</p></div>
+        <div><span class="help-recovery" aria-hidden="true"></span><strong>Recover</strong><p>The prior state remains available as a durable undo route.</p></div>
+      </div>
+      <fieldset>
+        <legend>Access modes</legend>
+        <label><input id="show-language" type="checkbox"> Show visible labels on the reference</label>
+        <label><input id="reduce-motion" type="checkbox"> Reduce motion</label>
+      </fieldset>
+      <p class="help-boundary">This is a source-bound interaction prototype. It does not establish human comprehension or product adoption. Every control retains a programmatic name, role and state.</p>
+      <button id="close-help" class="close-help" value="close">Return to the puzzle</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

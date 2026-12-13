@@ -1,0 +1,47 @@
+{
+  "app": "Rehearsal room and editor",
+  "contexts": [
+    {
+      "version": "2.0", "name": "Live rhythm game", "mode": "live",
+      "opening": "The lane and a fixed ring are already in view.",
+      "action": "Start a private run and match a beat.",
+      "feedback": "A mark remains where the beat was taken.",
+      "recovery": "End practice and keep the selected song.",
+      "breakpoint": "Hold service results until the track ends.",
+      "language": "Keep track identity, timing choice, bindings and captions.",
+      "input": "Use a key or a switch. Offer a step-by-step rehearsal.",
+      "transfer": "Move the target to a different beat."
+    },
+    {
+      "version": "2.0", "name": "Shared timeline", "mode": "connected",
+      "opening": "A selected take has two handles, time fields and a last saved version.",
+      "action": "Shorten the selection and preview it.",
+      "feedback": "Both ends of the proposed region and its exact duration change together.",
+      "recovery": "Reset the selection or restore the source. Check an interrupted save by request.",
+      "breakpoint": "Keep all questions still while recording.",
+      "language": "Keep time, units, names, rights and the real destination.",
+      "input": "Edit a timestamp from the keyboard instead of dragging a grip.",
+      "transfer": "Choose a shorter take with a different in point."
+    }
+  ],
+  "attention": {
+    "loop_owner": "oldest_question", "protect_input": true,
+    "idle_hints": false, "sound_on_start": false, "haptics_on_start": false,
+    "notifications_on_start": false, "game_notices": false
+  },
+  "reduce_motion_fallback": true,
+  "visible_ui_strings": ["In", "Out", "Duration", "Keep both versions", "Save unconfirmed. Check this request."],
+  "controls": [
+    {"id":"play","role":"button","accessible_name":"Start rehearsal","target_size_pt":64},
+    {"id":"stop","role":"button","accessible_name":"End rehearsal","target_size_pt":64},
+    {"id":"tap","role":"button","accessible_name":"Match beat","target_size_pt":88},
+    {"id":"step","role":"button","accessible_name":"Step one beat","target_size_pt":64},
+    {"id":"input","role":"textbox","accessible_name":"Start time in seconds","target_size_pt":60},
+    {"id":"output","role":"textbox","accessible_name":"End time in seconds","target_size_pt":60},
+    {"id":"preview","role":"button","accessible_name":"Preview region","target_size_pt":60},
+    {"id":"reset","role":"button","accessible_name":"Restore whole take","target_size_pt":60},
+    {"id":"save","role":"button","accessible_name":"Save a new edit","target_size_pt":60},
+    {"id":"replace","role":"button","accessible_name":"Replace shared edit","target_size_pt":60,
+     "requires_confirmation":true,"consequence":"Replace the whole shared edit of Take 4 for everyone. The source recording stays intact."}
+  ]
+}

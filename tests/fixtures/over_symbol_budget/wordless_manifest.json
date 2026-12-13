@@ -1,0 +1,7 @@
+{
+  "app": "FixtureOverBudget",
+  "platform": "ios",
+  "reduce_motion_fallback": true,
+  "symbols": ["nav.back", "sys.undo", "sys.restart", "sys.hint", "act.tap", "act.place", "sys.sound", "sys.save", "nav.door"],
+  "controls": [{"id": "back", "icon": "nav.back", "accessible_name": "Back", "target_size_pt": 64}]
+}

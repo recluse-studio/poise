@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Poise · Marks on a scene</title>
+<style>
+@@CSS@@
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(12px,4vw,56px);color:var(--poise-ink);background:var(--poise-ground);font:1rem/1.5 Georgia,serif}
+main{max-width:1100px;margin:auto}h1,h2{font-weight:400;color:var(--poise-bone)}
+h1{font-size:clamp(2rem,6vw,4.8rem);letter-spacing:-.04em;line-height:1.08;margin:.45em 0}
+a{color:inherit}header,footer,#apps{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+header,footer{justify-content:space-between}
+header,.row,small,button{font: .875rem/1.35 ui-monospace,monospace}
+.panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem;margin-block:2rem}
+button{border:0;border-radius:10px;min-height:48px;color:var(--poise-ink);background:var(--poise-lift);padding:10px 14px;cursor:pointer}
+button:is(:hover,[aria-pressed=true]){background:var(--poise-rise);color:var(--poise-bone)}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--poise-bone);outline-offset:4px}
+button:disabled{opacity:.8;cursor:default}
+#marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px}
+.icon-cell{display:grid;place-items:center;padding:0;aspect-ratio:1;position:relative}
+.icon-cell[aria-pressed=true]::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;position:absolute;bottom:6px}
+.scene{position:relative;height:clamp(300px,48vw,510px);overflow:hidden;border-radius:var(--poise-sheet);display:grid;place-items:center}
+#backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#sample{isolation:isolate;color:var(--poise-bone);background:var(--poise-ground);border-radius:var(--poise-panel);padding:17px;display:grid}
+#sample svg{width:58px;height:58px}
+#focus-action{display:grid}
+.move-breathe{animation:poise-wait var(--poise-breath) var(--poise-breathCurve) infinite}
+.row{margin-block:1rem;display:flex;gap:.7rem;flex-wrap:wrap}
+@media(max-width:780px){.panel{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.move-breathe{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html#marks">Poise · Back to the book</a><small>Recluse Studio</small></header>
+<h1>Marks on a scene</h1>
+<p>Choose a mark and look for it against each background. Keep the drawing fixed while you change the light.</p>
+<nav id="apps" aria-label="Background"></nav>
+<div class="panel">
+<section aria-label="Preview">
+<div class="scene"><img id="backdrop" alt=""><div id="sample"><div id="focus-action"></div></div></div>
+<div class="row"><button data-move-id="move.breathe" aria-pressed="false">Waiting for a choice</button>
+<button id="btn-still" aria-pressed="false">Reduce motion</button></div>
+</section>
+<section aria-labelledby="active"><h2 id="active" aria-live="polite"></h2>
+<div id="marks"></div><p id="note"></p></section>
+</div>
+<footer><small>Poise @@VERSION@@</small><a href="index.html#world/studio">Check contrast on a painting</a></footer>
+</main>
+<script>
+const data=@@DATA@@, images=@@IMAGES@@;
+const one=s=>document.querySelector(s);
+function choices(parent, items, key, render, select){
+ const group=one(parent);
+ for(const [id,value] of Object.entries(items)){
+  const button=document.createElement('button');
+  button.setAttribute(key,id);
+  render(button,id,value);
+  group.append(button);
+  button.onclick=()=>{
+   for(const option of group.children)option.setAttribute('aria-pressed',String(option===button));
+   select(id,value);
+  };
+ }
+ group.firstElementChild.click();
+}
+choices('#apps',images,'data-app-id',(b,id)=>b.textContent=id,(id,image)=>{
+ one('#backdrop').src=image;
+ one('.scene').setAttribute('aria-label',id+' backdrop');
+});
+choices('#marks',data.marks,'data-icon-id',(b,id,m)=>{
+ b.className='icon-cell';
+ b.setAttribute('aria-label',m.label);
+ b.innerHTML=m.svg;
+},(id,m)=>{
+ one('#focus-action').innerHTML=m.svg;
+ one('#active').textContent=m.label;
+ one('#note').textContent=m.meaning;
+});
+const pref=matchMedia('(prefers-reduced-motion:reduce)');
+let question=false,reduced=false;
+function sync(){
+ const still=reduced||pref.matches;
+ one('#focus-action').classList.toggle('move-breathe',question&&!still&&!document.hidden);
+ one('[data-move-id]').setAttribute('aria-pressed',String(question));
+ one('#btn-still').setAttribute('aria-pressed',String(still));
+ one('#btn-still').disabled=pref.matches;
+}
+one('[data-move-id]').onclick=()=>{question=!question;sync()};
+one('#btn-still').onclick=()=>{reduced=!reduced;sync()};
+pref.addEventListener('change',sync);
+document.addEventListener('visibilitychange',sync);
+sync();
+document.body.dataset.workbenchReady='true';
+</script>
+</body></html>

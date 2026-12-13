@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Poise · Recluse Studio</title>
+<link rel="icon" href="@@MARK@@">
+<style>
+@font-face{font-family:Bodoni;src:url(data:font/ttf;base64,@@BODONI@@) format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:Bodoni;src:url(data:font/ttf;base64,@@ITALICS@@) format('truetype');font-style:italic;font-weight:400 700;font-display:swap}
+@@INLINE_CSS@@
+</style>
+<style data-poise-scene>@@OPENING_CSS@@</style>
+</head>
+<body>
+<section id="poise-opening" role="main" aria-label="@@LANDMARK@@" data-poise-wordless data-step="waiting" data-phase="rest" data-hint="0">
+  <button type="button" data-poise-tile aria-label="@@FIRST_NAME@@">@@FIRST_MARK@@</button>
+  <a role="button" href="Poise.pdf" data-poise-index aria-label="@@BOOK_NAME@@">@@BOOK_MARK@@</a>
+  <div data-poise-hint aria-hidden="true"></div>
+  <span role="status" aria-live="polite" aria-atomic="true"></span>
+</section>
+<div id="poise-reading" hidden inert>
+<a href="#page" class="skip">Skip to the current chapter</a>
+<header id="head">
+ <div class="wrap headrow">
+  <a href="#cover" class="brand" aria-label="Recluse Studio, book cover"><img src="@@MARK@@" alt=""><span>Recluse Studio</span></a>
+  <span id="running" class="running"></span>
+  <nav aria-label="Book tools" id="tools"></nav>
+ </div>
+</header>
+<main id="page" tabindex="-1"></main>
+<footer id="foot" aria-label="Chapter navigation"></footer>
+<dialog id="panel" aria-labelledby="panel-title"></dialog>
+<p role="status" id="announce" class="sr"></p>
+</div>
+<div id="print"></div>
+<noscript><style>[data-poise-tile]{display:none!important}</style></noscript>
+<!-- Rough.js by Preet Shihn, MIT. The reader includes the full license under Reading settings. -->
+<script data-poise-scene>@@OPENING_JS@@</script>
+<script>@@LIBRARY@@</script>
+<script>
+'use strict';
+const PACKET = @@PACKET@@;
+@@SCRIPTS@@
+</script>
+</body></html>

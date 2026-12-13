@@ -1,0 +1,96 @@
+{
+  "reviewed": "2026-12-13",
+  "scope": "Design references and native screen primitives, read only. Understory describes a proposal. See UNIFIED_SPEC.md for the adopted decisions.",
+  "references": [
+    {
+      "project": "Understory",
+      "path": "understory/design-book/index.html",
+      "sha256": "2d24bb506d81bbc56bdf5064f3b053f852e02073e1074fa3c46e7244b9b52df3"
+    },
+    {
+      "project": "Understory",
+      "path": "understory/design-book/book.js",
+      "sha256": "2b07afa8c7e7885bedfe71d781f71a667426c14d3e08c0ac89a9942fea1c2d79"
+    },
+    {
+      "project": "Understory",
+      "path": "understory/design-book/book.css",
+      "sha256": "5ecc4f1ae98c8e78f98069fbe8f70cd9e1899422a1bb104367c84d92376bf80b"
+    },
+    {
+      "project": "Understory",
+      "path": "understory/design-book/icons.js",
+      "sha256": "fd6799d37866541a1b41779c6196e254fd196c0990debd3fff77efc107aaf860"
+    },
+    {
+      "project": "Woodland",
+      "path": "jeffries/design-site/calm.html",
+      "sha256": "c1c5f01944bc1a437d4cd4f03cc6d0dc2eca4d31b4b6c7eee5a15654f3e0083c"
+    },
+    {
+      "project": "Woodland",
+      "path": "jeffries/design-site/screen.html",
+      "sha256": "5ef600f793da5f4a162ca57f11bb652beb44c2fa561fc1099b4dd22eaa1804e0"
+    },
+    {
+      "project": "Woodland",
+      "path": "jeffries/design-site/wood.html",
+      "sha256": "2f66dfef310194cee811e5ad19e3dc54a88431b1a2b826001b4a51c256b67ec5"
+    },
+    {
+      "project": "Woodland",
+      "path": "jeffries/design-site/icons.html",
+      "sha256": "36a28b20623cbd0b2aede0ea6370640b8bf2397e13497fcd4328fab7dbdb0122"
+    },
+    {
+      "project": "Woodland",
+      "path": "jeffries/design-site/fidelities.html",
+      "sha256": "4cc0d43cecab40ee88637135d453f041df65196633094e62b3e81db00791b5cd"
+    },
+    {
+      "project": "Woodland",
+      "path": "jeffries/design-site/style.css",
+      "sha256": "4f94b57884e42692cd86bea1dac4d295ca4a959d5aeb0bcbee688c9170308562"
+    },
+    {
+      "project": "Woodland",
+      "path": "jeffries/woodland-graph/research/calm-computing.md",
+      "sha256": "c946f418160418b624ff82b63e1bf7314a148fb1bb2d4f3f3cf883617a80b986"
+    },
+    {
+      "project": "Woodland screen",
+      "path": "jeffries/Woodland/WoodlandKit/Sources/Screen/Calm.swift",
+      "sha256": "3b350bceb688b06282b2e5c3ec21e801cf04ca2c3e252e8c450e232edd9778ff"
+    },
+    {
+      "project": "Woodland screen",
+      "path": "jeffries/Woodland/WoodlandKit/Sources/Screen/Tone.swift",
+      "sha256": "b5c853451831849327dddf66daec5305d1b8a8e042f3313cfcc56ee96e7f5185"
+    },
+    {
+      "project": "Woodland screen",
+      "path": "jeffries/Woodland/WoodlandKit/Sources/Screen/Draft.swift",
+      "sha256": "cddf93c41e782a1264ba2fe8a6cd3110fe3c71689ca4dbf3ae507d5e63f48e46"
+    },
+    {
+      "project": "Woodland screen",
+      "path": "jeffries/Woodland/WoodlandKit/Sources/Screen/Spoken.swift",
+      "sha256": "83a0aaea79f5da4a701d54d8af371fb4e2bda23d8553fe1fa858d03b65192490"
+    },
+    {
+      "project": "Woodland screen",
+      "path": "jeffries/Woodland/WoodlandKit/Sources/Screen/ReduceMotion.swift",
+      "sha256": "d5bc008519ccfef1c1a9dbd1292109dde6c17bfe3c5c2c64fb153d5912057e9f"
+    },
+    {
+      "project": "Woodland screen",
+      "path": "jeffries/Woodland/WoodlandKit/Sources/Screen/Columns.swift",
+      "sha256": "c1ff67ea6e6aa14a946266a64cac00bdf8377d615326f7d1606c6db920f12793"
+    },
+    {
+      "project": "Woodland screen",
+      "path": "jeffries/Woodland/WoodlandKit/Sources/Screen/Fades.swift",
+      "sha256": "9629daccd4aeff942816747e2bc71f99122f0d77fef2afa17a9b3136aaaf7504"
+    }
+  ]
+}

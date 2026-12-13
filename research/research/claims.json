@@ -1,0 +1,1386 @@
+[
+  {
+    "claim_id": "WUI-C001",
+    "claim": "A visually wordless control still needs a programmatic name that describes its purpose; the name may remain hidden from the ordinary visual surface.",
+    "claim_type": "accessibility_requirement",
+    "lane_ids": [
+      "L01",
+      "L06"
+    ],
+    "scope": "Interactive non-text controls on web-like interfaces, with corresponding native accessibility APIs by adaptation.",
+    "source_ids": [
+      "WUI-S001",
+      "WUI-S004"
+    ],
+    "supported_facts": [
+      "WCAG 1.1.1 requires a purpose-describing name for non-text controls.",
+      "WAI-ARIA guidance shows that aria-label can supply a name that is not visually rendered."
+    ],
+    "researcher_inference": "The project can pursue no visible words without treating silence in the accessibility tree as part of the aesthetic.",
+    "editorial_classification": "non-negotiable boundary",
+    "counterevidence": "A visible label is often more discoverable for sighted users and is recommended by many design systems; hidden naming solves assistive identification, not visual comprehension.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Correct naming does not prove correct role, state, focus order, action or assistive-technology output.",
+    "confidence": "high",
+    "status": "accepted",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Applicable platform accessibility APIs or normative requirements change."
+  },
+  {
+    "claim_id": "WUI-C002",
+    "claim": "No essential visual state in a wordless interface may depend on color alone; it needs another visible distinction such as shape, value, pattern, boundary or position.",
+    "claim_type": "accessibility_requirement",
+    "lane_ids": [
+      "L02",
+      "L05",
+      "L06"
+    ],
+    "scope": "Visual information, action prompts, responses and distinctions covered by WCAG 2.2 Success Criterion 1.4.1.",
+    "source_ids": [
+      "WUI-S002"
+    ],
+    "supported_facts": [
+      "WCAG 1.4.1 prohibits color as the only visual means of conveying relevant information or action."
+    ],
+    "researcher_inference": "Wordless interfaces need a state grammar that remains legible in monochrome, not merely a palette.",
+    "editorial_classification": "non-negotiable boundary",
+    "counterevidence": "Color remains useful as a redundant cue and may be the fastest cue for some users; the claim does not call for removing it.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "A second cue can still be too subtle, too small or semantically unclear and must be tested at actual size.",
+    "confidence": "high",
+    "status": "accepted",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "The proposed state is decorative rather than informational, or the governing accessibility requirement changes."
+  },
+  {
+    "claim_id": "WUI-C003",
+    "claim": "Essential feedback should be available through more than one compatible mode, with the significance of the event matched to the prominence and interruption of the feedback.",
+    "claim_type": "design_framework",
+    "lane_ids": [
+      "L03",
+      "L06",
+      "L12"
+    ],
+    "scope": "Small applications that can present visual, auditory, tactile and assistive feedback, especially on Apple platforms.",
+    "source_ids": [
+      "WUI-S005",
+      "WUI-S006",
+      "WUI-S012"
+    ],
+    "supported_facts": [
+      "Universal Design Principle Four calls for redundant pictorial, verbal and tactile presentation of essential information.",
+      "Apple recommends multiple accessible feedback modes and matching interruption to significance."
+    ],
+    "researcher_inference": "A wordless app can use a visual state change as the ordinary cue, a haptic or sound as reinforcement, and an accessibility announcement as the semantic equivalent.",
+    "editorial_classification": "adopted design direction",
+    "counterevidence": "Too many simultaneous cues can become noisy, fatiguing or confusing; routine events may need quiet local feedback rather than every modality.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "The sources recommend a pattern but do not assign universal cue mappings or prove comprehension in a specific app.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Task testing shows multimodal feedback slows, startles or misleads users, or the device lacks a mode."
+  },
+  {
+    "claim_id": "WUI-C004",
+    "claim": "Icon comprehension depends on familiarity with the represented domain as well as cultural context; a polished or standardized-looking icon cannot be presumed to travel unchanged across populations.",
+    "claim_type": "empirical_comprehension",
+    "lane_ids": [
+      "L02",
+      "L07",
+      "L08",
+      "L13"
+    ],
+    "scope": "Medical icons tested in rural Tanzania and the United States, supported by a broader government review of symbol research.",
+    "source_ids": [
+      "WUI-S007",
+      "WUI-S008"
+    ],
+    "supported_facts": [
+      "Zender and Cassedy attributed 33 of 47 poorly comprehended icons to knowledge or technology unfamiliarity and five to broader cultural differences in their sample.",
+      "Collins’ review finds that intended-user characteristics and experimental evaluation matter to symbol effectiveness."
+    ],
+    "researcher_inference": "App research should test what people think a control means and what they would do, rather than asking whether the artwork looks clear.",
+    "editorial_classification": "central caution",
+    "counterevidence": "Some long-established symbols and direct depictions do transfer well within particular populations and tasks; the evidence does not show that all icons fail cross-culturally.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "The principal empirical study is medical, two-country and modest in sample size, with limited education data; app populations need their own tests.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "A larger directly relevant software study supports a narrower or contrary account of knowledge and culture effects."
+  },
+  {
+    "claim_id": "WUI-C005",
+    "claim": "A shared vocabulary should preserve a learned meaning and behavior across repeated uses, but reuse is a design hypothesis until comprehension and task transfer are tested.",
+    "claim_type": "project_design_rule",
+    "lane_ids": [
+      "L02",
+      "L03",
+      "L04",
+      "L13"
+    ],
+    "scope": "Recluse Studio wordless interfaces, with REC-319 as the narrower RPG application.",
+    "source_ids": [
+      "WUI-S008",
+      "WUI-S015"
+    ],
+    "supported_facts": [
+      "The repository brief requires stable meanings across play and diagrams and explicitly withholds claims of implementation and testing.",
+      "Collins describes both standardization needs and the insufficiency of graphic consistency without user evaluation."
+    ],
+    "researcher_inference": "The broad programme should maintain a versioned core vocabulary and record gaps instead of allowing every app to invent a private dialect.",
+    "editorial_classification": "adopted project rule",
+    "counterevidence": "A symbol may need contextual adaptation or may not transfer from an RPG to a productivity app; forced uniformity can preserve the wrong meaning.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "No shared vocabulary has yet been implemented or tested across applications.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Cross-app tests show that a stable form creates systematic misunderstanding or platform conventions conflict."
+  },
+  {
+    "claim_id": "WUI-C006",
+    "claim": "Motion may reinforce a relation or state change, but it must not be the only carrier of meaning and nonessential movement needs a reduced or disabled equivalent.",
+    "claim_type": "accessibility_and_motion",
+    "lane_ids": [
+      "L03",
+      "L06",
+      "L11"
+    ],
+    "scope": "Interaction-triggered motion and animated icons in web and Apple-style interfaces.",
+    "source_ids": [
+      "WUI-S003",
+      "WUI-S011",
+      "WUI-S016"
+    ],
+    "supported_facts": [
+      "WCAG guidance requires a route to disable nonessential interaction-triggered motion.",
+      "Material guidance uses animation to connect icon states.",
+      "Apple recommends purposeful, optional, brief motion with alternative feedback."
+    ],
+    "researcher_inference": "A save control can compress into a completed shape while its static final form, haptic and accessibility state carry the same result without animation.",
+    "editorial_classification": "adopted design direction",
+    "counterevidence": "Animation can obscure a change when it is too fast, too complex, peripheral or interrupted; a discrete before/after state may be clearer.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "The cited design systems do not supply comprehension outcomes for a particular custom transition.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Reduced-motion behavior or task testing shows the state is not recoverable without movement."
+  },
+  {
+    "claim_id": "WUI-C007",
+    "claim": "For exact quantitative comparison, encodings based on position along a common scale generally support more accurate judgments than encodings that require angle or area judgments.",
+    "claim_type": "empirical_graphical_perception",
+    "lane_ids": [
+      "L05",
+      "L13"
+    ],
+    "scope": "Elementary graphical-perception tasks in the Cleveland and McGill experimental programme; not every chart-reading task.",
+    "source_ids": [
+      "WUI-S009"
+    ],
+    "supported_facts": [
+      "Cleveland and McGill order elementary graphical tasks by observed accuracy and apply the ordering as a design framework."
+    ],
+    "researcher_inference": "A tiny expense app should compare spending categories by aligned position or length before resorting to unlabeled sectors or bubbles.",
+    "editorial_classification": "qualified data-display rule",
+    "counterevidence": "The authors call the ordering a framework rather than a precise prescription, and some tasks prioritize pattern, part-to-whole impression or compactness over exact comparison.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "This first pass needs a fuller extraction of the original participant/task record and newer replications before broad adoption.",
+    "confidence": "low",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "A directly inspected replication changes the ordering for the app’s actual task or population."
+  },
+  {
+    "claim_id": "WUI-C008",
+    "claim": "A wordless procedure should show a visible starting state, the action or relation to perform, and the resulting state in a sequence that can be paused and revisited.",
+    "claim_type": "nonverbal_instruction_hypothesis",
+    "lane_ids": [
+      "L04",
+      "L10",
+      "L11"
+    ],
+    "scope": "One-time small-app onboarding and recovery procedures.",
+    "source_ids": [],
+    "supported_facts": [],
+    "researcher_inference": "The proposed form combines the current repository’s before/action/after direction with discovery leads from pictorial-instruction and animation research.",
+    "editorial_classification": "research hypothesis",
+    "counterevidence": "Static sequences can omit timing, force or orientation; animation can move too quickly; a familiar task may need no tutorial at all.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "No directly inspected claim-bearing study has yet been linked; S013 and S014 remain context-only leads.",
+    "confidence": "low",
+    "status": "draft",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Direct instruction research or task testing supports, narrows or rejects the sequence."
+  },
+  {
+    "claim_id": "WUI-C009",
+    "claim": "Universal design is a process of accommodating diverse use, perception and error; it does not warrant calling one wordless vocabulary universally understood.",
+    "claim_type": "framework_boundary",
+    "lane_ids": [
+      "L01",
+      "L06",
+      "L07"
+    ],
+    "scope": "The 1997 Principles of Universal Design as a design heuristic.",
+    "source_ids": [
+      "WUI-S006"
+    ],
+    "supported_facts": [
+      "The principles call for flexibility, perceptible information and tolerance for error and explicitly retain cultural and other design concerns outside the seven-principle usability frame."
+    ],
+    "researcher_inference": "Use ‘shared’, ‘tested with’, or ‘versioned’ rather than ‘universal’ unless a defined population and test supports the stronger term.",
+    "editorial_classification": "terminology boundary",
+    "counterevidence": "The framework itself uses the name Universal Design and seeks the broadest practicable use; the boundary concerns claims of achieved comprehension, not the aspiration.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "The principles are not a controlled study and do not define a product-specific acceptance test.",
+    "confidence": "high",
+    "status": "accepted",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "The programme defines and proves a narrower population-specific universal condition."
+  },
+  {
+    "claim_id": "WUI-C010",
+    "claim": "Icon-only interaction is an evidence-demanding exception rather than a safe default: an icon can carry several plausible meanings even when it is graphically clear.",
+    "claim_type": "institutional_design_guidance",
+    "lane_ids": [
+      "L02",
+      "L03",
+      "L13"
+    ],
+    "scope": "Government digital services and the programme’s deliberate departure from their visible-label default.",
+    "source_ids": [
+      "WUI-S010"
+    ],
+    "supported_facts": [
+      "GOV.UK advises avoiding icons in most cases because people can understand a single icon differently and recommends visible labels alongside them."
+    ],
+    "researcher_inference": "Removing labels raises the proof burden: direct manipulation, state continuity, teaching and task tests must replace the information the label would have supplied.",
+    "editorial_classification": "counterposition to the programme",
+    "counterevidence": "Frequent expert workflows and conventional media controls can benefit from icons, and the same GOV.UK guidance acknowledges scanning benefits in familiar case-working systems.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Institutional guidance is not a controlled experiment and reflects the risk profile of public services.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Direct task tests show a particular icon-only interaction is more discoverable and no less accurate than the labelled control for its defined users."
+  },
+  {
+    "claim_id": "WUI-C011",
+    "claim": "Direct manipulation of a recognizable object or state may communicate more reliably than an abstract action mark when the action-result mapping remains visible.",
+    "claim_type": "interaction_hypothesis",
+    "lane_ids": [
+      "L03",
+      "L04",
+      "L09"
+    ],
+    "scope": "Small file, media, task and inventory applications.",
+    "source_ids": [],
+    "supported_facts": [],
+    "researcher_inference": "Dragging a clipped audio region toward a visible waste well may expose object, action and destination more directly than an unfamiliar glyph, provided there is also a button and accessibility action.",
+    "editorial_classification": "research hypothesis",
+    "counterevidence": "Gestures can be undiscoverable, difficult for people with limited dexterity and unavailable to keyboard or switch users.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Requires direct manipulation and alternative-input research plus task testing.",
+    "confidence": "low",
+    "status": "draft",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Evidence or task tests establish the mapping and equivalent routes."
+  },
+  {
+    "claim_id": "WUI-C012",
+    "claim": "A sound or haptic cue should be tied to a clear action or event, used consistently and sparingly, and paired with a visual and programmatic equivalent for essential information.",
+    "claim_type": "platform_feedback_guidance",
+    "lane_ids": [
+      "L03",
+      "L06",
+      "L12"
+    ],
+    "scope": "Apple-platform small apps with sound and haptic capability.",
+    "source_ids": [
+      "WUI-S005",
+      "WUI-S012"
+    ],
+    "supported_facts": [
+      "Apple recommends haptics in addition to audio and visual cues in addition to sound.",
+      "Apple’s feedback guidance ties delivery mode and interruption to event significance."
+    ],
+    "researcher_inference": "Use one light selection tick for discrete movement, a distinct completion event for a committed result, and no continuous ornamental vibration.",
+    "editorial_classification": "adopted platform direction",
+    "counterevidence": "Device settings, hardware, environment and sensory differences can remove or alter the cue; overuse diminishes meaning.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "The sources do not prove a universal tactile or auditory vocabulary.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Platform behavior changes or tests show the cue is surprising, ambiguous or fatiguing."
+  },
+  {
+    "claim_id": "WUI-C013",
+    "claim": "Adopting a symbol requires evidence beyond graphic consistency: evaluation should include meaning, detection, discrimination, recognition, salience, intended action and observed task behavior where relevant.",
+    "claim_type": "evaluation_method",
+    "lane_ids": [
+      "L02",
+      "L07",
+      "L08",
+      "L13"
+    ],
+    "scope": "Symbols used for navigation, control, status and consequential actions.",
+    "source_ids": [
+      "WUI-S007",
+      "WUI-S008"
+    ],
+    "supported_facts": [
+      "Collins identifies several distinct performance dimensions and warns that graphic and understandability evaluations are often separated.",
+      "Zender and Cassedy use open-ended questions about meaning and intended action, scored by multiple evaluators."
+    ],
+    "researcher_inference": "The programme’s minimum symbol test should ask both ‘what does this mean?’ and ‘what would you do?’, then run the actual task and record errors and recovery.",
+    "editorial_classification": "adopted test method",
+    "counterevidence": "A full battery may be disproportionate for a decorative or reversible low-risk mark; the method should scale with consequence.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Neither source supplies a ready-made protocol for every app, disability or input method.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "A more current standard supplies a stronger app-specific symbol-testing method."
+  },
+  {
+    "claim_id": "WUI-C014",
+    "claim": "REC-319 is a related but narrower RPG vocabulary task; the wordless-ui programme also covers productivity apps, data displays and general digital interaction.",
+    "claim_type": "project_scope",
+    "lane_ids": [
+      "L01",
+      "L14"
+    ],
+    "scope": "Kafka and Reclusestudio Linear project records on 8 November 2026.",
+    "source_ids": [
+      "WUI-S015"
+    ],
+    "supported_facts": [
+      "The repository file and issue specify RPG play and informational diagrams, preserve existing games and withhold implementation/test claims."
+    ],
+    "researcher_inference": "Research may feed the RPG task, but general app evidence and weekly editorial work remain owned here.",
+    "editorial_classification": "programme boundary",
+    "counterevidence": "Some foundational vocabulary may ultimately be shared across RPG and productivity contexts, but that transfer has not been demonstrated.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "This is an operational scope record, not a usability finding.",
+    "confidence": "high",
+    "status": "accepted",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Drew changes either programme’s scope or consolidates the work explicitly."
+  },
+  {
+    "claim_id": "WUI-C015",
+    "claim": "A bounded digital control with discrete values should align movement with displayed change, give immediate feedback for each accepted step, resist accidental drift and make its endpoints perceptible.",
+    "claim_type": "control_display_adaptation",
+    "lane_ids": [
+      "L03",
+      "L09",
+      "L12"
+    ],
+    "scope": "A small timer, interval setter or other bounded productivity control adapted from NASA crew-interface requirements.",
+    "source_ids": [
+      "WUI-S017"
+    ],
+    "supported_facts": [
+      "NASA requires positive indication of crew-initiated control input, compatible control-display movement, detents for discrete steps and clear stops at functional range limits."
+    ],
+    "researcher_inference": "A flat interval dial can emulate those relations with stable snap points, one visual state change and optional haptic or audio feedback per accepted step, plus a non-wrapping stop at each endpoint.",
+    "editorial_classification": "qualified cross-domain adaptation",
+    "counterevidence": "The same NASA standard requires labels for many interface items. A visually wordless dial may leave purpose, units or step size unclear, and a screen cannot reproduce physical resistance or a mechanical stop.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Compare snap and no-snap controls, with and without wrapping, using overshoot, duplicate input, endpoint recovery and exact-target error; repeat with haptics off and with keyboard, switch and screen-reader operation.",
+    "limitations": "This is a transfer from a safety-critical spaceflight standard, not consumer-app usability evidence. It does not prove symbol comprehension, discoverability or a preferred visual form.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Consumer control-display evidence or direct task tests contradict the mapping, feedback or endpoint adaptation."
+  },
+  {
+    "claim_id": "WUI-C016",
+    "claim": "A visually wordless interactive control needs a short, stable, localized programmatic input name, but the hidden name alone does not make the spoken command discoverable; speech-input operation needs a platform-supported discovery route such as item-name or number overlays and direct runtime verification.",
+    "claim_type": "speech_input_accessibility_boundary",
+    "lane_ids": [
+      "L03",
+      "L06",
+      "L07",
+      "L13"
+    ],
+    "scope": "Small games and productivity apps that remove visible words from common controls while supporting speech input, initially on Apple platforms with a web-accessibility boundary.",
+    "source_ids": [
+      "WUI-S018",
+      "WUI-S019",
+      "WUI-S020"
+    ],
+    "supported_facts": [
+      "W3C documents that speech-input users commonly speak visible labels and that label/name mismatches can cause failed or hidden commands.",
+      "W3C explicitly states that SC 2.5.3 does not apply when a visible text label does not exist.",
+      "Apple documents alternate input labels for Voice Control and Full Keyboard Access and allows a view to remain referable by its accessibility label.",
+      "Apple documents system overlays that expose item names, numbers or a grid."
+    ],
+    "researcher_inference": "A wordless system should keep one concise localized canonical name per action, add only necessary localized aliases, and test the control through the platform's name/number discovery route. The ordinary visual surface can remain wordless, but an access-mode overlay or spoken announcement may contain language.",
+    "editorial_classification": "qualified accessibility boundary and platform adaptation",
+    "counterevidence": "A system overlay may cover the visual design, introduce words or numbers, expose duplicate or poor names, or fail to recognize a custom-rendered control. For a frequent, consequential or collision-prone action, a persistent visible label may still be the safer design.",
+    "conflicts_with": [],
+    "discriminating_evidence": "On each supported platform and locale, start with the control's command phrase unknown; reveal the platform name/number overlay, invoke the control by name and by number, and record missing items, duplicate names, recognition errors, wrong activations, state feedback, cancel/recovery and whether keyboard, switch and screen-reader routes reach the same result. The design fails the speech route if the intended control cannot be found and invoked without a private memorized alias.",
+    "limitations": "The sources establish standards guidance and Apple platform mechanisms, not human comprehension, cross-platform parity, localization quality or behavior in the current app engine. No participant or device test was performed in this pass.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Runtime tests show the custom control is absent from overlays, names collide, localized speech cannot invoke it reliably, or direct user evidence favors persistent visible language."
+  },
+  {
+    "claim_id": "WUI-C017",
+    "claim": "A wordless state change may use brief motion to preserve correspondence between a small number of stable objects, but motion must not be the only record of cause or consequence: the interface should leave an inspectable final state and, when comparison or interruption matters, a static before/after, trail or equivalent history that also works with motion reduced.",
+    "claim_type": "qualified_motion_continuity_adaptation",
+    "lane_ids": [
+      "L03",
+      "L04",
+      "L06",
+      "L11",
+      "L13"
+    ],
+    "scope": "Small games and productivity apps showing a bounded object move, state change or transfer; adapted cautiously from controlled data-visualization studies and current motion-accessibility guidance.",
+    "source_ids": [
+      "WUI-S021",
+      "WUI-S022",
+      "WUI-S023"
+    ],
+    "supported_facts": [
+      "In Heer and Robertson's tested data-graphic transitions, animation improved target tracking over an immediate static change, while short or heavy staging sometimes increased error.",
+      "In Robertson and colleagues' trend tasks, static small multiples were more accurate overall and faster for analysis; participants reported losing moving points and replayed animation to find where to focus.",
+      "W3C requires a route to disable nonessential interaction-triggered motion at Level AAA and records serious vestibular harms."
+    ],
+    "researcher_inference": "For a bounded app action, keep identity stable across source and destination, use at most the motion needed to expose the causal path, and preserve the consequence as a queryable state. When motion is reduced, replace travel with simultaneous source/destination emphasis and a static causal residue rather than deleting the relation.",
+    "editorial_classification": "qualified cross-domain behavioral adaptation",
+    "counterevidence": "Animation can be the fastest presentation for a clean, small transition, and an accumulating trail or before/after strip can add clutter. Heavy staging, many moving objects and reversing paths can make tracking worse rather than better.",
+    "conflicts_with": [],
+    "discriminating_evidence": "For one bounded game move and one task-card transfer, compare immediate cut, short correspondence motion and motion plus static residue. Repeat with motion disabled and after a five-second interruption. Record object/source/destination identification, wrong-object or wrong-destination errors, replay requests, focus retention, recovery and task time. Reject any design whose required consequence cannot be recovered with motion off or whose extra staging increases errors.",
+    "limitations": "The empirical sources test statistical graphics, not the proposed game or productivity interactions. No app, device, assistive-technology or participant test was performed, and no universal duration or staging count is supported.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Product tests show that the static residue causes more confusion than it resolves, a platform cannot expose equivalent nonvisual history, or evidence from the target population contradicts the correspondence benefit."
+  },
+  {
+    "claim_id": "WUI-C018",
+    "claim": "A wordless interface with persistence should distinguish the working action result from the confirmed retained result, preserve recoverable failure, and expose each relevant status through the real accessibility stack.",
+    "claim_type": "qualified_behavioral_adaptation",
+    "lane_ids": [
+      "L03",
+      "L04",
+      "L06",
+      "L13"
+    ],
+    "scope": "Small editable or resumable apps; two original W3C guidance documents and retained Enterprise pilot evidence inform an untested design proposal.",
+    "source_ids": [
+      "WUI-S024",
+      "WUI-S025"
+    ],
+    "supported_facts": [
+      "The cited guidance covers accessible status and proportionate error safeguards; see the source records for their precise scope."
+    ],
+    "researcher_inference": "Use separate working and retained revision identities. Retry persistence without repeating the action. Compare actual object arrangements where legible; test that visual relation instead of assuming it works.",
+    "editorial_classification": "source-constrained design hypothesis",
+    "counterevidence": "Extra comparison panels can be mistaken for goals or undo previews; confirmation on every ordinary edit adds friction. A reference without storage must not show fictional retention.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Induce a safe delayed or failed save, interrupt briefly, then record predictions of restart state and retry consequence before revealing outcomes. Check actual accessible announcements and recovery routes.",
+    "limitations": "No persistence, native access or participant test executed. The sources do not prescribe a two-revision visual design or prove it comprehensible.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Actual product evidence shows the visual distinction misleads, storage boundaries differ, or accessible status cannot be queried and acted on."
+  },
+  {
+    "claim_id": "WUI-C019",
+    "claim": "A compact interface grammar should make construction, semantic binding and task interpretation separate obligations; recombination is a hypothesis whose collisions and learning cost must be measured against actual-object interaction.",
+    "claim_type": "qualified_design_hypothesis",
+    "lane_ids": [
+      "L02",
+      "L03",
+      "L04",
+      "L07",
+      "L13",
+      "L14"
+    ],
+    "scope": "Source-constrained proposal for game and productivity actions; no claim of literal universal coverage.",
+    "source_ids": [
+      "WUI-S026",
+      "WUI-S027",
+      "WUI-S028",
+      "WUI-S029"
+    ],
+    "supported_facts": [
+      "The four source records establish bounded precedents, not empirical support for the proposed app grammar."
+    ],
+    "researcher_inference": "Compare actual-object baseline A, original ideograms B and object-grounded composition C with matched effects; use a bounded relation/scope/phase syntax, retain exact language where needed.",
+    "editorial_classification": "proposed adaptation, not a released rule",
+    "counterevidence": "Reduction can hide a large learned dictionary; the same compound may fit several actions. Consistent typography and labelled wayfinding do not resolve that ambiguity.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Cold interpretation, trained-subset versus unseen-combination transfer, delayed retention, dangerous-collision coding, cultural cohorts and nonvisual routes; see VALIDATION.md.",
+    "limitations": "No novice, participant, assistive-stack, rendered form or device test performed in this continuation.",
+    "confidence": "low",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Comparisons show no transfer advantage, rising exceptions or unacceptable action/scope confusion."
+  },
+  {
+    "claim_id": "WUI-C020",
+    "claim": "Evaluate compact-control localization separately from operation choice and retained-state prediction; search speed alone cannot qualify the proposed recovery grammar.",
+    "claim_type": "qualified_design_hypothesis",
+    "lane_ids": [
+      "L02",
+      "L03",
+      "L04"
+    ],
+    "scope": "Evaluation design for compact versus expanded productivity recovery, not proof that either presentation succeeds.",
+    "source_ids": [
+      "WUI-S030"
+    ],
+    "supported_facts": [
+      "S030 distinguishes visual matching from function matching and qualifies effects by practice and array context; see exact source facts and locators in the daily note."
+    ],
+    "researcher_inference": "Separate search, goal-to-operation choice, saved-state prediction and unfamiliar-combination transfer before accepting compact controls.",
+    "editorial_classification": "source-constrained evaluation proposal",
+    "counterevidence": "Relative array context can change performance advantages; familiar trained mappings need not predict novice or transfer outcomes. Expansion may add search and focus costs.",
+    "conflicts_with": [],
+    "discriminating_evidence": "K015 matched recovery comparison: first choice, restart prediction, action-replay confusion, assistance and latency scored separately; held-out transfer after fixed training.",
+    "limitations": "No direct source experiment on our compositions or retained revisions; no new runtime, participant, cultural or assistive evidence.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Task-relevant replication or matched app evidence changes the dissociation or shows the proposed comparison misses consequential errors."
+  },
+  {
+    "claim_id": "WUI-C021",
+    "claim": "A common-region boundary is a candidate scope cue; affected-object membership, operation meaning and retention must be verified separately, with equivalent programmatic relationships.",
+    "claim_type": "qualified_design_hypothesis",
+    "lane_ids": [
+      "L02",
+      "L03",
+      "L04"
+    ],
+    "scope": "Proposed batch-action scope in small productivity apps.",
+    "source_ids": [
+      "WUI-S031",
+      "WUI-S032"
+    ],
+    "supported_facts": [
+      "S031 demonstrations and counterconditions; S032 grouping and announcement limits are recorded at exact locators in the daily note."
+    ],
+    "researcher_inference": "Compare expanded actual-object scope with a compact bound set; explicitly test inclusion and exclusion, not merely visual grouping.",
+    "editorial_classification": "proposed adaptation, not released contract",
+    "counterevidence": "Competing proximity, nested regions or depth may change grouping. A box may suggest a folder or completed state; a programmatic group label may not be announced.",
+    "conflicts_with": [],
+    "discriminating_evidence": "K016 affected/unaffected card prediction under conflicting proximity and nested panels; separate real assistive-client inspection.",
+    "limitations": "No quantitative app evidence, novice/cultural test or live implementation. Sources do not prove our grammar.",
+    "confidence": "low",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Observed scope errors or client behavior contradict the proposal."
+  },
+  {
+    "claim_id": "WUI-C022",
+    "claim": "A compact directional relation may invite process interpretation without specifying the exact operation; evaluate source and destination consequences before accepting move/copy composition.",
+    "claim_type": "qualified_design_hypothesis",
+    "lane_ids": [
+      "L02",
+      "L03",
+      "L04"
+    ],
+    "scope": "Existing object-grounded hybrid comparison, conceptual task move/copy.",
+    "source_ids": [
+      "WUI-S033"
+    ],
+    "supported_facts": [
+      "S033 description/production measures and contextual caveat are recorded with exact locators in the Nov17 note."
+    ],
+    "researcher_inference": "Require source-state and object-identity prediction in addition to destination or generic process descriptions.",
+    "editorial_classification": "source-constrained evaluation adaptation",
+    "counterevidence": "Familiar operations may work compactly; expanded object panels may add clutter. Direction alone has multiple plausible meanings.",
+    "conflicts_with": [],
+    "discriminating_evidence": "K017 matched move/copy outcome prediction with held-out objects, cancel and independent-copy distinction.",
+    "limitations": "No direct experiment on our grammar; no participant, native or assistive test. Mechanical descriptions do not measure correct app use.",
+    "confidence": "low",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Matched user evidence supports compact inference or reveals unanticipated operation/identity collisions."
+  },
+  {
+    "claim_id": "WUI-C023",
+    "claim": "Every wordless move, copy, slider, or scope-boundary drag interaction must provide an equivalent single-pointer non-dragging route (such as tap-to-select plus tap-to-place or two-corner tap), independent of keyboard operability.",
+    "claim_type": "accessibility_requirement",
+    "lane_ids": [
+      "L03",
+      "L06",
+      "L02"
+    ],
+    "scope": "All pointer-operated dragging interactions in wordless puzzles, boards, sliders, and batch-selection utilities.",
+    "source_ids": [
+      "WUI-S034"
+    ],
+    "supported_facts": [
+      "WCAG 2.2 SC 2.5.7 (Level AA) requires a single-pointer non-dragging alternative for every non-essential dragging movement.",
+      "Keyboard equivalence alone does not satisfy SC 2.5.7 for touch and single-pointer users."
+    ],
+    "researcher_inference": "Tap-select plus tap-target also creates a natural separation between inspection, preview, and commitment in wordless move/copy and batch-scope flows.",
+    "editorial_classification": "non-negotiable boundary",
+    "counterevidence": "Direct dragging can feel faster and more spatial for dexterous users; SC 2.5.7 requires keeping an equivalent single-pointer path alongside drag, not banning drag.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Satisfies single-pointer operability but does not prove users visually distinguish move from copy without comprehension testing.",
+    "confidence": "high",
+    "status": "accepted",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "WCAG 2.2 SC 2.5.7 guidance or target platform pointer-accessibility requirements change."
+  },
+  {
+    "claim_id": "WUI-C024",
+    "claim": "When composing unfamiliar visual controls, concrete object-action depictions paired with established modifiers outperform minimalist abstract silhouettes in perceived clarity and semantic closeness, but subjective ratings still cannot substitute for cold-start task tests.",
+    "claim_type": "empirical_comprehension",
+    "lane_ids": [
+      "L02",
+      "L07"
+    ],
+    "scope": "Candidate icon and composite-symbol selection for wordless app actions.",
+    "source_ids": [
+      "WUI-S035"
+    ],
+    "supported_facts": [
+      "In Lujie et al. (2024, N=223 across 120 official icons), concrete image-based and modifier-combined icons outranked minimalist silhouettes.",
+      "Six perceptual factors—Interesting, Simple, Familiar, Recognizable, Concrete, and Close semantic distance—governed perceived icon effectiveness (Cronbach's alpha 0.868–0.987)."
+    ],
+    "researcher_inference": "Prefer object-grounded depictions with minimal established modifiers over abstract geometric glyph compositions when introducing unfamiliar actions.",
+    "editorial_classification": "source-constrained design direction",
+    "counterevidence": "Minimalist glyphs can scale more cleanly to tiny pixel grids once learned; Lujie et al. measured subjective ratings and appropriateness ranking in public-health icons rather than small-size software task accuracy.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Sample was predominantly young and college-educated; objective cold-start software comprehension testing remains mandatory.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Controlled cold-start software tests show abstract compositional glyphs outperform concrete object-grounded icons on unseen action combinations."
+  },
+  {
+    "claim_id": "WUI-C025",
+    "claim": "Spatial control-display alignment and object-handle affordance operate through distinct mechanisms; flat consumer controls should align spatial layout and intact interactive affordance cues rather than relying on arbitrary visual asymmetry alone.",
+    "claim_type": "empirical_comprehension",
+    "lane_ids": [
+      "L09",
+      "L03"
+    ],
+    "scope": "Directional controls, sliders, dials, and interactive handles in consumer microapps.",
+    "source_ids": [
+      "WUI-S036"
+    ],
+    "supported_facts": [
+      "Ambrosecchia et al. (2015) showed incompatible spatial practice eliminated correspondence for broken-handle objects (5–6 ms, p=0.5) while intact-handle affordance persisted (478 vs 505 ms, p<0.001)."
+    ],
+    "researcher_inference": "A control's visual handle or interactive grip must visually reflect real operability and agree with its spatial direction of effect; broken or decorative asymmetry creates fragile spatial expectations.",
+    "editorial_classification": "qualified adaptation",
+    "counterevidence": "Laboratory keypress RT tasks with photographs of household vessels do not directly measure touch-screen error rates.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Requires direct consumer task validation on touch and desktop controls.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Direct consumer UI control-display studies contradict the separation between spatial mapping and actionable affordance."
+  },
+  {
+    "claim_id": "WUI-C026",
+    "claim": "Explicit spatial closure (bounded scope containers) and continuous paths organize visual attention more reliably than isolated motion or ungrouped visual similarity, supporting static scope frames that survive reduced motion.",
+    "claim_type": "qualified_design_hypothesis",
+    "lane_ids": [
+      "L02",
+      "L11",
+      "L08"
+    ],
+    "scope": "Batch-operation scope boundaries, target highlighting, and reduced-motion fallbacks in wordless interfaces.",
+    "source_ids": [
+      "WUI-S037"
+    ],
+    "supported_facts": [
+      "Zou et al. (2025, N=40 valid eye-tracking datasets) found closed spatial endpoints (TFD diff=5176.5 ms, p<0.001) and continuous structures (SAC diff=3.35, p<0.001) attracted far stronger visual organization than isolated dynamic motion.",
+      "Similarity alone without spatial association failed to group gaze (p=0.998)."
+    ],
+    "researcher_inference": "Mark affected scope with an explicit closed boundary or continuous connector around actual objects instead of relying on matching highlight colors or pulsing motion alone.",
+    "editorial_classification": "source-constrained design direction",
+    "counterevidence": "Evidence comes from a 360-degree VR eye-tracking scene rather than a 2D interactive productivity surface.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "2D batch-selection conflict tests under K016/Q020 remain required before accepting compact scope indicators.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "2D interactive scope tests show visual similarity or motion cues outperform closed spatial boundaries."
+  },
+  {
+    "claim_id": "WUI-C027",
+    "claim": "Wordless procedural onboarding should anchor on a clear whole-object structural view—optionally paired with a brief POV action demonstration—rather than assuming a multi-step static action strip is automatically superior; weak pictorial design is not rescued by longer viewing time.",
+    "claim_type": "empirical_comprehension",
+    "lane_ids": [
+      "L10",
+      "L11"
+    ],
+    "scope": "First-use wordless onboarding and step-by-step procedural help in microapps.",
+    "source_ids": [
+      "WUI-S038"
+    ],
+    "supported_facts": [
+      "Eriksson et al. (2018, N=57) tested text-free, audio-free Structural Diagram, single-page Action Diagram, and Live Action Video built on Tversky et al. (2002) information equivalence.",
+      "ANOVA found no significant between-group error (p=0.299) or time (p=0.106) difference, while descriptive means favored Live Action Video (1.70 errors) and Structural Diagram (2.06 errors, 222.4 s) over Action Diagram (2.85 errors, 298.1 s); gaze time aided Structural Diagram speed (r=-0.73) but did not rescue Action Diagram errors."
+    ],
+    "researcher_inference": "Keep the live playable or whole-object workspace visible as the primary structural diagram, and use brief ghost-hand/POV motion only as a supplemental cue rather than replacing the workspace with a fragmented comic strip.",
+    "editorial_classification": "source-constrained design direction",
+    "counterevidence": "Small group sizes (N=17–20) yielded non-significant overall ANOVA; well-crafted single-step before/action/after strips may still outperform cluttered whole-object views in multi-step software.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Tested on one physical toy assembly task; upgrades WUI-S013/WUI-S014 discovery leads but still requires software-specific onboarding trials.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Controlled software onboarding studies show multi-panel static action strips outperform whole-object interactive views plus POV demonstration."
+  },
+  {
+    "claim_id": "WUI-C028",
+    "claim": "Pictorial comprehension advantages over text attenuate with advancing older age; wordless interfaces must include older adults in comprehension testing and preserve an explicit accessible/text help escape route rather than assuming pictures remain equally clear across the lifespan.",
+    "claim_type": "empirical_comprehension",
+    "lane_ids": [
+      "L07",
+      "L10",
+      "L02"
+    ],
+    "scope": "Lifespan inclusivity and testing requirements for visually wordless microapps.",
+    "source_ids": [
+      "WUI-S039"
+    ],
+    "supported_facts": [
+      "Varkentin et al. (2025/2026, N=143, ages 62–86) found pictorial 3-panel narratives outperformed text overall (chi2(1)=4.25, p=.039) independent of education (BF=11.24).",
+      "A significant age x codality interaction (chi2(1)=7.18, p=.007; BF=3.58) showed pictorial inference declining with advancing age while textual comprehension remained resilient."
+    ],
+    "researcher_inference": "Treat pictorial clarity as age-sensitive: test with older participants and preserve optional explicit help/accessible descriptions without penalizing users who need language.",
+    "editorial_classification": "central caution",
+    "counterevidence": "Three-panel narrative inference differs from direct-manipulation controls where immediate interactive feedback can scaffold learning.",
+    "conflicts_with": [],
+    "discriminating_evidence": null,
+    "limitations": "Narrative comprehension cohort in Germany (ages 62–86); interactive software age-stratified tests remain open.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Age-stratified interactive wordless UI trials show no decline in pictorial control inference among older adults."
+  },
+  {
+    "claim_id": "WUI-C029",
+    "claim": "Touch misses depend on geometry. Celeste gives a precedent for forgiving timing errors.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L03",
+      "L13"
+    ],
+    "scope": "A missed release after a correct prediction",
+    "source_ids": [
+      "WUI-S040",
+      "WUI-S041",
+      "WUI-S051"
+    ],
+    "supported_facts": [
+      "The 7–10 group had difficulty even at the second-smallest size. Most inset edge misses landed in the gutter.",
+      "The Shannon index uses the logarithm to base two of one plus movement amplitude divided by width.",
+      "Late and early jump inputs can succeed around departure and landing."
+    ],
+    "researcher_inference": "Compare a single socket at fixed travel with and without extra capture space. Separate pickup and release offsets.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A wider region may silently steal a neighboring drop.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Reject on any extra unintended commitment or no reduction in first misses.",
+    "limitations": "Touch acquisition, no release threshold or isolated ten-year estimate. Model formulation alone gives no child movement times. Timing tolerance supplies no spatial capture radius.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Reject on any extra unintended commitment or no reduction in first misses."
+  },
+  {
+    "claim_id": "WUI-C030",
+    "claim": "Group differences vary by movement and measurement, including speed versus spatial recall.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L06",
+      "L13"
+    ],
+    "scope": "A slower route to the correct shelf",
+    "source_ids": [
+      "WUI-S042",
+      "WUI-S043",
+      "WUI-S044"
+    ],
+    "supported_facts": [
+      "Age-ten mean totals were 855.1 for boys and 854.1 for girls. The pooled adjusted coefficient favored boys.",
+      "Girls led on manual and balance items and boys on aiming and catching across band two. Several contrasts disappeared in the African subset.",
+      "In 52 children aged 5–12 the reported gender comparison differed for speed (p=.04) and location score (p=.57). Gaming experience varied with speed."
+    ],
+    "researcher_inference": "Let children file a card by drag or by selecting the card and then the shelf. Record destination choice, completion time and input history separately.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A practiced player may move quickly to the wrong shelf.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Revise if a path loses correct placements or requires a timed response.",
+    "limitations": "German gross motor battery cannot estimate touch precision. Retrospective pooled 7–10 band without causal attribution. Small right-handed sample and multiple comparisons. A null test cannot establish equivalence.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Revise if a path loses correct placements or requires a timed response."
+  },
+  {
+    "claim_id": "WUI-C031",
+    "claim": "Spatial load and causal context affect performance in different tasks. Platform designers use staging to guide attention.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L04",
+      "L10"
+    ],
+    "scope": "Move the gate after the first success",
+    "source_ids": [
+      "WUI-S045",
+      "WUI-S046",
+      "WUI-S049",
+      "WUI-S050"
+    ],
+    "supported_facts": [
+      "Among 72 Taiwanese eleven-year-olds, harder interleaved processing and larger sets reduced spatial storage performance.",
+      "The oldest group succeeded above chance in both initial diagnostic tasks. No age group cleared chance for dinosaur classification.",
+      "Known camera positions allowed manual control of lighting detail around gameplay and story focus.",
+      "Scroll timing, color contrast and a low ceiling constrain the first encounter after movement training."
+    ],
+    "researcher_inference": "Keep a matching gate in view as the player operates a switch. Move both after one success and compare against a transient demonstration.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A bright switch can attract a tap without teaching what changes.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Redesign if players repeat the old location or cannot predict which gate changes.",
+    "limitations": "Adjacent age and laboratory span task, no icon budget. The domain changed and transfer to a game remains open. Developer intent without gaze data. Prior skill makes this a poor direct novice benchmark.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Redesign if players repeat the old location or cannot predict which gate changes."
+  },
+  {
+    "claim_id": "WUI-C032",
+    "claim": "Detecting a rule change can coexist with repeated errors. Negative self-talk after difficulty is associated with rumination in one sample.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L03",
+      "L10"
+    ],
+    "scope": "Retry a rejected placement",
+    "source_ids": [
+      "WUI-S047",
+      "WUI-S048"
+    ],
+    "supported_facts": [
+      "Ages 8–10 registered rule-change feedback yet averaged 6.6 perseverative errors versus 4.0 at 16–18.",
+      "Negative self-statements and slower solving were associated with higher self-reported rumination."
+    ],
+    "researcher_inference": "Show contact, candidate fit and final placement separately. Preserve completed pieces and provide immediate retry and exit.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Planning can resemble inactivity and a new cue can interrupt it.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Revise if hints interrupt correct attempts or repeated identical errors persist after feedback.",
+    "limitations": "Sorting rules differ from steering a piece. Selected family-risk sample, no diagnosis from idle time.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Revise if hints interrupt correct attempts or repeated identical errors persist after feedback."
+  },
+  {
+    "claim_id": "WUI-C033",
+    "claim": "Grid, apparent weight, size variants and adjacent contrast describe distinct properties of a mark.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L02",
+      "L06"
+    ],
+    "scope": "Separate undo from restart",
+    "source_ids": [
+      "WUI-S052",
+      "WUI-S053",
+      "WUI-S054",
+      "WUI-S055",
+      "WUI-S056",
+      "WUI-S057"
+    ],
+    "supported_facts": [
+      "IBM describes alignment and consistency of apparent weight within a size.",
+      "Necessary visual information for covered controls and states requires at least 3:1 against adjacent colors without rounding up.",
+      "The project specifies a 24-unit grid and two-pixel stroke.",
+      "Families include 24 outline and solid and 20 and 16 solid.",
+      "Core organizes vector assets by weight.",
+      "Google gives an Apache 2.0 license and distinguishes optical size from fill, weight and grade."
+    ],
+    "researcher_inference": "Compare original sys.undo and sys.restart at shipping size against a preview showing exactly what returns. Ask which pieces will remain.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Two curved contours can look different yet predict the same reset.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Reject a pair if either action is mistaken for the other or essential cues disappear under reduced motion.",
+    "limitations": "Institutional craft guidance cannot establish recognition. Exceptions apply. This is a review benchmark for the kit, no native conformance finding. Grid dimensions do not establish equal visual mass. Variants provide design comparisons only. Weight alone may fail to distinguish state. Font metrics cannot set hit area.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Reject a pair if either action is mistaken for the other or essential cues disappear under reduced motion."
+  },
+  {
+    "claim_id": "WUI-C034",
+    "claim": "The three MIT projects and Apache-licensed Material Symbols permit commercial use subject to their respective terms.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L02",
+      "L14"
+    ],
+    "scope": "Draw an original return control",
+    "source_ids": [
+      "WUI-S057",
+      "WUI-S058",
+      "WUI-S059",
+      "WUI-S060",
+      "WUI-S061"
+    ],
+    "supported_facts": [
+      "Google gives an Apache 2.0 license and distinguishes optical size from fill, weight and grade.",
+      "Commercial sale permitted with notice obligations for copies or substantial portions.",
+      "Commercial sale permitted with notice obligations for copies or substantial portions.",
+      "Commercial sale permitted with notice obligations for copies or substantial portions.",
+      "Commercial distribution permitted under the grant with redistribution conditions and trademark limits."
+    ],
+    "researcher_inference": "Close reference sheets and draw nav.back from a room transition. Compare against nav.close using an original room preview.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A permissive grant gives no evidence that the child can distinguish exit from back.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Replace a derivative-looking sketch or any pair that invites an unintended exit.",
+    "limitations": "Font metrics cannot set hit area. Applies to licensed project material only. No clearance of unrelated brand rights. Scope limited to the covered repository. Application to Material Symbols depends on Google’s project declaration.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Replace a derivative-looking sketch or any pair that invites an unintended exit."
+  },
+  {
+    "claim_id": "WUI-C035",
+    "claim": "Recovery policy can magnify a placement error independently of the time needed for a successful movement.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L03",
+      "L06"
+    ],
+    "scope": "Keep the belt selected",
+    "source_ids": [
+      "WUI-S062",
+      "WUI-S063",
+      "WUI-S091"
+    ],
+    "supported_facts": [
+      "In 28 children aged eight and nine, small destination errors reached 20.6% by finger and 15.2% by stylus. Mean movement times did not differ significantly.",
+      "In the mouse comparison with ages 9–13, one drop error cost 2404 ms versus 468 ms under different recovery rules.",
+      "178 of 6097 tabletop touches fell near a previous target, versus 357 of 3624 in Experiment 1."
+    ],
+    "researcher_inference": "After an empty release retain the loose belt and expose Cancel and the two named pulleys via keyboard and switch.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A second contact may belong to the old target. Retained mode may surprise a new action.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Drop retention if unintended placements rise or cancellation becomes harder.",
+    "limitations": "Cued tablet trials cannot establish unaided discovery or native point sizes. Recovery behavior and technique varied together. Only two ten-year-olds on tabletop. Hardware and procedures differ.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Drop retention if unintended placements rise or cancellation becomes harder."
+  },
+  {
+    "claim_id": "WUI-C036",
+    "claim": "Unexpected events under load and recognition among neighbors present different visibility problems.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L11",
+      "L02"
+    ],
+    "scope": "Keep the receiver visible",
+    "source_ids": [
+      "WUI-S064",
+      "WUI-S073",
+      "WUI-S092"
+    ],
+    "supported_facts": [
+      "Thirteen of 24 reported the unexpected item at low load versus zero of 20 at intermediate load.",
+      "Hundreds of objects were rigged to respond to Ori.",
+      "In 227 children and 40 adults, central letter acuity and flanked identification approached adult levels at different ages."
+    ],
+    "researcher_inference": "Quiet the reeds around the socket and leave its new contour visible. Announce socket occupied once.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Stillness can remove the only evidence of causal order.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Restore a user-controlled replay if order becomes unclear.",
+    "limitations": "Unexpected item, fixation and cross discrimination differ from voluntary help. Responsiveness does not establish perceived interactivity. Optotypes differ from icons and peripheral search.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Restore a user-controlled replay if order becomes unclear."
+  },
+  {
+    "claim_id": "WUI-C037",
+    "claim": "Peg speed and mental rotation errors show different patterns across reported sex groups.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L13",
+      "L06"
+    ],
+    "scope": "Turn the board without changing the task",
+    "source_ids": [
+      "WUI-S067",
+      "WUI-S068"
+    ],
+    "supported_facts": [
+      "The child-inclusive experiment found age effects and no significant sex difference in peg performance.",
+      "Among 729 retained children the younger group showed a small sex effect on errors and the older group no significant difference."
+    ],
+    "researcher_inference": "Keep the board upright when swapping the parts tray. Offer directional focus and named locations.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "An experienced player may prefer automatic rotation.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Offer optional rotation if orientation changes remove more errors than they cause.",
+    "limitations": "Small age bands. Physical pegs differ from glass. Age ten straddles the grouping. Exclusions constrain generalization.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Offer optional rotation if orientation changes remove more errors than they cause."
+  },
+  {
+    "claim_id": "WUI-C038",
+    "claim": "Rule memory and fine map matching impose measurable demands around ten.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L04",
+      "L10"
+    ],
+    "scope": "Enlarge the goal without moving it",
+    "source_ids": [
+      "WUI-S087",
+      "WUI-S093"
+    ],
+    "supported_facts": [
+      "Beginning at ten, additional arbitrary mappings cost more accuracy than consistent same-side inhibition in this comparison.",
+      "At ten the coarse versus fine map accuracy contrast remained significant, t(61) = 7.032."
+    ],
+    "researcher_inference": "Keep one fixed landmark and show the same socket in both states. Provide a spoken relation and a static comparison.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Overlay can conceal the piece beneath it.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Remove overlay if it hides a competing destination or gives away the puzzle.",
+    "limitations": "Timing and task specific. No toolbar capacity derived. London school. Four choices and grid density constrain interpretation.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Remove overlay if it hides a competing destination or gives away the puzzle."
+  },
+  {
+    "claim_id": "WUI-C039",
+    "claim": "Curiosity predicted recall and evaluations influenced persistence in different school tasks.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L10",
+      "L13"
+    ],
+    "scope": "Show the slack belt",
+    "source_ids": [
+      "WUI-S065",
+      "WUI-S066"
+    ],
+    "supported_facts": [
+      "Higher initial curiosity accompanied better trivia recall in both age groups.",
+      "Fifth graders praised for intelligence showed less persistence after setbacks than those praised for effort."
+    ],
+    "researcher_inference": "Keep the turning wheel and the slack belt visible together. Describe both states on demand.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Some children want direct help immediately.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Make help more prominent if repeat attempts reveal no new state.",
+    "limitations": "Ages 10–12 pooled for children. Recall differs from solving a mechanism. Adult verbal evaluations after success differ from interface signals.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Make help more prominent if repeat attempts reveal no new state."
+  },
+  {
+    "claim_id": "WUI-C040",
+    "claim": "Designers separately refined contextual use and level difficulty.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L10",
+      "L03"
+    ],
+    "scope": "Teach the crossing in two rooms",
+    "source_ids": [
+      "WUI-S070",
+      "WUI-S075"
+    ],
+    "supported_facts": [
+      "An input prompt and safe change of terrain preceded a combined jump. Backtracking prompted a contingent hint.",
+      "The team revisited pickup placement and difficulty during refinement."
+    ],
+    "researcher_inference": "Allow switching from firm ground before adding a crossing. Offer a stepwise switch and move sequence.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A blocked route can encourage guessing by elimination.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Redesign if performance follows the original position after the terrain changes.",
+    "limitations": "Developer observation without child denominators. Designer review differs from novice outcomes.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Redesign if performance follows the original position after the terrain changes."
+  },
+  {
+    "claim_id": "WUI-C041",
+    "claim": "Route markers, rewarding detours and collectible references solve distinct navigation problems.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L08",
+      "L10"
+    ],
+    "scope": "Keep a route after the dots are gone",
+    "source_ids": [
+      "WUI-S071",
+      "WUI-S072",
+      "WUI-S090"
+    ],
+    "supported_facts": [
+      "Collectibles indicated route and progress. Repeated deaths could reveal optional guidance.",
+      "The designers accepted detours through a coherent world away from the next upgrade.",
+      "Illustrations, secrets and maps accumulate as collectible pages in an invented language."
+    ],
+    "researcher_inference": "Leave fixed landmarks after collection and a named return route with an ordered destination list.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A permanent trail may remove a desired discovery.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Reserve persistent paths for exits if they spoil optional searches.",
+    "limitations": "Collecting can itself motivate movement. Interview about exploration, with no comprehension comparison. A deliberately opaque reference in an adventure game.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Reserve persistent paths for exits if they spoil optional searches."
+  },
+  {
+    "claim_id": "WUI-C042",
+    "claim": "A shared attempt informed a game mechanic and wayfinding designers used the surroundings to support signs.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L08",
+      "L14"
+    ],
+    "scope": "Carry the crate around a corner",
+    "source_ids": [
+      "WUI-S074",
+      "WUI-S085",
+      "WUI-S086"
+    ],
+    "supported_facts": [
+      "An unexpected cooperative attempt informed a new capability.",
+      "Directional graphics continue around building corners.",
+      "Bespoke pictograms accompany typography."
+    ],
+    "researcher_inference": "Keep both grips visible across the turn. Offer named Join and Release actions with static partner state.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Two touches may belong to one player.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Require separate confirmation if touch count misidentifies a partner.",
+    "limitations": "Cooperative moving game outside platformers. Built signage includes additional context. No isolated icon test.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Require separate confirmation if touch count misidentifies a partner."
+  },
+  {
+    "claim_id": "WUI-C043",
+    "claim": "Initial function mapping, learning after exploration and style preference require separate evidence.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L02",
+      "L13"
+    ],
+    "scope": "Choose the brush before the first stroke",
+    "source_ids": [
+      "WUI-S069",
+      "WUI-S088",
+      "WUI-S089"
+    ],
+    "supported_facts": [
+      "Early identification time was strongly associated with semantic distance. Function familiarity mattered more with practice.",
+      "Young children explained brush controls after guided exploration.",
+      "Children preferred realistic depictions in 89 of 100 paired choices. Task click differences did not reach significance."
+    ],
+    "researcher_inference": "Show a disposable sample stroke beside the brush. Announce width and allow a reversible single-step adjustment.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A sample can look like an unwanted edit.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Separate sample from canvas if children try to erase it.",
+    "limitations": "29 adult completers. Item regressions cannot establish child error rates. Ages 4 years 10 months to 5 years 6 months. Prompting confounds independent comprehension. Twenty children aged 7–9, repeated judgments, student thesis.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Separate sample from canvas if children try to erase it."
+  },
+  {
+    "claim_id": "WUI-C044",
+    "claim": "Reference systems differ in grid and spacing conventions.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L02",
+      "L14"
+    ],
+    "scope": "Inspect an original return arrow at actual size",
+    "source_ids": [
+      "WUI-S076",
+      "WUI-S078",
+      "WUI-S080",
+      "WUI-S082",
+      "WUI-S094"
+    ],
+    "supported_facts": [
+      "The guide specifies two pixels between distinct elements and warns of apparent widening on off-grid diagonals.",
+      "A 24-unit grid frames an intentionally simple family.",
+      "A 15 by 15 construction system.",
+      "The collection offers SVG and font formats and includes a brand category.",
+      "The displayed controls pair 24 with 1.5."
+    ],
+    "researcher_inference": "Check an independently drawn contour beside its neighbor and name the destination for voice access.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Pixel alignment alone cannot specify the destination.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Use an actual room thumbnail when direction is clear and destination is wrong.",
+    "limitations": "Family-specific construction advice. No discriminability ranking. Different drawing grid from Recluse. Brand identification does not imply permission to use trademarks. Coincident settings give no reason to reproduce contours.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Use an actual room thumbnail when direction is clear and destination is wrong."
+  },
+  {
+    "claim_id": "WUI-C045",
+    "claim": "The five added permissive families allow commercial use under their grants. Remix adds distribution restrictions.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L02",
+      "L14"
+    ],
+    "scope": "Keep only construction notes",
+    "source_ids": [
+      "WUI-S077",
+      "WUI-S079",
+      "WUI-S081",
+      "WUI-S083",
+      "WUI-S084",
+      "WUI-S095"
+    ],
+    "supported_facts": [
+      "ISC permits paid use under notice conditions and identifies inherited MIT works.",
+      "Commercial use and sale permitted with notice for covered copies.",
+      "MIT permits sale subject to retaining notices.",
+      "The MIT grant includes commercial redistribution subject to notices.",
+      "The current terms restrict standalone sales and icon library distribution.",
+      "MIT permits commercial reuse under notice conditions."
+    ],
+    "researcher_inference": "Retain source URLs and observations only. Draw from the app’s own states and author names independently.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "A project grant may exclude third-party marks.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Recheck terms if distribution changes or material is proposed for reuse.",
+    "limitations": "Check inherited terms for the individual work. Only covered Feather material. Only covered Radix works. Applies to licensed material only. Exclusion from a permissive list does not prohibit ordinary commercial embedding. Applies only to the covered collection.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Recheck terms if distribution changes or material is proposed for reuse."
+  },
+  {
+    "claim_id": "WUI-C046",
+    "claim": "Independent creatures and designed adversity serve different narrative purposes.",
+    "claim_type": "bounded_synthesis",
+    "lane_ids": [
+      "L10",
+      "L14"
+    ],
+    "scope": "Let the bird pass",
+    "source_ids": [
+      "WUI-S096",
+      "WUI-S097"
+    ],
+    "supported_facts": [
+      "Creatures pursue independent needs outside the player’s view.",
+      "Roset describes adversity as a puzzle within a design without death."
+    ],
+    "researcher_inference": "Let the bird seek shelter while a fixed perch marks where to wait. Offer a named wait action and static occupied state.",
+    "editorial_classification": "design hypothesis",
+    "counterevidence": "Players can mistake incidental flight for a route.",
+    "conflicts_with": [],
+    "discriminating_evidence": "Remove incidental flight from the lesson if players chase it instead of reading the perch.",
+    "limitations": "A simulated world does not establish an instructional cue. Creative intent cannot establish absence of every prompt.",
+    "confidence": "medium",
+    "status": "qualified",
+    "content_entry_ids": [],
+    "supersedes": [],
+    "reopen_if": "Remove incidental flight from the lesson if players chase it instead of reading the perch."
+  }
+]

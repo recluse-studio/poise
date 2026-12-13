@@ -1,0 +1,73 @@
+{
+  "status": "PASS_MODEL_AND_STATIC_PIXELS_ONLY",
+  "date_local": "2026-11-14",
+  "timezone": "America/Chicago",
+  "checked_at": "2026-11-14T17:01:42.730266+00:00",
+  "model_report_sha256": "114f47653d2e0c5c4551e0e316980eb760e96bf59b27d452b5e0be920f87232b",
+  "renders": [
+    {
+      "path": "compact.png",
+      "width": 390,
+      "height": 755,
+      "sha256": "a0589f513ddd336a70c872d68567cbb5f60759b63d4fe10bcc5ec005c251b767",
+      "inspected_final_pixels": true
+    },
+    {
+      "path": "games-grayscale.png",
+      "width": 800,
+      "height": 850,
+      "sha256": "843ed62e74772cf40d55bf587e87382aabf42631572726bcd0ff5a9c0a6f9541",
+      "inspected_final_pixels": true
+    },
+    {
+      "path": "games.png",
+      "width": 800,
+      "height": 850,
+      "sha256": "7bbe459a106bad742ce732501ed972d93771b6f111f5191fd3df6cab43886b4c",
+      "inspected_final_pixels": true
+    },
+    {
+      "path": "productivity-grayscale.png",
+      "width": 800,
+      "height": 850,
+      "sha256": "6b802e6e154f81d1b58d4e6b6449db4f761f576efde50926b39458f78d0490f4",
+      "inspected_final_pixels": true
+    },
+    {
+      "path": "productivity.png",
+      "width": 800,
+      "height": 850,
+      "sha256": "a0b27c56e2a1f78b33202c7ad7551b9baf2f628bc139756eb6d4f483e8d50161",
+      "inspected_final_pixels": true
+    },
+    {
+      "path": "sizes.png",
+      "width": 960,
+      "height": 470,
+      "sha256": "5c867f835e6023089db8859b4ca10510684af83e9218b27362b0ed26847c01cc",
+      "inspected_final_pixels": true
+    }
+  ],
+  "retained_prior_review_files": 22,
+  "retained_contract_reference_files": 25,
+  "previous_study_and_primary_research_preserved": true,
+  "source_syntax_xml_and_links": "PASS",
+  "not_performed": [
+    "Native/product build",
+    "Storage I/O and fault test",
+    "Live interaction and focus",
+    "Assistive-client or device test",
+    "Participant/novice/cultural interpretation"
+  ],
+  "publication_or_product_changes": false,
+  "geometry_limits": {
+    "candidate_panel": [
+      360,
+      320
+    ],
+    "snapshot_pixels": 86,
+    "relation_fragment_candidate_minimum": 48,
+    "standalone_status_glyph_accepted": false
+  },
+  "linear_comment": "eade5140-405f-4f34-8982-b519fc19e52f"
+}

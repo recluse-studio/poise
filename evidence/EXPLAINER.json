@@ -1,0 +1,201 @@
+{
+  "clips": {
+    "dimloom-01-title": {
+      "archive_sha256": "6db96a55b2ef0cdfdf2dba31794e8fbb9603a2e18266788e40fea100d01d6348",
+      "frames": 270,
+      "ordered_png_digests_sha256": "376b45f1705b6fe86f2e51fff4afef4b45e4c40131f2376c649946888c8af82c"
+    },
+    "dimloom-02-opening": {
+      "archive_sha256": "b17c86837671834f5982bfd3ea63ed2a1c0e897a7aeddc8ab6c07fb2d58f0349",
+      "frames": 315,
+      "ordered_png_digests_sha256": "3c7d1ffdb04fe2669842069b27fc8282e4a21e1226695ca2a741023745b31199"
+    },
+    "dimloom-03-first-lens": {
+      "archive_sha256": "53787a0bf0d1d09ee1c6f71ae70dd5f2e9ad9d05d05bd55f0612d4a38e39228d",
+      "frames": 240,
+      "ordered_png_digests_sha256": "442220c6bc33e5d35c4d2414eac41a066d90f50f848b9b45745188a68681270c"
+    },
+    "dimloom-04-grow": {
+      "archive_sha256": "0c204d4617a877cb1e96f7c6dc6cab5a726161132a168eb47baab76ce5385bcd",
+      "frames": 270,
+      "ordered_png_digests_sha256": "4bf092710232b76346ee5f6c2be27d922919c1b56e38ab031711e33e96e442b8"
+    },
+    "dimloom-05-lessons-3x3": {
+      "archive_sha256": "53790b6d23dd0ae57c29305d59354869c82ef020f3adf8d5bf9313bfa1ebdc99",
+      "frames": 300,
+      "ordered_png_digests_sha256": "d443993d409155a13581b0f4312df4bc8a53bbdd75b5ca5b45527bdf278a131c"
+    },
+    "dimloom-09-night-still": {
+      "archive_sha256": "666276997e73220e20a60982402106006cb418d9a29114e0f341e949bb3aa853",
+      "frames": 300,
+      "ordered_png_digests_sha256": "b83283e79985142a38b89ae5a00be5e8ed18df743d3ae745c39dca324fd829fe"
+    },
+    "dimloom-10-plate-map": {
+      "archive_sha256": "6ff3ff23e16023a4a21d39076df8fb7c523c54b1bc74db1e5c663608c803a3ad",
+      "frames": 270,
+      "ordered_png_digests_sha256": "7c4869c6d299e0a8cc1bf639be33c7185518e5efc0342ccbf21487f336353932"
+    },
+    "dimloom-11-hint": {
+      "archive_sha256": "24a74b581f7d7d46705da2d6b1fb8e6759a9e22c91694b18c7de748aac441884",
+      "frames": 360,
+      "ordered_png_digests_sha256": "abebdb8f21cc52ed64ee7e9bef741cab8797fb87c65bd855a31b7c94c71a7b9e"
+    },
+    "reedpost-02-opening-glide": {
+      "archive_sha256": "b5cf480236760391c2278af7b688b4bff31f7d4dc810d388907438dbf6767e49",
+      "frames": 300,
+      "ordered_png_digests_sha256": "fb836d035bda0471e23c4b22085184271cb050ed09b5ce7fc2bc34fbe60dd37e"
+    },
+    "reedpost-03-board-and-sail": {
+      "archive_sha256": "068b8b3d0b2f5efe7dcc8733edd688efadcb1063fcab1642a26d41c1c4fa995e",
+      "frames": 270,
+      "ordered_png_digests_sha256": "90f75683a0077cd8aea32f34af3f4ea30bbf8f0958d8981f3d61179dcc84b70e"
+    },
+    "reedpost-06-stair-drag-found": {
+      "archive_sha256": "e33ece30fc95e6196962d98c07594f698d911f83b19f9efa99011e72806448b7",
+      "frames": 300,
+      "ordered_png_digests_sha256": "ef0ec07c88f78d9500cb611f0d9659f31ca499d5353f96d31f9c13f43c1f164d"
+    },
+    "reedpost-12-mood-water-moon-mist": {
+      "archive_sha256": "09d4492aa09c79c36f1b487b937fa7b6288fcc4cc2a09ee5550cfde263afd866",
+      "frames": 240,
+      "ordered_png_digests_sha256": "ba9aa21bd0ad29b23d4e4434d4ef10c1fc825fee1e8e9220ed000d6bddbdb21c"
+    },
+    "veilmote-01-empty-window-lamp": {
+      "archive_sha256": "8eb721f81839ecd3a5798463419544aac5a61093a7e807fdbed6cddc241ded04",
+      "frames": 300,
+      "ordered_png_digests_sha256": "88b2256c96f8e46a294ef1b6f0490ff562dc90e02b7f2185a7e8a579b6e7787f"
+    },
+    "veilmote-02-empty-hint-ladder": {
+      "archive_sha256": "5e4e48a8f603106e4e16d65b0213eb6a59b89f5a50de4190f66aa3436e8924f9",
+      "frames": 360,
+      "ordered_png_digests_sha256": "01f777c35c8446d69bd15044005d985e30bae7ebe1ab523033118219b7fd57df"
+    },
+    "veilmote-04-sample-ghost-pointer": {
+      "archive_sha256": "8519c214cb726784b688d7fc320a1ebbf2e5234c2fef0b90c0e7d6dd0dbf4645",
+      "frames": 420,
+      "ordered_png_digests_sha256": "900862a22dd26bc8bd9f6dadddc81bfc47b879e92499342240ea12645e1a63a8"
+    },
+    "veilmote-05-first-box": {
+      "archive_sha256": "c02cdf7edfc876bd108f7abd84f36fbcaed6e71ed2ddf3d98bccee42af7b21d2",
+      "frames": 210,
+      "ordered_png_digests_sha256": "59ba07b0e38dc9060a34cb461fe992e06161b2ca151061d72fa33d561c0d1163"
+    },
+    "veilmote-10-undo": {
+      "archive_sha256": "3dbaba21cc25d54e84ec794fd8c40e0510bb7b998df415b59ac3fd818a0acc89",
+      "frames": 240,
+      "ordered_png_digests_sha256": "7fdaa56e63b8a18ec19f04c28ba2a56bf3403a4ff82124469093b0eb04ed1ba0"
+    },
+    "veilmote-16-graduated-empty": {
+      "archive_sha256": "d87143cb4360c0775a3e6eba4066f1b6df92062494e8bed28520879e4fe99787",
+      "frames": 240,
+      "ordered_png_digests_sha256": "36e24cc123c1b9d4227a12ec5e7eadb663df78b82d27c9208747fa3d2ce9a55c"
+    },
+    "wellroads-01-title": {
+      "archive_sha256": "f9bc0d57f09e423e68fea0d825fea5f222e8578c20301e3d2e4dca824984b30b",
+      "frames": 270,
+      "ordered_png_digests_sha256": "d6bd36722119cc43d55b7bb275d3256067c49acb6e0a56383d57d9fdc52053ef"
+    },
+    "wellroads-02-opening": {
+      "archive_sha256": "40279e351d268f8eefe4618ed0a713fe26fb6f7b50b3f598a4d7e6a3741bae2a",
+      "frames": 310,
+      "ordered_png_digests_sha256": "f76de7eb3a72e82bf08ad2da2cfea37190e799f4ddda53d1b000e4d7a16d1430"
+    },
+    "wellroads-03-lesson-walk-pick": {
+      "archive_sha256": "9c62ab95169485bc01549cc5b8ced318dad726f1a3e70777fa55995d7324007d",
+      "frames": 324,
+      "ordered_png_digests_sha256": "46a1d4b797c1db2db8623702431443a20da5340215aa1edb601b08886048ff0e"
+    },
+    "wellroads-04-lesson-slab": {
+      "archive_sha256": "3216d2cead31f20ce6af5a7a45d178437cd18d80ee732ad3c853a3a3e3f81689",
+      "frames": 389,
+      "ordered_png_digests_sha256": "1034841f35f7af640824bdec337e8d6a4e61c1ab92a702aab90f0b2eae3db5a5"
+    },
+    "wellroads-06-roads-choose": {
+      "archive_sha256": "5a6cee1b13abc9ab37eb4948499e297ac985187b2f3f815d75578f79d909760e",
+      "frames": 353,
+      "ordered_png_digests_sha256": "4d4ff9f08ba95305c4cfd6ce451b27a4ad388a12563dca3616ba5140acc37d86"
+    },
+    "wellroads-07-waystone-pool": {
+      "archive_sha256": "14f11e8e8ad85f6e5321e978e146506673d51169df509f15a39f2514e7d74a0d",
+      "frames": 240,
+      "ordered_png_digests_sha256": "074d94729a788cc0c5b04c24bc06bd310220edd311fa22f73b24fb70a3c9e2ea"
+    },
+    "wiretinker-02-opening": {
+      "archive_sha256": "5c6c2656a4a48c5eb360c5f2083190861df9cdbd79bc0d449c8a11e489134bb3",
+      "frames": 330,
+      "ordered_png_digests_sha256": "cebf891dde054a3e06ab611dadc73da917b066cb32cfb7291e2f665277095a23"
+    },
+    "wiretinker-03-lesson1-first-light": {
+      "archive_sha256": "d44992819479f7e395bda857da2cd80a60c61c25fd8b6deca02cf987fbbed669",
+      "frames": 210,
+      "ordered_png_digests_sha256": "4090dc777331ff70b062b6bb687391381d14e27d5601f9a2b76568c1b2cdc7c2"
+    },
+    "wiretinker-04-lesson4-plug-drag": {
+      "archive_sha256": "338cabf75f116c6bc9b429ab97f5306eaa595ededa3644b9fc24e04a36e0fe46",
+      "frames": 210,
+      "ordered_png_digests_sha256": "46db68bca1afda8573d5ffd1091767c37333bd37fa350c203247c25b0ecedbcf"
+    },
+    "wiretinker-05-lesson5-not-gate": {
+      "archive_sha256": "4eee1e0cafd90658ddfd18e1587ff0a5018ea5b2ea482314a826dffb65008231",
+      "frames": 210,
+      "ordered_png_digests_sha256": "393d31d64504b1001c8aac6a89307bd8812afea640348d68a8307a96589a542b"
+    },
+    "wiretinker-06-lesson6-case-strip": {
+      "archive_sha256": "04726c2b7a14037383a274b23310ff1f42881ac8e6ec421be169b0dc8b0fddbd",
+      "frames": 270,
+      "ordered_png_digests_sha256": "48943ab8600704d1d7480b3cddc8f280631851239a33c672a72f229041024855"
+    },
+    "wiretinker-09-mood-change-small-hours": {
+      "archive_sha256": "d75d8489caf4e4cf2d1f6b584835e545a188015617fd8886a8733202530b7904",
+      "frames": 360,
+      "ordered_png_digests_sha256": "c014ead746c5d03aec1f028b5aa3625ab0d828bcc4e6b16750dfc6b7e653253e"
+    }
+  },
+  "files": {
+    "clips.txt": "5095455bf19714282e964f7834c59ec87335fd4788d7ee5560cb24e099d84979",
+    "footage/manifest.json": "3d442b4d12c637c90a32f81770be6499c6f63ebb0c0b6be684156b5eda8008ba",
+    "icons/check.svg": "b843defbdcf3d1a90ee2e4865f158dc0b81a9f0b84a742be7202da431f8ffd40",
+    "icons/dust.svg": "cebe488075c61c569f8f81b5121aa9ad87206121e6a28c002cefac4d383048df",
+    "icons/flag.svg": "c4b44996fcdb4c7f8ade1429ac0f19d507cd538f109d6847b2872907db65dd75",
+    "icons/followers/firefly.svg": "f5764ba553a3d4879ca1a74da53cc3d5a28eb61331392bf2c47907692b70626d",
+    "icons/followers/moth.svg": "01a99a6345dc4de7f56d96a83e9a57015e9ffe87e923dd4905fbe91097d74bae",
+    "icons/followers/snail.svg": "10aa45650237f57a31fa83c51783d7580823e834484077bb3b3d4893c9556682",
+    "icons/machines/boathouse.svg": "b35b715f2b3891fb90a1872d6c6687b928aa4cd141ca9f71e52475cc8dc158ec",
+    "icons/machines/smithy.svg": "a8d4bfa154bfd1e493d64f7cbab433a3149ca407dce490c4fe26ebd1bc38c71c",
+    "icons/machines/turf-house.svg": "056e4c0b1a479c185e767c5397ad1601e563ba2bba61d3646f0999459c83082f",
+    "icons/machines/watchtower.svg": "cee7497bb2a9c7b37d18ded379b8298d8dadd255f8107b35c1fdc26964fac1cd",
+    "icons/machines/windmill.svg": "3286833dc6d263521dc7619ad4b07269600c0a66f3c4a87e7e0294f40b350c1b",
+    "icons/motion/moth-flutter.svg": "95490de4ec85e5f699423ca8ddc3a547f75c0c390d3330c2d6a454603fc08d10",
+    "icons/motion/owl-head-round.svg": "05aa64b61190c01295181b965c5f4995b56fbb2a81198167636f3b88b1eaeb9e",
+    "icons/owl.svg": "23469a673cffc3c222ef7f3183dada5eafd7a4401c9268c388517777b77a0bbd",
+    "icons/place-edge.svg": "997f45ef450aca3c2b4989110f5590a4eea1332ab38f62d4e6dfbe66c093aa1e",
+    "icons/place-house.svg": "afb4ba4d3c505789b1db3c234a63377de08bcbec86e9c9bc5d92066a17cbb6ad",
+    "icons/place-inside.svg": "bbce60752da4037993fc3a0c745509104aa9cd14a67a7e37ffa89ee9476e5435",
+    "icons/place-near.svg": "be03c1a3cc110d899aadb44c573c3f2d167b5dd92faf8178b47a24ef99034f69",
+    "icons/place-path.svg": "e1e9dd5b80cb42cec7755306bb77240ee1070ad93012a6230392c744265bac98",
+    "icons/place-wood.svg": "c591b862f662fd1c027e9c29421597b0c82e6fbc37240ad3a94aa0231bf4f647",
+    "icons/plus.svg": "d518cfa303610e15c53c49f2322159999d2803224572f9b8653023700efbd3f0",
+    "icons/settings.svg": "3f88ee655153d69591eebf2531cd668a16622036570e8794b16a7a79c2fcaec4",
+    "icons/smoke.svg": "55019c2560d63366c942ac4423c31e4779c125d52665ad5afc5d45424ede2322",
+    "icons/spider.svg": "2318cfe65476ecbe568ec2ea47c7765b7b83574af27db9706cfb3df592af4e6c",
+    "icons/stairs.svg": "a64241a4c1bf4eeaddf57d78aef25e897b4f1c33c2218ba143fc85b6be56e604",
+    "icons/user.svg": "ea5ceca2bac0a3e831943bb7e726ba07c25033bfac6600eef55cd0a15b965e02",
+    "icons/wood/fir.svg": "0d59cf95b3bb61c8c0326098caa39b33fa79120355fb35855252f308c146dd80",
+    "icons/wood/log.svg": "6e526f3e16c29758d2654c5300ffb78fb4d167234cf15378fc06eaa093608ed6",
+    "icons/wood/mist.svg": "323ca550973946caa26d60ea55b7f1eae8423769878c774d960ce3309165a21d",
+    "icons/wood/mound.svg": "5091b6b72d3c9f397692d27ee1dcbdc60925e965562eacb6247b050fc71c28f7",
+    "icons/wood/mushroom.svg": "bea85efa00ee8a8614ad6f861d18545ec6f572b18d011ea20db5520063bfbadf",
+    "icons/wood/old-tree.svg": "a8eedf9b65712004bd702ba2170377d006e4526734170bd47704099934d53e00",
+    "icons/wood/pond.svg": "69ac44ddb9ea2c073d3d776be3ffb64db6bf289b82fdc76a94915e1ca0365f64",
+    "icons/wood/pool.svg": "98a1ba431f27fb9e9933e101f6d771f2f039efb5a6d8d2673b694c6e31091d60",
+    "icons/wood/stone.svg": "d30e4e5c6eedbada39691dbcca5ba1cefd9140bd64c559ceb36708efedc8a332",
+    "icons/wood/sycamore.svg": "5937041c5bd3e9f939d69f338a9ee8fb4cfc87697c866c39ce4c310852a92e2a",
+    "icons/x.svg": "53dd09dc38af80bec4694eebb0957ef2d865c6d9368fbc33d0024d1ef0c60cc8",
+    "icons/zzz.svg": "17ed274f6981227472b899da0f3493445ccbce9346b07f6dbf86f26c5b13bf61",
+    "wordless-explainer-600s.mp4": "307fc0cbb144150be47e39aecbefdb0570250569e39d8dc5b940183344ec05b2"
+  },
+  "frames": 8681,
+  "scope": "Historical December 4 study. Excluded from the current interface and packages.",
+  "stored_bytes": 101078544,
+  "uncompressed_bytes": 391165699
+}

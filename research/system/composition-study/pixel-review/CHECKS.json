@@ -1,0 +1,99 @@
+{
+  "checked_at": "2026-11-14T14:49:08.399864+00:00",
+  "local_date": "2026-11-14",
+  "timezone": "America/Chicago",
+  "status": "PASS_STATIC_RENDER_REVIEW_ONLY",
+  "renders": [
+    {
+      "path": "combinations-compact-initial.png",
+      "width": 390,
+      "height": 1310,
+      "sha256": "11ec87a5bfe3cd6e620580113581e603560667ce60c7a4ce237b9e159756b533",
+      "pixel_inspected": true
+    },
+    {
+      "path": "combinations-compact.png",
+      "width": 390,
+      "height": 1470,
+      "sha256": "b67c32405fdd8f526c56c27674b226878508d78be49c4b3e197fa428f434241e",
+      "pixel_inspected": true
+    },
+    {
+      "path": "combinations-desktop.png",
+      "width": 1230,
+      "height": 950,
+      "sha256": "e14461fb2648b67ea8df2e5073d2d97e606039f6afeb9f9cfaff740d8281314c",
+      "pixel_inspected": true
+    },
+    {
+      "path": "combinations-grayscale.png",
+      "width": 1230,
+      "height": 950,
+      "sha256": "e1724341f3b696f7957c01038a09e07a3e40e5fa3720a1018b24328d8b6775d1",
+      "pixel_inspected": true
+    },
+    {
+      "path": "original-sheet.png",
+      "width": 1120,
+      "height": 720,
+      "sha256": "b23face5a1cf4bf2391356e07521ca74f4e0496f70d91884044c102468d0bbd4",
+      "pixel_inspected": true
+    },
+    {
+      "path": "original-size-atlas.png",
+      "width": 1000,
+      "height": 740,
+      "sha256": "fca078cc6294a1e36682ffeec6def716430f97ebb98b09b27f33095326b57ef1",
+      "pixel_inspected": true
+    },
+    {
+      "path": "phase-study.png",
+      "width": 1160,
+      "height": 650,
+      "sha256": "efa2b5dbf9e491282eb9089739bc0536c0a8d589b9ba90f57e414e9baeda782c",
+      "pixel_inspected": true
+    },
+    {
+      "path": "revised-size-atlas.png",
+      "width": 1000,
+      "height": 740,
+      "sha256": "830b5d5247191ba9de5ba20b2fcc5627a308853e25397c30150ba95d039d1990",
+      "pixel_inspected": true
+    }
+  ],
+  "prior_study_files_unchanged": true,
+  "released_reference_files_unchanged": 25,
+  "primary_research_artifacts_unchanged": [
+    "research/cases.json",
+    "research/claims.json",
+    "research/glossary.json",
+    "research/questions.json",
+    "research/research-impact.json",
+    "research/sources.json",
+    "research/RESEARCH_BRIEF.md"
+  ],
+  "xml_and_relative_links": "PASS",
+  "factory": {
+    "status": "PASS",
+    "project": "../kafka/research/wordless-ui",
+    "counts": {
+      "sources": 29,
+      "claims": 19,
+      "cases": 14,
+      "questions": 18,
+      "impacts": 13,
+      "glossary": 15,
+      "content_entries": 0,
+      "extensions": 0
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "renderer": "rsvg-convert 2.62.3; Cairo 1.18.4; Pango 1.58.0",
+  "semantic_or_human_validation": false,
+  "native_or_assistive_client_test": false,
+  "product_mutation": false,
+  "public_release": false,
+  "linear_comment": "6208f11f-ee46-4010-a0fd-c06307f7f28f",
+  "review_record_sha256": "655eaa8da248d44618a095ef82c9d897e71120ec675725218dd4d42c4aeca7e1"
+}

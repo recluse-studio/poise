@@ -1,0 +1,125 @@
+.readingTrail{padding-top:2rem;margin-top:4rem;border-top:1px solid var(--line)}
+.readingTrail div+div{display:flex;align-items:baseline;gap:15px 40px;flex-wrap:wrap;margin-top:14px}
+.readingTrail a{font:italic 1.1rem/1.4 var(--serif);text-decoration:none;color:var(--silk)}
+.readingTrail a:hover{color:var(--gold)}
+.readingTrail svg,.recordTools svg,.manuscript a svg{display:inline-block;vertical-align:middle;color:var(--copper)}
+.readingTrail+.endnav{margin-top:2rem}
+.shelfSearch,.shelfSearch label,.queryField,.recordTools a{display:flex;align-items:center;gap:16px}
+.shelfSearch{margin:2rem 0;flex-wrap:wrap}
+.shelfSearch label,.queryField{border-bottom:1px solid var(--rule);min-height:50px;max-width:510px;color:var(--gold)}
+.shelfSearch label{flex:1 1 280px}
+.shelfSearch input,.queryField input{padding:8px 0;background:none;border:0;width:100%;color:var(--paper);min-width:0}
+.shelfSearch select{font-size:var(--small)}
+.shelfSearch #volumeCount{margin-left:auto}
+.shelfKind .applications{margin-bottom:0}
+.shelfKind button small{color:var(--ash);font-size:var(--type-min);font-family:var(--mono);margin-left:3px}
+.catalogueGroup{margin:46px 0 24px;font-size:1.87rem;color:var(--gold)}
+#catalogue{max-width:1150px}
+.ledgerRow,.docLine,.found{
+ display:grid;align-items:center;gap:25px;grid-template-columns:4em 1fr minmax(10em,14%) 20px;
+ width:100%;border-top:1px solid var(--line);padding:24px 0;text-decoration:none;text-align:left
+}
+.ledgerRow span:nth-child(2){font:1.34rem/1.34 var(--serif);color:var(--paper);overflow-wrap:anywhere}
+.ledgerRow:hover span:nth-child(2),.docLine:hover h3{color:var(--gold)}
+.ledgerRow small,.docLine p{display:block;color:var(--muted);font:var(--small)/1.55 var(--sans);margin-top:7px}
+.ledgerRow small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ledgerRow .flag,.docLine>span{font:.76rem/1.5 var(--mono);color:var(--ash)}
+.docLine{grid-template-columns:1fr 105px 20px}
+.docLine h3{font-size:1.43rem}
+.ledgerRow svg,.docLine svg,.found svg{color:var(--copper)}
+.emptyPage,.shelfPager{margin:26px 0}
+.recordTools{margin-bottom:12px}
+.recordTools a{font-size:var(--small);gap:4px}
+.recordMeta{color:var(--copper);font: .8rem/1.65 var(--mono);margin-block:12px}
+.referenceBody{overflow-wrap:anywhere}
+.referenceBody h3{font-size:clamp(1.5rem,2.55vw,2.2rem);line-height:1.18}
+.referenceBody section{margin-top:21px}
+.referenceBody h4{margin:0 0 7px;padding-top:16px;border-top:1px solid var(--line);font:italic 1.19rem var(--serif);letter-spacing:-.015em;color:var(--gold)}
+.referenceBody p{line-height:1.56}
+.referenceBody p+p{margin-top:8px}
+.referenceBody .refs>span{display:none}
+.caveat{border-left:1px solid var(--copper);padding:10px 18px;background:#fab96309}
+.queryField{max-width:none;position:sticky;top:0;z-index:1;background:var(--ground)}
+#summarySearch{margin:1.5rem 0 .65rem}
+.found{grid-template-columns:minmax(85px,20%) 1fr 17px;gap:20px;padding:14px 0;font:1.13rem/1.33 var(--serif)}
+.found .tiny{font-size:var(--type-min);letter-spacing:.08em}
+.found>span{overflow-wrap:anywhere}
+#bookResults .control{margin-top:20px}
+.letterpress{padding-top:22px}
+.manuscriptNav{margin:0 0 38px}
+.letterpress h1{max-width:26ch;margin:18px 0 24px;font-size:clamp(2.3rem,4vw,4.8rem);overflow-wrap:anywhere}
+.paperCredit{font-size:calc(var(--body)*1.1);max-width:66ch;color:var(--muted)}
+.paperCredit span{display:block;font-size:var(--small);margin-top:12px;color:var(--ash)}
+.msColumns{display:grid;grid-template-columns:minmax(0,280px) minmax(0,813px);gap:clamp(35px,6vw,105px);align-items:start;margin-top:42px;border-top:1px solid var(--line);padding-top:36px}
+.msColumns aside{position:sticky;top:calc(var(--header) + 1.3rem)}
+.msColumns aside select,.msColumns aside input{display:block;width:100%;min-width:0;margin-top:8px;text-overflow:ellipsis;font-size:var(--small);background:var(--ground)}
+.msColumns aside select{margin-bottom:20px}
+.msColumns aside .fine{margin:18px 0}
+.msColumns aside .row{gap:1px}
+.msColumns aside .row .fine{margin:0}
+.manuscript{max-width:100%;overflow-wrap:anywhere}
+.manuscript p,.manuscript li,.manuscript blockquote{font-size:calc(var(--body)*1.04);line-height:1.86}
+.manuscript h2{font-size:clamp(1.8rem,2.9vw,2.7rem);margin:1.4em 0 .65em}
+.manuscript h3,.manuscript h4{font-size:clamp(1.42rem,2.36vw,1.95rem);margin:1.45em 0 .6em}
+.manuscript h4{font-size:1.35rem;font-style:italic}
+.manuscript>:first-child{margin-top:0}
+.manuscript li{margin-bottom:.9em}
+.manuscript p,.manuscript pre,.manuscript blockquote{margin-bottom:1.2em}
+.manuscript a,.msColumns aside a{color:var(--gold)}
+.manuscript a svg{width:.77em;height:.77em}
+.manuscript blockquote{border-left:2px solid var(--copper);padding-left:1em;color:var(--paper)}
+.manuscript .ref{padding:4px 6px;min-height:35px;vertical-align:middle}
+.manuscript pre,.msSource{white-space:pre-wrap;font:.8rem/1.6 var(--mono);color:var(--muted);padding:1.3rem;background:var(--ground)}
+.manuscript code{color:#ebc792}
+.manuscript hr{border:0;border-top:1px solid var(--rule);margin-block:2.2rem}
+.manuscript mark{background:#79542c;color:#fff}
+.manuscript mark.lit{background:var(--gold);color:#171010}
+.paperTable{overflow:auto;max-width:100%;margin-block:30px 45px}
+.paperTable th,.paperTable td{padding-left:0;min-width:100px;overflow-wrap:break-word;line-height:1.58}
+.paperTable td+td{min-width:145px}
+@media(max-width:1070px){.shelfKind .applications{display:flex;flex-wrap:wrap}.shelfKind .applications .option{padding:10px 14px}.msColumns{grid-template-columns:minmax(180px,230px) minmax(0,1fr)}}
+@media(max-width:800px),(max-height:670px){
+ .msColumns{grid-template-columns:minmax(0,1fr)}
+ .msColumns aside{position:static}
+ .shelfSearch select{max-width:100%;font-size:1rem}
+ .ledgerRow{grid-template-columns:1fr auto;gap:7px}
+ .ledgerRow .tiny{grid-column:1;grid-row:1}.ledgerRow .flag{grid-column:2;grid-row:1;text-align:right}.ledgerRow span:nth-child(2){grid-column:1/-1}
+ .ledgerRow svg{display:none}.ledgerRow span:nth-child(2){font-size:1.19rem}
+ .docLine{grid-template-columns:1fr 20px;gap:8px}
+ .docLine>span{grid-row:1}.docLine>div{grid-column:1/-1}
+ .docLine svg{grid-row:1;grid-column:2}
+ .docLine h3{font-size:1.25rem}
+ .shelfPager button{padding:8px}
+ .shelfSearch{margin-top:18px}
+ .shelfSearch label{max-width:none}
+ .found{gap:6px;grid-template-columns:1fr 18px}
+ .found .tiny{grid-column:1/-1}
+ .shelfKind .applications .option{padding:9px}
+ .msColumns aside select,.msColumns aside input{font-size:1rem}
+ .manuscript ul,.manuscript ol{padding-left:1.35em}
+}
+
+.citedItem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding-block:12px;border-top:1px solid var(--line)}
+.manuscript ul:has(>.citedItem){padding:0}
+.waylink,.waylink a,.wayIndex a,.wayHints a,.wayShelf a{display:flex;align-items:center;gap:10px;line-height:1.4;text-decoration:none}
+.waylink{gap:8px 23px;flex-wrap:wrap;margin:-1.3rem 0 2.3rem}
+.waylink a,.wayHints a,.wayShelf a{color:var(--gold);min-height:44px}
+.waylink a{font:italic 1.35rem/1.3 var(--serif)}
+.waylink>span,.wayHints small{color:var(--muted);font-size:var(--small)}
+.wayHints{padding-top:8px}.wayHints a{width:fit-content;min-height:36px}
+.wayHints svg,.wayShelf a svg{flex-shrink:0}
+.wayIndex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin:1.8rem auto}
+.wayIndex a,.wayShelf a{padding:1.2rem 0;border-top:1px solid var(--line)}
+.wayIndex a{gap:1.4rem;font:1.38rem/1.33 var(--serif);color:var(--silk)}
+.wayIndex span{flex:1;min-width:0}
+.wayIndex small{display:block;margin-bottom:.38rem}
+.wayIndex svg,.wayShelf>svg,.waylink svg{color:var(--copper);flex-shrink:0}
+.wayIndex a:hover,.waylink a:hover,.wayHints a:hover,.wayShelf a:hover{color:var(--paper)}
+.wayText{padding-top:1.6rem}.wayText h1{max-width:23ch;margin:1.1rem 0 2.2rem;font-size:clamp(2.3rem,4.7vw,5rem)}
+.readingDesk{display:grid;grid-template-columns:minmax(0,650px) minmax(230px,355px);gap:2.5rem 10%;align-items:start}
+.readingDesk .essay{margin-bottom:1.9rem}.readingDesk .essay p{font-size:calc(var(--body)*1.05);line-height:1.8}
+.wayShelf h2{font:italic 1.6rem var(--serif);margin:1.55rem 0 1rem}
+.wayShelf a{color:var(--silk);justify-content:space-between;font:1.18rem/1.34 var(--serif)}
+@media(max-width:785px){.wayIndex,.readingDesk{grid-template-columns:minmax(0,1fr)}.wayIndex a{gap:.9rem;font-size:1.2rem}.wayText .bare{font-size:.84rem}.wayHints a{min-height:45px}.waylink{margin:0 0 1.2rem}}
+
+.endnav>button{flex-shrink:0;min-width:54px}.endnav>a{min-width:0;overflow-wrap:anywhere}

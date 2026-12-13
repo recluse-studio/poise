@@ -1,0 +1,57 @@
+/* Poise · scoped primitives. Load tokens.css first. */
+.poise{
+ --poise-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+ --poise-reading:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+ --poise-target:var(--poise-control);
+ color:var(--poise-ink);
+ background:var(--poise-ground);
+ font:400 1rem/1.6 var(--poise-reading);
+ color-scheme:dark;
+}
+.poise :where(*,::before,::after){box-sizing:border-box}
+.poise :where(button,input,select,textarea,a,summary){font:inherit;color:inherit;accent-color:var(--poise-bone);touch-action:manipulation}
+.poise :where(button,select,summary){cursor:pointer}
+.poise :where(button,a,summary,select,input,textarea):focus-visible{
+ outline:2px solid var(--poise-bone);outline-offset:3px;box-shadow:0 0 0 4px var(--poise-ground);
+}
+.poise :where(label,small,summary,.poise-label,.poise-row,.poise-line){font:400 max(var(--poise-minText),.81rem)/1.52 var(--poise-mono);color:var(--poise-ink)}
+.poise :where(button,.poise-action){
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+ border:0;min-height:var(--poise-target);min-width:var(--poise-target);padding:9px 16px;
+ font:400 max(var(--poise-minText),.84rem)/1.45 var(--poise-mono);background:var(--poise-lift);
+ color:var(--poise-ink);border-radius:var(--poise-button);transition:background-color var(--poise-answer),color var(--poise-answer);
+}
+.poise .poise-bare{background:transparent}
+.poise .poise-glyph{padding:0}
+.poise :where(button,.poise-action):where([aria-pressed=true],[aria-current=true],[aria-current=page],:enabled:hover):not(.poise-main){
+ background-color:var(--poise-rise);color:var(--poise-bone)
+}
+.poise :where(button,.poise-action):where(:active):not(:disabled){background:var(--poise-overlay)}
+.poise .poise-main:not(:disabled){background:var(--poise-bone);color:var(--poise-ground)}
+.poise :where(button,.poise-action):where(:disabled,[aria-disabled=true]){color:var(--poise-mid);cursor:default}
+.poise :where(button,summary) svg{flex:none}
+.poise :where([type=text],[type=search],[type=number],select,textarea){
+ border:none;border-radius:var(--poise-field);min-height:var(--poise-target);padding:12px 14px;background:var(--poise-lift);
+ color:var(--poise-bone);font:400 max(var(--poise-inputText),1rem)/1.5 var(--poise-reading);width:100%;min-width:0
+}
+.poise :where(input,textarea)::placeholder{color:var(--poise-mid)}
+.poise .poise-seam{background-image:linear-gradient(90deg,var(--poise-shade),transparent 50px)}
+.poise .poise-pool{background:radial-gradient(ellipse at 6% 0%,var(--poise-overlay) 0%,var(--poise-lift) 76%);border-radius:var(--poise-panel)}
+.poise .poise-scroll{overflow:auto;scroll-padding-block:28px;scrollbar-width:thin;scrollbar-color:var(--poise-dim) transparent}
+.poise .poise-scroll[data-overflow=both]{mask-image:linear-gradient(transparent,#000 var(--poise-scrollFade),#000 calc(100% - var(--poise-scrollFade)),transparent)}
+.poise .poise-scroll[data-overflow=below]{mask-image:linear-gradient(#000 calc(100% - var(--poise-scrollFade)),transparent)}
+.poise .poise-scroll[data-overflow=above]{mask-image:linear-gradient(transparent,#000 var(--poise-scrollFade))}
+.poise .poise-line{padding:12px 16px;border-radius:var(--poise-key);background:linear-gradient(90deg,var(--poise-overlay),transparent)}
+.poise .poise-row{padding:10px 12px;display:flex;align-items:center;justify-content:start;gap:12px;border-radius:var(--poise-key);background:transparent}
+.poise .poise-row:is([aria-current=true],[aria-selected=true]){background:linear-gradient(90deg,var(--poise-rise) 22%,transparent);color:var(--poise-bone)}
+.poise .poise-shadow{box-shadow:0 14px 48px #0009,0 3px 16px #0006;background:var(--poise-overlay);border-radius:var(--poise-sheet)}
+@keyframes poise-wait{0%,100%{opacity:1}50%{opacity:.72}}
+.poise [data-breathe=true]{animation:poise-wait var(--poise-breath) var(--poise-breathCurve) infinite}
+.poise[data-still=true] *,.poise[data-hidden=true] *{transition:none!important;animation:none!important}
+@media(pointer:coarse){.poise{--poise-target:var(--poise-touch)}}
+@media(prefers-reduced-motion:reduce){.poise *{transition:none!important;animation:none!important}}
+@media(forced-colors:active){
+ .poise :where(button,.poise-action,input,select,textarea){border:1px solid ButtonText}
+ .poise :where([aria-current=true],[aria-pressed=true],[aria-selected=true]){outline:2px solid Highlight}
+ .poise :where(a,button,input,summary,select,textarea):focus-visible{outline-color:Highlight}
+}

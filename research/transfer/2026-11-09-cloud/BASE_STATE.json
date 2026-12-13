@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "packet_id": "wordless-ui-cloud-2026-11-09-v1",
+  "captured_at": "2026-11-09T12:05:11Z",
+  "repository_head": "bed634e7d7ef34682cc252443aa4d05b29e2c79c",
+  "project_path": "research/wordless-ui",
+  "project_git_state": "untracked_tree",
+  "ownership": {
+    "kafka_worker_locks": [],
+    "wordless_ui_registered_worker": false,
+    "collision_result": "clear"
+  },
+  "research_state": {
+    "phase": "source_grounding",
+    "status": "OPEN",
+    "sources": 17,
+    "claims": 15,
+    "cases": 10,
+    "questions": 14,
+    "impacts": 9,
+    "glossary_terms": 11,
+    "validation_errors": 0,
+    "validation_warnings": 0
+  },
+  "current_daily_target": "Find empirical consumer control-display or accessible-hardware evidence that can qualify, narrow or reject WUI-C015 and WUI-K010.",
+  "weekly_cadence": "Friday 10:30 America/Chicago; unchanged; no extra article authorized by this packet.",
+  "base_note": "The whole Wordless UI project tree is untracked at this repository HEAD. File-level SHA-256 values in PAYLOAD.sha256, not Git history, are the merge base for returned work."
+}
+

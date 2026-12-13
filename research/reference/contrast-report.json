@@ -1,0 +1,292 @@
+{
+  "selected_preset": "warm-drafting-nib",
+  "preset_scores": {
+    "etched-hairline": 9.6903,
+    "warm-drafting-nib": 10.2159,
+    "lantern-monoline": 9.8337
+  },
+  "backdrops": {
+    "Dimloom": "../../assets/backdrops/Dimloom.png",
+    "Wiretinker": "../../assets/backdrops/Wiretinker.png",
+    "Wellroads": "../../assets/backdrops/Wellroads.png",
+    "Reedpost": "../../assets/backdrops/Reedpost.png",
+    "Veilmote": "../../assets/backdrops/Veilmote.png"
+  },
+  "samples": {
+    "Dimloom": {
+      "size": [
+        780,
+        1688
+      ],
+      "median_lum": 0.0091,
+      "median_rgb": [
+        0.1216,
+        0.0863,
+        0.0706
+      ],
+      "p85_lum": 0.0198,
+      "p85_rgb": [
+        0.2,
+        0.1373,
+        0.102
+      ]
+    },
+    "Wiretinker": {
+      "size": [
+        2358,
+        1638
+      ],
+      "median_lum": 0.0301,
+      "median_rgb": [
+        0.3216,
+        0.1373,
+        0.0314
+      ],
+      "p85_lum": 0.0584,
+      "p85_rgb": [
+        0.3961,
+        0.2275,
+        0.0784
+      ]
+    },
+    "Wellroads": {
+      "size": [
+        2532,
+        1170
+      ],
+      "median_lum": 0.0104,
+      "median_rgb": [
+        0.1059,
+        0.098,
+        0.1333
+      ],
+      "p85_lum": 0.0371,
+      "p85_rgb": [
+        0.2235,
+        0.2039,
+        0.2549
+      ]
+    },
+    "Reedpost": {
+      "size": [
+        844,
+        390
+      ],
+      "median_lum": 0.0237,
+      "median_rgb": [
+        0.1686,
+        0.1647,
+        0.1843
+      ],
+      "p85_lum": 0.0792,
+      "p85_rgb": [
+        0.3176,
+        0.3098,
+        0.3137
+      ]
+    },
+    "Veilmote": {
+      "size": [
+        832,
+        544
+      ],
+      "median_lum": 0.0,
+      "median_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p85_lum": 0.0658,
+      "p85_rgb": [
+        0.2902,
+        0.2824,
+        0.2902
+      ]
+    }
+  },
+  "apps": {
+    "Dimloom": {
+      "aura.dormant": {
+        "effective_contrast": 1.851,
+        "required_min": 1.6,
+        "pass": true
+      },
+      "aura.ambient": {
+        "effective_contrast": 7.791,
+        "required_min": 3.5,
+        "pass": true
+      },
+      "aura.inviting": {
+        "effective_contrast": 13.165,
+        "required_min": 4.5,
+        "pass": true
+      },
+      "aura.active": {
+        "effective_contrast": 17.852,
+        "required_min": 5.5,
+        "pass": true
+      },
+      "aura.confirmed": {
+        "effective_contrast": 16.133,
+        "required_min": 5.0,
+        "pass": true
+      },
+      "aura.caution": {
+        "effective_contrast": 9.443,
+        "required_min": 4.2,
+        "pass": true
+      }
+    },
+    "Wiretinker": {
+      "aura.dormant": {
+        "effective_contrast": 1.824,
+        "required_min": 1.6,
+        "pass": true
+      },
+      "aura.ambient": {
+        "effective_contrast": 7.069,
+        "required_min": 3.5,
+        "pass": true
+      },
+      "aura.inviting": {
+        "effective_contrast": 11.675,
+        "required_min": 4.5,
+        "pass": true
+      },
+      "aura.active": {
+        "effective_contrast": 15.693,
+        "required_min": 5.5,
+        "pass": true
+      },
+      "aura.confirmed": {
+        "effective_contrast": 14.182,
+        "required_min": 5.0,
+        "pass": true
+      },
+      "aura.caution": {
+        "effective_contrast": 8.367,
+        "required_min": 4.2,
+        "pass": true
+      }
+    },
+    "Wellroads": {
+      "aura.dormant": {
+        "effective_contrast": 1.854,
+        "required_min": 1.6,
+        "pass": true
+      },
+      "aura.ambient": {
+        "effective_contrast": 7.417,
+        "required_min": 3.5,
+        "pass": true
+      },
+      "aura.inviting": {
+        "effective_contrast": 12.364,
+        "required_min": 4.5,
+        "pass": true
+      },
+      "aura.active": {
+        "effective_contrast": 16.68,
+        "required_min": 5.5,
+        "pass": true
+      },
+      "aura.confirmed": {
+        "effective_contrast": 15.074,
+        "required_min": 5.0,
+        "pass": true
+      },
+      "aura.caution": {
+        "effective_contrast": 8.859,
+        "required_min": 4.2,
+        "pass": true
+      }
+    },
+    "Reedpost": {
+      "aura.dormant": {
+        "effective_contrast": 1.816,
+        "required_min": 1.6,
+        "pass": true
+      },
+      "aura.ambient": {
+        "effective_contrast": 6.72,
+        "required_min": 3.5,
+        "pass": true
+      },
+      "aura.inviting": {
+        "effective_contrast": 10.966,
+        "required_min": 4.5,
+        "pass": true
+      },
+      "aura.active": {
+        "effective_contrast": 14.673,
+        "required_min": 5.5,
+        "pass": true
+      },
+      "aura.confirmed": {
+        "effective_contrast": 13.26,
+        "required_min": 5.0,
+        "pass": true
+      },
+      "aura.caution": {
+        "effective_contrast": 7.847,
+        "required_min": 4.2,
+        "pass": true
+      }
+    },
+    "Veilmote": {
+      "aura.dormant": {
+        "effective_contrast": 1.83,
+        "required_min": 1.6,
+        "pass": true
+      },
+      "aura.ambient": {
+        "effective_contrast": 6.919,
+        "required_min": 3.5,
+        "pass": true
+      },
+      "aura.inviting": {
+        "effective_contrast": 11.357,
+        "required_min": 4.5,
+        "pass": true
+      },
+      "aura.active": {
+        "effective_contrast": 15.229,
+        "required_min": 5.5,
+        "pass": true
+      },
+      "aura.confirmed": {
+        "effective_contrast": 13.762,
+        "required_min": 5.0,
+        "pass": true
+      },
+      "aura.caution": {
+        "effective_contrast": 8.129,
+        "required_min": 4.2,
+        "pass": true
+      }
+    }
+  },
+  "presets": {
+    "etched-hairline": {
+      "label": "Etched Hairline",
+      "stroke_scale": 0.85,
+      "under_halo_opacity": 0.45,
+      "halo_intensity": 0.8,
+      "warmth_shift": 0.0
+    },
+    "warm-drafting-nib": {
+      "label": "Warm Drafting Nib",
+      "stroke_scale": 1.0,
+      "under_halo_opacity": 0.58,
+      "halo_intensity": 1.0,
+      "warmth_shift": 1.0
+    },
+    "lantern-monoline": {
+      "label": "Lantern Monoline",
+      "stroke_scale": 1.15,
+      "under_halo_opacity": 0.65,
+      "halo_intensity": 1.15,
+      "warmth_shift": 1.1
+    }
+  }
+}
