@@ -104,3 +104,44 @@ test('reader packet, module, downloadable kit and scene all share one edition',(
     assert.equal(scene.includes('class="poise-wait"'),state==='waiting');
   }
 });
+
+for (const [name, events, expected] of JSON.parse(readFileSync('spec/traces.json'))) {
+  test(name, () => {
+    const policy = attention('local'), doc = revisions();
+    let time=0, start=0, first=null, misses=0, wins=0, lesson=false, pending, snapshot;
+    const state={moves:0,paused:false,context:'',proposals:[],stale:false};
+    for (const event of events) {
+      const [op,arg]=event.split(' ');
+      switch(op) {
+        case 'live': policy.activity('live',time); break;
+        case 'ask': for(let i=0;i<+arg;i++) policy.send('q'+i,'question',time); break;
+        case 'finish': policy.send('q0','success',time); break;
+        case 'reduce': policy.context({still:true},time); break;
+        case 'wait': time+=+arg; break;
+        case 'lesson': lesson=true; start=time; break;
+        case 'near': break;
+        case 'miss': if (++misses===poise.lesson.misses) first=time-start; break;
+        case 'win': wins++; start=time; misses=0; first=null; break;
+        case 'act': if(!state.paused) state.moves++; start=time; misses=0; first=null; break;
+        case 'disconnect': state.paused=true; break;
+        case 'resume': state.player=arg; state.paused=false; break;
+        case 'work': state.context=arg; policy.context({busy:true},time); break;
+        case 'edit': doc.edit(); break;
+        case 'save': pending=doc.begin(); break;
+        case 'ack': doc.answer(pending.id,'success'); break;
+        case 'lost': doc.answer(pending.id,'unknown'); break;
+        case 'cite': state.source=arg; break;
+        case 'change': state.stale=state.source!==arg; break;
+        case 'propose': state.proposals.push(arg); break;
+        case 'close': snapshot=JSON.stringify(state); state.context=''; break;
+        case 'open': Object.assign(state,JSON.parse(snapshot)); break;
+        default: assert.fail(op);
+      }
+    }
+    const view=policy.see(time), revision=doc.read(), retired=wins>=poise.lesson.mastery;
+    Object.assign(state,{owner:view.breath??'',waiting:view.waiting,retired,
+      hint:lessonHint(time-start,misses,lesson&&!retired,first),revision:revision.working,
+      retained:revision.retained,unknown:revision.state==='unknown'?revision.pending.revision:null});
+    for(const [key,value] of Object.entries(expected)) assert.equal(String(state[key]),value,key);
+  });
+}

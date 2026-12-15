@@ -44,7 +44,7 @@ public final class AttentionPolicy {
     }
 
     public var breathingOwner: String? {
-        guard !busy, !recording, !away, !reduceMotion, time >= quietAt,
+        guard mode != .live, !busy, !recording, !away, !reduceMotion, time >= quietAt,
               let key = questions.first, let start = arrival[key],
               time - start >= PoiseValues.Time.pause else { return nil }
         return key

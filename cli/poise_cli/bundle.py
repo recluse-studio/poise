@@ -11,7 +11,7 @@ import tempfile
 LOCK = ".poise-lock.json"
 KIT_DIRS = {"web": ("kits/web", "poise-ui"), "swift": ("kits/swift", "PoiseKit"),
             "godot": ("kits/godot/addons/poise", "addons/poise")}
-COMMON = ("spec/rules.json", "spec/poise.json", "spec/poise.ui.schema.json", "spec/vocabulary.json", "spec/contexts.json", "spec/crosswalk.json",
+COMMON = ("spec/traces.json", "spec/rules.json", "spec/poise.json", "spec/poise.ui.schema.json", "spec/vocabulary.json", "spec/contexts.json", "spec/crosswalk.json",
           "docs/REFERENCE.md", "docs/CLI.md", "UNIFIED_SPEC.md", "spec/SPEC.md", "LICENSE", "NOTICE.md",
           "book/index.html", "baseline/BASELINE.md", "evidence/DESIGN_SOURCES.json",
           "book/vendor/OFL-Inter.txt", "book/vendor/OFL-Libre-Bodoni.txt", "book/vendor/rough-LICENSE.txt")

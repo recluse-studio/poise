@@ -4,7 +4,7 @@ Edition 3.0.1 · 2026-12-13 · Recluse Studio
 
 **Give the person a place to act, let them see what changed and leave a way back.** Keep the work in the centre. Protect the next input. Make the first attempt safe enough to teach through use. Speak plainly before consequences the person cannot infer.
 
-Poise is Recluse Studio’s design standard. It joins the shared surface and attention rules of Understory and Woodland to the studio’s interaction research. It applies to the frame around an activity, to the way a person learns it, and to the handling of results. The activity supplies its own art, content, tempo and stakes. A racing line, a chord, a word puzzle and a spreadsheet have very different needs.
+Poise is a calm-computing system. Software makes relevant information available while the person chooses when to attend to it. Poise grew out of Woodland and was first applied in Understory. It applies to the frame around an activity, to the way a person learns it, and to the handling of results. The activity supplies its own art, content, tempo and stakes. A racing line, a chord, a word puzzle and a spreadsheet have very different needs.
 
 [Open the local reader](book/index.html) · [Values and event table](spec/poise.json) · [Examples](spec/contexts.json) · [Source record](evidence/DESIGN_SOURCES.json) · [Rule crosswalk](spec/crosswalk.json)
 
@@ -55,7 +55,7 @@ Show which thing will change, what will stay and how many are affected. Depict t
 
 The shared core contains 29 line primitives. The atlas adds 56 interface and landscape drawings from Woodland and 89 entries from Understory. Of those 89, Understory credits 31 to Woodland. Keep that lineage with the drawing. Count a use of a drawing separately from a new meaning. A control can use an object from the work or a platform convention. Inspect unfamiliar geometry against the active set. A large editor or strategy game can have as many controls as it needs. Group by task, keep learned placements and reveal complexity as the person needs it.
 
-The **microapp profile** preserves baseline A1–A11 and B1–B8 where specified by the six plans. Keep up to 8 core marks per plan, including optional lessons. Introduce at most two unfamiliar items together and one new relation per lesson. A picture of the actual subject carries its own meaning. Do not quietly add a ninth control in Help. Existing evidence on motor control at age ten applies to that audience.
+The **microapp profile** preserves baseline A1–A11 and B1–B8 for small screens, spatial puzzles, limited vocabularies and optional instruction. Keep up to 8 core marks per plan, including optional lessons. Introduce at most two unfamiliar items together and one new relation per lesson. A picture of the actual subject carries its own meaning. Do not quietly add a ninth control in Help. Existing evidence on motor control at age ten applies to that audience.
 
 ## 3. Teach through a safe attempt
 
@@ -102,7 +102,7 @@ Wordless orientation means a person can discover a safe first interaction withou
 - Give every actionable element a localised name, role, current value and state. Keep speech names aligned with visible labels. Expose matched operations to VoiceOver, Voice Control, switch access and keyboard. Hide ornamental drawings from the accessibility tree. Give diagrams a reading order and text equivalent. Use one polite announcement per meaningful result. Never speak each frame of an animation.
 - Offer tap or a named command for dragging, hovering, holding, pinching and simultaneous input. Cancel outside the target where possible. Preserve selection on a near miss. Use focus order, alternatives to analogue motion, remapping, device-specific prompts and an obvious way to retreat. Respect text input, composition and platform navigation. Test target reach with the intended device.
 - Under Reduce Motion, retain the full end state. Keep genuine timing information available without forcing camera movement. Separate mute, haptics, captions, screen-reader speech and background notices. Start optional interface sound and vibration off. A direct touch may have a short, opted-in cue. Never repurpose haptics as a background call. Preserve essential sounds as part of authored play with an equivalent route.
-- Treat checks for structure, real input and assistive technology, visual fidelity, and first-time interpretation as independent. Observe people individually. Record first reach, prediction, result, help requested, recovery and transfer. Include the actual audience. For the six child-oriented studies, retain the planned sessions with children around ten and first-time adults. Do not infer comprehension, safe adoption or a shipped product from a passing fixture.
+- Use independent source, accessibility, runtime and simulated transfer checks. Replay the opening, a wrong action, recovery and a changed arrangement. Record first input latency, hint timing and unaided successes. A passing simulation establishes only the measured proxy.
 
 ## 6. Give attention one owner
 
@@ -154,4 +154,10 @@ The [working notebook](book/index.html#parts) demonstrates the layout, draft, sa
 
 This edition takes precedence over contrary statements in the historical [pixel baseline](baseline/BASELINE.md), small-game calm and orientation notes, the original line kit and the historical research library. Preserve those sources as evidence of the decisions they addressed. Keep the `v0.1.0`–`v0.1.2` rules for object grounding, commitment, recovery and independent evidence. The [crosswalk](spec/crosswalk.json) assigns scope. The [kit guide](spec/SPEC.md) connects the values, optional native helpers and checks.
 
-For each new decision, document the actual object and stakes. Build the first attempt, failure, recovery and second arrangement. Test the shortest supported screen, largest type, grayscale, no scenery, reduced motion, silence, keyboard and alternative input. Repeat under interruption, re-entry, abandoned input, lost connection and stale replies where applicable. Record the evidence and any remaining risks. A plan can be ready for implementation while live input and first-time comprehension remain open.
+For each new decision, document the actual object and stakes. Build the first attempt, failure, recovery and second arrangement. Test the shortest supported screen, largest type, grayscale, no scenery, reduced motion, silence, keyboard and alternative input. Repeat under interruption, re-entry, abandoned input, lost connection and stale replies where applicable. Record the evidence and any remaining risks. A plan can be ready for implementation while input and simulated transfer remain untested.
+
+## Session evidence
+
+Live mode suppresses unrelated attention motion even during silence. Protect reading and composition through the busy flag until the activity ends. Track one visible owner, zero stolen focus changes, interruptions, unrequested sounds or haptics, hints outside chosen lessons, reduced-motion loops and lost decisions. Require 2000 ms of quiet and at most one grouped notice per opted-in absence.
+
+The first chosen hint follows 10000 ms or three relevant misses. Count 8000 ms from each preceding hint, including one triggered early. An action stops the demonstration immediately. Two unaided successes retire automatic help. Compare each kit with the independent outcomes in spec/traces.json. Simulated hosts supply input, multiplayer state, document context, provenance and competing proposals.

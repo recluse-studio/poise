@@ -26,7 +26,7 @@ export const PoiseAttention = (() => {
     function see(time = now) {
       clock(time);
       const waiting = pending();
-      const idle = !flags.hidden && !occupied() && !flags.still && now >= quietAt && now >= (waiting[0]?.since ?? 0)+t.pause;
+      const idle = mode !== 'live' && !flags.hidden && !occupied() && !flags.still && now >= quietAt && now >= (waiting[0]?.since ?? 0)+t.pause;
       const breath = idle && waiting.length ? waiting[0].key : null;
       const rows = [...items.values()].map(entry=>{
         const age = now-entry.since;

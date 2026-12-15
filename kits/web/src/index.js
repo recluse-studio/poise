@@ -5,7 +5,7 @@ export {Poise as environment} from './environment.js';
 export {poise, PoiseAttention};
 
 export const mark = (id, options) => markSVG(poise, id, options);
-export const lessonHint = (elapsed, misses, chosen) => hintLevel(poise, elapsed, misses, chosen);
+export const lessonHint = (elapsed, misses, chosen, firstShownAt) => hintLevel(poise, elapsed, misses, chosen, firstShownAt);
 export const attention = mode => PoiseAttention.create(poise, mode);
 export const revisions = initial => PoiseAttention.revisions(initial);
 
