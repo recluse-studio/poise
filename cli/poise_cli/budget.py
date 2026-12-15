@@ -1,0 +1,348 @@
+"""Audit applications against Poise's Information & Settings Budget (docs/COMPLEXITY.md)."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+import os
+from pathlib import Path
+import re
+
+SKIP_DIRS = frozenset({
+    ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
+    "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
+    ".next", ".nuxt", "DerivedData", "Pods",
+})
+SUPPORTED_SUFFIXES = frozenset({
+    ".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
+    ".swift", ".gd", ".tscn",
+})
+
+SETTINGS_PATH_HINT = re.compile(r"(?:setting|pref|preference|option|config)", re.I)
+SETTINGS_SYMBOL_HINT = re.compile(
+    r"\b(?:function|const|class|struct)\s+[A-Z]\w*(?:Settings|Preferences|Options|Config)\w*",
+)
+ONBOARDING_HINT = re.compile(r"(?:onboarding|wizard|welcome|setup)", re.I)
+
+# Disclosure / menu container tags for HTML & JSX/TSX
+DISCLOSURE_TAG_RE = re.compile(
+    r"<(?P<close>/)?(?P<tag>details|Menu|SubMenu|DropdownMenuSub|Accordion|AccordionItem|Disclosure|Popover)\b(?P<attrs>[^>]*)>",
+)
+MENU_BLOCK_RE = re.compile(
+    r"<(?P<tag>menu|Menu|DropdownMenu|DropdownMenuContent|Popover|PopoverContent)\b[^>]*>(?P<body>.*?)</(?P=tag)>",
+    re.S,
+)
+MENU_ITEM_RE = re.compile(r"<(?:menuitem|MenuItem|DropdownMenuItem|CommandItem|li|button)\b", re.I)
+MENU_GROUP_OR_SEARCH_RE = re.compile(
+    r"<(?:input|hr|Separator|DropdownMenuSeparator|MenuDivider|Divider|MenuGroup|DropdownMenuGroup|CommandInput|Search|fieldset)\b|\b(?:placeholder\s*=\s*['\"][^'\"]*search|filter)\b",
+    re.I,
+)
+
+# Settings option controls
+WEB_OPTION_RE = re.compile(
+    r"<input\b[^>]*type\s*=\s*['\"](?:checkbox|radio|range)['\"]|<select\b|<(?:Switch|Toggle|Checkbox|RadioGroup|Slider)\b|role\s*=\s*['\"](?:switch|checkbox)['\"]",
+    re.I,
+)
+WEB_GROUP_RE = re.compile(
+    r"<(?:fieldset|section|h2|h3|h4|SettingsGroup|PreferenceGroup|FormSection|TabList)\b",
+    re.I,
+)
+SWIFT_OPTION_RE = re.compile(r"\b(?:Toggle|Picker|Stepper|Slider)\s*\(")
+SWIFT_GROUP_RE = re.compile(r"\b(?:Section|GroupBox|TabView|Form)\s*(?:\(|\{)")
+GODOT_OPTION_RE = re.compile(r"\b(?:CheckButton|CheckBox|OptionButton|HSlider|VSlider|SpinBox)\b")
+GODOT_GROUP_RE = re.compile(r"\b(?:TabContainer|HSeparator|VSeparator|FoldableContainer|PanelContainer)\b")
+
+RESET_HINT_RE = re.compile(
+    r"\b(?:reset|restore\s+default|restoreDefault|resetToDefault|reset_defaults|use\s+default|defaults)\b",
+    re.I,
+)
+OS_A11Y_TOGGLE_RE = re.compile(
+    r"(?:reduced?\s+motion|high\s+contrast|system\s+font\s+size|screen\s+reader\s+mode)",
+    re.I,
+)
+OS_A11Y_INHERIT_RE = re.compile(
+    r"(?:prefers-reduced-motion|prefers-contrast|accessibilityReduceMotion|accessibilityDifferentiateWithoutColor|UIAccessibility|matchMedia|DisplayServer)",
+    re.I,
+)
+SKIP_HINT_RE = re.compile(r"\b(?:skip|not\s+now|later|dismiss|close)\b", re.I)
+STEP_MARKER_RE = re.compile(r"\bstep\s*[1-9]\b|['\"]step[1-9]['\"]", re.I)
+
+
+@dataclass
+class BudgetFinding:
+    path: str
+    line: int
+    rule_id: str
+    severity: str  # "error" or "warning"
+    message: str
+    detail: str
+
+
+def _line_number(content: str, offset: int) -> int:
+    return content.count("\n", 0, offset) + 1
+
+
+def _strip_tags(fragment: str) -> str:
+    return re.sub(r"<[^>]+>", " ", fragment)
+
+
+def _is_settings_file(path: Path, rel: str, content: str) -> bool:
+    if SETTINGS_PATH_HINT.search(rel):
+        return True
+    return bool(SETTINGS_SYMBOL_HINT.search(content))
+
+
+def _check_web_disclosure_depth(content: str, rel: str) -> list[BudgetFinding]:
+    findings: list[BudgetFinding] = []
+    stack: list[str] = []
+    reported_lines: set[int] = set()
+    for match in DISCLOSURE_TAG_RE.finditer(content):
+        tag = match.group("tag")
+        is_close = bool(match.group("close"))
+        attrs = match.group("attrs") or ""
+        is_self_closing = attrs.rstrip().endswith("/")
+        if is_close:
+            for idx in range(len(stack) - 1, -1, -1):
+                if stack[idx] == tag:
+                    del stack[idx:]
+                    break
+            continue
+        if is_self_closing:
+            continue
+        stack.append(tag)
+        if len(stack) > 2:
+            line = _line_number(content, match.start())
+            if line not in reported_lines:
+                reported_lines.add(line)
+                findings.append(BudgetFinding(
+                    path=rel,
+                    line=line,
+                    rule_id="DEEP_DISCLOSURE",
+                    severity="error",
+                    message=f"Disclosure/menu nesting reaches depth {len(stack)} (Poise limit: 2 levels).",
+                    detail=f"Nested path: {' > '.join(stack)}. Flatten or trim options instead of burying them a third layer deep.",
+                ))
+    return findings
+
+
+def _check_swift_disclosure_depth(content: str, rel: str) -> list[BudgetFinding]:
+    findings: list[BudgetFinding] = []
+    opener = re.compile(r"\b(DisclosureGroup|Menu)\b[^{;\n]*\{")
+    # Walk line-by-line tracking brace depth for DisclosureGroup / Menu scopes
+    active_depths: list[tuple[str, int]] = []
+    brace_depth = 0
+    for idx, line_text in enumerate(content.splitlines(), start=1):
+        m = opener.search(line_text)
+        opens = line_text.count("{")
+        closes = line_text.count("}")
+        if m:
+            active_depths.append((m.group(1), brace_depth + 1))
+            if len(active_depths) > 2:
+                chain = " > ".join(name for name, _ in active_depths)
+                findings.append(BudgetFinding(
+                    path=rel,
+                    line=idx,
+                    rule_id="DEEP_DISCLOSURE",
+                    severity="error",
+                    message=f"SwiftUI disclosure/menu nesting reaches depth {len(active_depths)} (Poise limit: 2 levels).",
+                    detail=f"Nested path: {chain}. Keep controls within two layers of depth.",
+                ))
+        brace_depth = max(0, brace_depth + opens - closes)
+        while active_depths and brace_depth < active_depths[-1][1]:
+            active_depths.pop()
+    return findings
+
+
+def _check_godot_disclosure_depth(content: str, rel: str, suffix: str) -> list[BudgetFinding]:
+    findings: list[BudgetFinding] = []
+    if suffix == ".tscn":
+        for idx, line_text in enumerate(content.splitlines(), start=1):
+            if "PopupMenu" in line_text or "FoldableContainer" in line_text:
+                parent_match = re.search(r'parent="([^"]+)"', line_text)
+                if parent_match:
+                    segments = [s for s in parent_match.group(1).split("/") if "Menu" in s or "Foldable" in s]
+                    if len(segments) >= 2:
+                        findings.append(BudgetFinding(
+                            path=rel,
+                            line=idx,
+                            rule_id="DEEP_DISCLOSURE",
+                            severity="error",
+                            message="Godot menu/foldable nesting exceeds 2 levels.",
+                            detail=f"Parent path '{parent_match.group(1)}' nests a third menu or disclosure layer.",
+                        ))
+    return findings
+
+
+def _check_menu_density(content: str, rel: str, suffix: str) -> list[BudgetFinding]:
+    findings: list[BudgetFinding] = []
+    if suffix in (".html", ".htm", ".jsx", ".tsx"):
+        for match in MENU_BLOCK_RE.finditer(content):
+            body = match.group("body")
+            line = _line_number(content, match.start())
+            items = len(MENU_ITEM_RE.findall(body))
+            has_group_or_search = bool(MENU_GROUP_OR_SEARCH_RE.search(body))
+            if items > 15 and not has_group_or_search:
+                findings.append(BudgetFinding(
+                    path=rel,
+                    line=line,
+                    rule_id="DENSE_MENU_OR_DIALOG",
+                    severity="warning",
+                    message=f"Menu or popover lists {items} items without grouping or search.",
+                    detail="Group related commands, add type-to-filter search, or trim low-value items.",
+                ))
+            words = re.findall(r"[A-Za-z0-9’']+", _strip_tags(body))
+            if len(words) > 120:
+                findings.append(BudgetFinding(
+                    path=rel,
+                    line=line,
+                    rule_id="DENSE_MENU_OR_DIALOG",
+                    severity="warning",
+                    message=f"Menu or popover contains {len(words)} words of text.",
+                    detail="Menus and popovers should be scannable controls, not prose walls.",
+                ))
+    return findings
+
+
+def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> list[BudgetFinding]:
+    findings: list[BudgetFinding] = []
+    if not _is_settings_file(path, rel, content):
+        return findings
+
+    if suffix in (".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"):
+        controls = len(WEB_OPTION_RE.findall(content))
+        groups = len(WEB_GROUP_RE.findall(content))
+    elif suffix == ".swift":
+        controls = len(SWIFT_OPTION_RE.findall(content))
+        groups = len(SWIFT_GROUP_RE.findall(content))
+    else:
+        controls = len(GODOT_OPTION_RE.findall(content))
+        groups = len(GODOT_GROUP_RE.findall(content))
+
+    if controls == 0:
+        return findings
+
+    if controls > 12:
+        findings.append(BudgetFinding(
+            path=rel,
+            line=1,
+            rule_id="SETTINGS_TOGGLE_SPRAWL",
+            severity="error",
+            message=f"Settings view exposes {controls} option controls in one surface.",
+            detail="Apply 'Default first, setting last': fold rare flags into sensible defaults, move frequent controls beside the work, and cut toggles that do not pay rent.",
+        ))
+    elif controls >= 7 and groups == 0:
+        findings.append(BudgetFinding(
+            path=rel,
+            line=1,
+            rule_id="SETTINGS_TOGGLE_SPRAWL",
+            severity="warning",
+            message=f"Settings view exposes {controls} ungrouped option controls.",
+            detail="Group related options under clear task headings or trim unneeded toggles.",
+        ))
+
+    if controls >= 5 and not RESET_HINT_RE.search(content):
+        findings.append(BudgetFinding(
+            path=rel,
+            line=1,
+            rule_id="SETTINGS_NO_RESET",
+            severity="warning",
+            message=f"Settings view with {controls} options has no visible reset-to-defaults path.",
+            detail="Provide a clear one-step reset to defaults so users can recover from changed preferences.",
+        ))
+
+    a11y_match = OS_A11Y_TOGGLE_RE.search(content)
+    if a11y_match and not OS_A11Y_INHERIT_RE.search(content):
+        findings.append(BudgetFinding(
+            path=rel,
+            line=_line_number(content, a11y_match.start()),
+            rule_id="DUPLICATE_OS_ACCESSIBILITY",
+            severity="warning",
+            message=f"Settings view appears to recreate OS accessibility preference ({a11y_match.group(0)!r}) without inheriting system settings.",
+            detail="Inherit operating-system accessibility settings automatically instead of adding redundant in-app toggles.",
+        ))
+
+    return findings
+
+
+def _check_onboarding_gate(rel: str, content: str) -> list[BudgetFinding]:
+    if not ONBOARDING_HINT.search(rel):
+        return []
+    distinct_steps = {m.group(0).lower() for m in STEP_MARKER_RE.finditer(content)}
+    if len(distinct_steps) >= 4 and not SKIP_HINT_RE.search(content):
+        return [BudgetFinding(
+            path=rel,
+            line=1,
+            rule_id="SETUP_GATE_WITHOUT_SKIP",
+            severity="warning",
+            message=f"Multi-step setup flow ({len(distinct_steps)} steps detected) has no visible Skip or Later exit.",
+            detail="Start on a usable surface with sensible defaults and always offer a dignified Skip path.",
+        )]
+    return []
+
+
+def iter_target_files(root: Path):
+    if root.is_symlink():
+        raise ValueError(f"Refusing a symbolic link at {root}")
+    if root.is_file():
+        if root.suffix.lower() in SUPPORTED_SUFFIXES:
+            yield root
+        return
+    if not root.is_dir():
+        raise ValueError(f"Missing target path {root}")
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(
+            d for d in dirnames
+            if d not in SKIP_DIRS and not d.startswith(".") and not (Path(dirpath) / d).is_symlink()
+        )
+        for name in sorted(filenames):
+            candidate = Path(dirpath) / name
+            if candidate.is_symlink() or candidate.suffix.lower() not in SUPPORTED_SUFFIXES:
+                continue
+            yield candidate
+
+
+def audit_budget(target: Path) -> dict:
+    """Scan an application file or directory against Poise's Information & Settings Budget."""
+    target = target.resolve(strict=True)
+    base = target.parent if target.is_file() else target
+
+    findings: list[dict] = []
+    files_scanned = 0
+    settings_files = 0
+
+    for file_path in iter_target_files(target):
+        files_scanned += 1
+        rel = file_path.relative_to(base).as_posix()
+        suffix = file_path.suffix.lower()
+        content = file_path.read_text(encoding="utf-8", errors="ignore")
+
+        if _is_settings_file(file_path, rel, content):
+            settings_files += 1
+
+        file_findings: list[BudgetFinding] = []
+        if suffix in (".html", ".htm", ".jsx", ".tsx"):
+            file_findings.extend(_check_web_disclosure_depth(content, rel))
+        elif suffix == ".swift":
+            file_findings.extend(_check_swift_disclosure_depth(content, rel))
+        elif suffix in (".gd", ".tscn"):
+            file_findings.extend(_check_godot_disclosure_depth(content, rel, suffix))
+
+        file_findings.extend(_check_menu_density(content, rel, suffix))
+        file_findings.extend(_check_settings_surface(file_path, rel, content, suffix))
+        file_findings.extend(_check_onboarding_gate(rel, content))
+
+        for item in file_findings:
+            findings.append(asdict(item))
+
+    errors = sum(1 for f in findings if f["severity"] == "error")
+    warnings = sum(1 for f in findings if f["severity"] == "warning")
+    return {
+        "status": "pass" if not findings else "fail" if errors else "warn",
+        "target": str(target),
+        "summary": {
+            "files_scanned": files_scanned,
+            "settings_files": settings_files,
+            "findings": len(findings),
+            "errors": errors,
+            "warnings": warnings,
+        },
+        "findings": findings,
+    }

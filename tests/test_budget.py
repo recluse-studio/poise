@@ -1,0 +1,153 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+BIN = ROOT / "bin" / "poise"
+sys.path.insert(0, str(ROOT / "cli"))
+
+from poise_cli.budget import audit_budget
+
+
+def run_budget(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-B", str(BIN), "budget", *args],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+
+
+class BudgetAuditTests(unittest.TestCase):
+    def test_clean_settings_and_menu_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            (app_dir / "SettingsPanel.tsx").write_text(
+                'export function SettingsPanel() {\n'
+                '  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n'
+                '  return (\n'
+                '    <section>\n'
+                '      <h2>General</h2>\n'
+                '      <Switch label="Auto-save drafts" />\n'
+                '      <Switch label="Share crash reports" />\n'
+                '      <button onClick={resetDefaults}>Reset to defaults</button>\n'
+                '    </section>\n'
+                '  );\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            (app_dir / "Menu.tsx").write_text(
+                'export function FileMenu() {\n'
+                '  return (\n'
+                '    <Menu>\n'
+                '      <MenuItem>New</MenuItem>\n'
+                '      <SubMenu>\n'
+                '        <MenuItem>Export PDF</MenuItem>\n'
+                '      </SubMenu>\n'
+                '    </Menu>\n'
+                '  );\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            report = audit_budget(app_dir)
+            self.assertEqual(report["status"], "pass")
+            self.assertEqual(report["summary"]["findings"], 0)
+
+    def test_detects_deep_disclosure_across_web_and_swift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            (app_dir / "Nested.tsx").write_text(
+                'export function Nested() {\n'
+                '  return (\n'
+                '    <Menu>\n'
+                '      <SubMenu>\n'
+                '        <SubMenu>\n'
+                '          <MenuItem>Too deep</MenuItem>\n'
+                '        </SubMenu>\n'
+                '      </SubMenu>\n'
+                '    </Menu>\n'
+                '  );\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            (app_dir / "Nested.swift").write_text(
+                'import SwiftUI\n'
+                'struct NestedView: View {\n'
+                '  var body: some View {\n'
+                '    DisclosureGroup("One") {\n'
+                '      DisclosureGroup("Two") {\n'
+                '        DisclosureGroup("Three") {\n'
+                '          Text("Buried")\n'
+                '        }\n'
+                '      }\n'
+                '    }\n'
+                '  }\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            report = audit_budget(app_dir)
+            self.assertEqual(report["status"], "fail")
+            deep = [f for f in report["findings"] if f["rule_id"] == "DEEP_DISCLOSURE"]
+            self.assertEqual(len(deep), 2)
+
+    def test_detects_settings_sprawl_missing_reset_and_os_a11y_duplication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            toggles = "\n".join(f'      <Switch label="Option {i}" />' for i in range(13))
+            (app_dir / "AppSettings.tsx").write_text(
+                'export function AppSettings() {\n'
+                '  return (\n'
+                '    <div>\n'
+                f'{toggles}\n'
+                '      <Switch label="Reduced motion" />\n'
+                '    </div>\n'
+                '  );\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            report = audit_budget(app_dir)
+            rule_ids = {f["rule_id"] for f in report["findings"]}
+            self.assertIn("SETTINGS_TOGGLE_SPRAWL", rule_ids)
+            self.assertIn("SETTINGS_NO_RESET", rule_ids)
+            self.assertIn("DUPLICATE_OS_ACCESSIBILITY", rule_ids)
+
+    def test_detects_dense_menu_and_unskippable_onboarding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            items = "\n".join(f"      <MenuItem>Action {i}</MenuItem>" for i in range(18))
+            (app_dir / "BigMenu.tsx").write_text(
+                f"export const BigMenu = () => (<Menu>\n{items}\n</Menu>);\n",
+                encoding="utf-8",
+            )
+            (app_dir / "OnboardingWizard.tsx").write_text(
+                'export const steps = ["step1", "step2", "step3", "step4"];\n'
+                'export function OnboardingWizard() { return <button>Next</button>; }\n',
+                encoding="utf-8",
+            )
+            report = audit_budget(app_dir)
+            rule_ids = {f["rule_id"] for f in report["findings"]}
+            self.assertIn("DENSE_MENU_OR_DIALOG", rule_ids)
+            self.assertIn("SETUP_GATE_WITHOUT_SKIP", rule_ids)
+
+    def test_cli_check_and_json_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            (app_dir / "deep.html").write_text(
+                "<details><details><details><p>Too deep</p></details></details></details>\n",
+                encoding="utf-8",
+            )
+            out_json = app_dir / "budget.json"
+            res = run_budget(str(app_dir), "--check", "--json", "--output", str(out_json))
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(out_json.read_text(encoding="utf-8"))
+            self.assertEqual(data["summary"]["errors"], 1)
+            self.assertEqual(data["findings"][0]["rule_id"], "DEEP_DISCLOSURE")
+
+
+if __name__ == "__main__":
+    unittest.main()

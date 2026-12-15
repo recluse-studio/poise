@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from . import __version__
 from .audit import audit
+from .budget import audit_budget
 from .bundle import KIT_DIRS, sync
 from .copy_rewrite import rewrite_app
 from .profiles import audit_app, audit_general
@@ -39,6 +40,11 @@ def main(argv=None) -> int:
     copy.add_argument("--check",action="store_true",help="Exit 1 when copy findings remain")
     copy.add_argument("--json",action="store_true")
     copy.add_argument("--output",type=Path)
+    budget=commands.add_parser("budget",help="Audit menus, disclosures, and settings against Poise's information budget")
+    budget.add_argument("path",type=Path,nargs="?")
+    budget.add_argument("--check",action="store_true",help="Exit 1 when budget findings remain")
+    budget.add_argument("--json",action="store_true")
+    budget.add_argument("--output",type=Path)
     args=parser.parse_args(argv)
     try:
         if args.command=="sync":
@@ -73,6 +79,22 @@ def main(argv=None) -> int:
                         print(f"{item['path']}:{item['line']} [{rules}] {item['original']!r} -> {item['rewritten']!r}")
                     else:
                         print(f"{item['path']}:{item['line']} [{rules}] (review) {item['original']!r} — {item['reason']}")
+            return 1 if (args.check and report["summary"]["findings"] > 0) else 0
+        if args.command=="budget":
+            target=(args.path or Path.cwd()).absolute()
+            report=audit_budget(target)
+            report["version"]=__version__
+            payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
+            if args.output:
+                args.output.parent.mkdir(parents=True,exist_ok=True)
+                args.output.write_text(payload,encoding="utf-8")
+            if args.json:
+                print(payload,end="")
+            else:
+                s=report["summary"]
+                print(f"Poise {__version__} budget | {s['files_scanned']} files | {s['findings']} findings ({s['errors']} errors, {s['warnings']} warnings)")
+                for item in report["findings"]:
+                    print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
         if sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
             parser.error("Choose one input")

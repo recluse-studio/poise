@@ -1,11 +1,11 @@
 ---
 name: poise
-description: Use when designing, implementing or reviewing interfaces, wordless lessons, controls, accessibility, calm attention, or user-facing UI text and notifications in games, tools and productivity apps with Recluse Studio’s Poise kits.
+description: Use when designing, implementing or reviewing interfaces, wordless lessons, controls, accessibility, calm attention, user-facing UI text and notifications, or menu and settings complexity in games, tools and productivity apps with Recluse Studio’s Poise kits.
 ---
 
 # Poise
 
-Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, and `docs/WRITING.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
+Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, `docs/WRITING.md`, and `docs/COMPLEXITY.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
 
 ## Start with the decision
 
@@ -33,6 +33,15 @@ When asked to clean up, audit, or rewrite an app's notifications, alerts, errors
 3. Apply safe, deterministic rewrites with `poise copy <app-path> --apply`.
 4. Resolve every `(review)` item manually in code using real application context: name the exact object, consequence, and undo/recovery path for vague confirmations (`Are you sure?`), replace generic button labels (`OK`, `Yes`, `Submit`) with exact verb-object labels, and never invent guarantees the code has not verified.
 5. Re-run `poise copy <app-path> --check` to confirm no automated violations remain.
+
+## Audit information and settings complexity
+
+When asked to review, simplify, or validate an app's menus, dialogs, onboarding flows, or settings screens against Poise's information budget:
+
+1. Read `docs/COMPLEXITY.md` for the six structural rules (default first, stop at two layers of depth, move frequent controls out of Settings, no silent remote effects, every feature pays rent, preserve real accessibility and inherit OS preferences).
+2. Run `poise budget <app-path>` (or `poise budget <app-path> --json`) to detect deep disclosure nesting, settings toggle sprawl, missing reset-to-defaults paths, duplicated OS accessibility toggles, dense menus/popovers, and unskippable setup flows.
+3. For each finding, cut or fold low-value options into sensible defaults, move task-specific controls beside the work, flatten nesting to two layers, inherit OS accessibility preferences, and add a clear reset path where multiple settings remain.
+4. Re-run `poise budget <app-path> --check` to confirm the structural audit passes.
 
 ## Verify the implementation
 
