@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 from . import __version__
 from .audit import audit
-from .bundle import KIT_DIRS, sync
+from .bundle import KIT_DIRS, sync, adopt
 from .profiles import audit_app, audit_general
 
 
@@ -23,6 +23,12 @@ def main(argv=None) -> int:
     add.add_argument("--force",action="store_true",help="Replace locally edited managed files")
     for group in ("hints","retention","pixels"):
         add.add_argument("--include-"+group,action="store_true")
+    setup=commands.add_parser("adopt")
+    setup.add_argument("path",type=Path,nargs="?",default=Path.cwd())
+    setup.add_argument("--platform",required=True,choices=["ios","macos","web","godot"])
+    setup.add_argument("--profile",action="append",default=[])
+    setup.add_argument("--wordless",action="append",default=[])
+    setup.set_defaults(json=False, output=None)
     check=commands.add_parser("check",help="Check a UI, a decision brief or an adoption profile")
     check.add_argument("path",type=Path,nargs="?")
     check.add_argument("--app-dir",type=Path)
@@ -42,32 +48,36 @@ def main(argv=None) -> int:
             extras=[k for k,v in {"hint-cues":args.include_hints,"retention":args.include_retention,
                                   "pixel-icons":args.include_pixels}.items() if v]
             return sync(args.path or args.target or Path.cwd(),runtimes,extras,__version__,args.dry_run,args.force)
-        if sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
+        if args.command=="adopt":
+            path=args.path
+            result=adopt(path,args.platform,__version__,args.profile,args.wordless)
+        elif sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
             parser.error("Choose one input")
-        path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
-        if args.brief or args.profile=="general":
-            result=audit_general(path,args.platform or "web",bool(args.brief))
-        elif args.profile=="microapp":
-            if args.platform not in ("ios","macos",None):
-                parser.error("Use ios or macos for the microapp profile")
-            result=audit_app(path,args.platform or "ios")
-        elif args.profile=="wordless" and path.suffix != ".swift":
-            result=audit(path)
-        elif path.is_file() and (path.name=="poise.ui.json" or
-                (path.suffix==".html" and "data-poise-scene" in path.read_text())):
-            result=audit(path)
-        elif path.is_dir() and not (path/"poise.app.json").exists() and (path/"index.html").is_file() and "data-poise-scene" in (path/"index.html").read_text():
-            result=audit(path)
         else:
-            from .application import check_app
-            if not path.exists() or path.is_symlink():
-                raise ValueError(f"Invalid input {path}")
-            root = path if path.is_dir() else path.parent
-            profile = root/"poise.app.json"
-            config = json.loads(profile.read_text()) if profile.exists() else {}
-            if args.profile=="wordless":
-                config["wordlessScopes"]=[path.name]
-            result=check_app(root,config,args.platform,only=path if path.is_file() else None)
+            path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
+            if args.brief or args.profile=="general":
+                result=audit_general(path,args.platform or "web",bool(args.brief))
+            elif args.profile=="microapp":
+                if args.platform not in ("ios","macos",None):
+                    parser.error("Use ios or macos for the microapp profile")
+                result=audit_app(path,args.platform or "ios")
+            elif args.profile=="wordless" and path.suffix != ".swift":
+                result=audit(path)
+            elif path.is_file() and (path.name=="poise.ui.json" or
+                    (path.suffix==".html" and "data-poise-scene" in path.read_text())):
+                result=audit(path)
+            elif path.is_dir() and not (path/"poise.app.json").exists() and (path/"index.html").is_file() and "data-poise-scene" in (path/"index.html").read_text():
+                result=audit(path)
+            else:
+                from .application import check_app
+                if not path.exists() or path.is_symlink():
+                    raise ValueError(f"Invalid input {path}")
+                root = path if path.is_dir() else path.parent
+                profile = root/"poise.app.json"
+                config = json.loads(profile.read_text()) if profile.exists() else {}
+                if args.profile=="wordless":
+                    config["wordlessScopes"]=[path.name]
+                result=check_app(root,config,args.platform,only=path if path.is_file() else None)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
         if args.command=="sync":
             print(f"Poise sync failed. {error}",file=sys.stderr)
