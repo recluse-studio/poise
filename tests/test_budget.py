@@ -148,6 +148,38 @@ class BudgetAuditTests(unittest.TestCase):
             self.assertEqual(data["summary"]["errors"], 1)
             self.assertEqual(data["findings"][0]["rule_id"], "DEEP_DISCLOSURE")
 
+    def test_detects_whole_app_feature_density_and_data_driven_menu_bloat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            # 10 separate settings routes + 40 total toggles split across 10 small files
+            routes = ", ".join(f'"/settings/tab-{i}"' for i in range(10))
+            (app_dir / "SettingsNav.tsx").write_text(f"export const routes = [{routes}];\n", encoding="utf-8")
+            for i in range(10):
+                toggles = "\n".join(f'  <Switch label="Flag {i}_{j}" />' for j in range(4))
+                (app_dir / f"Section{i}Settings.tsx").write_text(
+                    f"export function Section{i}Settings() {{ return <div>\n{toggles}\n</div>; }}\n",
+                    encoding="utf-8",
+                )
+            # Data-driven context menu with 22 actions
+            items = ",\n".join(f'  {{ id: "act-{i}", label: "Action {i}" }}' for i in range(22))
+            (app_dir / "threadActionMenu.logic.ts").write_text(
+                f"export const items: ContextMenuItem[] = [\n{items}\n];\n",
+                encoding="utf-8",
+            )
+            # Test file with huge menu should be skipped
+            (app_dir / "threadActionMenu.test.ts").write_text(
+                f"export const items: ContextMenuItem[] = [\n{items}\n];\n",
+                encoding="utf-8",
+            )
+            report = audit_budget(app_dir)
+            rule_ids = {f["rule_id"] for f in report["findings"]}
+            self.assertIn("APP_SETTINGS_SPRAWL", rule_ids)
+            self.assertIn("MENU_FEATURE_DENSITY", rule_ids)
+            self.assertEqual(report["summary"]["settings_routes"], 10)
+            self.assertEqual(report["summary"]["total_settings_controls"], 40)
+            # Ensure test file was excluded
+            self.assertFalse(any("test.ts" in f["path"] for f in report["findings"]))
+
 
 if __name__ == "__main__":
     unittest.main()

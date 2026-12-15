@@ -1,4 +1,4 @@
-"""Audit applications against Poise's Information & Settings Budget (docs/COMPLEXITY.md)."""
+"""Audit applications against Poise's Information, Feature Density & Settings Budget (docs/COMPLEXITY.md)."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -9,8 +9,10 @@ import re
 SKIP_DIRS = frozenset({
     ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
-    ".next", ".nuxt", "DerivedData", "Pods",
+    ".next", ".nuxt", "DerivedData", "Pods", "__tests__", "__mocks__",
+    "fixtures", "e2e", "playwright",
 })
+TEST_FILE_RE = re.compile(r"(?:\.(?:test|spec|stories|mock|mocks)\.[^.]+$|(?:^|_)tests?\.[^.]+$)", re.I)
 SUPPORTED_SUFFIXES = frozenset({
     ".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
     ".swift", ".gd", ".tscn",
@@ -20,25 +22,32 @@ SETTINGS_PATH_HINT = re.compile(r"(?:setting|pref|preference|option|config)", re
 SETTINGS_SYMBOL_HINT = re.compile(
     r"\b(?:function|const|class|struct)\s+[A-Z]\w*(?:Settings|Preferences|Options|Config)\w*",
 )
+SETTINGS_ROUTE_RE = re.compile(r"""['"](/settings/[a-z0-9/_-]+)['"]""", re.I)
 ONBOARDING_HINT = re.compile(r"(?:onboarding|wizard|welcome|setup)", re.I)
 
 # Disclosure / menu container tags for HTML & JSX/TSX
 DISCLOSURE_TAG_RE = re.compile(
-    r"<(?P<close>/)?(?P<tag>details|Menu|SubMenu|DropdownMenuSub|Accordion|AccordionItem|Disclosure|Popover)\b(?P<attrs>[^>]*)>",
+    r"<(?P<close>/)?(?P<tag>details|Menu|SubMenu|DropdownMenuSub|ContextMenuSub|Accordion|AccordionItem|Disclosure|Popover)\b(?P<attrs>[^>]*)>",
 )
 MENU_BLOCK_RE = re.compile(
-    r"<(?P<tag>menu|Menu|DropdownMenu|DropdownMenuContent|Popover|PopoverContent)\b[^>]*>(?P<body>.*?)</(?P=tag)>",
+    r"<(?P<tag>menu|Menu|MenuPopup|MenuContent|DropdownMenu|DropdownMenuContent|ContextMenuContent|Popover|PopoverContent)\b[^>]*>(?P<body>.*?)</(?P=tag)>",
     re.S,
 )
-MENU_ITEM_RE = re.compile(r"<(?:menuitem|MenuItem|DropdownMenuItem|CommandItem|li|button)\b", re.I)
+MENU_ITEM_RE = re.compile(r"<(?:menuitem|MenuItem|DropdownMenuItem|ContextMenuItem|CommandItem|li|button)\b", re.I)
 MENU_GROUP_OR_SEARCH_RE = re.compile(
-    r"<(?:input|hr|Separator|DropdownMenuSeparator|MenuDivider|Divider|MenuGroup|DropdownMenuGroup|CommandInput|Search|fieldset)\b|\b(?:placeholder\s*=\s*['\"][^'\"]*search|filter)\b",
+    r"<(?:input|hr|Separator|DropdownMenuSeparator|MenuDivider|MenuSeparator|Divider|MenuGroup|DropdownMenuGroup|CommandInput|Search|fieldset)\b|\b(?:placeholder\s*=\s*['\"][^'\"]*search|filter)\b",
     re.I,
 )
 
+# Data-driven menu detection (context menus, action menus, command palettes)
+MENU_FILE_HINT = re.compile(r"(?:menu|palette|contextmenu|actionmenu)", re.I)
+MENU_TYPE_HINT = re.compile(r"\b(?:ContextMenuItem|MenuItem|ActionMenuItem|CommandItem|MenuItemConstructorOptions)\b")
+DATA_MENU_ITEM_RE = re.compile(r"\{[^{}]{0,220}?\bid\s*:\s*['\"][^'\"]+['\"][^{}]{0,220}?\blabel\s*:", re.S)
+DATA_MENU_LABEL_CLICK_RE = re.compile(r"\{[^{}]{0,220}?\blabel\s*:\s*[^,\n}]+[^{}]{0,220}?\b(?:click|onSelect|onClick|action|command)\s*:", re.S)
+
 # Settings option controls
 WEB_OPTION_RE = re.compile(
-    r"<input\b[^>]*type\s*=\s*['\"](?:checkbox|radio|range)['\"]|<select\b|<(?:Switch|Toggle|Checkbox|RadioGroup|Slider)\b|role\s*=\s*['\"](?:switch|checkbox)['\"]",
+    r"<input\b[^>]*type\s*=\s*['\"](?:checkbox|radio|range)['\"]|<select\b|<(?:Switch|Toggle|Checkbox|RadioGroup|Slider|Select|SegmentedControl)\b|role\s*=\s*['\"](?:switch|checkbox)['\"]",
     re.I,
 )
 WEB_GROUP_RE = re.compile(
@@ -171,13 +180,17 @@ def _check_godot_disclosure_depth(content: str, rel: str, suffix: str) -> list[B
     return findings
 
 
-def _check_menu_density(content: str, rel: str, suffix: str) -> list[BudgetFinding]:
+def _check_menu_density(content: str, rel: str, suffix: str) -> tuple[list[BudgetFinding], int]:
+    """Return (findings, menu_action_count) for JSX and data-driven menus."""
     findings: list[BudgetFinding] = []
+    max_actions = 0
+
     if suffix in (".html", ".htm", ".jsx", ".tsx"):
         for match in MENU_BLOCK_RE.finditer(content):
             body = match.group("body")
             line = _line_number(content, match.start())
             items = len(MENU_ITEM_RE.findall(body))
+            max_actions = max(max_actions, items)
             has_group_or_search = bool(MENU_GROUP_OR_SEARCH_RE.search(body))
             if items > 15 and not has_group_or_search:
                 findings.append(BudgetFinding(
@@ -198,13 +211,31 @@ def _check_menu_density(content: str, rel: str, suffix: str) -> list[BudgetFindi
                     message=f"Menu or popover contains {len(words)} words of text.",
                     detail="Menus and popovers should be scannable controls, not prose walls.",
                 ))
-    return findings
+
+    if suffix in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"):
+        if MENU_FILE_HINT.search(rel) or MENU_TYPE_HINT.search(content):
+            id_label_items = len(DATA_MENU_ITEM_RE.findall(content))
+            label_click_items = len(DATA_MENU_LABEL_CLICK_RE.findall(content))
+            data_items = max(id_label_items, label_click_items)
+            max_actions = max(max_actions, data_items)
+            if data_items > 12:
+                findings.append(BudgetFinding(
+                    path=rel,
+                    line=1,
+                    rule_id="MENU_FEATURE_DENSITY",
+                    severity="error" if data_items >= 20 else "warning",
+                    message=f"Data-driven menu defines {data_items} actions in one surface.",
+                    detail="Cut superfluous commands that rarely pay rent in real use, or split distinct object menus instead of overloading one menu.",
+                ))
+
+    return findings, max_actions
 
 
-def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> list[BudgetFinding]:
+def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> tuple[list[BudgetFinding], int]:
+    """Return (findings, option_control_count) for a settings surface."""
     findings: list[BudgetFinding] = []
     if not _is_settings_file(path, rel, content):
-        return findings
+        return findings, 0
 
     if suffix in (".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"):
         controls = len(WEB_OPTION_RE.findall(content))
@@ -217,7 +248,7 @@ def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> 
         groups = len(GODOT_GROUP_RE.findall(content))
 
     if controls == 0:
-        return findings
+        return findings, 0
 
     if controls > 12:
         findings.append(BudgetFinding(
@@ -259,7 +290,7 @@ def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> 
             detail="Inherit operating-system accessibility settings automatically instead of adding redundant in-app toggles.",
         ))
 
-    return findings
+    return findings, controls
 
 
 def _check_onboarding_gate(rel: str, content: str) -> list[BudgetFinding]:
@@ -293,6 +324,8 @@ def iter_target_files(root: Path):
             if d not in SKIP_DIRS and not d.startswith(".") and not (Path(dirpath) / d).is_symlink()
         )
         for name in sorted(filenames):
+            if TEST_FILE_RE.search(name):
+                continue
             candidate = Path(dirpath) / name
             if candidate.is_symlink() or candidate.suffix.lower() not in SUPPORTED_SUFFIXES:
                 continue
@@ -300,13 +333,16 @@ def iter_target_files(root: Path):
 
 
 def audit_budget(target: Path) -> dict:
-    """Scan an application file or directory against Poise's Information & Settings Budget."""
+    """Scan an application file or directory against Poise's Information, Feature Density & Settings Budget."""
     target = target.resolve(strict=True)
     base = target.parent if target.is_file() else target
 
     findings: list[dict] = []
     files_scanned = 0
     settings_files = 0
+    settings_routes: set[str] = set()
+    settings_controls_by_file: list[tuple[int, str]] = []
+    menu_actions_by_file: list[tuple[int, str]] = []
 
     for file_path in iter_target_files(target):
         files_scanned += 1
@@ -314,8 +350,8 @@ def audit_budget(target: Path) -> dict:
         suffix = file_path.suffix.lower()
         content = file_path.read_text(encoding="utf-8", errors="ignore")
 
-        if _is_settings_file(file_path, rel, content):
-            settings_files += 1
+        for route in SETTINGS_ROUTE_RE.findall(content):
+            settings_routes.add(route.lower())
 
         file_findings: list[BudgetFinding] = []
         if suffix in (".html", ".htm", ".jsx", ".tsx"):
@@ -325,12 +361,53 @@ def audit_budget(target: Path) -> dict:
         elif suffix in (".gd", ".tscn"):
             file_findings.extend(_check_godot_disclosure_depth(content, rel, suffix))
 
-        file_findings.extend(_check_menu_density(content, rel, suffix))
-        file_findings.extend(_check_settings_surface(file_path, rel, content, suffix))
+        menu_findings, menu_actions = _check_menu_density(content, rel, suffix)
+        file_findings.extend(menu_findings)
+        if menu_actions > 0:
+            menu_actions_by_file.append((menu_actions, rel))
+
+        settings_findings, settings_controls = _check_settings_surface(file_path, rel, content, suffix)
+        file_findings.extend(settings_findings)
+        if settings_controls > 0:
+            settings_files += 1
+            settings_controls_by_file.append((settings_controls, rel))
+
         file_findings.extend(_check_onboarding_gate(rel, content))
 
         for item in file_findings:
             findings.append(asdict(item))
+
+    # Whole-application feature density checks (catches bloat split across dozens of files)
+    total_settings_controls = sum(count for count, _ in settings_controls_by_file)
+    if target.is_dir():
+        if len(settings_routes) > 8:
+            top_routes = ", ".join(sorted(settings_routes)[:10])
+            findings.append(asdict(BudgetFinding(
+                path=".",
+                line=1,
+                rule_id="APP_SETTINGS_SPRAWL",
+                severity="error",
+                message=f"Application defines {len(settings_routes)} distinct settings sections/routes (Poise budget: <= 8).",
+                detail=f"Settings has grown into a secondary application ({top_routes}...). Audit which features pay rent in real use, fold rare options into sensible defaults, and move task-specific controls beside the work.",
+            )))
+        if total_settings_controls > 35:
+            top_files = ", ".join(f"{path} ({count})" for count, path in sorted(settings_controls_by_file, reverse=True)[:5])
+            findings.append(asdict(BudgetFinding(
+                path=".",
+                line=1,
+                rule_id="APP_SETTINGS_SPRAWL",
+                severity="error",
+                message=f"Application accumulates {total_settings_controls} option controls across {settings_files} settings views (Poise budget: <= 35).",
+                detail=f"Heaviest settings surfaces: {top_files}. Cut inherited or speculative toggles instead of splitting bloat across more tabs.",
+            )))
+
+    heaviest_surfaces = [
+        {"kind": "settings", "path": path, "count": count}
+        for count, path in sorted(settings_controls_by_file, reverse=True)[:5]
+    ] + [
+        {"kind": "menu", "path": path, "count": count}
+        for count, path in sorted(menu_actions_by_file, reverse=True)[:5]
+    ]
 
     errors = sum(1 for f in findings if f["severity"] == "error")
     warnings = sum(1 for f in findings if f["severity"] == "warning")
@@ -340,9 +417,17 @@ def audit_budget(target: Path) -> dict:
         "summary": {
             "files_scanned": files_scanned,
             "settings_files": settings_files,
+            "settings_routes": len(settings_routes),
+            "total_settings_controls": total_settings_controls,
+            "menu_surfaces": len(menu_actions_by_file),
             "findings": len(findings),
             "errors": errors,
             "warnings": warnings,
+        },
+        "feature_density": {
+            "settings_routes": sorted(settings_routes),
+            "total_settings_controls": total_settings_controls,
+            "heaviest_surfaces": heaviest_surfaces,
         },
         "findings": findings,
     }

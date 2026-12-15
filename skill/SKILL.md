@@ -39,7 +39,7 @@ When asked to clean up, audit, or rewrite an app's notifications, alerts, errors
 When asked to review, simplify, or validate an app's menus, dialogs, onboarding flows, or settings screens against Poise's information budget:
 
 1. Read `docs/COMPLEXITY.md` for the six structural rules (default first, stop at two layers of depth, move frequent controls out of Settings, no silent remote effects, every feature pays rent, preserve real accessibility and inherit OS preferences).
-2. Run `poise budget <app-path>` (or `poise budget <app-path> --json`) to detect deep disclosure nesting, settings toggle sprawl, missing reset-to-defaults paths, duplicated OS accessibility toggles, dense menus/popovers, and unskippable setup flows.
+2. Run `poise budget <app-path>` (or `poise budget <app-path> --json`) to detect whole-app feature density and settings sprawl (`APP_SETTINGS_SPRAWL`), overloaded data-driven menus (`MENU_FEATURE_DENSITY`), deep disclosure nesting, settings toggle sprawl, missing reset-to-defaults paths, duplicated OS accessibility toggles, dense menus/popovers, and unskippable setup flows.
 3. For each finding, cut or fold low-value options into sensible defaults, move task-specific controls beside the work, flatten nesting to two layers, inherit OS accessibility preferences, and add a clear reset path where multiple settings remain.
 4. Re-run `poise budget <app-path> --check` to confirm the structural audit passes.
 

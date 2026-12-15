@@ -41,6 +41,8 @@ Trimming bloat never means removing controls people genuinely rely on for comfor
 Poise includes a built-in CLI command, `poise budget`, that scans web (`html`, `js`, `ts`, `jsx`, `tsx`), SwiftUI (`swift`), and Godot (`gd`, `tscn`) applications for structural complexity signals:
 
 - Disclosure or menu nesting deeper than two levels (`DEEP_DISCLOSURE`)
+- Whole-application settings sprawl across routes and cumulative option controls (`APP_SETTINGS_SPRAWL`)
+- Data-driven context menus, action menus, or command menus packing superfluous commands (`MENU_FEATURE_DENSITY`)
 - Settings surfaces accumulating dense or ungrouped toggles (`SETTINGS_TOGGLE_SPRAWL`)
 - Multi-option settings surfaces missing a reset-to-defaults path (`SETTINGS_NO_RESET`)
 - Settings views manually recreating OS accessibility toggles without inheriting system preferences (`DUPLICATE_OS_ACCESSIBILITY`)

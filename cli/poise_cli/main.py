@@ -98,7 +98,11 @@ def main(argv=None) -> int:
                 print(payload,end="")
             else:
                 s=report["summary"]
-                print(f"Poise {__version__} budget | {s['files_scanned']} files | {s['findings']} findings ({s['errors']} errors, {s['warnings']} warnings)")
+                print(
+                    f"Poise {__version__} budget | {s['files_scanned']} files | "
+                    f"{s['settings_routes']} settings routes | {s['total_settings_controls']} settings controls | "
+                    f"{s['findings']} findings ({s['errors']} errors, {s['warnings']} warnings)"
+                )
                 for item in report["findings"]:
                     print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
