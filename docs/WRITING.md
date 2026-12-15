@@ -175,3 +175,16 @@ Review every authored string, subtitle, error, empty state, and spoken announcem
 8. **Accessibility parity:** Do visible labels, spoken names, and polite live-region announcements agree and stay legible at large type and with reduced motion?
 9. **Recluse Voice check:** Did the text pass without sloganized fragments, abstract agency, fake cheerfulness, or Gothic costume?
 10. **Observed testing:** Because the research literature does not prove that calm phrasing alone improves wellbeing in every product, test important copy on identical builds with real readers—measuring comprehension, recovery success, perceived agency, trust calibration, and brief mood ratings across both routine tasks and failure states, including screen-reader and first-time users.
+
+## 8. Automated scanning and rewriting
+
+Poise includes a built-in CLI command, `poise copy`, that scans application code across web (`html`, `js`, `ts`, `jsx`, `tsx`), SwiftUI (`swift`), Godot (`gd`, `tscn`), and UI localization `json` files to find user-facing notifications, alerts, dialogs, errors, buttons, labels, and empty states. It rewrites clear anti-patterns deterministically while flagging ambiguous dialogs or generic buttons for human review so the tool never invents unverified recovery guarantees or consequences.
+
+```sh
+bin/poise copy path/to/app            # Preview findings and proposed rewrites
+bin/poise copy path/to/app --diff     # Inspect unified diffs before writing
+bin/poise copy path/to/app --apply    # Apply safe rewrites atomically in place
+bin/poise copy path/to/app --check    # Exit 1 in CI when copy findings remain
+bin/poise copy path/to/app --json     # Export a structured report
+```
+

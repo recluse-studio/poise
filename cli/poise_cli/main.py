@@ -7,6 +7,7 @@ import sys
 from . import __version__
 from .audit import audit
 from .bundle import KIT_DIRS, sync
+from .copy_rewrite import rewrite_app
 from .profiles import audit_app, audit_general
 
 
@@ -31,6 +32,13 @@ def main(argv=None) -> int:
     check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
     check.add_argument("--json",action="store_true")
     check.add_argument("--output",type=Path)
+    copy=commands.add_parser("copy",help="Find user-facing UI/UX text and rewrite it to Poise's calm writing standard")
+    copy.add_argument("path",type=Path,nargs="?")
+    copy.add_argument("--apply",action="store_true",help="Apply high-confidence rewrites in place")
+    copy.add_argument("--diff",action="store_true",help="Print unified diffs for proposed rewrites")
+    copy.add_argument("--check",action="store_true",help="Exit 1 when copy findings remain")
+    copy.add_argument("--json",action="store_true")
+    copy.add_argument("--output",type=Path)
     args=parser.parse_args(argv)
     try:
         if args.command=="sync":
@@ -42,6 +50,30 @@ def main(argv=None) -> int:
             extras=[k for k,v in {"hint-cues":args.include_hints,"retention":args.include_retention,
                                   "pixel-icons":args.include_pixels}.items() if v]
             return sync(args.path or args.target or Path.cwd(),runtimes,extras,__version__,args.dry_run,args.force)
+        if args.command=="copy":
+            target=(args.path or Path.cwd()).absolute()
+            report=rewrite_app(target,apply=args.apply,include_diff=args.diff)
+            report["version"]=__version__
+            payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
+            if args.output:
+                args.output.parent.mkdir(parents=True,exist_ok=True)
+                args.output.write_text(payload,encoding="utf-8")
+            if args.json:
+                print(payload,end="")
+            elif args.diff:
+                for patch in report["diffs"]:
+                    print(patch,end="")
+            else:
+                s=report["summary"]
+                mode="applied" if args.apply else "dry run"
+                print(f"Poise {__version__} copy ({mode}) | {s['files_scanned']} files | {s['findings']} findings | {s['auto_rewrites']} rewrites | {s['manual_review']} review")
+                for item in report["findings"]:
+                    rules=",".join(item["rule_ids"])
+                    if item["changed"]:
+                        print(f"{item['path']}:{item['line']} [{rules}] {item['original']!r} -> {item['rewritten']!r}")
+                    else:
+                        print(f"{item['path']}:{item['line']} [{rules}] (review) {item['original']!r} — {item['reason']}")
+            return 1 if (args.check and report["summary"]["findings"] > 0) else 0
         if sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
             parser.error("Choose one input")
         path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
