@@ -1,11 +1,11 @@
 ---
 name: poise
-description: Use when designing, implementing or reviewing interfaces, wordless lessons, controls, accessibility and calm attention in games, tools and productivity apps with Recluse Studio’s Poise kits.
+description: Use when designing, implementing or reviewing interfaces, wordless lessons, controls, accessibility, calm attention, or user-facing UI text and notifications in games, tools and productivity apps with Recluse Studio’s Poise kits.
 ---
 
 # Poise
 
-Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md` and `docs/REFERENCE.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
+Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, and `docs/WRITING.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
 
 ## Start with the decision
 
@@ -23,6 +23,16 @@ Build the first attempt, a miss, a recovery and a second arrangement. Teach one 
 - Set `--poise-answer` to the kit’s 140 ms response and `--poise-settle` to its 600 ms fade. No slides, bounces, spinners or celebratory loops. Reduced motion leaves the result visible. Announce each outcome once with a deterministic name, role and value. Always provide a direct alternative to drag or hold.
 - Only the oldest visible unanswered human choice may use `--poise-breath`, a 4 s change in brightness after 2 s of quiet. The opening starts with that single choice already waiting. Stop on input, concealment or resolution. Suppress motion during capture and protected play. Background work never breathes.
 - A chosen lesson can show one steady hint at 10 s or three misses, the result at 18 s and the route at 26 s. Clear the hints on action. Pausing to think, type or read never starts a lesson. Keep Undo reachable. When a write reply is lost, keep the draft and reconcile the original operation before retrying.
+
+## Rewrite user-facing text
+
+When asked to clean up, audit, or rewrite an app's notifications, alerts, errors, dialogs, buttons, empty states, or labels to Poise's calm standard:
+
+1. Read `docs/WRITING.md` for the full tone, truthfulness, and accessibility standard.
+2. Preview findings first with `poise copy <app-path>` (or `poise copy <app-path> --diff`).
+3. Apply safe, deterministic rewrites with `poise copy <app-path> --apply`.
+4. Resolve every `(review)` item manually in code using real application context: name the exact object, consequence, and undo/recovery path for vague confirmations (`Are you sure?`), replace generic button labels (`OK`, `Yes`, `Submit`) with exact verb-object labels, and never invent guarantees the code has not verified.
+5. Re-run `poise copy <app-path> --check` to confirm no automated violations remain.
 
 ## Verify the implementation
 
