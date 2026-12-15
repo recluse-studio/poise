@@ -41,11 +41,16 @@ final class ViewAudit: SyntaxVisitor {
         var reduced = false
         while let parent = ancestor {
             if let call = parent.as(FunctionCallExprSyntax.self),
-               ["accessibilityLabel","accessibilityHint","accessibilityValue"].contains(name(call)) {
+               ["accessibilityLabel","accessibilityHint","accessibilityValue"].contains(name(call)),
+               call.arguments.contains(where: {
+                   $0.position <= node.position && $0.endPosition >= node.endPosition
+               }) {
                 spoken = true
             }
             if let branch = parent.as(IfExprSyntax.self),
-               branch.conditions.tokens(viewMode: .sourceAccurate).contains(where: { $0.text.lowercased().contains("reducemotion") }) {
+               branch.conditions.tokens(viewMode: .sourceAccurate).contains(where: { $0.text.lowercased().contains("reducemotion") }),
+               branch.conditions.trimmedDescription.hasPrefix("!") ==
+                   (branch.body.position <= node.position && branch.body.endPosition >= node.endPosition) {
                 reduced = true
             }
             ancestor = parent.parent
@@ -66,7 +71,10 @@ final class ViewAudit: SyntaxVisitor {
                 flag("TEXT_REFLOW", "Capped lines can truncate enlarged text")
             }
         }
-        if base == "dynamicTypeSize" { flag("TYPE_CAP", "Check for unrestricted type scaling") }
+        if base == "dynamicTypeSize", let size = node.arguments.first?.expression,
+           !size.trimmedDescription.hasSuffix("...") {
+            flag("TYPE_CAP", "Type scaling has an upper bound")
+        }
         if base == "repeatForever" && !reduced { flag("REPEATING_EFFECT", "Missing Reduce Motion branch") }
         if base == "sheet" && !modifiers.contains("focused") && !node.arguments.contains(where: { $0.label?.text == "onDismiss" }) {
             flag("SHEET_FOCUS", "Sheet has no focus binding or dismissal handler")

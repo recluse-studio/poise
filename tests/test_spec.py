@@ -223,5 +223,14 @@ class Registry(unittest.TestCase):
         seen = set()
         for platform in ('ios','macos'):
             seen.update(r['rule_id'] for r in swift(ROOT/'tests/fixtures/Structure.swift',platform,True))
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            view = Path(directory)/"Text.swift"
+            view.write_text('Text(draft).accessibilityLabel(Text("Draft"))\n'
+                            'if !reduceMotion { animate().repeatForever() }')
+            self.assertEqual(swift(view,'ios',True),[])
+            view.write_text('Text("Visible").accessibilityLabel(Text("Spoken"))')
+            self.assertEqual([r['rule_id'] for r in swift(view,'ios',True)],['VISIBLE_PROSE'])
+            self.assertEqual(swift(view,'ios',False),[])
         self.assertEqual(seen,{'VISIBLE_PROSE','MISSING_LABEL','FIXED_FRAME','TEXT_REFLOW','TYPE_CAP',
                                'REPEATING_EFFECT','SHEET_FOCUS','GESTURE_ROUTE','KEYBOARD_ROUTE','WINDOW_RESIZE'})
