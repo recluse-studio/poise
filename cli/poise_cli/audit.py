@@ -484,7 +484,7 @@ def check_manifest(data, issue):
     return len(controls)
 
 
-def audit(path, scoped=False):
+def audit(path, scoped=False, platform=None):
     root=path if path.is_dir() else path.parent
     issues=[]
     counts=dict(files=0,controls=0,marks=0,managed=0)
@@ -537,6 +537,10 @@ def audit(path, scoped=False):
             resources=CSS_IMPORT.findall(text)
         elif file.suffix==".json":
             counts["controls"]+=check_manifest(json.loads(text),issue)
+        elif file.suffix==".swift" and platform:
+            from .application import swift
+            for row in swift(file,platform,True):
+                issues.append(dict(row,path=str(name)))
         elif file.suffix in extensions:
             counts["controls"] += check_script(text,issue)
             if file.suffix in (".js",".mjs",".ts",".tsx",".jsx"):

@@ -84,11 +84,16 @@ def check_app(root, config, platform=None, only=None):
         for rule in bundle.load('spec/rules.json'):
             if 'origin' in rule and not pixel_claim(claims.get(rule['id'],{})):
                 issue(rule['id'],'Missing pixel evidence')
+    for row in rows:
+        row.setdefault('evidence','declaration')
     def budget(values, path, limits=BUDGET):
+        if not isinstance(values,dict):
+            raise ValueError(f'Invalid attention budget at {path}')
         for key, limit in limits.items():
             value = values.get(key)
-            if type(value) != int or value < 0 or (value < limit if key=='quietMs' else value > limit):
+            if type(limit) != int or type(value) != int or value < 0 or (value < limit if key=='quietMs' else value > limit):
                 issue('ATTENTION_BUDGET',key,path)
+                rows[-1]['evidence'] = 'runtime' if '#' in path else 'declaration'
     for group in groups:
         patterns(group,'wordlessScopes')
         patterns(group,'hostOwnedText')
@@ -99,19 +104,38 @@ def check_app(root, config, platform=None, only=None):
         if not isinstance(samples,list) or not samples:
             raise ValueError('Expected session observations')
         for i,sample in enumerate(samples):
-            budget(sample,config['observations']+'#'+str(i),config.get("budget",BUDGET))
+            limits = dict(BUDGET)
+            for group in groups:
+                if group is config or group.get('name') in (sample.get('activity'),sample.get('surface')) and group.get('name'):
+                    for key,limit in group.get('budget',{}).items():
+                        if key in limits and type(limit)==int:
+                            limits[key] = (max if key=='quietMs' else min)(limits[key],limit)
+            budget(sample,config['observations']+'#'+str(i),limits)
         checks['runtime'] = len(samples)
+    if 'traceResults' in config:
+        scenarios = {name:(events,expected) for name,events,expected in bundle.load('spec/traces.json')}
+        recorded = json.loads(local(config['traceResults']).read_text())
+        if not isinstance(recorded,list) or not recorded:
+            raise ValueError('Missing trace results')
+        for name,events,outcome in recorded:
+            inputs,expected = scenarios[name]
+            kind = 'comprehension' if 'hint' in expected or 'retired' in expected else 'runtime'
+            checks[kind] = checks.get(kind,0)+1
+            if events != inputs or any(outcome.get(k)!=v for k,v in expected.items()):
+                issue('TRACE_MISMATCH',name,config['traceResults'])
+                rows[-1]['evidence'] = kind
     managed = set()
     if (root/bundle.LOCK).exists():
         checks['managed'] = bundle.inspect_lock(root,SYSTEM,issue)
         managed = set(bundle.parse_lock(root)['files'])
+    sources = 0
     files = 0
     matched = set()
     for file in ([only] if only else sorted(root.rglob("*"))):
         rel = file.relative_to(root)
         if set(rel.parts) & {'.git','.godot','.qa','.build','node_modules','.venv'} or str(rel) in managed:
             continue
-        if not file.is_file() or file.suffix not in '.swift .html .htm .js .ts .tsx .jsx .mjs .gd .tscn .css .svg'.split():
+        if not file.is_file() or file.name != "poise.ui.json" and file.suffix not in '.swift .html .htm .js .ts .tsx .jsx .mjs .gd .tscn .css .svg'.split():
             continue
         local(str(rel))
         files += 1
@@ -122,21 +146,26 @@ def check_app(root, config, platform=None, only=None):
         quiet = bool(scopes) and not any(rel.match(p) for g in applicable for p in g.get('hostOwnedText',[]))
         if file.suffix == '.swift':
             findings = swift(file, next((p for p in ('macos','ios') if p in active),platform), quiet)
-        elif quiet or file.suffix in ('.html','.htm'):
+        elif quiet or file.suffix in ('.html','.htm') or file.name == 'poise.ui.json':
             findings = audit(file, scoped=True)['violations']
-            if not quiet:
+            if not quiet and file.name != 'poise.ui.json':
                 findings = [r for r in findings if r['rule_id']=='MISSING_LABEL' and 'Unnamed' in r['message']]
         else:
             continue
+        sources += 1
         for row in findings:
-            rows.append(dict(row,path=str(rel)))
+            rows.append(dict(row,path=str(rel),evidence="source"))
     for group in groups:
         for missing in set(group.get('wordlessScopes',[]))-matched:
             issue('EMPTY_SURFACE','Unmatched scope',missing)
     checks['files'] = files
     if not files and not checks.get('managed') and not config and 'activities' not in checks:
         issue('EMPTY_SURFACE','No supported input')
-    return classify(rows,checks,config)
+    result = classify(rows,checks,config)
+    result['evidence'] = dict(comprehension='passed' if checks.get('comprehension') else 'untested',
+                              source='passed' if sources or checks.get('managed') else 'untested',
+                              declaration='declared' if config or checks.get('profile') else 'untested')
+    return result
 
 
 def classify(rows,checks,config):

@@ -348,7 +348,20 @@ def audit_general(path: Path, platform: str, single: bool = False, declaration=N
         if data.get("reduce_motion_fallback") is not True:
             issue("REDUCE_MOTION_MISSING", "Declare the still alternative")
         controls = data.get("controls")
-        if not isinstance(controls, list) or not controls:
+        targets = data.get("targets")
+        if controls is None and isinstance(targets,dict) and targets:
+            checks["target_geometry"] = "untested"
+            checks["target_names"] = 0
+            for surface, labels in targets.items():
+                if not isinstance(labels,list) or not labels:
+                    issue("NO_CONTROLS", "Missing target names", source+"#targets/"+surface)
+                    continue
+                for label in labels:
+                    if not isinstance(label,str) or not label.strip():
+                        issue("MISSING_ACCESSIBLE_NAME", "Empty target name", source+"#targets/"+surface)
+                    checks["target_names"] += 1
+            controls = []
+        elif not isinstance(controls, list) or not controls:
             issue("NO_CONTROLS", "Include the controls under review")
             controls = []
         ids = set()

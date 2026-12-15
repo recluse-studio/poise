@@ -35,7 +35,9 @@ def main(argv=None) -> int:
     check.add_argument("--brief",type=Path)
     check.add_argument("--profile",choices=["wordless","general","microapp"],default=None)
     check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
-    check.add_argument("--json",action="store_true")
+    formats=check.add_mutually_exclusive_group()
+    formats.add_argument("--json",action="store_true")
+    formats.add_argument("--sarif",action="store_true")
     check.add_argument("--output",type=Path)
     args=parser.parse_args(argv)
     try:
@@ -61,8 +63,8 @@ def main(argv=None) -> int:
                 if args.platform not in ("ios","macos",None):
                     parser.error("Use ios or macos for the microapp profile")
                 result=audit_app(path,args.platform or "ios")
-            elif args.profile=="wordless" and path.suffix != ".swift":
-                result=audit(path)
+            elif args.profile=="wordless":
+                result=audit(path, platform=args.platform or "ios")
             elif path.is_file() and (path.name=="poise.ui.json" or
                     (path.suffix==".html" and "data-poise-scene" in path.read_text())):
                 result=audit(path)
@@ -75,8 +77,6 @@ def main(argv=None) -> int:
                 root = path if path.is_dir() else path.parent
                 profile = root/"poise.app.json"
                 config = json.loads(profile.read_text()) if profile.exists() else {}
-                if args.profile=="wordless":
-                    config["wordlessScopes"]=[path.name]
                 result=check_app(root,config,args.platform,only=path if path.is_file() else None)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
         if args.command=="sync":
@@ -85,16 +85,19 @@ def main(argv=None) -> int:
         result={"status":"fail","checks":{},"violation_count":1,
                 "violations":[{"rule_id":"INVALID_INPUT","path":str(path),"message":str(error)}]}
     result["version"]=__version__
-    data=json.dumps(result,indent=2,ensure_ascii=False)+"\n"
+    from .report import summarize, sarif
+    summarize(result)
+    as_sarif = getattr(args,"sarif",False)
+    data=json.dumps(sarif(result) if as_sarif else result,indent=2,ensure_ascii=False)+"\n"
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(data,encoding="utf-8")
-    if args.json:
+    if args.json or as_sarif:
         print(data,end="")
     else:
         print(f"Poise {__version__} | {result['status'].upper()} | {len(result['violations'])} violations")
         for problem in result["violations"]:
-            print(f"{problem['path']} [{problem['rule_id']}] {problem['message']}")
+            print(f"{problem['category']}{' (inherited)' if problem.get('inherited') else ''} {problem['path']} [{problem['rule_id']}] {problem['message']}")
     return 0 if result["status"]=="pass" else 1
 
 

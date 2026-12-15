@@ -205,9 +205,10 @@ class Registry(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch.dict('os.environ',POISE_ANALYZER='/missing'):
             root = Path(folder)
             (root/'View.swift').write_text('Text(title)')
-            result = check_app(root,{'budget':{}})
+            (root/'trace.json').write_text(json.dumps([['still',['live','wait 60000'],{'hint':'1','moves':'0'}]]))
+            result = check_app(root,{'budget':{},'traceResults':'trace.json'})
             self.assertEqual({r['rule_id'] for r in result['violations']},
-                             {'ATTENTION_BUDGET','ANALYZER_UNAVAILABLE'})
+                             {'ATTENTION_BUDGET','ANALYZER_UNAVAILABLE','TRACE_MISMATCH'})
             self.assertEqual(result['status'],'fail')
             (root/'play.html').write_text('<button aria-label="Go">Play</button>')
             (root/'write.html').write_text('<h1>Draft</h1>')

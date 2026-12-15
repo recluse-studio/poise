@@ -34,3 +34,45 @@ class Adoption(unittest.TestCase):
             self.assertEqual(main(['check',folder]),1)
             self.assertEqual(main(args),1)
             self.assertEqual(json.loads(profile.read_text()),config)
+
+    def test_reports_and_expiry(self):
+        from poise_cli.application import BUDGET
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            profile = root/'poise.app.json'
+            config = dict(profiles=['game','live'], observations='samples.json')
+            profile.write_text(json.dumps(config))
+            (root/'samples.json').write_text(json.dumps([dict(BUDGET,owners=2)]))
+
+            def check(option, expected):
+                with redirect_stdout(StringIO()) as stream:
+                    self.assertEqual(main(['check',folder,option]),expected)
+                    return json.loads(stream.getvalue())
+
+            result = check('--json',1)
+            self.assertEqual(result['evidence']['runtime'],'failed')
+            self.assertEqual(check('--sarif',1)['runs'][0]['results'][0]['ruleId'],'ATTENTION_BUDGET')
+            key = result['violations'][0]['fingerprint']
+            config['exceptions'] = [dict(reason='Transition fixture',expiry='2099-01-01',fingerprint=key)]
+            profile.write_text(json.dumps(config))
+            self.assertEqual(check('--json',0)['categories']['exempt'],1)
+            config['exceptions'][0]['expiry'] = '2000-01-01'
+            profile.write_text(json.dumps(config))
+            self.assertEqual(check('--json',1)['regressions'],1)
+
+    def test_compact_decisions(self):
+        from poise_cli.application import check_app
+        from poise_cli import __version__
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            config = dict(profiles=['macos','text-first','connected'],version=__version__,
+                contexts=[['connected','Editor','Draft','Save','Pending','Retry','Offline',
+                           'Keep text','Keyboard','New draft']],
+                targets={'Tabs':['Open draft']},reduce_motion_fallback=True,
+                attention=dict(loop_owner='none',protect_input=True,sound_on_start=False,
+                               haptics_on_start=False,notifications_on_start=False,idle_hints=False))
+            result = check_app(root,config)
+            self.assertEqual(result['violations'],[])
+            self.assertEqual(result['checks']['target_geometry'],'untested')
+            config['targets']['Tabs']=['']
+            self.assertEqual(check_app(root,config)['status'],'fail')
