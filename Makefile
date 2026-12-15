@@ -23,3 +23,22 @@ reproduce:
 
 verify:
 	$(PYTHON) tools/release.py --verify
+
+.PHONY: ci ci-checker ci-native analyzer
+ci: ci-checker ci-native
+
+ci-checker: check
+	PYTHONPATH=cli $(PYTHON) -m unittest discover -s tests
+	npm test
+
+analyzer:
+	mkdir -p .qa/validation
+	tools/swift/build "$(CURDIR)/.qa/validation/analyze"
+
+ci-native:
+	tools/replay-swift
+	mkdir -p .qa/validation
+	godot --headless --log-file "$(CURDIR)/.qa/validation/traces.log" --path kits/godot --script tests/traces.gd
+	$(MAKE) analyzer
+	PYTHONPATH=cli:tests $(PYTHON) -m unittest test_spec.Registry.test_structure
+	swift test --package-path kits/swift -j 2

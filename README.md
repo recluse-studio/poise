@@ -18,7 +18,7 @@ Unpack **Poise-Tools.zip** and put `poise` on your path. It carries the kits and
 poise sync . --runtime web --dry-run
 poise sync . --runtime web
 poise check .
-poise check path/to/wordless-opening.html --json
+poise check --profile wordless path/to/wordless-opening.html --json
 ```
 
 Choose `web`, `swift`, `godot` or `all`. Keep the generated lock with the application. The [CLI guide](docs/CLI.md) covers native inventories, existing app profiles and conflict handling. Point the strict check at the actual wordless surface. Real work may need words for quantities, consent, recovery, accessibility and content.

@@ -26,16 +26,16 @@ Keep the lock in source control. A later sync adds to the selected kits. It pref
 ## Check a screen
 
 ```sh
-poise check path/to/opening.html --json
-poise check path/to/intro --output report.json
+poise check --profile wordless path/to/opening.html --json
+poise check --profile wordless path/to/intro --output report.json
 poise check --profile general path/to/activity
 poise check --brief path/to/brief.json
 poise check --profile microapp --platform ios path/to/study
 ```
 
-Check the exact wordless surface in CI. A directory check verifies the installed lock and scans supported unmanaged sources. Keep the wordless screen in its own directory when the product includes prose. On a mixed page mark the wordless section with `data-poise-wordless`. The Poise book additionally checks its embedded opening against the published JavaScript, CSS, tokens, vectors and spoken states. No exception list is used.
+Check the exact wordless surface in CI. A directory check verifies the installed lock and scans supported unmanaged sources. Keep the wordless screen in its own directory when the product includes prose. On a mixed page mark the wordless section with `data-poise-wordless`. The Poise book additionally checks its embedded opening against the published JavaScript, CSS, tokens, vectors and spoken states. The default directory check permits prose outside declared wordless scopes.
 
-The default profile checks HTML, SVG, local scripts and style sheets, common native and web source patterns and native control inventories. It follows relative JavaScript imports and CSS imports within the selected directory. A file check uses that file’s parent as the boundary. Keep local dependencies inside it or select a directory that contains them. Bundler aliases and computed paths need a separate check on the built screen.
+The explicit wordless profile checks HTML, SVG, local scripts and style sheets, common native and web source patterns and native control inventories. It follows relative JavaScript imports and CSS imports within the selected directory. A file check uses that file’s parent as the boundary. Keep local dependencies inside it or select a directory that contains them. Bundler aliases and computed paths need a separate check on the built screen.
 
 The report counts the controls it can identify in HTML, JSX, SwiftUI, Godot scenes and supported code. It also checks common JSX styles, literal changes to a web control and CSS shorthand such as a background or an outline. Name each control where it is declared or configured. An accessible name on one button cannot supply the name for its neighbour. It reports unexpected hue, text and tooltips, movement, timing, looping, drawing weights and missing names. The general profile checks the structure of a game or work decision brief. The reader exports the current version. The checker also accepts earlier 2.0 and 3.0.0 briefs. The microapp profile retains the stricter small-study rules. Its optional pixel inspection needs Pillow. Run `python3 -m pip install '.[pixels]'` in a virtual environment for those checks.
 
@@ -61,4 +61,32 @@ For a native view add `poise.ui.json` beside the source. The generated [JSON Sch
 }
 ```
 
-Exit 0 means the selected checks passed. Violations exit 1. Invalid arguments or a refused sync exit 2. A lock-only pass establishes file integrity. It does not test consumer behaviour. The checker reads source and declarations without executing arbitrary app code. Dynamic rendering, the final accessibility tree, device settings and first-use comprehension require live observation.
+Exit 0 means the selected checks passed. Violations exit 1. Invalid arguments or a refused sync exit 2. A lock-only pass establishes file integrity. It does not test consumer behaviour. The checker reads source and declarations without executing arbitrary app code. Use instrumented runs for layout, the accessibility tree, settings and simulated first use.
+
+## Adopt an application
+
+Run `poise adopt . --platform ios --profile text-first --profile connected` for a writing app or `poise adopt . --platform macos --profile productivity` for a desktop tool. Use `--platform godot --profile game --profile live --wordless 'opening/*.gd'` for a live game. Adoption installs the selected kit, creates poise.app.json and records existing findings separately from exceptions. A second adoption refuses to replace the baseline.
+
+A mixed project can use this configuration.
+
+```json
+{
+  "profiles": ["productivity", "text-first", "connected"],
+  "decisions": "validation/decisions.json",
+  "hostOwnedText": ["editor/*.swift"],
+  "activities": [
+    {"name": "play", "profiles": ["game", "live"],
+     "surfaces": [{"path": "intro/*.html", "wordlessScopes": ["intro/*.html"]}]}
+  ],
+  "baseline": [],
+  "exceptions": []
+}
+```
+
+Paths are project-relative file patterns. Host text takes precedence over wordless scopes. Use the microapp profile for limited vocabulary and optional lessons. The pixel profile expects pixelClaims keyed by crosswalk ID with applies set to true and a nonempty evidence reference. Decision contexts accept objects or ordered arrays of mode, name, opening, action, feedback, recovery, breakpoint, language, input and transfer.
+
+The budget object uses owners, focusChanges, interruptions, outsideHints, sounds, haptics, notices, quietMs, reducedLoops and lostDecisions. The defaults are 1 owner, 1 opted-in grouped notice, 2000 ms minimum quiet and zero for the other counts. Point observations at a JSON array of measured sessions with those same fields. Use traceResults for a JSON array of [scenario name, input sequence, recorded outcome] rows matching spec/traces.json. A simulation measures a proxy for comprehension. Missing evidence stays untested.
+
+Use the fingerprint in JSON output to identify an exception. Each entry requires fingerprint, reason and expiry as an inclusive ISO calendar date. The regression count excludes matching inherited findings and active exceptions. A missing analyzer always fails. Use `poise check . --sarif --output results.sarif` for SARIF 2.1.0.
+
+Run `make analyzer` in the source checkout or point POISE_ANALYZER at the compiled executable. Only the separate analyzer uses SwiftSyntax. Run `make ci-checker` for Python and web, `make ci-native` for native coverage or `make ci` for both. The optional hook is available via `git config core.hooksPath .githooks`.

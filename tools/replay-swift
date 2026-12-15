@@ -4,7 +4,7 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
 work=$(mktemp -d "$PWD/.replay.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 src=kits/swift/Sources/PoiseKit
-swiftc -DSTANDALONE -module-cache-path "$work/modules" -target "$(uname -m)-apple-macosx14.0" \
+swiftc -DSTANDALONE -module-cache-path "${SWIFTPM_MODULECACHE_OVERRIDE:-$work/modules}" -target "$(uname -m)-apple-macosx14.0" \
     "$src/Poise.swift" "$src/AttentionPolicy.swift" "$src/PoiseValues.swift" "$src/LineIconView.swift" \
     "$src/RetentionStateController.swift" "$src/HintLadderController.swift" \
     kits/swift/Tests/PoiseKitTests/Traces.swift -o "$work/replay"
