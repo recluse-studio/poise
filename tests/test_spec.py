@@ -132,3 +132,68 @@ class Projections(unittest.TestCase):
         self.assertNotEqual(result,pdf)
         with self.assertRaises(ValueError):
             packages.normalize_pdf(pdf,SPEC["releaseDate"],2)
+
+
+class Registry(unittest.TestCase):
+    def test_pixel_claim(self):
+        from registry import validate_registry
+        from poise_cli.profiles import pixel_claim
+        for rule in validate_registry():
+            if 'origin' in rule:
+                self.assertFalse(pixel_claim(rule['fixture']))
+                self.assertTrue(pixel_claim(dict(rule['fixture'], evidence='board/frame-1')))
+
+    def test_counterexamples(self):
+        import tempfile
+        from PIL import Image
+        from registry import validate_registry
+        from poise_cli import audit, profiles, main
+        from contextlib import redirect_stdout
+        seen = set()
+
+        def collect(result):
+            seen.update(x['rule_id'] for x in result['violations'])
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, content in {
+                'broken.html':'<svg></svg><script src="missing.js"></script>',
+                'scene.html':'<style data-poise-scene></style>',
+                'empty.html':'',
+                'bad.txt':'',
+                'poise.ui.json':'{"controls":[{"motion":"breath"},{}]}',
+            }.items():
+                file = root/name
+                file.write_text(content)
+                collect(audit.audit(file))
+            (root/'link.js').symlink_to(file)
+            (root/bundle.LOCK).write_text('{"name":"Poise","runtimes":[],"files":{}}')
+            collect(audit.audit(root))
+            out = io.StringIO()
+            with redirect_stdout(out):
+                main.main(['check',str(root/'missing'),'--json'])
+            collect(json.loads(out.getvalue()))
+            collect(profiles.audit_general(root,'ios'))
+            collect(profiles.audit_app(root,'ios'))
+            trigger = root/'triggers.json'
+            trigger.write_text('{')
+            collect(profiles.audit_app(root,'ios'))
+            trigger.write_text('{}')
+            collect(profiles.audit_app(root,'ios'))
+            cue = dict(trigger='trig.invite_primary',movement='move.breathe',
+                       simultaneous_group='same',aura='aura.inviting')
+            trigger.write_text(json.dumps(dict(bindings=[cue,cue,dict(trigger='bad',movement='bad',aura='bad',icon='bad')])))
+            icons = root/'assets/pixel-icons'
+            icons.mkdir(parents=True)
+            image = Image.new('RGBA',(19,1))
+            for i in range(10):
+                image.putpixel((2*i,0),(i,0,0,255))
+            image.save(icons/'bad.png')
+            manifest = root/'wordless_manifest.json'
+            manifest.write_text(json.dumps(dict(symbols=list('abcdefghi'))))
+            collect(profiles.audit_app(root,'ios'))
+            manifest.write_text(json.dumps(dict(contexts=[None,{},dict(mode='live')],
+                controls=[None,dict(requires_confirmation=True)], attention={})))
+            collect(profiles.audit_general(root,'ios'))
+        rules = validate_registry()
+        self.assertEqual({r['id'] for r in rules if 'test_counterexamples' in r['tests']},seen)

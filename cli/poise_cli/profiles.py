@@ -318,7 +318,7 @@ def review_brief(brief: dict, add_violation, path: str) -> None:
 
 
 def audit_general(path: Path, platform: str, single: bool = False) -> dict:
-    """Check declared design decisions separately from implementation and human trials."""
+    """Check declared design decisions separately from source and simulated play."""
     issues = []
     checks = {"profile": "brief" if single else "general"}
     source = path.name if single else "wordless_manifest.json"
@@ -396,3 +396,8 @@ def audit_general(path: Path, platform: str, single: bool = False) -> dict:
         "violation_count": len(issues), "checks": checks, "violations": issues,
         "scope": "Declaration only. Inspect the live activity and test transfer separately."
     }
+
+
+def pixel_claim(claim):
+    return (claim.get("applies") is True and isinstance(claim.get("evidence"), str)
+            and bool(claim["evidence"].strip()))
