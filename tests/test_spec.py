@@ -197,3 +197,30 @@ class Registry(unittest.TestCase):
             collect(profiles.audit_general(root,'ios'))
         rules = validate_registry()
         self.assertEqual({r['id'] for r in rules if 'test_counterexamples' in r['tests']},seen)
+
+    def test_application_failures(self):
+        import tempfile
+        from unittest.mock import patch
+        from poise_cli.application import check_app
+        with tempfile.TemporaryDirectory() as folder, patch.dict('os.environ',POISE_ANALYZER='/missing'):
+            root = Path(folder)
+            (root/'View.swift').write_text('Text(title)')
+            result = check_app(root,{'budget':{}})
+            self.assertEqual({r['rule_id'] for r in result['violations']},
+                             {'ATTENTION_BUDGET','ANALYZER_UNAVAILABLE'})
+            self.assertEqual(result['status'],'fail')
+            (root/'play.html').write_text('<button aria-label="Go">Play</button>')
+            (root/'write.html').write_text('<h1>Draft</h1>')
+            result = check_app(root,{'profiles':['text-first','connected'],
+                'activities':[dict(profiles=['game','live'],wordlessScopes=['play.html'])]})
+            self.assertEqual([r['path'] for r in result['violations'] if r['rule_id']=='VISIBLE_PROSE'],['play.html'])
+
+    def test_structure(self):
+        from poise_cli.application import swift, ANALYZER
+        if not ANALYZER.exists():
+            self.skipTest('SwiftSyntax analyzer unavailable')
+        seen = set()
+        for platform in ('ios','macos'):
+            seen.update(r['rule_id'] for r in swift(ROOT/'tests/fixtures/Structure.swift',platform,True))
+        self.assertEqual(seen,{'VISIBLE_PROSE','MISSING_LABEL','FIXED_FRAME','TEXT_REFLOW','TYPE_CAP',
+                               'REPEATING_EFFECT','SHEET_FOCUS','GESTURE_ROUTE','KEYBOARD_ROUTE','WINDOW_RESIZE'})

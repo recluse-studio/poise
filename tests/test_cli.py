@@ -103,7 +103,7 @@ class Project(unittest.TestCase):
         self.write("scene.js","document.body.innerText = 'Click here'")
         self.write("ui.css","button { stroke-width: 3; }")
         output = self.root / "report.json"
-        code,out,_ = command("check",entry,"--json","--output",output)
+        code,out,_ = command("check",entry,"--profile","wordless","--json","--output",output)
         self.assertEqual(code,1)
         self.assertEqual(out,output.read_text())
         self.assertEqual({i["rule_id"] for i in json.loads(out)["violations"]},{"VISIBLE_PROSE","STROKE"})

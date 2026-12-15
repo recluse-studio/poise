@@ -24,6 +24,10 @@ def emitters():
             elif isinstance(code, ast.BinOp):
                 assert ast.unparse(code) == "'MISSING_' + key.upper()"
                 found.update(MISSING_ACCESSIBLE_NAME=path.name, MISSING_ROLE=path.name)
+    found["ANALYZER_UNAVAILABLE"]="application.py"
+    import re
+    for code in re.findall(r'flag\((?:mac \? )?"([A-Z_]+)"| : "([A-Z_]+)", "Tap', (ROOT/"tools/swift/Analyze.swift").read_text()):
+        found.setdefault(code[0] or code[1],"Analyze.swift")
     return found
 
 

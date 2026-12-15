@@ -484,7 +484,7 @@ def check_manifest(data, issue):
     return len(controls)
 
 
-def audit(path):
+def audit(path, scoped=False):
     root=path if path.is_dir() else path.parent
     issues=[]
     counts=dict(files=0,controls=0,marks=0,managed=0)
@@ -543,6 +543,8 @@ def audit(path):
                 resources=JS_IMPORT.findall(text)
         else:
             issue("UNSUPPORTED","Choose a supported source or a Poise declaration")
+        if scoped:
+            continue
         for ref in resources:
             local=re.split(r"[?#]",ref,maxsplit=1)[0]
             linked=file.parent / local

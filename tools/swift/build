@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
+host="$(dirname "$(xcrun -f swiftc)")/../lib/swift/host"
+if [ ! -d "$host/SwiftParser.swiftmodule" ]; then
+    swift build -j 2
+    cp "$(swift build --show-bin-path)/PoiseAnalyzer" "$1"
+    exit 0
+fi
+swiftc -module-cache-path "$(dirname "$1")/modules" -I "$host" -L "$host" -Xlinker -rpath -Xlinker "$host" Analyze.swift -o "$1"

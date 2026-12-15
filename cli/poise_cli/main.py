@@ -27,7 +27,7 @@ def main(argv=None) -> int:
     check.add_argument("path",type=Path,nargs="?")
     check.add_argument("--app-dir",type=Path)
     check.add_argument("--brief",type=Path)
-    check.add_argument("--profile",choices=["wordless","general","microapp"],default="wordless")
+    check.add_argument("--profile",choices=["wordless","general","microapp"],default=None)
     check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
     check.add_argument("--json",action="store_true")
     check.add_argument("--output",type=Path)
@@ -51,8 +51,23 @@ def main(argv=None) -> int:
             if args.platform not in ("ios","macos",None):
                 parser.error("Use ios or macos for the microapp profile")
             result=audit_app(path,args.platform or "ios")
-        else:
+        elif args.profile=="wordless" and path.suffix != ".swift":
             result=audit(path)
+        elif path.is_file() and (path.name=="poise.ui.json" or
+                (path.suffix==".html" and "data-poise-scene" in path.read_text())):
+            result=audit(path)
+        elif path.is_dir() and not (path/"poise.app.json").exists() and (path/"index.html").is_file() and "data-poise-scene" in (path/"index.html").read_text():
+            result=audit(path)
+        else:
+            from .application import check_app
+            if not path.exists() or path.is_symlink():
+                raise ValueError(f"Invalid input {path}")
+            root = path if path.is_dir() else path.parent
+            profile = root/"poise.app.json"
+            config = json.loads(profile.read_text()) if profile.exists() else {}
+            if args.profile=="wordless":
+                config["wordlessScopes"]=[path.name]
+            result=check_app(root,config,args.platform,only=path if path.is_file() else None)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
         if args.command=="sync":
             print(f"Poise sync failed. {error}",file=sys.stderr)

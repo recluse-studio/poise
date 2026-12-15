@@ -12,7 +12,7 @@ from .bundle import load
 SYSTEM = load("spec/poise.json")
 GEOMETRY = SYSTEM["geometry"]
 MAX_SYMBOLS = 8
-MIN_TARGET_PT = {"ios": GEOMETRY["touch"], "macos": GEOMETRY["control"]}
+MIN_TARGET_PT = {"ios": 44, "macos": 28}
 
 
 def find_first(app_dir: Path, candidates: list[str]) -> Path | None:
@@ -317,7 +317,7 @@ def review_brief(brief: dict, add_violation, path: str) -> None:
             add_violation("INCOMPLETE_BRIEF", f"Missing {key}", path)
 
 
-def audit_general(path: Path, platform: str, single: bool = False) -> dict:
+def audit_general(path: Path, platform: str, single: bool = False, declaration=None) -> dict:
     """Check declared design decisions separately from source and simulated play."""
     issues = []
     checks = {"profile": "brief" if single else "general"}
@@ -328,7 +328,7 @@ def audit_general(path: Path, platform: str, single: bool = False) -> dict:
 
     manifest = path if single else path / source
     try:
-        data = json.loads(manifest.read_text(encoding="utf-8"))
+        data = declaration if declaration is not None else json.loads(manifest.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ValueError("Expected a JSON object")
     except (OSError, ValueError) as exc:
