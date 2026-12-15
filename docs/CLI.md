@@ -63,7 +63,7 @@ For a native view add `poise.ui.json` beside the source. The generated [JSON Sch
 
 Exit 0 means the selected checks passed. Violations exit 1. Invalid arguments or a refused sync exit 2. A lock-only pass establishes file integrity. It does not test consumer behaviour. The checker reads source and declarations without executing arbitrary app code. Dynamic rendering, the final accessibility tree, device settings and first-use comprehension require live observation.
 
-## Rewrite UI copy and audit complexity
+## Rewrite UI copy, audit complexity, and check support
 
 ```sh
 poise copy path/to/app --diff
@@ -71,7 +71,9 @@ poise copy path/to/app --apply
 poise copy path/to/app --check
 poise budget path/to/app --json
 poise budget path/to/app --check
+poise support path/to/app --json
+poise support path/to/app --check
 ```
 
-`poise copy` scans user-facing text and notifications against the [writer’s guide](WRITING.md), rewrites clear anti-patterns safely with `--apply`, and flags ambiguous prompts for human review. `poise budget` audits menus, disclosures, onboarding flows, and settings views against the [information and settings budget](COMPLEXITY.md) and exits 1 with `--check` when structural findings remain.
+`poise copy` scans user-facing text and notifications against the [writer’s guide](WRITING.md), rewrites clear anti-patterns safely with `--apply`, and flags ambiguous prompts for human review. `poise budget` audits menus, disclosures, onboarding flows, and settings views against the [information and settings budget](COMPLEXITY.md). `poise support` audits onboarding, contextual help, work preservation, and diagnostic exports against the [orientation and in-app support standard](ORIENTATION.md). Each command exits 1 with `--check` when findings remain.
 

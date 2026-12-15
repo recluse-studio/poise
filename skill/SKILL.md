@@ -1,11 +1,11 @@
 ---
 name: poise
-description: Use when designing, implementing or reviewing interfaces, wordless lessons, controls, accessibility, calm attention, user-facing UI text and notifications, or menu and settings complexity in games, tools and productivity apps with Recluse Studio’s Poise kits.
+description: Use when designing, implementing or reviewing interfaces, wordless lessons, controls, accessibility, calm attention, user-facing UI text and notifications, menu and settings complexity, or orientation and in-app support in games, tools and productivity apps with Recluse Studio’s Poise kits.
 ---
 
 # Poise
 
-Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, `docs/WRITING.md`, and `docs/COMPLEXITY.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
+Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, `docs/WRITING.md`, `docs/COMPLEXITY.md`, and `docs/ORIENTATION.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
 
 ## Start with the decision
 
@@ -42,6 +42,15 @@ When asked to review, simplify, or validate an app's menus, dialogs, onboarding 
 2. Run `poise budget <app-path>` (or `poise budget <app-path> --json`) to detect deep disclosure nesting, settings toggle sprawl, missing reset-to-defaults paths, duplicated OS accessibility toggles, dense menus/popovers, and unskippable setup flows.
 3. For each finding, cut or fold low-value options into sensible defaults, move task-specific controls beside the work, flatten nesting to two layers, inherit OS accessibility preferences, and add a clear reset path where multiple settings remain.
 4. Re-run `poise budget <app-path> --check` to confirm the structural audit passes.
+
+## Design and audit orientation and in-app support
+
+When asked to review, build, or validate an app's first-run orientation, onboarding, empty states, contextual help, or in-app support:
+
+1. Read `docs/ORIENTATION.md` for the eight calm orientation and support rules (start on a usable surface, offer safe skippable practice, fade guidance for returning users, keep Help in one consistent place without discarding drafts, pull rather than push support, make help keyboard- and touch-reachable, keep diagnostics allowlisted and secret-free, and provide a clear escalation path).
+2. Run `poise support <app-path>` (or `poise support <app-path> --json`) to detect blocking product tours, unsolicited auto-opening support popups, hover-only help, destructive help navigation, unsafe diagnostic exports, and missing Help entry points.
+3. Replace modal tours with safe immediate entry or skippable interactive practice, move hover-only guidance into accessible disclosures, preserve unsaved drafts when opening Help, and sanitize diagnostic bundles.
+4. Re-run `poise support <app-path> --check` to confirm the orientation and support audit passes.
 
 ## Verify the implementation
 

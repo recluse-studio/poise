@@ -10,6 +10,7 @@ from .budget import audit_budget
 from .bundle import KIT_DIRS, sync
 from .copy_rewrite import rewrite_app
 from .profiles import audit_app, audit_general
+from .support import audit_support
 
 
 def main(argv=None) -> int:
@@ -45,6 +46,11 @@ def main(argv=None) -> int:
     budget.add_argument("--check",action="store_true",help="Exit 1 when budget findings remain")
     budget.add_argument("--json",action="store_true")
     budget.add_argument("--output",type=Path)
+    support=commands.add_parser("support",help="Audit orientation, onboarding, and in-app support against Poise's standard")
+    support.add_argument("path",type=Path,nargs="?")
+    support.add_argument("--check",action="store_true",help="Exit 1 when orientation or support findings remain")
+    support.add_argument("--json",action="store_true")
+    support.add_argument("--output",type=Path)
     args=parser.parse_args(argv)
     try:
         if args.command=="sync":
@@ -93,6 +99,22 @@ def main(argv=None) -> int:
             else:
                 s=report["summary"]
                 print(f"Poise {__version__} budget | {s['files_scanned']} files | {s['findings']} findings ({s['errors']} errors, {s['warnings']} warnings)")
+                for item in report["findings"]:
+                    print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
+            return 1 if (args.check and report["summary"]["findings"] > 0) else 0
+        if args.command=="support":
+            target=(args.path or Path.cwd()).absolute()
+            report=audit_support(target)
+            report["version"]=__version__
+            payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
+            if args.output:
+                args.output.parent.mkdir(parents=True,exist_ok=True)
+                args.output.write_text(payload,encoding="utf-8")
+            if args.json:
+                print(payload,end="")
+            else:
+                s=report["summary"]
+                print(f"Poise {__version__} support | {s['files_scanned']} files | {s['findings']} findings ({s['errors']} errors, {s['warnings']} warnings)")
                 for item in report["findings"]:
                     print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
