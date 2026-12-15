@@ -243,14 +243,14 @@ def audit_app(app_dir: Path, platform: str) -> dict:
     elif rm_declared is True:
         checks["reduce_motion"] = "declared_true"
     else:
-        # Scan code files for reduce_motion / accessibilityReduceMotion
+        # Inspect Godot fallback declarations. Swift sources use the structural tool.
         found_rm = False
-        for ext in ("*.gd", "*.swift"):
+        for ext in ("*.gd",):
             for src in app_dir.rglob(ext):
                 if "archive" in src.parts or ".build" in src.parts:
                     continue
                 txt = src.read_text(encoding="utf-8", errors="ignore")
-                if "reduce_motion" in txt or "accessibilityReduceMotion" in txt:
+                if "reduce_motion" in txt:
                     found_rm = True
                     break
             if found_rm:

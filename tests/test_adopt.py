@@ -5,6 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"cli"))
 from poise_cli.main import main
 
 
@@ -76,3 +78,12 @@ class Adoption(unittest.TestCase):
             self.assertEqual(result['checks']['target_geometry'],'untested')
             config['targets']['Tabs']=['']
             self.assertEqual(check_app(root,config)['status'],'fail')
+
+    def test_text_buttons_name_themselves(self):
+        from poise_cli.application import check_app
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/'editor.html').write_text('<button><span>Save draft</span></button><p>Words</p>')
+            self.assertEqual(check_app(root,{})['violations'],[])
+            (root/'empty.html').write_text('<button></button>')
+            self.assertEqual([r['path'] for r in check_app(root,{})['violations']],['empty.html'])

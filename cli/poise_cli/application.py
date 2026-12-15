@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 
 from . import bundle
-from .audit import audit
+from .audit import audit, Surface
 from .profiles import audit_general, audit_app, pixel_claim, SYSTEM
 
 BUDGET = dict(owners=1, focusChanges=0, interruptions=0, outsideHints=0,
@@ -146,10 +146,13 @@ def check_app(root, config, platform=None, only=None):
         quiet = bool(scopes) and not any(rel.match(p) for g in applicable for p in g.get('hostOwnedText',[]))
         if file.suffix == '.swift':
             findings = swift(file, next((p for p in ('macos','ios') if p in active),platform), quiet)
-        elif quiet or file.suffix in ('.html','.htm') or file.name == 'poise.ui.json':
+        elif quiet or file.name == 'poise.ui.json':
             findings = audit(file, scoped=True)['violations']
-            if not quiet and file.name != 'poise.ui.json':
-                findings = [r for r in findings if r['rule_id']=='MISSING_LABEL' and 'Unnamed' in r['message']]
+        elif file.suffix in ('.html','.htm'):
+            findings = []
+            def collect(code, message):
+                findings.append(dict(rule_id=code,message=message))
+            Surface(collect,general=True).inspect(file.read_text())
         else:
             continue
         sources += 1
