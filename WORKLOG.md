@@ -45,3 +45,11 @@ All seven artifacts and both test reports matched across two complete builds. Th
 A temporary iPhone 16e on iOS 27.0 ran the package. After enabling accessibility on that guest, both control names and the state value matched in all four views. The three tile presses and the separate book press reached the embedded reader. Keep the phone captures and the distinction between this test and listening on hardware.
 
 The private test phone is shut down. All release checks, installed-file hashes and handoff links passed. Retain the private 3.0.0 tag and Kafka compatibility hub. Use one main commit for 3.0.1 and verify the published copies after download.
+
+## Validation · 2026-12-15
+
+Implemented the registry, composable scopes, replay, platform adoption and CI. All acceptance decisions are programmatic. The historical baseline and research quotations remain source evidence. Formal proofs are deferred.
+
+The offline run passed generation, the reader check, 45 Python tests, 31 web tests and 23 sessions each in Swift and Godot. One Python test could not execute the analyzer. CI failed at analyzer-unavailable because the SwiftParser module and the swift-syntax checkout were absent. The standalone Swift replay passed independently of the package build, which lacked SwiftUIMacros.StateMacro. Godot logged a system certificate lookup error during offline startup and completed all sessions.
+
+The shared sessions exercise kit policy and simulated host behavior. They do not certify an installed application's focus, persistence or accessibility tree. The compact writing-app declaration check covered 11 activities and 19 names. Geometry was untested.
