@@ -66,7 +66,7 @@ def check_app(root, config, platform=None, only=None):
     if 'decisions' in config or 'contexts' in config:
         data = json.loads(local(config['decisions']).read_text()) if 'decisions' in config else config.copy()
         keys = 'mode name opening action feedback recovery breakpoint language input transfer'.split()
-        data['contexts'] = [dict(zip(keys,c,strict=True),version=data.get('version')) if isinstance(c,list) else c
+        data['contexts'] = [dict(zip(keys,c,strict=True),version=data.get('version')) if isinstance(c,list) and len(c)==len(keys) else c
                             for c in data.get('contexts',[])]
         result = audit_general(root,platform,declaration=data)
         checks.update(result['checks'])

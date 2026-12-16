@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import unittest
 import zipfile
@@ -218,8 +219,11 @@ class Registry(unittest.TestCase):
 
     def test_structure(self):
         from poise_cli.application import swift, ANALYZER
+        if not ANALYZER.exists() and sys.platform == 'darwin':
+            ANALYZER.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([str(ROOT/'tools/swift/build'), str(ANALYZER)], check=True, timeout=900)
         if not ANALYZER.exists():
-            self.skipTest('SwiftSyntax analyzer unavailable')
+            self.skipTest('SwiftSyntax analyzer runs on macOS; the native CI job builds and runs it')
         seen = set()
         for platform in ('ios','macos'):
             seen.update(r['rule_id'] for r in swift(ROOT/'tests/fixtures/Structure.swift',platform,True))

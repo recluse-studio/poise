@@ -1,14 +1,19 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
-export DEVELOPER_DIR="${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
+here="$(cd "$(dirname "$0")" && pwd)"
+cd "$here"
+DEVELOPER_DIR="$("$here/developer-dir")"
+export DEVELOPER_DIR
 host="$(dirname "$(xcrun -f swiftc)")/../lib/swift/host"
 if [ ! -d "$host/SwiftParser.swiftmodule" ]; then
-    if [ "${POISE_OFFLINE:-0}" = 1 ] && [ ! -d .build/checkouts/swift-syntax ]; then
+    if [ -d .build/checkouts/swift-syntax ]; then
+        swift build -j 2 --disable-automatic-resolution
+    elif [ "${POISE_OFFLINE:-0}" = 1 ]; then
         echo "analyzer-unavailable: SwiftParser module and swift-syntax checkout missing" >&2
         exit 1
+    else
+        swift build -j 2
     fi
-    swift build -j 2
     cp "$(swift build --show-bin-path)/PoiseAnalyzer" "$1"
     exit 0
 fi

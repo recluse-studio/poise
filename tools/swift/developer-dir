@@ -1,0 +1,21 @@
+#!/bin/sh
+# Print the developer directory Poise should build Swift with.
+#
+# The Command Line Tools ship neither the SwiftUI macro plugin
+# (SwiftUIMacros.StateMacro) nor the SwiftParser modules, so a build that is
+# pointed at them fails even when full Xcode is installed. Prefer a requested
+# or selected Xcode, then any Xcode in /Applications, and only then fall back
+# to whatever was requested.
+set -u
+full() {
+    [ -n "$1" ] && [ -e "$1/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib" ]
+}
+if full "${DEVELOPER_DIR:-}"; then echo "$DEVELOPER_DIR"; exit 0; fi
+selected=$(/usr/bin/xcode-select -p 2>/dev/null || true)
+if full "$selected"; then echo "$selected"; exit 0; fi
+for app in /Applications/Xcode.app /Applications/Xcode*.app; do
+    if full "$app/Contents/Developer"; then echo "$app/Contents/Developer"; exit 0; fi
+done
+if [ -n "${DEVELOPER_DIR:-}" ]; then echo "$DEVELOPER_DIR"; exit 0; fi
+if [ -n "$selected" ]; then echo "$selected"; exit 0; fi
+echo /Library/Developer/CommandLineTools

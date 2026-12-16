@@ -28,6 +28,9 @@ verify:
 ci: ci-checker ci-native
 
 ci-checker: check
+ifeq ($(shell uname -s),Darwin)
+	$(MAKE) analyzer
+endif
 	PYTHONPATH=cli $(PYTHON) -m unittest discover -s tests
 	npm test
 
@@ -41,4 +44,4 @@ ci-native:
 	godot --headless --log-file "$(CURDIR)/.qa/validation/traces.log" --path kits/godot --script tests/traces.gd
 	$(MAKE) analyzer
 	PYTHONPATH=cli:tests $(PYTHON) -m unittest test_spec.Registry.test_structure
-	swift test --package-path kits/swift -j 2
+	DEVELOPER_DIR="$$(tools/swift/developer-dir)" swift test --package-path kits/swift -j 2

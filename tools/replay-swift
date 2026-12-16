@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
-export DEVELOPER_DIR="${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
+DEVELOPER_DIR="$("$(cd "$(dirname "$0")" && pwd)/swift/developer-dir")"
+export DEVELOPER_DIR
 work=$(mktemp -d "$PWD/.replay.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 src=kits/swift/Sources/PoiseKit

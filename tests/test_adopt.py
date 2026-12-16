@@ -74,8 +74,22 @@ class Adoption(unittest.TestCase):
                 attention=dict(loop_owner='none',protect_input=True,sound_on_start=False,
                                haptics_on_start=False,notifications_on_start=False,idle_hints=False))
             result = check_app(root,config)
+            self.assertEqual([r['rule_id'] for r in result['violations']],['TARGET_SIZE_TOO_SMALL'])
+            self.assertEqual(result['checks']['target_geometry'],{'Tabs':'unmeasured'})
+            (root/'Tabs.swift').write_text('Button("Open draft") { open() }\n'
+                '    .frame(minWidth: target, minHeight: target)\n'
+                '    .contentShape(Rectangle())\n'
+                'private var target: CGFloat {\n    #if os(iOS)\n    60\n    #else\n    20\n    #endif\n}\n')
+            result = check_app(root,config)
+            self.assertEqual([r['rule_id'] for r in result['violations']],['TARGET_SIZE_TOO_SMALL'])
+            self.assertEqual(result['checks']['target_geometry'],{'Tabs':20.0})
+            (root/'Tabs.swift').write_text('Button("Open draft") { open() }\n'
+                '    .frame(minWidth: 44, minHeight: 44)\n'
+                '    .contentShape(Rectangle())\n')
+            result = check_app(root,config)
             self.assertEqual(result['violations'],[])
-            self.assertEqual(result['checks']['target_geometry'],'untested')
+            self.assertEqual(result['checks']['target_geometry'],{'Tabs':44.0})
+            self.assertEqual(result['checks']['controls_checked'],1)
             config['targets']['Tabs']=['']
             self.assertEqual(check_app(root,config)['status'],'fail')
 

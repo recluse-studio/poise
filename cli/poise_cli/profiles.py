@@ -339,6 +339,10 @@ def audit_general(path: Path, platform: str, single: bool = False, declaration=N
         review_brief(data, issue, source)
     else:
         contexts = data.get("contexts")
+        if isinstance(contexts, list):
+            keys = "mode name opening action feedback recovery breakpoint language input transfer".split()
+            contexts = [dict(zip(keys, c), version=data.get("version"))
+                        if isinstance(c, list) and len(c) == len(keys) else c for c in contexts]
         if not isinstance(contexts, list) or not contexts:
             issue("MISSING_BRIEF", "Include at least one decision under contexts")
             contexts = []
@@ -350,17 +354,47 @@ def audit_general(path: Path, platform: str, single: bool = False, declaration=N
         controls = data.get("controls")
         targets = data.get("targets")
         if controls is None and isinstance(targets,dict) and targets:
-            checks["target_geometry"] = "untested"
+            from .measure import measure
             checks["target_names"] = 0
+            measured = {}
+            controls = []
+            base = path.parent if single else path
             for surface, labels in targets.items():
+                where = source+"#targets/"+surface
                 if not isinstance(labels,list) or not labels:
-                    issue("NO_CONTROLS", "Missing target names", source+"#targets/"+surface)
+                    issue("NO_CONTROLS", "Missing target names", where)
                     continue
                 for label in labels:
                     if not isinstance(label,str) or not label.strip():
-                        issue("MISSING_ACCESSIBLE_NAME", "Empty target name", source+"#targets/"+surface)
+                        issue("MISSING_ACCESSIBLE_NAME", "Empty target name", where)
                     checks["target_names"] += 1
-            controls = []
+                size, origin = None, None
+                # Look in the app, then in enclosing folders up to the app's
+                # repository root. Never scan above it or a home folder.
+                folders = [base]
+                if not (base/".git").exists():
+                    for folder in base.parents:
+                        folders.append(folder)
+                        if (folder/".git").exists():
+                            break
+                    else:
+                        folders = [base]
+                for folder in folders:
+                    size, origin = measure(folder, surface, platform)
+                    if origin is not None:
+                        break
+                if size is None:
+                    issue("TARGET_SIZE_TOO_SMALL",
+                          f"Target size for {surface} could not be measured from its source", where)
+                    measured[surface] = "unmeasured"
+                    continue
+                measured[surface] = size
+                minimum = MIN_TARGET_PT.get(platform, GEOMETRY["control"])
+                if size < minimum:
+                    issue("TARGET_SIZE_TOO_SMALL",
+                          f"{surface} target size {size:g} is below {minimum} logical units", where)
+            checks["target_geometry"] = measured
+            pass
         elif not isinstance(controls, list) or not controls:
             issue("NO_CONTROLS", "Include the controls under review")
             controls = []
@@ -386,7 +420,7 @@ def audit_general(path: Path, platform: str, single: bool = False, declaration=N
                     issue("TARGET_SIZE_TOO_SMALL", f"Expected at least {minimum} logical units", where)
             if control.get("requires_confirmation") and (not isinstance(control.get("consequence"), str) or not control["consequence"].strip()):
                 issue("UNNAMED_CONSEQUENCE", "Name the object and effect before confirmation", where)
-        checks["controls_checked"] = len(controls)
+        checks["controls_checked"] = checks.get("target_names", len(controls))
         attention = data.get("attention")
         if not isinstance(attention, dict):
             issue("ATTENTION_MISSING", "Declare the attention settings")

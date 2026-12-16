@@ -40,7 +40,7 @@ final class PoiseKitTests: XCTestCase {
     }
 
     func testOnlyOneQuestionBreathes() {
-        let policy = AttentionPolicy(.live)
+        let policy = AttentionPolicy(.local)
         XCTAssertFalse(policy.ask("first"))
         XCTAssertFalse(policy.ask("second"))
         policy.advance(milliseconds: 1999)
@@ -57,6 +57,16 @@ final class PoiseKitTests: XCTestCase {
         policy.advance(milliseconds: 2000)
         policy.reduceMotion = true
         XCTAssertNil(policy.breathingOwner)
+
+        let live = AttentionPolicy(.live)
+        XCTAssertFalse(live.ask("first"))
+        XCTAssertFalse(live.ask("second"))
+        live.advance(milliseconds: 60000)
+        XCTAssertEqual(live.waitingCount, 2)
+        XCTAssertNil(live.breathingOwner)
+        live.resolve("first")
+        live.advance(milliseconds: 60000)
+        XCTAssertNil(live.breathingOwner)
     }
 
     func testBreathIsStationaryAndStops() {
