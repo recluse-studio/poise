@@ -215,7 +215,7 @@ public struct PoiseFirstRunView: View {
                 .overlay {
                     if high {
                         RoundedRectangle(cornerRadius: radius, style: .continuous)
-                            .strokeBorder(Color.poiseGround, lineWidth: 2)
+                            .strokeBorder(Color.poiseGround, lineWidth: CGFloat(PoiseValues.Geometry.stroke))
                             .padding(3)
                     }
                 }
@@ -251,7 +251,7 @@ struct PoiseFirstRunText: View {
             VStack(alignment: .leading, spacing: gap) {
                 ForEach(Array(content.steps.enumerated()), id: \.offset) { index, step in
                     HStack(alignment: .firstTextBaseline, spacing: gap) {
-                        Text("\(index + 1)")
+                        Text(String(index + 1))
                             .font(.body.monospacedDigit().weight(.semibold))
                             .foregroundStyle(secondary)
                         Text(step)
