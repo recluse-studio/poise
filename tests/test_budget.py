@@ -180,6 +180,77 @@ class BudgetAuditTests(unittest.TestCase):
             # Ensure test file was excluded
             self.assertFalse(any("test.ts" in f["path"] for f in report["findings"]))
 
+    def test_budget_catches_swiftui_settings_and_ellipsis_menus(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            (app_dir / "PreferencesView.swift").write_text(
+                """import SwiftUI
+enum PreferencesSection: String, CaseIterable {
+    case appearance, editor, intelligence, goals, manage
+}
+struct PreferencesView: View {
+    var body: some View { EmptyView() }
+}
+""",
+                encoding="utf-8",
+            )
+            (app_dir / "AppearanceSettingsView.swift").write_text(
+                """import SwiftUI
+struct AppearanceSettingsView: View {
+    var body: some View {
+        VStack {
+            FontChoice(label: "Editor font", name: $a)
+            FontChoice(label: "Preview font", name: $b)
+            SettingsSlider(title: "Type size", value: $c)
+            SettingsSlider(title: "Opacity", value: $d)
+            SettingsChoice(title: "Flavor", selection: $e)
+            SettingsChoice(title: "Highlight", selection: $f)
+            SettingsChoice(title: "Template", selection: $g)
+            ColorSetting(label: "Canvas", value: $h)
+            ColorSetting(label: "Drawer", value: $i)
+            ColorSetting(label: "Surface", value: $j)
+            ColorSetting(label: "Text", value: $k)
+            Toggle("Focus", isOn: $l)
+            Toggle("Typewriter", isOn: $m)
+        }
+    }
+}
+""",
+                encoding="utf-8",
+            )
+            (app_dir / "SidebarRail.swift").write_text(
+                """import SwiftUI
+struct SidebarRail: View {
+    var body: some View {
+        Menu {
+            Button("Style Check") {}
+            Button("Help") {}
+            Button("Onboarding") {}
+            Button("Export PDF") {}
+            Button("Export HTML") {}
+            Button("Word Count") {}
+            Button("Graph") {}
+            Button("Backlinks") {}
+            Button("Outline") {}
+            Menu("Panel Width") {
+                Button("Narrower") {}
+                Button("Wider") {}
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+        }
+    }
+}
+""",
+                encoding="utf-8",
+            )
+            report = audit_budget(app_dir)
+            rule_ids = {f["rule_id"] for f in report["findings"]}
+            self.assertIn("SETTINGS_TOGGLE_SPRAWL", rule_ids)
+            self.assertIn("OVERFLOW_MENU_SPRAWL", rule_ids)
+            self.assertGreaterEqual(report["summary"]["settings_routes"], 5)
+            self.assertGreaterEqual(report["summary"]["total_settings_controls"], 13)
+
 
 if __name__ == "__main__":
     unittest.main()

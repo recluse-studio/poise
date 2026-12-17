@@ -54,6 +54,18 @@ When asked to review, build, or validate an app's first-run orientation, onboard
 
 ## Verify the implementation
 
-Run `poise check .` on the synced project and `poise check path/to/scene --json` on the actual wordless screen. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation. Compare the control count with the live screen. Check the first hint while the tile has keyboard focus and again after a committed change. The brightness must rise in both cases. Fix violations at their source. Do not suppress failures with an empty fixture, an accessibility-only copy of the scene or an exception list.
+Run the single unified audit first on the application source directory:
 
-Exercise keyboard and touch from frame one, skip and replay, reduced motion, high contrast, grayscale, a paused session, interruption and recovery. Check the names and announcements with the platform screen reader. Record exactly what was observed. A passing automated check leaves first-time understanding and physical-device access to be observed separately.
+```sh
+poise audit path/to/app --check
+```
+
+`poise audit` runs all five enforcement domains together — Wordless Surfaces & Motion (`check --profile app`), Feature Density, Menus & Settings Budget (`budget`), Orientation & In-App Support (`support`), Calm UI/UX Copy (`copy`), and UI Congruence & Alignment (`congruence`) — and prints a `fix:` action for every finding. Do not skip domains, dismiss warnings, or claim Poise passed while `poise audit --check` exits non-zero. Fix every finding at its source:
+
+- **Density & settings:** cut superfluous options, flatten ellipsis/More overflow menus, and add one-step reset paths where multiple settings remain.
+- **Orientation & support:** keep Help and Getting Started in one consistent, directly reachable place (never buried inside an ellipsis menu), replace long hover-only `.help()`/`title` tooltips, and keep onboarding skippable from frame one.
+- **Calm copy:** apply safe rewrites with `poise copy path/to/app --apply`, then rewrite vague disclosures (`More information`, `Advanced`), implementation jargon in toggles, and multi-sentence settings prose walls into clear, self-evident controls.
+- **UI congruence & alignment:** align settings views with Poise surfaces/tokens (`PoiseSurface`, `PoiseTileStyle`, `PoiseMark`, `--poise-*`), keep sidebar/rail chrome consistent instead of pairing bare icons with text-heavy ellipsis menus, and keep interactive targets at >= 44pt (60pt touch).
+- **Wordless scenes:** run `poise check path/to/scene --json` on dedicated wordless screens. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation.
+
+Do not suppress failures with an empty fixture, an accessibility-only copy of the scene or an exception list. Exercise keyboard and touch from frame one, skip and replay, reduced motion, high contrast, grayscale, a paused session, interruption and recovery. Check the names and announcements with the platform screen reader. Record exactly what was observed.

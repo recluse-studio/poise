@@ -239,6 +239,71 @@ class Project(unittest.TestCase):
         self.assertIn('VISIBLE_PROSE', self.codes(
             'Button(action: press) { Mark() }.accessibilityLabel("Open").help("Open")', 'entry.swift'))
 
+    def test_check_scopes_wordless_and_skips_vendor(self):
+        self.write('Views/EditorView.swift', 'struct EditorView: View { var body: some View { Text("Hello") } }')
+        self.write('Resources/MathJax/tex-mml-chtml.js', 'node.innerText = "MathJax"; node.style.color = "red";')
+        self.write('Views/WordlessOpening.swift',
+                   'struct Opening: View { var body: some View { PoiseOrientation { Button("Tap") { go() } } } }')
+        code, out, _ = command("check", self.root, "--profile", "app", "--json")
+        self.assertEqual(code, 1)
+        data = json.loads(out)
+        paths = {v["path"] for v in data["violations"]}
+        self.assertNotIn("Resources/MathJax/tex-mml-chtml.js", paths)
+        self.assertNotIn("Views/EditorView.swift", paths)
+        self.assertIn("Views/WordlessOpening.swift", paths)
+
+    def test_unified_audit_runs_all_domains_and_fails_on_issues(self):
+        self.write(
+            "Views/EditorSettingsView.swift",
+            """import SwiftUI
+struct EditorSettingsView: View {
+    var body: some View {
+        VStack {
+            Toggle("Keep only main HTML content", isOn: $a)
+            DisclosureGroup("More information", isExpanded: $b) {
+                Text("Focus dims paragraphs around the one you are editing. Typewriter keeps the cursor at your chosen height.")
+            }
+        }
+    }
+}
+""",
+        )
+        self.write(
+            "Views/WorkspaceRail.swift",
+            """import SwiftUI
+struct WorkspaceRail: View {
+    var body: some View {
+        Menu {
+            Button("Style Check", action: check)
+            Button("Help", action: openHelp)
+            Button("Getting Started", action: openOnboarding)
+            Button("Export PDF", action: exportPdf)
+            Button("Export HTML", action: exportHtml)
+            Button("Word Count", action: wordCount)
+        } label: {
+            Image(systemName: "ellipsis")
+        }
+    }
+}
+""",
+        )
+        code, out, _ = command("audit", self.root, "--check", "--json")
+        self.assertEqual(code, 1)
+        report = json.loads(out)
+        self.assertGreater(report["summary"]["total_findings"], 0)
+        domains = report["domains"]
+        self.assertGreater(domains["density_and_settings"]["findings_count"], 0)
+        self.assertGreater(domains["orientation_and_support"]["findings_count"], 0)
+        self.assertGreater(domains["calm_copy"]["findings_count"], 0)
+        self.assertGreater(domains["ui_congruence"]["findings_count"], 0)
+
+    def test_skill_and_docs_drive_unified_audit(self):
+        skill_text = (ROOT / "skill/SKILL.md").read_text(encoding="utf-8")
+        cli_doc = (ROOT / "docs/CLI.md").read_text(encoding="utf-8")
+        self.assertIn("poise audit", skill_text)
+        self.assertIn("poise audit", cli_doc)
+        self.assertIn("poise congruence", cli_doc)
+
     def test_extra_live_script_is_checked(self):
         book = (ROOT / 'book/index.html').read_text()
         added = """<script>document.querySelector('[data-poise-tile]').innerText = 'Start'</script>"""

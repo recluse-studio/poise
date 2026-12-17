@@ -484,7 +484,28 @@ def check_manifest(data, issue):
     return len(controls)
 
 
-def audit(path):
+SKIP_DIRS = frozenset({
+    ".git", ".hg", ".svn", ".build", ".swiftpm", ".godot", "node_modules",
+    ".qa", ".venv", "venv", "DerivedData", "Pods", "vendor", "third_party",
+    "MathJax", "Archive", "archive", "dist", "build", "releases", ".next",
+    ".nuxt", "__tests__", "__mocks__", "fixtures", "playwright", "e2e",
+})
+VENDOR_FILE_RE = re.compile(r"(?:\.min\.(?:js|css)$|^tex-mml-chtml\.js$|^mathjax)", re.I)
+WORDLESS_MARKER_RE = re.compile(
+    r"\b(?:data-poise-wordless|data-poise-scene|PoiseOrientation|PoiseTileStyle|PoiseMark|PoiseTile)\b",
+)
+
+
+def _is_skipped_path(rel: Path) -> bool:
+    parts = rel.parts
+    if any(p in SKIP_DIRS or p.startswith(".") and p not in (".",) for p in parts[:-1]):
+        return True
+    if any(p.lower().startswith(("archive", "final-submission", "new-build-")) for p in parts[:-1]):
+        return True
+    return bool(VENDOR_FILE_RE.search(rel.name))
+
+
+def audit(path, app_scope=False):
     root=path if path.is_dir() else path.parent
     issues=[]
     counts=dict(files=0,controls=0,marks=0,managed=0)
@@ -506,7 +527,7 @@ def audit(path):
             candidates=[f for f in sorted(root.rglob("*")) if f.is_file() and
                         (f.suffix in extensions or f.name=="poise.ui.json") and
                         f.relative_to(root).as_posix() not in managed and
-                        not {".git",".build",".godot","node_modules",".qa",".venv"}.intersection(f.relative_to(root).parts)]
+                        not _is_skipped_path(f.relative_to(root))]
     else:
         raise ValueError(f"Missing input {path}")
     visited=set()
@@ -519,7 +540,16 @@ def audit(path):
             report("UNSAFE_PATH","Audit only local sources",name)
             continue
         counts["files"]+=1
-        text=file.read_text(encoding="utf-8")
+        text=file.read_text(encoding="utf-8", errors="ignore")
+        is_wordless_file = (file.name == "poise.ui.json") or bool(WORDLESS_MARKER_RE.search(text))
+        if app_scope and not is_wordless_file:
+            # Outside declared wordless surfaces, only flag non-Poise motion grammar violations.
+            def app_issue(code, message):
+                if code in ("MOTION", "LOOP_OWNER"):
+                    report(code, message, name)
+            if file.suffix in extensions and file.suffix not in (".html", ".htm", ".svg", ".css"):
+                check_script(text, app_issue)
+            continue
         def issue(code,message):
             report(code,message,name)
         resources=[]

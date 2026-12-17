@@ -223,6 +223,31 @@ class CopyRewriteAppTests(unittest.TestCase):
             clean_check = run_copy(str(app_dir), "--check")
             self.assertEqual(clean_check.returncode, 0)
 
+    def test_copy_catches_settings_prose_and_jargon_labels(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            (app_dir / "EditorSettingsView.swift").write_text(
+                """import SwiftUI
+struct EditorSettingsView: View {
+    var body: some View {
+        VStack {
+            Toggle("Keep only main HTML content", isOn: $a)
+            Toggle("Preview compatibility mode", isOn: $b)
+            DisclosureGroup("More information", isExpanded: $c) {
+                Text("Focus dims paragraphs around the one you are editing. Typewriter keeps the cursor at your chosen height.")
+            }
+        }
+    }
+}
+""",
+                encoding="utf-8",
+            )
+            report = rewrite_app(app_dir, apply=False)
+            rules = {r for f in report["findings"] for r in f["rule_ids"]}
+            self.assertIn("VAGUE_DISCLOSURE_LABEL", rules)
+            self.assertIn("IMPLEMENTATION_JARGON_LABEL", rules)
+            self.assertIn("SETTINGS_PROSE_WALL", rules)
+
 
 if __name__ == "__main__":
     unittest.main()

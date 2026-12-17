@@ -121,6 +121,50 @@ class SupportAuditTests(unittest.TestCase):
             self.assertEqual(data["summary"]["errors"], 1)
             self.assertEqual(data["findings"][0]["rule_id"], "UNSOLICITED_SUPPORT_POPUP")
 
+    def test_support_catches_swiftui_buried_help_and_hover_tooltips(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            (app_dir / "WorkspaceRail.swift").write_text(
+                """import SwiftUI
+struct WorkspaceRail: View {
+    var body: some View {
+        Menu {
+            Button("Style Check", action: check)
+            Button("Help", action: openHelp)
+            Button("Getting Started", action: openOnboarding)
+        } label: {
+            Image(systemName: "ellipsis")
+        }
+    }
+}
+""",
+                encoding="utf-8",
+            )
+            (app_dir / "EditorToolbar.swift").write_text(
+                """import SwiftUI
+struct EditorToolbar: View {
+    var body: some View {
+        Button("Export") {}
+            .help("Exports the active document and validates all citations, footnotes, and images before writing to disk.")
+    }
+}
+""",
+                encoding="utf-8",
+            )
+            (app_dir / "DiagnosticExport.swift").write_text(
+                """import Foundation
+func buildDiagnosticReport() -> [String: Any] {
+    return ["env": ProcessInfo.processInfo.environment]
+}
+""",
+                encoding="utf-8",
+            )
+            report = audit_support(app_dir)
+            rule_ids = {f["rule_id"] for f in report["findings"]}
+            self.assertIn("BURIED_HELP_ENTRY", rule_ids)
+            self.assertIn("HOVER_ONLY_HELP", rule_ids)
+            self.assertIn("UNSAFE_DIAGNOSTIC_EXPORT", rule_ids)
+
 
 if __name__ == "__main__":
     unittest.main()

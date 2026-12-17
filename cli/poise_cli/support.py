@@ -9,7 +9,8 @@ import re
 SKIP_DIRS = frozenset({
     ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
-    ".next", ".nuxt", "DerivedData", "Pods",
+    ".next", ".nuxt", "DerivedData", "Pods", "Archive", "archive",
+    "MathJax", "vendor", "third_party",
 })
 SUPPORTED_SUFFIXES = frozenset({
     ".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
@@ -58,8 +59,14 @@ DIAG_CONTEXT_RE = re.compile(
     re.I,
 )
 UNSAFE_DUMP_RE = re.compile(
-    r"\b(?:document\.cookie|process\.env|localStorage(?:\s*\)|,|\s*\.\s*getItem\s*\(\s*['\"](?:token|auth|secret))|Authorization|sessionStorage)\b",
+    r"\b(?:document\.cookie|process\.env|ProcessInfo\.processInfo\.environment|UserDefaults\.standard\.dictionaryRepresentation\s*\(\)|localStorage(?:\s*\)|,|\s*\.\s*getItem\s*\(\s*['\"](?:token|auth|secret))|Authorization|sessionStorage)\b",
 )
+
+SWIFT_LONG_HELP_RE = re.compile(r'\.help\s*\(\s*(?:Text\(\s*)?"(?P<text>[^"\\]{60,})"')
+SWIFT_MENU_OPENER_RE = re.compile(r"\bMenu\b[^{;\n]*\{")
+SWIFT_ELLIPSIS_LABEL_RE = re.compile(r'ellipsis|"More"|\'More\'|More commands', re.I)
+SWIFT_HELP_INSIDE_MENU_RE = re.compile(r'\b(?:Help|Support|Getting Started|Onboarding|onOpenHelp|openHelp|showHelp)\b', re.I)
+SWIFT_LOCKED_ONBOARDING_RE = re.compile(r'\.interactiveDismissDisabled\s*\(\s*true\s*\)')
 
 # 6. Reachable Help / Support presence indicator
 HELP_ENTRY_RE = re.compile(
@@ -80,6 +87,19 @@ class SupportFinding:
 
 def _line_number(content: str, offset: int) -> int:
     return content.count("\n", 0, offset) + 1
+
+
+def _find_balanced_block(content: str, open_brace_idx: int) -> tuple[str, int]:
+    depth = 0
+    for idx in range(open_brace_idx, len(content)):
+        ch = content[idx]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return content[open_brace_idx + 1:idx], idx + 1
+    return content[open_brace_idx + 1:], len(content)
 
 
 def _scan_file(content: str, rel: str, suffix: str) -> tuple[list[SupportFinding], bool]:
@@ -139,6 +159,46 @@ def _scan_file(content: str, rel: str, suffix: str) -> tuple[list[SupportFinding
                 detail="Native title tooltips are hover-only and inaccessible to touch and many keyboard users; move essential guidance inline or into an accessible disclosure.",
             ))
 
+    if suffix == ".swift":
+        for m in SWIFT_LONG_HELP_RE.finditer(content):
+            findings.append(SupportFinding(
+                path=rel,
+                line=_line_number(content, m.start()),
+                rule_id="HOVER_ONLY_HELP",
+                severity="warning",
+                message="Long instructional text is hidden inside a SwiftUI .help() hover tooltip.",
+                detail="SwiftUI .help() tooltips are hover-only on macOS and invisible on iOS/touch; move essential guidance inline or into a reachable Help surface.",
+            ))
+        pos = 0
+        for m in SWIFT_MENU_OPENER_RE.finditer(content):
+            if m.start() < pos:
+                continue
+            open_idx = content.find("{", m.start())
+            if open_idx == -1:
+                continue
+            body, end_idx = _find_balanced_block(content, open_idx)
+            pos = end_idx
+            tail = content[end_idx:end_idx + 350]
+            if SWIFT_ELLIPSIS_LABEL_RE.search(tail) and SWIFT_HELP_INSIDE_MENU_RE.search(body):
+                findings.append(SupportFinding(
+                    path=rel,
+                    line=_line_number(content, m.start()),
+                    rule_id="BURIED_HELP_ENTRY",
+                    severity="warning",
+                    message="Help or orientation entry is buried inside an ellipsis/More overflow menu.",
+                    detail="Keep Help and orientation in one consistent, directly reachable place (WCAG 2.2 Consistent Help) rather than hiding them inside an overflow menu.",
+                ))
+        if re.search(r"(?:onboarding|welcome|tour)", rel, re.I) and SWIFT_LOCKED_ONBOARDING_RE.search(content):
+            if not TOUR_SKIP_RE.search(content):
+                findings.append(SupportFinding(
+                    path=rel,
+                    line=_line_number(content, SWIFT_LOCKED_ONBOARDING_RE.search(content).start()),
+                    rule_id="BLOCKING_TOUR_OR_COACHMARK",
+                    severity="error",
+                    message="SwiftUI onboarding disables interactive dismiss without a visible Skip or Dismiss exit.",
+                    detail="Allow immediate dismissal or skipping from frame one so users can enter the usable workspace.",
+                ))
+
     # 4. Destructive help navigation
     if suffix in (".html", ".htm", ".jsx", ".tsx"):
         for m in EXTERNAL_HELP_LINK_RE.finditer(content):
@@ -191,7 +251,10 @@ def iter_target_files(root: Path):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(
             d for d in dirnames
-            if d not in SKIP_DIRS and not d.startswith(".") and not (Path(dirpath) / d).is_symlink()
+            if d not in SKIP_DIRS
+            and not d.startswith(".")
+            and not d.lower().startswith(("archive", "final-submission", "new-build-"))
+            and not (Path(dirpath) / d).is_symlink()
         )
         for name in sorted(filenames):
             candidate = Path(dirpath) / name

@@ -12,7 +12,8 @@ import tempfile
 SKIP_DIRS = frozenset({
     ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
-    ".next", ".nuxt", "DerivedData", "Pods",
+    ".next", ".nuxt", "DerivedData", "Pods", "Archive", "archive",
+    "MathJax", "vendor", "third_party",
 })
 SKIP_JSON_NAMES = frozenset({
     "package.json", "package-lock.json", "tsconfig.json", "jsconfig.json",
@@ -69,11 +70,17 @@ SWIFT_PATTERNS = (
     ("button", re.compile(
         rf"\b(?:Button|Label)\s*\(\s*{DQ}",
     )),
+    ("toggle", re.compile(
+        rf"\b(?:Toggle|Picker|Slider|Stepper)\s*\(\s*{DQ}",
+    )),
+    ("disclosure", re.compile(
+        rf"\b(?:DisclosureGroup|Menu|Section|PortiaSettingsSection|SettingsSection)\s*\(\s*{DQ}",
+    )),
     ("label", re.compile(
         rf"\.(?:accessibilityLabel|accessibilityHint|accessibilityValue|help|navigationTitle)\s*\(\s*(?:Text\(\s*)?{DQ}",
     )),
     ("copy", re.compile(
-        rf"\b(?:Text|NSLocalizedString)\s*\(\s*{DQ}",
+        rf"\b(?:Text|NSLocalizedString|PortiaSettingsNote|SettingsNote)\s*\(\s*{DQ}",
     )),
 )
 
@@ -204,9 +211,18 @@ _VAGUE_CONFIRM = re.compile(r"^are you sure(?:\s+you want to (?:continue|proceed
 _SLOGAN_TRIPLE = re.compile(r"^[A-Z][a-z]+\.\s+[A-Z][a-z]+\.\s+[A-Z][a-z]+\.$")
 _GOTHIC_COSTUME = re.compile(r"\b(?:summon|banish|conjure|unleash|invoke the)\b", re.I)
 _GENERIC_BUTTON = frozenset({"ok", "yes", "submit"})
+_VAGUE_DISCLOSURE = frozenset({
+    "more information", "more info", "more options", "advanced",
+    "advanced settings", "advanced options", "misc", "miscellaneous", "other",
+})
+_IMPL_JARGON = re.compile(
+    r"\b(?:compatibility\s+mode|html\s+(?:main\s+)?content|shim|regex|json\s+payload|api\s+endpoint|extraction)\b",
+    re.I,
+)
+_SETTINGS_PATH_HINT = re.compile(r"(?:setting|pref|preference|option|config)", re.I)
 
 
-def rewrite_copy(text: str, surface: str = "copy") -> tuple[str, list[str], str, str]:
+def rewrite_copy(text: str, surface: str = "copy", in_settings: bool = False) -> tuple[str, list[str], str, str]:
     """Evaluate one user-facing string against Poise's writing standard.
 
     Returns (rewritten_text, rule_ids, confidence, reason).
@@ -317,6 +333,18 @@ def rewrite_copy(text: str, surface: str = "copy") -> tuple[str, list[str], str,
         rules.append("GOTHIC_COSTUME")
         reasons.append("Keep operational controls plain rather than using archaic or theatrical verbs.")
         confidence = "review"
+    elif surface == "disclosure" and current.lower() in _VAGUE_DISCLOSURE:
+        rules.append("VAGUE_DISCLOSURE_LABEL")
+        reasons.append("Replace vague catch-all disclosure or section labels with the exact task or object they govern.")
+        confidence = "review"
+    elif surface in ("toggle", "button", "disclosure") and _IMPL_JARGON.search(current):
+        rules.append("IMPLEMENTATION_JARGON_LABEL")
+        reasons.append("Replace technical implementation jargon in user-facing controls with plain everyday language describing the visible outcome.")
+        confidence = "review"
+    elif in_settings and surface == "copy" and len(current) >= 100 and len(re.findall(r"[.!?](?:\s|$)", current)) >= 2:
+        rules.append("SETTINGS_PROSE_WALL")
+        reasons.append("Settings prose wall: make the control self-evident or trim redundant options instead of explaining them in multi-sentence paragraphs.")
+        confidence = "review"
 
     rewritten = _preserve_edge_ws(text, current)
     return rewritten, rules, confidence, " ".join(reasons)
@@ -426,11 +454,12 @@ def scan_file(path: Path, rel_path: str) -> tuple[list[Finding], str]:
             non_overlapping.append(item)
             last_end = item[2]
 
+    in_settings = bool(_SETTINGS_PATH_HINT.search(rel_path))
     findings: list[Finding] = []
     edits: list[tuple[int, int, str]] = []
     for surface, start, end, quote, raw in non_overlapping:
         original = _unescape(raw, quote)
-        rewritten, rule_ids, confidence, reason = rewrite_copy(original, surface=surface)
+        rewritten, rule_ids, confidence, reason = rewrite_copy(original, surface=surface, in_settings=in_settings)
         if not rule_ids:
             continue
         changed = rewritten != original and confidence == "auto"
@@ -476,7 +505,10 @@ def iter_target_files(root: Path):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(
             d for d in dirnames
-            if d not in SKIP_DIRS and not d.startswith(".") and not (Path(dirpath) / d).is_symlink()
+            if d not in SKIP_DIRS
+            and not d.startswith(".")
+            and not d.lower().startswith(("archive", "final-submission", "new-build-"))
+            and not (Path(dirpath) / d).is_symlink()
         )
         for name in sorted(filenames):
             candidate = Path(dirpath) / name

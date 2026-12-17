@@ -63,9 +63,12 @@ For a native view add `poise.ui.json` beside the source. The generated [JSON Sch
 
 Exit 0 means the selected checks passed. Violations exit 1. Invalid arguments or a refused sync exit 2. A lock-only pass establishes file integrity. It does not test consumer behaviour. The checker reads source and declarations without executing arbitrary app code. Dynamic rendering, the final accessibility tree, device settings and first-use comprehension require live observation.
 
-## Rewrite UI copy, audit complexity, and check support
+## Unified app audit, copy, complexity, support, and UI congruence
 
 ```sh
+poise audit path/to/app --check
+poise audit path/to/app --json --output report.json
+poise check --profile app path/to/app --json
 poise copy path/to/app --diff
 poise copy path/to/app --apply
 poise copy path/to/app --check
@@ -73,7 +76,9 @@ poise budget path/to/app --json
 poise budget path/to/app --check
 poise support path/to/app --json
 poise support path/to/app --check
+poise congruence path/to/app --json
+poise congruence path/to/app --check
 ```
 
-`poise copy` scans user-facing text and notifications against the [writer’s guide](WRITING.md), rewrites clear anti-patterns safely with `--apply`, and flags ambiguous prompts for human review. `poise budget` audits menus, disclosures, onboarding flows, and settings views against the [information and settings budget](COMPLEXITY.md). `poise support` audits onboarding, contextual help, work preservation, and diagnostic exports against the [orientation and in-app support standard](ORIENTATION.md). Each command exits 1 with `--check` when findings remain.
+`poise audit` is the default whole-app command for agents and CI. It runs all five checks together — scoped wordless/motion (`check --profile app`), feature density and settings budget (`budget`), orientation and support (`support`), calm copy (`copy`), and UI congruence and alignment (`congruence`) — skips vendored libraries (such as MathJax or `vendor/`), and exits 1 with `--check` whenever any finding remains. `poise copy` scans user-facing text and notifications against the [writer’s guide](WRITING.md), rewrites clear anti-patterns safely with `--apply`, and flags vague disclosures, implementation jargon, and settings prose walls for review. `poise budget` audits web, SwiftUI, and Godot menus, ellipsis overflow menus, disclosures, onboarding flows, and settings views against the [information and settings budget](COMPLEXITY.md). `poise support` audits onboarding, buried Help entries, hover-only tooltips (including SwiftUI `.help()`), work preservation, and diagnostic exports against the [orientation and in-app support standard](ORIENTATION.md). `poise congruence` checks that settings views adopt Poise surfaces/tokens, sidebars do not split between bare icons and text-heavy ellipsis menus, and interactive controls keep Poise’s 44pt target alignment.
 

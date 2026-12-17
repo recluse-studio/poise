@@ -10,7 +10,8 @@ SKIP_DIRS = frozenset({
     ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
     ".next", ".nuxt", "DerivedData", "Pods", "__tests__", "__mocks__",
-    "fixtures", "e2e", "playwright",
+    "fixtures", "e2e", "playwright", "Archive", "archive", "MathJax",
+    "vendor", "third_party",
 })
 TEST_FILE_RE = re.compile(r"(?:\.(?:test|spec|stories|mock|mocks)\.[^.]+$|(?:^|_)tests?\.[^.]+$)", re.I)
 SUPPORTED_SUFFIXES = frozenset({
@@ -54,8 +55,23 @@ WEB_GROUP_RE = re.compile(
     r"<(?:fieldset|section|h2|h3|h4|SettingsGroup|PreferenceGroup|FormSection|TabList)\b",
     re.I,
 )
-SWIFT_OPTION_RE = re.compile(r"\b(?:Toggle|Picker|Stepper|Slider)\s*\(")
-SWIFT_GROUP_RE = re.compile(r"\b(?:Section|GroupBox|TabView|Form)\s*(?:\(|\{)")
+SWIFT_OPTION_RE = re.compile(
+    r"(?<!\bstruct\s)(?<!\bclass\s)(?<!\bfunc\s)(?<!\benum\s)"
+    r"\b(?:Toggle|Picker|Stepper|Slider|ColorPicker|DatePicker"
+    r"|[A-Z]\w*(?:Setting|Choice|Toggle|Slider|Picker|Stepper))\s*\("
+)
+SWIFT_GROUP_RE = re.compile(r"\b(?:Section|GroupBox|TabView|Form|PortiaSettingsSection|SettingsSection)\s*(?:\(|\{)")
+SWIFT_SECTION_ENUM_RE = re.compile(
+    r"\benum\s+\w*(?:Preferences|Settings)\w*Section\b[^{]*\{(?P<body>[^}]*)\}",
+    re.S,
+)
+SWIFT_SECTION_SWITCH_RE = re.compile(
+    r"\bswitch\s+(?:self\.)?(?:session\.)?(?:section|tab|selectedTab|selectedSection|page)\b[^{]*\{(?P<body>[^}]*)\}",
+    re.S,
+)
+SWIFT_MENU_OPENER_RE = re.compile(r"\bMenu\b[^{;\n]*\{")
+SWIFT_MENU_ITEM_RE = re.compile(r"\b(?:Button|Toggle|Picker|Link|Menu)\s*(?:\(|\{)")
+SWIFT_ELLIPSIS_LABEL_RE = re.compile(r'ellipsis|"More"|\'More\'|FileMenuMark|More commands', re.I)
 GODOT_OPTION_RE = re.compile(r"\b(?:CheckButton|CheckBox|OptionButton|HSlider|VSlider|SpinBox)\b")
 GODOT_GROUP_RE = re.compile(r"\b(?:TabContainer|HSeparator|VSeparator|FoldableContainer|PanelContainer)\b")
 
@@ -180,10 +196,83 @@ def _check_godot_disclosure_depth(content: str, rel: str, suffix: str) -> list[B
     return findings
 
 
-def _check_menu_density(content: str, rel: str, suffix: str) -> tuple[list[BudgetFinding], int]:
-    """Return (findings, menu_action_count) for JSX and data-driven menus."""
+def _extract_swift_settings_sections(content: str, rel: str) -> set[str]:
+    sections: set[str] = set()
+    if not SETTINGS_PATH_HINT.search(rel) and not SETTINGS_SYMBOL_HINT.search(content):
+        return sections
+    for m in SWIFT_SECTION_ENUM_RE.finditer(content):
+        for case_line in re.findall(r"\bcase\s+([^\n;]+)", m.group("body")):
+            for item in case_line.split(","):
+                name = item.strip().split("=")[0].split("(")[0].strip()
+                if name and re.match(r"^[a-zA-Z_]\w*$", name):
+                    sections.add(f"swift-settings:{name.lower()}")
+    for m in SWIFT_SECTION_SWITCH_RE.finditer(content):
+        for name in re.findall(r"\bcase\s+\.([a-zA-Z_]\w*)\b", m.group("body")):
+            sections.add(f"swift-settings:{name.lower()}")
+    return sections
+
+
+def _find_balanced_block(content: str, open_brace_idx: int) -> tuple[str, int]:
+    depth = 0
+    for idx in range(open_brace_idx, len(content)):
+        ch = content[idx]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return content[open_brace_idx + 1:idx], idx + 1
+    return content[open_brace_idx + 1:], len(content)
+
+
+def _check_swift_menus(content: str, rel: str) -> tuple[list[BudgetFinding], int]:
     findings: list[BudgetFinding] = []
     max_actions = 0
+    pos = 0
+    for m in SWIFT_MENU_OPENER_RE.finditer(content):
+        if m.start() < pos:
+            continue
+        open_idx = content.find("{", m.start())
+        if open_idx == -1:
+            continue
+        body, end_idx = _find_balanced_block(content, open_idx)
+        pos = end_idx
+        line = _line_number(content, m.start())
+        # Inspect label trailing block (up to 350 chars after closing brace)
+        tail = content[end_idx:end_idx + 350]
+        is_overflow = bool(SWIFT_ELLIPSIS_LABEL_RE.search(tail))
+        nested_menus = len(re.findall(r"\bMenu\s*(?:\(|\{)", body))
+        items = len(re.findall(r"\b(?:Button|Toggle|Picker|Link)\s*(?:\(|\{)", body))
+        max_actions = max(max_actions, items)
+        if is_overflow and (items >= 6 or (nested_menus >= 1 and items >= 4)):
+            severity = "error" if items >= 9 or (nested_menus >= 1 and items >= 5) else "warning"
+            findings.append(BudgetFinding(
+                path=rel,
+                line=line,
+                rule_id="OVERFLOW_MENU_SPRAWL",
+                severity=severity,
+                message=f"Ellipsis/overflow menu hides {items} text actions" + (f" and {nested_menus} nested submenu(s)." if nested_menus else "."),
+                detail="Promote recurring commands to clear primary controls, cut low-value items, and avoid hiding settings or submenus behind an ellipsis.",
+            ))
+        elif items > 12:
+            findings.append(BudgetFinding(
+                path=rel,
+                line=line,
+                rule_id="MENU_FEATURE_DENSITY",
+                severity="error" if items >= 16 else "warning",
+                message=f"SwiftUI Menu defines {items} actions in one surface.",
+                detail="Cut superfluous commands or split distinct menus instead of overloading one menu.",
+            ))
+    return findings, max_actions
+
+
+def _check_menu_density(content: str, rel: str, suffix: str) -> tuple[list[BudgetFinding], int]:
+    """Return (findings, menu_action_count) for JSX, SwiftUI, and data-driven menus."""
+    findings: list[BudgetFinding] = []
+    max_actions = 0
+
+    if suffix == ".swift":
+        return _check_swift_menus(content, rel)
 
     if suffix in (".html", ".htm", ".jsx", ".tsx"):
         for match in MENU_BLOCK_RE.finditer(content):
@@ -321,7 +410,10 @@ def iter_target_files(root: Path):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(
             d for d in dirnames
-            if d not in SKIP_DIRS and not d.startswith(".") and not (Path(dirpath) / d).is_symlink()
+            if d not in SKIP_DIRS
+            and not d.startswith(".")
+            and not d.lower().startswith(("archive", "final-submission", "new-build-"))
+            and not (Path(dirpath) / d).is_symlink()
         )
         for name in sorted(filenames):
             if TEST_FILE_RE.search(name):
@@ -352,6 +444,8 @@ def audit_budget(target: Path) -> dict:
 
         for route in SETTINGS_ROUTE_RE.findall(content):
             settings_routes.add(route.lower())
+        if suffix == ".swift":
+            settings_routes.update(_extract_swift_settings_sections(content, rel))
 
         file_findings: list[BudgetFinding] = []
         if suffix in (".html", ".htm", ".jsx", ".tsx"):

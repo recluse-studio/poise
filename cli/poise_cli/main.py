@@ -8,9 +8,11 @@ from . import __version__
 from .audit import audit
 from .budget import audit_budget
 from .bundle import KIT_DIRS, sync
+from .congruence import audit_congruence
 from .copy_rewrite import rewrite_app
 from .profiles import audit_app, audit_general
 from .support import audit_support
+from .unified import format_unified_report, run_unified_audit
 
 
 def main(argv=None) -> int:
@@ -30,7 +32,7 @@ def main(argv=None) -> int:
     check.add_argument("path",type=Path,nargs="?")
     check.add_argument("--app-dir",type=Path)
     check.add_argument("--brief",type=Path)
-    check.add_argument("--profile",choices=["wordless","general","microapp"],default="wordless")
+    check.add_argument("--profile",choices=["wordless","app","general","microapp"],default="wordless")
     check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
     check.add_argument("--json",action="store_true")
     check.add_argument("--output",type=Path)
@@ -51,6 +53,16 @@ def main(argv=None) -> int:
     support.add_argument("--check",action="store_true",help="Exit 1 when orientation or support findings remain")
     support.add_argument("--json",action="store_true")
     support.add_argument("--output",type=Path)
+    congruence=commands.add_parser("congruence",help="Audit UI congruence, Poise token adoption, and layout alignment")
+    congruence.add_argument("path",type=Path,nargs="?")
+    congruence.add_argument("--check",action="store_true",help="Exit 1 when UI congruence findings remain")
+    congruence.add_argument("--json",action="store_true")
+    congruence.add_argument("--output",type=Path)
+    unified=commands.add_parser("audit",help="Run all five Poise checks (wordless, density/settings, orientation/support, copy, UI congruence) in one pass")
+    unified.add_argument("path",type=Path,nargs="?")
+    unified.add_argument("--check",action="store_true",help="Exit 1 when any Poise findings remain")
+    unified.add_argument("--json",action="store_true")
+    unified.add_argument("--output",type=Path)
     args=parser.parse_args(argv)
     try:
         if args.command=="sync":
@@ -122,6 +134,35 @@ def main(argv=None) -> int:
                 for item in report["findings"]:
                     print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
+        if args.command=="congruence":
+            target=(args.path or Path.cwd()).absolute()
+            report=audit_congruence(target)
+            report["version"]=__version__
+            payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
+            if args.output:
+                args.output.parent.mkdir(parents=True,exist_ok=True)
+                args.output.write_text(payload,encoding="utf-8")
+            if args.json:
+                print(payload,end="")
+            else:
+                s=report["summary"]
+                print(f"Poise {__version__} congruence | {s['files_scanned']} files | {s['findings']} findings ({s['errors']} errors, {s['warnings']} warnings)")
+                for item in report["findings"]:
+                    print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
+            return 1 if (args.check and report["summary"]["findings"] > 0) else 0
+        if args.command=="audit":
+            target=(args.path or Path.cwd()).absolute()
+            report=run_unified_audit(target)
+            report["version"]=__version__
+            payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
+            if args.output:
+                args.output.parent.mkdir(parents=True,exist_ok=True)
+                args.output.write_text(payload,encoding="utf-8")
+            if args.json:
+                print(payload,end="")
+            else:
+                print(format_unified_report(report, __version__), end="")
+            return 1 if (args.check and report["summary"]["total_findings"] > 0) else 0
         if sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
             parser.error("Choose one input")
         path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
@@ -131,6 +172,8 @@ def main(argv=None) -> int:
             if args.platform not in ("ios","macos",None):
                 parser.error("Use ios or macos for the microapp profile")
             result=audit_app(path,args.platform or "ios")
+        elif args.profile=="app":
+            result=audit(path, app_scope=True)
         else:
             result=audit(path)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
