@@ -5,7 +5,7 @@ description: Use when designing, implementing or reviewing interfaces, wordless 
 
 # Poise
 
-Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, `docs/WRITING.md`, `docs/COMPLEXITY.md`, and `docs/ORIENTATION.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
+Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, `docs/WRITING.md`, `docs/COMPLEXITY.md`, `docs/ORIENTATION.md`, and `docs/AUDIT_CHECKLIST.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
 
 ## Start with the decision
 
@@ -54,18 +54,26 @@ When asked to review, build, or validate an app's first-run orientation, onboard
 
 ## Verify the implementation
 
-Run the single unified audit first on the application source directory:
+Validation scripts are the floor, not the ceiling. Every Poise adoption or review pass requires **both** the unified automated audit and the 8-stage surface-by-surface Markdown checklist (`docs/AUDIT_CHECKLIST.md`):
 
 ```sh
+poise checklist path/to/app --output poise-audit-checklist.md
 poise audit path/to/app --check
 ```
 
-`poise audit` runs all five enforcement domains together — Wordless Surfaces & Motion (`check --profile app`), Feature Density, Menus & Settings Budget (`budget`), Orientation & In-App Support (`support`), Calm UI/UX Copy (`copy`), and UI Congruence & Alignment (`congruence`) — and prints a `fix:` action for every finding. Do not skip domains, dismiss warnings, or claim Poise passed while `poise audit --check` exits non-zero. Fix every finding at its source:
+1. **Generate and walk the 8-stage checklist (`poise checklist`):** `poise checklist path/to/app --output poise-audit-checklist.md` discovers every UI surface in the app (Settings, Sidebars/Rails/Toolbars, Menus/Popovers/Sheets, Orientation/Help, and Workspace views) and builds an 8-stage Markdown inspection file. Work through Stages 1–8 in order, inspecting every listed surface in both code and rendered output/screenshots, fixing issues at their source, and replacing every `> TODO:` block with concrete observed evidence. Never leave blank checkmarks or placeholder evidence.
+2. **Pass the automated floor (`poise audit --check`):** `poise audit` runs all five enforcement domains together — Wordless Surfaces & Motion (`check --profile app`), Feature Density, Menus & Settings Budget (`budget`), Orientation & In-App Support (`support`), Calm UI/UX Copy (`copy`), and UI Congruence & Alignment (`congruence`) — and prints a `fix:` action for every finding. Do not skip domains, dismiss warnings, or claim Poise passed while `poise audit --check` exits non-zero. Fix every finding at its source:
 
 - **Density & settings:** cut superfluous options, flatten ellipsis/More overflow menus, and add one-step reset paths where multiple settings remain.
 - **Orientation & support:** keep Help and Getting Started in one consistent, directly reachable place (never buried inside an ellipsis menu), replace long hover-only `.help()`/`title` tooltips, and keep onboarding skippable from frame one.
 - **Calm copy:** apply safe rewrites with `poise copy path/to/app --apply`, then rewrite vague disclosures (`More information`, `Advanced`), implementation jargon in toggles, and multi-sentence settings prose walls into clear, self-evident controls.
 - **UI congruence & alignment:** align settings views with Poise surfaces/tokens (`PoiseSurface`, `PoiseTileStyle`, `PoiseMark`, `--poise-*`), keep sidebar/rail chrome consistent instead of pairing bare icons with text-heavy ellipsis menus, and keep interactive targets at >= 44pt (60pt touch).
 - **Wordless scenes:** run `poise check path/to/scene --json` on dedicated wordless screens. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation.
+
+3. **Verify the completed checklist before reporting done:**
+
+```sh
+poise checklist --verify poise-audit-checklist.md
+```
 
 Do not suppress failures with an empty fixture, an accessibility-only copy of the scene or an exception list. Exercise keyboard and touch from frame one, skip and replay, reduced motion, high contrast, grayscale, a paused session, interruption and recovery. Check the names and announcements with the platform screen reader. Record exactly what was observed.

@@ -8,6 +8,7 @@ from . import __version__
 from .audit import audit
 from .budget import audit_budget
 from .bundle import KIT_DIRS, sync
+from .checklist import generate_checklist, verify_checklist
 from .congruence import audit_congruence
 from .copy_rewrite import rewrite_app
 from .profiles import audit_app, audit_general
@@ -63,6 +64,11 @@ def main(argv=None) -> int:
     unified.add_argument("--check",action="store_true",help="Exit 1 when any Poise findings remain")
     unified.add_argument("--json",action="store_true")
     unified.add_argument("--output",type=Path)
+    checklist=commands.add_parser("checklist",help="Generate an app-specific 8-stage Poise Markdown checklist or verify a completed one")
+    checklist.add_argument("path",type=Path,nargs="?")
+    checklist.add_argument("--output",type=Path,help="Write generated Markdown checklist to this file")
+    checklist.add_argument("--verify",type=Path,help="Verify that a completed Markdown checklist has all 8 stages checked with real evidence")
+    checklist.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
         if args.command=="sync":
@@ -163,6 +169,27 @@ def main(argv=None) -> int:
             else:
                 print(format_unified_report(report, __version__), end="")
             return 1 if (args.check and report["summary"]["total_findings"] > 0) else 0
+        if args.command=="checklist":
+            if args.verify:
+                result=verify_checklist(args.verify.absolute())
+                result["version"]=__version__
+                payload=json.dumps(result,indent=2,ensure_ascii=False)+"\n"
+                if args.json:
+                    print(payload,end="")
+                else:
+                    print(f"Poise {__version__} checklist verify | {result['status'].upper()} | {len(result['issues'])} issues")
+                    for issue in result["issues"]:
+                        print(f"- {issue}")
+                return 0 if result["status"]=="pass" else 1
+            target=(args.path or Path.cwd()).absolute()
+            md=generate_checklist(target, __version__)
+            if args.output:
+                args.output.parent.mkdir(parents=True,exist_ok=True)
+                args.output.write_text(md,encoding="utf-8")
+                print(f"Poise {__version__} checklist written to {args.output}")
+            else:
+                print(md,end="")
+            return 0
         if sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
             parser.error("Choose one input")
         path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
