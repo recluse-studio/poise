@@ -70,6 +70,18 @@ The **microapp profile** preserves baseline A1–A11 and B1–B8 where specified
 
 Start on a usable surface. If there must be setup, make it short, honest and reversible. A necessary permission, safety choice, controller assignment or account decision comes at the point of need. Never let the first experiment spend money, send a message, reveal private material or enter a ranked match. Use a rehearsal, sample document or preview for a risky first action. Leave Skip, replay, help and accessible names available from the start. On return, restore the closest truthful state.
 
+### First-run orientation
+
+Every Recluse Studio app shows a brand-new person one calm orientation screen on first launch, then never again on its own. It is a standard Poise primitive (`PoiseFirstRunView` and the `poiseFirstRun` modifier in [PoiseKit](kits/swift/README.md)), not a tour.
+
+- Use one screen. No carousel, pages, progress dots, mascot or added animation. No marketing language, exclamation marks, sign-up, rating request or permission prompt.
+- Show the app's name as the heading, then what the app does in one plain sentence.
+- List two or three numbered core steps. Each is a short plain sentence that names the real control the person will use.
+- Offer one primary button that enters the app (**Start** unless the host names its first place). Escape, the platform dismiss gesture and the VoiceOver escape gesture do the same. Record every dismissal so the screen never reappears automatically, including after an update.
+- **Settings → How it works** reopens the same screen at any time. Reopened, its single button reads **Done**.
+- Reflow at every Dynamic Type size inside a scroll view with the button always reachable, so nothing clips or truncates. Read the name as a header and each step as “Step n of N” followed by its text. Increase Contrast raises step text to full bone and outlines the button. Reduce Motion removes any added transition.
+- It does not replace starting on a usable surface. The screen sits over the real first place, asks for nothing, and the first action behind it stays safe. Fixtures and UI tests may suppress automatic presentation; a shipped build may not.
+
 Ordinary play, reading, planning, writing and live tasks stay still while someone thinks. Elapsed time by itself supplies no evidence of confusion. Distinguish a near miss, an intentional experiment, a wrong relation and an unavailable operation. Only the first usually calls for a larger or more forgiving target.
 
 The **optional hint ladder** in Pegwell is a local study. After someone chooses a lesson, begin with the surface alone. The 1.8 s opening beat never blocks play. At 10 s of lesson time or three relevant mistaken attempts, a steady highlight can appear. At another 8 s, show the nearby goal. At another 8 s, demonstrate once in place or show both endpoints. Stop on input, preserve the real board and retire the lesson after two unaided successes. An explicit request can still step through it. A hint has no looping animation. Never run this clock during an ordinary task.

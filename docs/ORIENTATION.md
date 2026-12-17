@@ -17,10 +17,10 @@ A good tool welcomes someone by letting them begin, not by locking them behind a
 Drop the person directly into real, safe work—or a realistic sample document or sandbox—rather than a multi-screen welcome carousel or blocking product tour. Defer permissions, account sign-in, and nonessential setup until the moment a feature genuinely needs them.
 
 ### 2. Offer safe practice, never fake gates
-Make the first interaction safe, reversible, and immediately legible (Poise’s wordless opening applies here). Never let an exploratory first click spend money, send a message, expose private data, or enter a ranked match. If an app needs brief orientation for an unfamiliar interaction model, make it interactive, skippable on frame one, and replayable later from Help.
+Make the first interaction safe, reversible, and immediately legible (Poise’s wordless opening applies here). Never let an exploratory first click spend money, send a message, expose private data, or enter a ranked match. If an app needs brief orientation for an unfamiliar interaction model, make it interactive, skippable on frame one, and replayable later from Help. Every Recluse Studio app also carries the standard **first-run orientation** primitive (UNIFIED_SPEC.md §3, `PoiseFirstRunView` in PoiseKit): one calm screen on first launch with one plain sentence about what the app does, two or three core steps and one button into the app, never shown again automatically and reopenable from **Settings → How it works**.
 
 ### 3. Fade guidance and respect returning users
-Retire first-run hints once the person completes the task on their own, and never replay a dismissed tour on subsequent launches. When a returning user comes back after an absence, restore their last truthful state and cursor or reading anchor instead of forcing them through setup again.
+Retire first-run hints once the person completes the task on their own, and never replay a dismissed tour on subsequent launches. The first-run orientation follows the same rule: its dismissal persists, and only the person reopens it. When a returning user comes back after an absence, restore their last truthful state and cursor or reading anchor instead of forcing them through setup again.
 
 ### 4. Make empty states earn their space
 When a workspace has no items yet, state the actual condition plainly and offer one direct, reachable action (such as creating the first item or opening a safe sample). Do not fill empty views with cute filler or multi-paragraph tutorials.
