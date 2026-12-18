@@ -59,6 +59,56 @@ struct WorkspaceRail: View {
             self.assertIn("SIDEBAR_CHROME_MISMATCH", rule_ids)
             self.assertIn("CONTROL_ALIGNMENT_DRIFT", rule_ids)
 
+    def test_congruence_recognizes_poise_primitives_and_prescribes_them(self):
+        from poise_cli.congruence import audit_congruence
+
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp)
+            (app_dir / "GoodSettingsView.swift").write_text(
+                """import SwiftUI
+import PoiseKit
+struct GoodSettingsView: View {
+    var body: some View {
+        PoiseSettingsPage(title: "Settings", onReset: {}) {
+            PoiseSettingsSection("Writing") {
+                PoiseToggleRow("Focus mode", isOn: $focus)
+            }
+        }
+    }
+}
+""",
+                encoding="utf-8",
+            )
+            (app_dir / "WebSettingsView.tsx").write_text(
+                """export function WebSettingsView() {
+  return (
+    <div className="poise poise-settings-page">
+      <section className="poise-settings-section">
+        <label className="poise-settings-row"><input type="checkbox" /></label>
+      </section>
+    </div>
+  );
+}
+""",
+                encoding="utf-8",
+            )
+            report = audit_congruence(app_dir)
+            self.assertEqual(report["findings"], [])
+
+            (app_dir / "RawSettingsView.swift").write_text(
+                """import SwiftUI
+struct RawSettingsView: View {
+    var body: some View {
+        Form { Toggle("Focus", isOn: $focus) }
+    }
+}
+""",
+                encoding="utf-8",
+            )
+            report2 = audit_congruence(app_dir)
+            self.assertEqual(len(report2["findings"]), 1)
+            self.assertIn("PoiseSettingsPage", report2["findings"][0]["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

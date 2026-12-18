@@ -24,7 +24,14 @@ SETTINGS_VIEW_SYMBOL_RE = re.compile(r"\b(?:struct|function|const)\s+[A-Z]\w*(?:
 SIDEBAR_PATH_RE = re.compile(r"(?:Sidebar|Rail|NavigationBar|Drawer|Toolbar)", re.I)
 
 POISE_TOKEN_RE = re.compile(
-    r"\b(?:PoiseSurface|PoiseTileStyle|PoiseMark|PoiseOrientation|PoiseKit|PoiseTheme|PoiseTokens)\b|--poise-(?:ground|bone|wash|rest|active|quiet)",
+    r"\b(?:PoiseSurface|PoiseTileStyle|PoiseMark|PoiseOrientation|PoiseKit|PoiseTheme|PoiseTokens"
+    r"|PoisePanel|PoiseRoomLayout|PoiseSectionHeader|PoiseButtonStyle|PoiseField|PoiseDisclosure"
+    r"|PoiseSettingsPage|PoiseSettingsSection|PoiseSettingsRow|PoiseToggleRow|PoisePickerRow|PoiseSliderRow|PoiseActionRow|PoiseResetBar"
+    r"|PoiseRail|PoiseSidebarRow|PoiseMenu|PoiseToolbar"
+    r"|PoiseConfirmation|PoiseNotice|PoiseEmptyState|PoiseHelpEntry"
+    r"|validateSettingsBudget|validateMenuBudget)\b"
+    r"|--poise-(?:ground|bone|wash|rest|active|quiet|hollow|shade|lift|overlay|rise|faint|dim|mid|ink)"
+    r"|\bpoise-(?:room|rail|toolbar|settings-page|settings-section|settings-row|reset-bar|menu|confirmation|notice|empty-state|help-entry)\b",
 )
 SWIFT_ELLIPSIS_MENU_RE = re.compile(r"\bMenu\b[\s\S]{0,1800}?label\s*:\s*\{[\s\S]{0,250}?(?:ellipsis|FileMenuMark)", re.I)
 SWIFT_TEXT_BUTTON_RE = re.compile(r'\bButton\s*\(\s*(?:"[^"]+"|[A-Za-z_]\w*\.(?:label|title))')
@@ -95,8 +102,8 @@ def _scan_file(content: str, rel: str, suffix: str) -> list[CongruenceFinding]:
                 line=1,
                 rule_id="UNCONGRUENT_SETTINGS_SURFACE",
                 severity="warning",
-                message="Settings view does not adopt Poise surfaces or tokens (PoiseSurface, PoiseTileStyle, PoiseMark, or --poise-*).",
-                detail="Align settings chrome, spacing, neutral surfaces, and controls with Poise primitives so settings feel like the same product as the main workspace.",
+                message="Settings view does not adopt Poise primitives or tokens (PoiseSettingsPage, PoiseSettingsSection, PoiseToggleRow, .poise-settings-page, or --poise-*).",
+                detail="Compose settings with PoiseSettingsPage, PoiseSettingsSection, PoiseToggleRow/PoisePickerRow/PoiseSliderRow, and PoiseResetBar (or .poise-settings-page on Web) so spacing, controls, and surfaces stay congruent with the main workspace.",
             ))
 
     if suffix == ".swift":
@@ -112,7 +119,7 @@ def _scan_file(content: str, rel: str, suffix: str) -> list[CongruenceFinding]:
                         rule_id="SIDEBAR_CHROME_MISMATCH",
                         severity="warning",
                         message=f"Sidebar/rail pairs icon controls with an ellipsis menu containing {text_buttons} text actions.",
-                        detail="Avoid splitting navigation between a few bare icons and a text-heavy ellipsis menu; align primary actions on one consistent chrome grammar.",
+                        detail="Compose the sidebar with PoiseRail and PoiseSidebarRow (with dedicated footer slots for Settings and Help) and cap secondary actions with PoiseMenu instead of pairing bare icons with a text-heavy ellipsis menu.",
                     ))
 
         # 3. Undersized interactive frames (< 44pt minimum control target) near Button/Menu/StudioAction

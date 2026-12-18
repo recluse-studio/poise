@@ -3,6 +3,16 @@ import {hintLevel, markSVG, mountOpening} from './orientation.js';
 import {PoiseAttention} from './attention.js';
 export {Poise as environment} from './environment.js';
 export {poise, PoiseAttention};
+export {
+  POISE_LIMITS,
+  validateButtonLabel,
+  validateDisclosureLabel,
+  validateHint,
+  validateSettingsBudget,
+  validateMenuBudget,
+  validateConfirmation,
+  validateEmptyState,
+} from './primitives.js';
 
 export const mark = (id, options) => markSVG(poise, id, options);
 export const lessonHint = (elapsed, misses, chosen, firstShownAt) => hintLevel(poise, elapsed, misses, chosen, firstShownAt);

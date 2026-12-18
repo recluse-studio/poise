@@ -49,3 +49,14 @@ struct Root: View {
 ```
 
 `PoiseFirstRunContent.problems` lists any copy that breaks the rules (one sentence, two or three steps, no hype or exclamation marks); assert it is empty in a host test. `PoiseFirstRunModel` and `PoiseFirstRunStore` expose the same state without SwiftUI. Use `PoiseFirstRun.settingsTitle` for the Settings row and pass `showOnLaunch: false` only in fixtures and UI tests.
+
+## App UI/UX Primitives
+
+Compose everyday app surfaces directly from `PoiseKit` instead of hand-rolling SwiftUI forms, sidebars, menus, or alerts:
+
+- **Tokens & Layout**: `Color.poiseHollow` / `.poiseGround` / `.poiseShade` / `.poiseLift` / `.poiseOverlay` / `.poiseRise` / `.poiseFaint` / `.poiseDim` / `.poiseMid` / `.poiseInk` / `.poiseBone`, `PoiseSpacing`, `PoiseRadius`, `PoiseTypography`, `PoisePanel`, `PoiseSectionHeader`, and adaptive `PoiseRoomLayout`.
+- **Actions & Inputs**: `PoiseButtonStyle` (`.primary`, `.secondary`, `.quiet`, `.destructive`, ≥ 44pt / 60pt touch targets), `PoiseField` (≥ 16pt editable text), `PoiseDisclosure`, and `PoiseCopyContract`.
+- **Settings Kit**: `PoiseSettingsPage`, `PoiseSettingsSection`, `PoiseSettingsRow`, `PoiseToggleRow`, `PoisePickerRow`, `PoiseSliderRow`, `PoiseActionRow`, `PoiseResetBar`, and `PoiseSettingsBudget` (self-validating cap: ≤ 5 sections, ≤ 6 controls/section, ≤ 15 total controls, reset required at ≥ 3 controls).
+- **Navigation & Chrome**: `PoiseRail` (dedicated footer for persistent Settings & Help), `PoiseSidebarRow` (uniform ≥ 44pt height, tapered active highlight), `PoiseToolbar`, `PoiseMenu`, and `PoiseMenuContract` (≤ 8 items, zero nested submenus, never buries Help or Settings).
+- **Feedback & Overlays**: `PoiseConfirmation` + `PoiseConfirmationContent`, `PoiseNotice` (8-second undo window), `PoiseEmptyState` + `PoiseEmptyStateContent`, and `PoiseHelpEntry`.
+
