@@ -19,7 +19,7 @@ SUPPORTED_SUFFIXES = frozenset({
 
 # 1. Blocking product tours, coach-mark chains, and walkthrough carousels
 TOUR_IMPORT_OR_TAG_RE = re.compile(
-    r"(?:react-joyride|shepherd\.js|intro\.js|driver\.js|<Joyride\b|<ProductTour\b|<CoachMark(?:Overlay|Tour)?\b|<OnboardingCarousel\b|<WalkthroughModal\b)",
+    r"(?:(?<![\w-])(?:react-joyride|shepherd\.js|intro\.js|driver\.js)(?![\w-])|<Joyride\b|<ProductTour\b|<CoachMark(?:Overlay|Tour)?\b|<OnboardingCarousel\b|<WalkthroughModal\b)",
     re.I,
 )
 TOUR_SKIP_RE = re.compile(r"\b(?:skip|dismiss|showSkipButton|allowClose|onSkip|closeButton)\b", re.I)
@@ -239,7 +239,8 @@ def _scan_file(content: str, rel: str, suffix: str) -> tuple[list[SupportFinding
     return findings, has_help_entry
 
 
-def iter_target_files(root: Path):
+def iter_target_files(root: Path, excludes=None):
+    from .ignore import is_ignored, load_ignore_patterns
     if root.is_symlink():
         raise ValueError(f"Refusing a symbolic link at {root}")
     if root.is_file():
@@ -248,22 +249,27 @@ def iter_target_files(root: Path):
         return
     if not root.is_dir():
         raise ValueError(f"Missing target path {root}")
+    patterns = load_ignore_patterns(root, excludes)
     for dirpath, dirnames, filenames in os.walk(root):
+        base_dir = Path(dirpath)
         dirnames[:] = sorted(
             d for d in dirnames
             if d not in SKIP_DIRS
             and not d.startswith(".")
             and not d.lower().startswith(("archive", "final-submission", "new-build-"))
-            and not (Path(dirpath) / d).is_symlink()
+            and not (base_dir / d).is_symlink()
+            and not is_ignored((base_dir / d).relative_to(root).as_posix(), d, patterns)
         )
         for name in sorted(filenames):
-            candidate = Path(dirpath) / name
+            candidate = base_dir / name
             if candidate.is_symlink() or candidate.suffix.lower() not in SUPPORTED_SUFFIXES:
+                continue
+            if is_ignored(candidate.relative_to(root).as_posix(), name, patterns):
                 continue
             yield candidate
 
 
-def audit_support(target: Path) -> dict:
+def audit_support(target: Path, excludes=None) -> dict:
     """Scan an application file or directory against Poise's Orientation & In-App Support standard."""
     target = target.resolve(strict=True)
     base = target.parent if target.is_file() else target
@@ -272,7 +278,7 @@ def audit_support(target: Path) -> dict:
     files_scanned = 0
     any_help_entry = False
 
-    for file_path in iter_target_files(target):
+    for file_path in iter_target_files(target, excludes=excludes):
         files_scanned += 1
         rel = file_path.relative_to(base).as_posix()
         suffix = file_path.suffix.lower()
