@@ -3,9 +3,11 @@ from __future__ import annotations
 
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 from .bundle import get, load, inspect_lock, LOCK
+from .ignore import is_ignored, load_ignore_patterns
 
 SPEC = load("spec/poise.json")
 TIMES = SPEC["time"]
@@ -267,7 +269,7 @@ def check_script(text, issue):
         match = re.search(r"#[a-fA-F0-9]{3,8}\b|\b(red|blue|orange|green|yellow|purple|pink|teal|cyan|magenta|mint|indigo)\b",value,re.I)
         if match and chromatic(match[0]):
             issue("COLOR_STATE","State changes must use brightness")
-    if re.search(r"\.(?:spring|bouncy|slide|bounce)\s*\(|TRANS_(?:BOUNCE|ELASTIC|BACK)|translate[XY]?\(",text):
+    if re.search(r"\.(?:spring|bouncy|slide|bounce)\s*\(|TRANS_(?:BOUNCE|ELASTIC|BACK)|(?<![.\w])translate[XY]?\(",text):
         issue("MOTION","Sliding, spring and bounce are outside the UI grammar")
     for amount in re.findall(r"\b(?:duration|duration_ms|animationDuration)\s*[:=]\s*([0-9.]+)",text):
         if float(amount) not in (0,TIMES["answer"]/1000,TIMES["settle"]/1000,TIMES["answer"],TIMES["settle"]):
@@ -505,8 +507,9 @@ def _is_skipped_path(rel: Path) -> bool:
     return bool(VENDOR_FILE_RE.search(rel.name))
 
 
-def audit(path, app_scope=False):
+def audit(path, app_scope=False, excludes=None):
     root=path if path.is_dir() else path.parent
+    patterns=load_ignore_patterns(root, excludes)
     issues=[]
     counts=dict(files=0,controls=0,marks=0,managed=0)
     def report(rule,message,source):
@@ -524,10 +527,27 @@ def audit(path, app_scope=False):
         if (root/"index.html").is_file() and not (root/"index.html").is_symlink() and "data-poise-scene" in (root/"index.html").read_text():
             candidates=[root/"index.html"]
         else:
-            candidates=[f for f in sorted(root.rglob("*")) if f.is_file() and
-                        (f.suffix in extensions or f.name=="poise.ui.json") and
-                        f.relative_to(root).as_posix() not in managed and
-                        not _is_skipped_path(f.relative_to(root))]
+            candidates=[]
+            for dirpath, dirnames, filenames in os.walk(root):
+                base_dir=Path(dirpath)
+                kept=[]
+                for d in sorted(dirnames):
+                    if d in SKIP_DIRS or d.startswith(".") or d.lower().startswith(("archive","final-submission","new-build-")):
+                        continue
+                    rel_dir=(base_dir/d).relative_to(root).as_posix()
+                    if is_ignored(rel_dir, d, patterns):
+                        continue
+                    kept.append(d)
+                dirnames[:]=kept
+                for fname in sorted(filenames):
+                    f=base_dir/fname
+                    if f.suffix not in extensions and fname!="poise.ui.json":
+                        continue
+                    rel=f.relative_to(root)
+                    rel_posix=rel.as_posix()
+                    if rel_posix in managed or _is_skipped_path(rel) or is_ignored(rel_posix, fname, patterns):
+                        continue
+                    candidates.append(f)
     else:
         raise ValueError(f"Missing input {path}")
     visited=set()

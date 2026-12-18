@@ -69,6 +69,8 @@ def main(argv=None) -> int:
     checklist.add_argument("--output",type=Path,help="Write generated Markdown checklist to this file")
     checklist.add_argument("--verify",type=Path,help="Verify that a completed Markdown checklist has all 8 stages checked with real evidence")
     checklist.add_argument("--json",action="store_true")
+    for sub in (check, copy, budget, support, congruence, unified, checklist):
+        sub.add_argument("--exclude", action="append", default=[], help="Exclude matching directory or path pattern (repeatable)")
     args=parser.parse_args(argv)
     try:
         if args.command=="sync":
@@ -82,7 +84,7 @@ def main(argv=None) -> int:
             return sync(args.path or args.target or Path.cwd(),runtimes,extras,__version__,args.dry_run,args.force)
         if args.command=="copy":
             target=(args.path or Path.cwd()).absolute()
-            report=rewrite_app(target,apply=args.apply,include_diff=args.diff)
+            report=rewrite_app(target,apply=args.apply,include_diff=args.diff,excludes=args.exclude)
             report["version"]=__version__
             payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
             if args.output:
@@ -106,7 +108,7 @@ def main(argv=None) -> int:
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
         if args.command=="budget":
             target=(args.path or Path.cwd()).absolute()
-            report=audit_budget(target)
+            report=audit_budget(target,excludes=args.exclude)
             report["version"]=__version__
             payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
             if args.output:
@@ -126,7 +128,7 @@ def main(argv=None) -> int:
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
         if args.command=="support":
             target=(args.path or Path.cwd()).absolute()
-            report=audit_support(target)
+            report=audit_support(target,excludes=args.exclude)
             report["version"]=__version__
             payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
             if args.output:
@@ -142,7 +144,7 @@ def main(argv=None) -> int:
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
         if args.command=="congruence":
             target=(args.path or Path.cwd()).absolute()
-            report=audit_congruence(target)
+            report=audit_congruence(target,excludes=args.exclude)
             report["version"]=__version__
             payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
             if args.output:
@@ -158,7 +160,7 @@ def main(argv=None) -> int:
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
         if args.command=="audit":
             target=(args.path or Path.cwd()).absolute()
-            report=run_unified_audit(target)
+            report=run_unified_audit(target,excludes=args.exclude)
             report["version"]=__version__
             payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
             if args.output:
@@ -182,7 +184,7 @@ def main(argv=None) -> int:
                         print(f"- {issue}")
                 return 0 if result["status"]=="pass" else 1
             target=(args.path or Path.cwd()).absolute()
-            md=generate_checklist(target, __version__)
+            md=generate_checklist(target, __version__, excludes=args.exclude)
             if args.output:
                 args.output.parent.mkdir(parents=True,exist_ok=True)
                 args.output.write_text(md,encoding="utf-8")
@@ -200,9 +202,9 @@ def main(argv=None) -> int:
                 parser.error("Use ios or macos for the microapp profile")
             result=audit_app(path,args.platform or "ios")
         elif args.profile=="app":
-            result=audit(path, app_scope=True)
+            result=audit(path, app_scope=True, excludes=args.exclude)
         else:
-            result=audit(path)
+            result=audit(path, excludes=args.exclude)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
         if args.command=="sync":
             print(f"Poise sync failed. {error}",file=sys.stderr)

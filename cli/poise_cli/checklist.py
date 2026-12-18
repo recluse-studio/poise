@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from .audit import SKIP_DIRS, VENDOR_FILE_RE
+from .ignore import is_ignored, load_ignore_patterns
 from .unified import run_unified_audit
 
 
@@ -54,9 +55,10 @@ def _classify_surface(name: str, rel_path: str) -> str:
     return "workspace"
 
 
-def discover_surfaces(root: Path) -> dict[str, list[dict[str, str]]]:
+def discover_surfaces(root: Path, excludes=None) -> dict[str, list[dict[str, str]]]:
     """Discover user-facing UI surfaces across SwiftUI, Web, and Godot sources."""
     root = root.resolve()
+    patterns = load_ignore_patterns(root, excludes)
     buckets: dict[str, list[dict[str, str]]] = {k: [] for k in CATEGORY_ORDER}
     seen: set[tuple[str, str]] = set()
 
@@ -65,12 +67,17 @@ def discover_surfaces(root: Path) -> dict[str, list[dict[str, str]]]:
         files = [root]
     else:
         for dirpath, dirnames, filenames in os.walk(root):
-            dirnames[:] = sorted(d for d in dirnames if not _should_skip_dir(d))
+            base_dir = Path(dirpath)
+            dirnames[:] = sorted(
+                d for d in dirnames
+                if not _should_skip_dir(d)
+                and not is_ignored((base_dir / d).relative_to(root).as_posix(), d, patterns)
+            )
             for fname in sorted(filenames):
                 if VENDOR_FILE_RE.search(fname):
                     continue
-                p = Path(dirpath) / fname
-                if p.suffix.lower() in UI_SUFFIXES:
+                p = base_dir / fname
+                if p.suffix.lower() in UI_SUFFIXES and not is_ignored(p.relative_to(root).as_posix(), fname, patterns):
                     files.append(p)
 
     for path in files:
@@ -112,12 +119,12 @@ def discover_surfaces(root: Path) -> dict[str, list[dict[str, str]]]:
     return buckets
 
 
-def generate_checklist(root: Path, version: str = "") -> str:
+def generate_checklist(root: Path, version: str = "", excludes=None) -> str:
     """Generate an 8-stage Markdown audit checklist pre-populated with app surfaces."""
     root = root.resolve()
-    surfaces = discover_surfaces(root)
+    surfaces = discover_surfaces(root, excludes=excludes)
     total_surfaces = sum(len(v) for v in surfaces.values())
-    audit_report = run_unified_audit(root)
+    audit_report = run_unified_audit(root, excludes=excludes)
     s = audit_report["summary"]
 
     lines: list[str] = [
