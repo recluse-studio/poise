@@ -1,0 +1,56 @@
+/* Poise · opt-in editorial website layer. Load tokens.css first.
+ * Preserves Poise timing, focus buffers, touch targets, reduced motion, and forced-colors
+ * without imposing pill buttons, rounded app panels, or a serif reading font.
+ */
+.poise-editorial {
+  --poise-target: var(--poise-control);
+  --poise-rule: var(--poise-hairline) solid var(--poise-faint);
+  color-scheme: dark;
+}
+
+.poise-editorial :where(button, a, summary, select, input, textarea) {
+  touch-action: manipulation;
+  accent-color: var(--poise-bone);
+}
+
+.poise-editorial :where(button, a, summary, select, input, textarea):focus-visible {
+  outline: 2px solid var(--poise-bone);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--poise-ground);
+}
+
+.poise-editorial :where(button, .poise-control-target) {
+  min-height: var(--poise-target);
+  min-width: var(--poise-target);
+  transition: color var(--poise-answer) var(--poise-answerCurve),
+    background-color var(--poise-answer) var(--poise-answerCurve),
+    border-color var(--poise-answer) var(--poise-answerCurve),
+    opacity var(--poise-answer) var(--poise-answerCurve);
+}
+
+@media (pointer: coarse) {
+  .poise-editorial {
+    --poise-target: var(--poise-touch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poise-editorial *,
+  .poise-editorial *::before,
+  .poise-editorial *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .poise-editorial :where(button, a, summary, select, input, textarea):focus-visible {
+    outline-color: Highlight;
+  }
+
+  .poise-editorial :where([aria-current="page"], [aria-current="true"], [aria-pressed="true"], [aria-selected="true"]) {
+    outline: 1px solid Highlight;
+  }
+}

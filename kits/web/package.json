@@ -14,6 +14,7 @@
     "./index.css": "./src/index.css",
     "./orientation.css": "./src/orientation.css",
     "./surfaces.css": "./src/surfaces.css",
+    "./editorial.css": "./src/editorial.css",
     "./environment.css": "./src/environment.css",
     "./system.json": "./src/system.json",
     "./marks.json": "./src/marks.json",
