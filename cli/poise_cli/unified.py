@@ -10,7 +10,7 @@ from .copy_rewrite import rewrite_app
 from .support import audit_support
 
 
-def run_unified_audit(target: Path, excludes=None) -> dict:
+def run_unified_audit(target: Path, excludes=None, profile: str = "app") -> dict:
     """Run all five Poise validators in one pass and return a structured report."""
     target = target.resolve(strict=True)
 
@@ -19,6 +19,17 @@ def run_unified_audit(target: Path, excludes=None) -> dict:
     support_report = audit_support(target, excludes=excludes)
     copy_report = rewrite_app(target, apply=False, excludes=excludes)
     congruence_report = audit_congruence(target, excludes=excludes)
+
+    if profile == "website":
+        congruence_findings = [
+            f for f in congruence_report["findings"]
+            if f.get("rule_id") != "UNCONGRUENT_SETTINGS_SURFACE"
+        ]
+        congruence_report = {
+            **congruence_report,
+            "findings": congruence_findings,
+            "status": "pass" if not congruence_findings else congruence_report["status"],
+        }
 
     domains = {
         "wordless_and_motion": {
@@ -92,6 +103,7 @@ def run_unified_audit(target: Path, excludes=None) -> dict:
 
     return {
         "status": "pass" if total_findings == 0 else "fail" if total_errors > 0 else "warn",
+        "profile": profile,
         "target": str(target),
         "summary": {
             "total_findings": total_findings,

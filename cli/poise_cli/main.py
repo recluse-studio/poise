@@ -33,7 +33,7 @@ def main(argv=None) -> int:
     check.add_argument("path",type=Path,nargs="?")
     check.add_argument("--app-dir",type=Path)
     check.add_argument("--brief",type=Path)
-    check.add_argument("--profile",choices=["wordless","app","general","microapp"],default="wordless")
+    check.add_argument("--profile",choices=["wordless","app","website","general","microapp"],default="wordless")
     check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
     check.add_argument("--json",action="store_true")
     check.add_argument("--output",type=Path)
@@ -61,6 +61,7 @@ def main(argv=None) -> int:
     congruence.add_argument("--output",type=Path)
     unified=commands.add_parser("audit",help="Run all five Poise checks (wordless, density/settings, orientation/support, copy, UI congruence) in one pass")
     unified.add_argument("path",type=Path,nargs="?")
+    unified.add_argument("--profile",choices=["app","website"],default="app",help="Audit profile (use website for editorial/static sites)")
     unified.add_argument("--check",action="store_true",help="Exit 1 when any Poise findings remain")
     unified.add_argument("--json",action="store_true")
     unified.add_argument("--output",type=Path)
@@ -160,7 +161,7 @@ def main(argv=None) -> int:
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
         if args.command=="audit":
             target=(args.path or Path.cwd()).absolute()
-            report=run_unified_audit(target,excludes=args.exclude)
+            report=run_unified_audit(target, excludes=args.exclude, profile=args.profile)
             report["version"]=__version__
             payload=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
             if args.output:
@@ -201,7 +202,7 @@ def main(argv=None) -> int:
             if args.platform not in ("ios","macos",None):
                 parser.error("Use ios or macos for the microapp profile")
             result=audit_app(path,args.platform or "ios")
-        elif args.profile=="app":
+        elif args.profile in ("app","website"):
             result=audit(path, app_scope=True, excludes=args.exclude)
         else:
             result=audit(path, excludes=args.exclude)

@@ -5,7 +5,7 @@ description: Use when designing, implementing or reviewing interfaces, wordless 
 
 # Poise
 
-Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, `docs/WRITING.md`, `docs/COMPLEXITY.md`, `docs/ORIENTATION.md`, and `docs/AUDIT_CHECKLIST.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
+Find `poise/spec/poise.json` or `spec/poise.json`. Read the companion `UNIFIED_SPEC.md`, `docs/REFERENCE.md`, `docs/WRITING.md`, `docs/COMPLEXITY.md`, `docs/ORIENTATION.md`, `docs/WEBSITE.md` (for editorial websites), and `docs/AUDIT_CHECKLIST.md`. Check the installed edition with `poise --version` and `.poise-lock.json`. Use the matching release. Keep project art, product language and input bindings with the host.
 
 ## Start with the decision
 
