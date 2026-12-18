@@ -10,15 +10,15 @@ from .copy_rewrite import rewrite_app
 from .support import audit_support
 
 
-def run_unified_audit(target: Path, profile: str = "app") -> dict:
+def run_unified_audit(target: Path, excludes=None, profile: str = "app") -> dict:
     """Run all five Poise validators in one pass and return a structured report."""
     target = target.resolve(strict=True)
 
-    wordless_report = audit_wordless(target, app_scope=True)
-    budget_report = audit_budget(target)
-    support_report = audit_support(target)
-    copy_report = rewrite_app(target, apply=False)
-    congruence_report = audit_congruence(target)
+    wordless_report = audit_wordless(target, app_scope=True, excludes=excludes)
+    budget_report = audit_budget(target, excludes=excludes)
+    support_report = audit_support(target, excludes=excludes)
+    copy_report = rewrite_app(target, apply=False, excludes=excludes)
+    congruence_report = audit_congruence(target, excludes=excludes)
 
     if profile == "website":
         congruence_findings = [

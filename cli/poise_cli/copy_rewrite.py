@@ -493,7 +493,8 @@ def scan_file(path: Path, rel_path: str) -> tuple[list[Finding], str]:
     return findings, "".join(parts)
 
 
-def iter_target_files(root: Path):
+def iter_target_files(root: Path, excludes=None):
+    from .ignore import is_ignored, load_ignore_patterns
     if root.is_symlink():
         raise ValueError(f"Refusing a symbolic link at {root}")
     if root.is_file():
@@ -502,22 +503,27 @@ def iter_target_files(root: Path):
         return
     if not root.is_dir():
         raise ValueError(f"Missing target path {root}")
+    patterns = load_ignore_patterns(root, excludes)
     for dirpath, dirnames, filenames in os.walk(root):
+        base_dir = Path(dirpath)
         dirnames[:] = sorted(
             d for d in dirnames
             if d not in SKIP_DIRS
             and not d.startswith(".")
             and not d.lower().startswith(("archive", "final-submission", "new-build-"))
-            and not (Path(dirpath) / d).is_symlink()
+            and not (base_dir / d).is_symlink()
+            and not is_ignored((base_dir / d).relative_to(root).as_posix(), d, patterns)
         )
         for name in sorted(filenames):
-            candidate = Path(dirpath) / name
+            candidate = base_dir / name
             if candidate.is_symlink() or candidate.suffix.lower() not in SUPPORTED_SUFFIXES:
+                continue
+            if is_ignored(candidate.relative_to(root).as_posix(), name, patterns):
                 continue
             yield candidate
 
 
-def rewrite_app(target: Path, apply: bool = False, include_diff: bool = False) -> dict:
+def rewrite_app(target: Path, apply: bool = False, include_diff: bool = False, excludes=None) -> dict:
     """Scan an application file or directory and optionally apply safe Poise copy rewrites."""
     target = target.resolve(strict=True)
     base = target.parent if target.is_file() else target
@@ -529,7 +535,7 @@ def rewrite_app(target: Path, apply: bool = False, include_diff: bool = False) -
     rewrites_applied = 0
     review_items = 0
 
-    for file_path in iter_target_files(target):
+    for file_path in iter_target_files(target, excludes=excludes):
         files_scanned += 1
         rel = file_path.relative_to(base).as_posix()
         original_content = file_path.read_text(encoding="utf-8", errors="ignore")
