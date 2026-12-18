@@ -33,6 +33,8 @@ def require(ok, message):
 
 
 def validate(spec):
+    from registry import validate_registry
+    validate_registry()
     g, t = spec["geometry"], spec["time"]
     require(spec["name"] == "Poise" and re.fullmatch(r"\d+\.\d+\.\d+", spec["version"]), "Edition identity")
     require((g["iconGrid"], g["stroke"], g["hairline"], g["cap"], g["join"]) == (24, 1.5, 1, "round", "round"), "Line standard")
@@ -384,8 +386,8 @@ def outputs(spec):
     yield "package-lock.json", dump(lock)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     yield "README.md", re.sub(r"releases/\d+\.\d+\.\d+", "releases/" + spec["version"], readme)
-    manual = (ROOT / "docs/CLI.md").read_text(encoding="utf-8")
-    yield "docs/CLI.md", re.sub(r'("version": ")[\d.]+(")',lambda m:m[1]+spec["version"]+m[2],manual)
+    cli_doc = (ROOT / "docs/CLI.md").read_text(encoding="utf-8")
+    yield "docs/CLI.md", re.sub(r'("version": ")[\d.]+(")',lambda m:m[1]+spec["version"]+m[2],cli_doc)
     yield "cli/poise_cli/__init__.py", f'__version__ = "{spec["version"]}"\n'
     for name in ["package.json","kits/web/package.json"]:
         package = load(name)

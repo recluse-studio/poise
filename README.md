@@ -18,7 +18,7 @@ Unpack **Poise-Tools.zip** and put `poise` on your path. It carries the kits and
 poise sync . --runtime web --dry-run
 poise sync . --runtime web
 poise check .
-poise check path/to/wordless-opening.html --json
+poise check --profile wordless path/to/wordless-opening.html --json
 ```
 
 Choose `web`, `swift`, `godot` or `all`. Keep the generated lock with the application. The [CLI guide](docs/CLI.md) covers native inventories, existing app profiles and conflict handling. Point the strict check at the actual wordless surface. Real work may need words for quantities, consent, recovery, accessibility and content.
@@ -52,4 +52,4 @@ Use `make build` for an offline rebuild of the generated files and reader. `make
 
 Edit [spec/poise.json](spec/poise.json) for surfaces, luminance, curves, timing, marks, accessibility or the opening. Change the authored explanations in [spec/templates](spec/templates/). The builder projects these into the reader, reference, platform values, SVGs, manifests and package metadata. Run the release again and review the changes before shipping a new edition.
 
-The [handoff](HANDOFF.md) distinguishes verified behaviour from human review. The [editorial website guide](docs/WEBSITE.md) adapts Poise to multi-page studio and static websites. The [writer’s guide](docs/WRITING.md) sets the calm computing standard for UI and UX text, the [information and settings budget](docs/COMPLEXITY.md) sets the structural standard for menus, disclosures, and preferences, and the [orientation and in-app support guide](docs/ORIENTATION.md) sets the standard for first-run entry, contextual help, and safe diagnostics. The [migration](MIGRATION.md) records the earlier studies and the [publication plan](docs/PUBLICATION.md) separates internal use from a possible public edition. Keep the repository and release private under the [current terms](LICENSE) and [third-party notices](NOTICE.md).
+The [handoff](HANDOFF.md) distinguishes verified behaviour from human review and records runtime checks and simulation evidence. The [editorial website guide](docs/WEBSITE.md) adapts Poise to multi-page studio and static websites. The [writer’s guide](docs/WRITING.md) sets the calm computing standard for UI and UX text, the [information and settings budget](docs/COMPLEXITY.md) sets the structural standard for menus, disclosures, and preferences, and the [orientation and in-app support guide](docs/ORIENTATION.md) sets the standard for first-run entry, contextual help, and safe diagnostics. The [migration](MIGRATION.md) records the earlier studies and the [publication plan](docs/PUBLICATION.md) separates internal use from a possible public edition. Keep the repository and release private under the [current terms](LICENSE) and [third-party notices](NOTICE.md).

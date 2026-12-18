@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {poise, mark, lessonHint, brightness, waiting, attention, revisions, environment} from '../kits/web/src/index.js';
+import {poise, mark, lessonHint, lessonSession, brightness, waiting, attention, revisions, environment} from '../kits/web/src/index.js';
 
 const spec=JSON.parse(readFileSync('spec/poise.json'));
 test('all 29 standalone SVGs and names agree with the module',()=>{
@@ -104,3 +104,45 @@ test('reader packet, module, downloadable kit and scene all share one edition',(
     assert.equal(scene.includes('class="poise-wait"'),state==='waiting');
   }
 });
+
+for (const [name, events, expected] of JSON.parse(readFileSync('spec/traces.json'))) {
+  test(name, () => {
+    const policy = attention('local'), doc = revisions();
+    const lesson = lessonSession();
+    let time=0, pending, snapshot;
+    const state={moves:0,paused:false,context:'',proposals:[],stale:false};
+    for (const event of events) {
+      const [op,arg]=event.split(' ');
+      switch(op) {
+        case 'live': policy.activity('live',time); break;
+        case 'ask': for(let i=0;i<+arg;i++) policy.send('q'+i,'question',time); break;
+        case 'finish': policy.send('q0','success',time); break;
+        case 'reduce': policy.context({still:true},time); break;
+        case 'wait': time+=+arg; lesson.advance(+arg); break;
+        case 'lesson': lesson.choose(); break;
+        case 'near': lesson.miss(false); break;
+        case 'miss': lesson.miss(); break;
+        case 'win': lesson.success(); break;
+        case 'act': if(!state.paused) state.moves++; lesson.act(); break;
+        case 'disconnect': state.paused=true; break;
+        case 'resume': state.player=arg; state.paused=false; break;
+        case 'work': state.context=arg; policy.context({busy:true},time); break;
+        case 'edit': doc.edit(); break;
+        case 'save': pending=doc.begin(); break;
+        case 'ack': doc.answer(pending.id,'success'); break;
+        case 'lost': doc.answer(pending.id,'unknown'); break;
+        case 'cite': state.source=arg; break;
+        case 'change': state.stale=state.source!==arg; break;
+        case 'propose': state.proposals.push(arg); break;
+        case 'close': snapshot=JSON.stringify(state); state.context=''; break;
+        case 'open': Object.assign(state,JSON.parse(snapshot)); break;
+        default: assert.fail(op);
+      }
+    }
+    const view=policy.see(time), revision=doc.read(), retired=lesson.retired();
+    Object.assign(state,{owner:view.breath??'',waiting:view.waiting,retired,
+      hint:lesson.level(),revision:revision.working,
+      retained:revision.retained,unknown:revision.state==='unknown'?revision.pending.revision:null});
+    for(const [key,value] of Object.entries(expected)) assert.equal(String(state[key]),value,key);
+  });
+}

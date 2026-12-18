@@ -15,14 +15,14 @@ Build the first attempt, a miss, a recovery and a second arrangement. Teach one 
 
 ## Use the kit
 
-- Preview with `poise sync . --runtime web --dry-run`. Substitute `swift` or `godot` for a native host. Run again without `--dry-run`. Review conflicts before overwriting anything. Keep the lock with the project.
+- Preview with `poise sync . --runtime web --dry-run`. Substitute `swift` or `godot` for a native host. Run again without `--dry-run`. Fail on conflicting edits. Keep the lock with the project.
 - On the web import `@recluse/poise/index.css` and use `mark`, `brightness`, `attention` and `orientation`. Use real buttons. A decorative SVG inside a named button stays hidden from assistive technology. An independent mark needs a spoken name.
 - In SwiftUI use `PoiseSurface`, `PoiseTileStyle`, `PoiseMark` and `PoiseOrientation` from `PoiseKit`. Every app also adopts the first-run orientation primitive (`poiseFirstRun` with a `PoiseFirstRunContent`, plus a Settings → How it works row that reopens it); see UNIFIED_SPEC.md §3. In Godot use `addons/poise/tile.gd` and `Orientation.tscn`. Connect the returned action, current state and outcome to the host. Preserve keyboard, controller and screen-reader focus through replacement.
 - Use `--poise-ground` for charcoal, `--poise-bone` for the clearest ink and `--poise-wash` for the borderless rounded tile. Brightness runs from `--poise-disabled` through `--poise-quiet` and `--poise-rest` to `--poise-active`. Keep one primary action. Never encode a state in hue. Keep focus visible, including in forced colours.
 - Use the 29 named vectors on the 24 × 24 grid. Keep round joins and caps, 1.5-unit strokes and 1-unit details. Keep contact dots where drawn. Give a mark a 44-unit control or 60 for touch. Check the smallest target over the busiest real frame.
 - Set `--poise-answer` to the kit’s 140 ms response and `--poise-settle` to its 600 ms fade. No slides, bounces, spinners or celebratory loops. Reduced motion leaves the result visible. Announce each outcome once with a deterministic name, role and value. Always provide a direct alternative to drag or hold.
-- Only the oldest visible unanswered human choice may use `--poise-breath`, a 4 s change in brightness after 2 s of quiet. The opening starts with that single choice already waiting. Stop on input, concealment or resolution. Suppress motion during capture and protected play. Background work never breathes.
-- A chosen lesson can show one steady hint at 10 s or three misses, the result at 18 s and the route at 26 s. Clear the hints on action. Pausing to think, type or read never starts a lesson. Keep Undo reachable. When a write reply is lost, keep the draft and reconcile the original operation before retrying.
+- Only the oldest visible unanswered choice may use `--poise-breath`, a 4 s change in brightness after 2 s of quiet. The opening starts with that single choice already waiting. Stop on input, concealment or resolution. Suppress motion during capture and protected play. Background work never breathes.
+- A chosen lesson can show one steady hint at 10 s or three misses, then the result and route at successive 8 s intervals. Clear the hints on action. Pausing to think, type or read never starts a lesson. Keep Undo reachable. When a write reply is lost, keep the draft and reconcile the original operation before retrying.
 
 ## Rewrite user-facing text
 
@@ -68,7 +68,7 @@ poise audit path/to/app --check
 - **Orientation & support:** keep Help and Getting Started in one consistent, directly reachable place (never buried inside an ellipsis menu), replace long hover-only `.help()`/`title` tooltips, and keep onboarding skippable from frame one.
 - **Calm copy:** apply safe rewrites with `poise copy path/to/app --apply`, then rewrite vague disclosures (`More information`, `Advanced`), implementation jargon in toggles, and multi-sentence settings prose walls into clear, self-evident controls.
 - **UI congruence & alignment:** align settings views with Poise surfaces/tokens (`PoiseSurface`, `PoiseTileStyle`, `PoiseMark`, `--poise-*`), keep sidebar/rail chrome consistent instead of pairing bare icons with text-heavy ellipsis menus, and keep interactive targets at >= 44pt (60pt touch).
-- **Wordless scenes:** run `poise check path/to/scene --json` on dedicated wordless screens. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation.
+- **Wordless scenes:** run `poise check .` on the synced project and `poise check --profile wordless path/to/scene --json` on dedicated wordless screens. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation.
 
 3. **Verify the completed checklist before reporting done:**
 
@@ -76,4 +76,4 @@ poise audit path/to/app --check
 poise checklist --verify poise-audit-checklist.md
 ```
 
-Do not suppress failures with an empty fixture, an accessibility-only copy of the scene or an exception list. Exercise keyboard and touch from frame one, skip and replay, reduced motion, high contrast, grayscale, a paused session, interruption and recovery. Check the names and announcements with the platform screen reader. Record exactly what was observed.
+Do not suppress failures with an empty fixture, an accessibility-only copy of the scene or an exception list. Replay keyboard, touch, skip and replay, reduced motion, high contrast, grayscale, a paused session, interruption and recovery (with input bots where available). Assert names and announcements against the platform accessibility tree and screen reader. Measure first-use transfer with a second arrangement and record untested inputs separately.

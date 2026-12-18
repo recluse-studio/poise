@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import unittest
 import zipfile
@@ -132,3 +133,108 @@ class Projections(unittest.TestCase):
         self.assertNotEqual(result,pdf)
         with self.assertRaises(ValueError):
             packages.normalize_pdf(pdf,SPEC["releaseDate"],2)
+
+
+class Registry(unittest.TestCase):
+    def test_pixel_claim(self):
+        from registry import validate_registry
+        from poise_cli.profiles import pixel_claim
+        for rule in validate_registry():
+            if 'origin' in rule:
+                self.assertFalse(pixel_claim(rule['fixture']))
+                self.assertTrue(pixel_claim(dict(rule['fixture'], evidence='board/frame-1')))
+
+    def test_counterexamples(self):
+        import tempfile
+        from PIL import Image
+        from registry import validate_registry
+        from poise_cli import audit, profiles, main
+        from contextlib import redirect_stdout
+        seen = set()
+
+        def collect(result):
+            seen.update(x['rule_id'] for x in result['violations'])
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, content in {
+                'broken.html':'<svg></svg><script src="missing.js"></script>',
+                'scene.html':'<style data-poise-scene></style>',
+                'empty.html':'',
+                'bad.txt':'',
+                'poise.ui.json':'{"controls":[{"motion":"breath"},{}]}',
+            }.items():
+                file = root/name
+                file.write_text(content)
+                collect(audit.audit(file))
+            (root/'link.js').symlink_to(file)
+            (root/bundle.LOCK).write_text('{"name":"Poise","runtimes":[],"files":{}}')
+            collect(audit.audit(root))
+            out = io.StringIO()
+            with redirect_stdout(out):
+                main.main(['check',str(root/'missing'),'--json'])
+            collect(json.loads(out.getvalue()))
+            collect(profiles.audit_general(root,'ios'))
+            collect(profiles.audit_app(root,'ios'))
+            trigger = root/'triggers.json'
+            trigger.write_text('{')
+            collect(profiles.audit_app(root,'ios'))
+            trigger.write_text('{}')
+            collect(profiles.audit_app(root,'ios'))
+            cue = dict(trigger='trig.invite_primary',movement='move.breathe',
+                       simultaneous_group='same',aura='aura.inviting')
+            trigger.write_text(json.dumps(dict(bindings=[cue,cue,dict(trigger='bad',movement='bad',aura='bad',icon='bad')])))
+            icons = root/'assets/pixel-icons'
+            icons.mkdir(parents=True)
+            image = Image.new('RGBA',(19,1))
+            for i in range(10):
+                image.putpixel((2*i,0),(i,0,0,255))
+            image.save(icons/'bad.png')
+            manifest = root/'wordless_manifest.json'
+            manifest.write_text(json.dumps(dict(symbols=list('abcdefghi'))))
+            collect(profiles.audit_app(root,'ios'))
+            manifest.write_text(json.dumps(dict(contexts=[None,{},dict(mode='live')],
+                controls=[None,dict(requires_confirmation=True)], attention={})))
+            collect(profiles.audit_general(root,'ios'))
+        rules = validate_registry()
+        self.assertEqual({r['id'] for r in rules if 'test_counterexamples' in r['tests']},seen)
+
+    def test_application_failures(self):
+        import tempfile
+        from unittest.mock import patch
+        from poise_cli.application import check_app
+        with tempfile.TemporaryDirectory() as folder, patch.dict('os.environ',POISE_ANALYZER='/missing'):
+            root = Path(folder)
+            (root/'View.swift').write_text('Text(title)')
+            (root/'trace.json').write_text(json.dumps([['still',['live','wait 60000'],{'hint':'1','moves':'0'}]]))
+            result = check_app(root,{'budget':{},'traceResults':'trace.json'})
+            self.assertEqual({r['rule_id'] for r in result['violations']},
+                             {'ATTENTION_BUDGET','ANALYZER_UNAVAILABLE','TRACE_MISMATCH'})
+            self.assertEqual(result['status'],'fail')
+            (root/'play.html').write_text('<button aria-label="Go">Play</button>')
+            (root/'write.html').write_text('<h1>Draft</h1>')
+            result = check_app(root,{'profiles':['text-first','connected'],
+                'activities':[dict(profiles=['game','live'],wordlessScopes=['play.html'])]})
+            self.assertEqual([r['path'] for r in result['violations'] if r['rule_id']=='VISIBLE_PROSE'],['play.html'])
+
+    def test_structure(self):
+        from poise_cli.application import swift, ANALYZER
+        if not ANALYZER.exists() and sys.platform == 'darwin':
+            ANALYZER.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([str(ROOT/'tools/swift/build'), str(ANALYZER)], check=True, timeout=900)
+        if not ANALYZER.exists():
+            self.skipTest('SwiftSyntax analyzer runs on macOS; the native CI job builds and runs it')
+        seen = set()
+        for platform in ('ios','macos'):
+            seen.update(r['rule_id'] for r in swift(ROOT/'tests/fixtures/Structure.swift',platform,True))
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            view = Path(directory)/"Text.swift"
+            view.write_text('Text(draft).accessibilityLabel(Text("Draft"))\n'
+                            'if !reduceMotion { animate().repeatForever() }')
+            self.assertEqual(swift(view,'ios',True),[])
+            view.write_text('Text("Visible").accessibilityLabel(Text("Spoken"))')
+            self.assertEqual([r['rule_id'] for r in swift(view,'ios',True)],['VISIBLE_PROSE'])
+            self.assertEqual(swift(view,'ios',False),[])
+        self.assertEqual(seen,{'VISIBLE_PROSE','MISSING_LABEL','FIXED_FRAME','TEXT_REFLOW','TYPE_CAP',
+                               'REPEATING_EFFECT','SHEET_FOCUS','GESTURE_ROUTE','KEYBOARD_ROUTE','WINDOW_RESIZE'})

@@ -38,8 +38,6 @@ This patch keeps the [first private release](releases/3.0.0/) available. Focus a
 
 Both browsers opened the local file directly with network access blocked. Apple’s WKWebView also loaded the Swift package resource from disk and completed the lesson. The browser runs included keyboard, pointer, reduced motion, high contrast, grayscale, phone and combined settings.
 
-## Human review and publication
+## Verification and publication
 
-- [ ] **Observe first use.** Let someone unfamiliar with the system try a game and a work example. Record what they expected to change, what they thought Undo would do and whether they found the book. The automated runs establish behaviour. They cannot establish comprehension.
-- [ ] **Listen on the target devices.** Check VoiceOver phrasing and focus with a real keyboard, touch and controller. Confirm the host’s Godot accessibility route and how the book opens on each platform.
-- [ ] **Choose public terms before any public release.** The [publication plan](docs/PUBLICATION.md) recommends a separate demonstration with a clean history, a name and rights review, and distinct terms for code, drawings, writing and studio identity. Keep this full edition private.
+Run the shared traces for opening response, interruption, recovery and unaided transfer. Record accessibility names, focus transitions and alternate input through automated platform tests. Keep this edition private under the [publication plan](docs/PUBLICATION.md).

@@ -284,9 +284,12 @@ def check_script(text, issue):
 class Surface(HTMLParser):
     void = set("area base br col embed hr img input link meta param source track wbr".split())
 
-    def __init__(self, report):
+    def __init__(self, report, general=False):
         super().__init__(convert_charrefs=True)
         self.report = report
+        self.general = general
+        self.unnamed = []
+        self.labelled = set()
         self.stack = []
         self.controls = self.marks = self.wordless = 0
         self.labels = []
@@ -325,6 +328,17 @@ class Surface(HTMLParser):
         if tag=="script" and a.get("src"):
             self.resources.append(a["src"])
         if hidden or head or (self.scoped and not inside):
+            return
+        if self.general:
+            if action and not name and not a.get("aria-labelledby") and a.get("type")!="hidden":
+                if tag=="input" and a.get("type") in ("submit","reset","button") and a.get("value"):
+                    return
+                control = dict(tag=tag, ident=a.get("id"), line=self.getpos()[0], named=False)
+                self.unnamed.append(control)
+                if tag not in self.void:
+                    self.stack[-1]["candidate"] = control
+            if tag=="img" and name and not decorative:
+                self.name_ancestors()
             return
         for key, value in attrs:
             if key.startswith("on") and value:
@@ -366,11 +380,22 @@ class Surface(HTMLParser):
                 del self.stack[i:]
                 break
 
+    def name_ancestors(self):
+        for frame in self.stack:
+            if frame["tag"]=="label" and frame["attrs"].get("for"):
+                self.labelled.add(frame["attrs"]["for"])
+            if "candidate" in frame:
+                frame["candidate"]["named"] = True
+
     def handle_data(self,data):
         if not data.strip():
             return
         frame = self.stack[-1] if self.stack else {}
         tag = frame.get("tag")
+        if self.general:
+            if tag not in ("script","style") and not frame.get("hidden") and not frame.get("decorative"):
+                self.name_ancestors()
+            return
         scene = "data-poise-scene" in frame.get("attrs",{})
         if tag=="style":
             self.resources.extend(CSS_IMPORT.findall(data))
@@ -405,8 +430,15 @@ class Surface(HTMLParser):
     def inspect(self,source):
         self.bound = bool(re.search(r"<(?:script|style)\b[^>]*\bdata-poise-scene\b",source, re.I))
         self.scoped = not self.bound and bool(re.search(r"<[^<>]*\bdata-poise-wordless\b",source))
+        if self.general:
+            self.scoped = False
         self.feed(source)
         self.close()
+        if self.general:
+            for control in self.unnamed:
+                if not control["named"] and control["ident"] not in self.labelled:
+                    self.issue("MISSING_LABEL",f"Unnamed {control['tag']} at line {control['line']}")
+            return
         if self.wants and not set(self.wants)<=self.named_ids:
             self.issue("MISSING_LABEL","An accessible name points to a missing element")
         if self.scoped and not self.wordless:
@@ -507,7 +539,7 @@ def _is_skipped_path(rel: Path) -> bool:
     return bool(VENDOR_FILE_RE.search(rel.name))
 
 
-def audit(path, app_scope=False, excludes=None):
+def audit(path, app_scope=False, excludes=None, scoped=False, platform=None):
     root=path if path.is_dir() else path.parent
     patterns=load_ignore_patterns(root, excludes)
     issues=[]
@@ -587,12 +619,18 @@ def audit(path, app_scope=False, excludes=None):
             resources=CSS_IMPORT.findall(text)
         elif file.suffix==".json":
             counts["controls"]+=check_manifest(json.loads(text),issue)
+        elif file.suffix==".swift" and platform:
+            from .application import swift
+            for row in swift(file,platform,True):
+                issues.append(dict(row,path=str(name)))
         elif file.suffix in extensions:
             counts["controls"] += check_script(text,issue)
             if file.suffix in (".js",".mjs",".ts",".tsx",".jsx"):
                 resources=JS_IMPORT.findall(text)
         else:
             issue("UNSUPPORTED","Choose a supported source or a Poise declaration")
+        if scoped:
+            continue
         for ref in resources:
             local=re.split(r"[?#]",ref,maxsplit=1)[0]
             linked=file.parent / local

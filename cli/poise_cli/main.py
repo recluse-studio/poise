@@ -7,7 +7,7 @@ import sys
 from . import __version__
 from .audit import audit
 from .budget import audit_budget
-from .bundle import KIT_DIRS, sync
+from .bundle import KIT_DIRS, sync, adopt
 from .checklist import generate_checklist, verify_checklist
 from .congruence import audit_congruence
 from .copy_rewrite import rewrite_app
@@ -29,13 +29,21 @@ def main(argv=None) -> int:
     add.add_argument("--force",action="store_true",help="Replace locally edited managed files")
     for group in ("hints","retention","pixels"):
         add.add_argument("--include-"+group,action="store_true")
+    setup=commands.add_parser("adopt")
+    setup.add_argument("path",type=Path,nargs="?",default=Path.cwd())
+    setup.add_argument("--platform",required=True,choices=["ios","macos","web","godot"])
+    setup.add_argument("--profile",action="append",default=[])
+    setup.add_argument("--wordless",action="append",default=[])
+    setup.set_defaults(json=False, output=None)
     check=commands.add_parser("check",help="Check a UI, a decision brief or an adoption profile")
     check.add_argument("path",type=Path,nargs="?")
     check.add_argument("--app-dir",type=Path)
     check.add_argument("--brief",type=Path)
-    check.add_argument("--profile",choices=["wordless","app","website","general","microapp"],default="wordless")
+    check.add_argument("--profile",choices=["wordless","app","website","general","microapp"],default=None)
     check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
-    check.add_argument("--json",action="store_true")
+    formats=check.add_mutually_exclusive_group()
+    formats.add_argument("--json",action="store_true")
+    formats.add_argument("--sarif",action="store_true")
     check.add_argument("--output",type=Path)
     copy=commands.add_parser("copy",help="Find user-facing UI/UX text and rewrite it to Poise's calm writing standard")
     copy.add_argument("path",type=Path,nargs="?")
@@ -83,7 +91,10 @@ def main(argv=None) -> int:
             extras=[k for k,v in {"hint-cues":args.include_hints,"retention":args.include_retention,
                                   "pixel-icons":args.include_pixels}.items() if v]
             return sync(args.path or args.target or Path.cwd(),runtimes,extras,__version__,args.dry_run,args.force)
-        if args.command=="copy":
+        if args.command=="adopt":
+            path=args.path
+            result=adopt(path,args.platform,__version__,args.profile,args.wordless)
+        elif args.command=="copy":
             target=(args.path or Path.cwd()).absolute()
             report=rewrite_app(target,apply=args.apply,include_diff=args.diff,excludes=args.exclude)
             report["version"]=__version__
@@ -107,7 +118,7 @@ def main(argv=None) -> int:
                     else:
                         print(f"{item['path']}:{item['line']} [{rules}] (review) {item['original']!r} — {item['reason']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
-        if args.command=="budget":
+        elif args.command=="budget":
             target=(args.path or Path.cwd()).absolute()
             report=audit_budget(target,excludes=args.exclude)
             report["version"]=__version__
@@ -127,7 +138,7 @@ def main(argv=None) -> int:
                 for item in report["findings"]:
                     print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
-        if args.command=="support":
+        elif args.command=="support":
             target=(args.path or Path.cwd()).absolute()
             report=audit_support(target,excludes=args.exclude)
             report["version"]=__version__
@@ -143,7 +154,7 @@ def main(argv=None) -> int:
                 for item in report["findings"]:
                     print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
-        if args.command=="congruence":
+        elif args.command=="congruence":
             target=(args.path or Path.cwd()).absolute()
             report=audit_congruence(target,excludes=args.exclude)
             report["version"]=__version__
@@ -159,7 +170,7 @@ def main(argv=None) -> int:
                 for item in report["findings"]:
                     print(f"{item['path']}:{item['line']} [{item['severity']}:{item['rule_id']}] {item['message']} {item['detail']}")
             return 1 if (args.check and report["summary"]["findings"] > 0) else 0
-        if args.command=="audit":
+        elif args.command=="audit":
             target=(args.path or Path.cwd()).absolute()
             report=run_unified_audit(target, excludes=args.exclude, profile=args.profile)
             report["version"]=__version__
@@ -172,7 +183,7 @@ def main(argv=None) -> int:
             else:
                 print(format_unified_report(report, __version__), end="")
             return 1 if (args.check and report["summary"]["total_findings"] > 0) else 0
-        if args.command=="checklist":
+        elif args.command=="checklist":
             if args.verify:
                 result=verify_checklist(args.verify.absolute())
                 result["version"]=__version__
@@ -193,19 +204,33 @@ def main(argv=None) -> int:
             else:
                 print(md,end="")
             return 0
-        if sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
+        elif sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
             parser.error("Choose one input")
-        path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
-        if args.brief or args.profile=="general":
-            result=audit_general(path,args.platform or "web",bool(args.brief))
-        elif args.profile=="microapp":
-            if args.platform not in ("ios","macos",None):
-                parser.error("Use ios or macos for the microapp profile")
-            result=audit_app(path,args.platform or "ios")
-        elif args.profile in ("app","website"):
-            result=audit(path, app_scope=True, excludes=args.exclude)
         else:
-            result=audit(path, excludes=args.exclude)
+            path=(args.path or args.app_dir or args.brief or Path.cwd()).absolute()
+            if args.brief or args.profile=="general":
+                result=audit_general(path,args.platform or "web",bool(args.brief))
+            elif args.profile=="microapp":
+                if args.platform not in ("ios","macos",None):
+                    parser.error("Use ios or macos for the microapp profile")
+                result=audit_app(path,args.platform or "ios")
+            elif args.profile in ("app","website"):
+                result=audit(path, app_scope=True, excludes=args.exclude)
+            elif args.profile=="wordless":
+                result=audit(path, excludes=args.exclude, platform=args.platform or "ios")
+            elif path.is_file() and (path.name=="poise.ui.json" or
+                    (path.suffix==".html" and "data-poise-scene" in path.read_text())):
+                result=audit(path, excludes=args.exclude)
+            elif path.is_dir() and not (path/"poise.app.json").exists() and (path/"index.html").is_file() and "data-poise-scene" in (path/"index.html").read_text():
+                result=audit(path, excludes=args.exclude)
+            else:
+                from .application import check_app
+                if not path.exists() or path.is_symlink():
+                    raise ValueError(f"Invalid input {path}")
+                root = path if path.is_dir() else path.parent
+                profile = root/"poise.app.json"
+                config = json.loads(profile.read_text()) if profile.exists() else {}
+                result=check_app(root,config,args.platform,only=path if path.is_file() else None)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
         if args.command=="sync":
             print(f"Poise sync failed. {error}",file=sys.stderr)
@@ -213,16 +238,19 @@ def main(argv=None) -> int:
         result={"status":"fail","checks":{},"violation_count":1,
                 "violations":[{"rule_id":"INVALID_INPUT","path":str(path),"message":str(error)}]}
     result["version"]=__version__
-    data=json.dumps(result,indent=2,ensure_ascii=False)+"\n"
+    from .report import summarize, sarif
+    summarize(result)
+    as_sarif = getattr(args,"sarif",False)
+    data=json.dumps(sarif(result) if as_sarif else result,indent=2,ensure_ascii=False)+"\n"
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(data,encoding="utf-8")
-    if args.json:
+    if args.json or as_sarif:
         print(data,end="")
     else:
         print(f"Poise {__version__} | {result['status'].upper()} | {len(result['violations'])} violations")
         for problem in result["violations"]:
-            print(f"{problem['path']} [{problem['rule_id']}] {problem['message']}")
+            print(f"{problem['category']}{' (inherited)' if problem.get('inherited') else ''} {problem['path']} [{problem['rule_id']}] {problem['message']}")
     return 0 if result["status"]=="pass" else 1
 
 

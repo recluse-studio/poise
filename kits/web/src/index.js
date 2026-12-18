@@ -5,7 +5,7 @@ export {Poise as environment} from './environment.js';
 export {poise, PoiseAttention};
 
 export const mark = (id, options) => markSVG(poise, id, options);
-export const lessonHint = (elapsed, misses, chosen) => hintLevel(poise, elapsed, misses, chosen);
+export const lessonHint = (elapsed, misses, chosen, firstShownAt) => hintLevel(poise, elapsed, misses, chosen, firstShownAt);
 export const attention = mode => PoiseAttention.create(poise, mode);
 export const revisions = initial => PoiseAttention.revisions(initial);
 
@@ -37,4 +37,33 @@ export function waiting(owners, snapshot) {
   for (const [key, element] of owners) {
     element.dataset.breathe = String(snapshot.breath === key);
   }
+}
+
+// A session retains the first cue time when misses trigger it ahead of the clock.
+export function lessonSession() {
+  let chosen = false, elapsed = 0, misses = 0, wins = 0, firstShownAt = null;
+  const retired = () => wins >= poise.lesson.mastery;
+  const level = () => lessonHint(elapsed, misses, chosen && !retired(), firstShownAt);
+  function reset() {
+    elapsed = misses = 0;
+    firstShownAt = null;
+  }
+  return {
+    choose() { reset(); chosen = true; },
+    advance(ms) {
+      if (!Number.isFinite(ms) || ms < 0) throw new RangeError('Invalid lesson interval');
+      if (chosen && !retired()) elapsed += ms;
+    },
+    miss(relevant = true) {
+      if (!chosen || retired() || !relevant || level()) return;
+      if (++misses === poise.lesson.misses) firstShownAt = elapsed;
+    },
+    success(aided = false) {
+      if (chosen && !aided && !level()) wins++;
+      reset();
+    },
+    act: reset,
+    level,
+    retired
+  };
 }

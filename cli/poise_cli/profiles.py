@@ -12,7 +12,7 @@ from .bundle import load
 SYSTEM = load("spec/poise.json")
 GEOMETRY = SYSTEM["geometry"]
 MAX_SYMBOLS = 8
-MIN_TARGET_PT = {"ios": GEOMETRY["touch"], "macos": GEOMETRY["control"]}
+MIN_TARGET_PT = {"ios": 44, "macos": 28}
 
 
 def find_first(app_dir: Path, candidates: list[str]) -> Path | None:
@@ -243,14 +243,14 @@ def audit_app(app_dir: Path, platform: str) -> dict:
     elif rm_declared is True:
         checks["reduce_motion"] = "declared_true"
     else:
-        # Scan code files for reduce_motion / accessibilityReduceMotion
+        # Inspect Godot fallback declarations. Swift sources use the structural tool.
         found_rm = False
-        for ext in ("*.gd", "*.swift"):
+        for ext in ("*.gd",):
             for src in app_dir.rglob(ext):
                 if "archive" in src.parts or ".build" in src.parts:
                     continue
                 txt = src.read_text(encoding="utf-8", errors="ignore")
-                if "reduce_motion" in txt or "accessibilityReduceMotion" in txt:
+                if "reduce_motion" in txt:
                     found_rm = True
                     break
             if found_rm:
@@ -317,8 +317,8 @@ def review_brief(brief: dict, add_violation, path: str) -> None:
             add_violation("INCOMPLETE_BRIEF", f"Missing {key}", path)
 
 
-def audit_general(path: Path, platform: str, single: bool = False) -> dict:
-    """Check declared design decisions separately from implementation and human trials."""
+def audit_general(path: Path, platform: str, single: bool = False, declaration=None) -> dict:
+    """Check declared design decisions separately from source and simulated play."""
     issues = []
     checks = {"profile": "brief" if single else "general"}
     source = path.name if single else "wordless_manifest.json"
@@ -328,7 +328,7 @@ def audit_general(path: Path, platform: str, single: bool = False) -> dict:
 
     manifest = path if single else path / source
     try:
-        data = json.loads(manifest.read_text(encoding="utf-8"))
+        data = declaration if declaration is not None else json.loads(manifest.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ValueError("Expected a JSON object")
     except (OSError, ValueError) as exc:
@@ -339,6 +339,10 @@ def audit_general(path: Path, platform: str, single: bool = False) -> dict:
         review_brief(data, issue, source)
     else:
         contexts = data.get("contexts")
+        if isinstance(contexts, list):
+            keys = "mode name opening action feedback recovery breakpoint language input transfer".split()
+            contexts = [dict(zip(keys, c), version=data.get("version"))
+                        if isinstance(c, list) and len(c) == len(keys) else c for c in contexts]
         if not isinstance(contexts, list) or not contexts:
             issue("MISSING_BRIEF", "Include at least one decision under contexts")
             contexts = []
@@ -348,7 +352,50 @@ def audit_general(path: Path, platform: str, single: bool = False) -> dict:
         if data.get("reduce_motion_fallback") is not True:
             issue("REDUCE_MOTION_MISSING", "Declare the still alternative")
         controls = data.get("controls")
-        if not isinstance(controls, list) or not controls:
+        targets = data.get("targets")
+        if controls is None and isinstance(targets,dict) and targets:
+            from .measure import measure
+            checks["target_names"] = 0
+            measured = {}
+            controls = []
+            base = path.parent if single else path
+            for surface, labels in targets.items():
+                where = source+"#targets/"+surface
+                if not isinstance(labels,list) or not labels:
+                    issue("NO_CONTROLS", "Missing target names", where)
+                    continue
+                for label in labels:
+                    if not isinstance(label,str) or not label.strip():
+                        issue("MISSING_ACCESSIBLE_NAME", "Empty target name", where)
+                    checks["target_names"] += 1
+                size, origin = None, None
+                # Look in the app, then in enclosing folders up to the app's
+                # repository root. Never scan above it or a home folder.
+                folders = [base]
+                if not (base/".git").exists():
+                    for folder in base.parents:
+                        folders.append(folder)
+                        if (folder/".git").exists():
+                            break
+                    else:
+                        folders = [base]
+                for folder in folders:
+                    size, origin = measure(folder, surface, platform)
+                    if origin is not None:
+                        break
+                if size is None:
+                    issue("TARGET_SIZE_TOO_SMALL",
+                          f"Target size for {surface} could not be measured from its source", where)
+                    measured[surface] = "unmeasured"
+                    continue
+                measured[surface] = size
+                minimum = MIN_TARGET_PT.get(platform, GEOMETRY["control"])
+                if size < minimum:
+                    issue("TARGET_SIZE_TOO_SMALL",
+                          f"{surface} target size {size:g} is below {minimum} logical units", where)
+            checks["target_geometry"] = measured
+            pass
+        elif not isinstance(controls, list) or not controls:
             issue("NO_CONTROLS", "Include the controls under review")
             controls = []
         ids = set()
@@ -373,7 +420,7 @@ def audit_general(path: Path, platform: str, single: bool = False) -> dict:
                     issue("TARGET_SIZE_TOO_SMALL", f"Expected at least {minimum} logical units", where)
             if control.get("requires_confirmation") and (not isinstance(control.get("consequence"), str) or not control["consequence"].strip()):
                 issue("UNNAMED_CONSEQUENCE", "Name the object and effect before confirmation", where)
-        checks["controls_checked"] = len(controls)
+        checks["controls_checked"] = checks.get("target_names", len(controls))
         attention = data.get("attention")
         if not isinstance(attention, dict):
             issue("ATTENTION_MISSING", "Declare the attention settings")
@@ -396,3 +443,8 @@ def audit_general(path: Path, platform: str, single: bool = False) -> dict:
         "violation_count": len(issues), "checks": checks, "violations": issues,
         "scope": "Declaration only. Inspect the live activity and test transfer separately."
     }
+
+
+def pixel_claim(claim):
+    return (claim.get("applies") is True and isinstance(claim.get("evidence"), str)
+            and bool(claim["evidence"].strip()))

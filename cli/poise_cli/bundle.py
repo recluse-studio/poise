@@ -11,7 +11,7 @@ import tempfile
 LOCK = ".poise-lock.json"
 KIT_DIRS = {"web": ("kits/web", "poise-ui"), "swift": ("kits/swift", "PoiseKit"),
             "godot": ("kits/godot/addons/poise", "addons/poise")}
-COMMON = ("spec/poise.json", "spec/poise.ui.schema.json", "spec/vocabulary.json", "spec/contexts.json", "spec/crosswalk.json",
+COMMON = ("spec/traces.json", "spec/rules.json", "spec/poise.json", "spec/poise.ui.schema.json", "spec/vocabulary.json", "spec/contexts.json", "spec/crosswalk.json",
           "docs/REFERENCE.md", "docs/WRITING.md", "docs/COMPLEXITY.md", "docs/ORIENTATION.md", "docs/AUDIT_CHECKLIST.md", "docs/CLI.md", "UNIFIED_SPEC.md", "spec/SPEC.md", "LICENSE", "NOTICE.md",
           "book/index.html", "baseline/BASELINE.md", "evidence/DESIGN_SOURCES.json",
           "book/vendor/OFL-Inter.txt", "book/vendor/OFL-Libre-Bodoni.txt", "book/vendor/rough-LICENSE.txt")
@@ -168,3 +168,45 @@ def sync(root, runtimes, extras, version, dry, force):
             os.replace(temp.name,path)
     print(f"Poise {version} | {len(plan)} managed files | {len(changes)} changes | dry run {dry}")
     return 0
+
+
+def adopt(root, platform, version, profiles, scopes):
+    """Install once and capture inherited diagnostics without suppressing tool failures."""
+    from .application import BUDGET, check_app
+    if root.is_symlink():
+        raise ValueError("Refusing a symbolic link")
+    root.mkdir(parents=True,exist_ok=True)
+    root = root.resolve()
+    profile = destination(root, "poise.app.json")
+    config = json.loads(profile.read_text()) if profile.exists() else {}
+    if "baseline" in config:
+        raise ValueError("Existing baseline retained")
+    routes = {
+        "ios": ("swift", ["touch","switch","dynamic-type","sheet-dismissal"]),
+        "macos": ("swift", ["keyboard","pointer","window-resize","focus-return"]),
+        "web": ("web", ["keyboard","pointer"]),
+        "godot": ("godot", ["controller","touch"]),
+    }
+    runtime, inputs = routes[platform]
+    config["profiles"] = sorted(set(config.get("profiles",[]) + profiles + [platform]))
+    config.setdefault("inputRoutes", inputs)
+    config.setdefault("activities",[])
+    config.setdefault("surfaces",[])
+    config.setdefault("hostOwnedText",[])
+    config.setdefault("exceptions",[])
+    config.setdefault("budget",BUDGET)
+    config.setdefault("wordlessScopes",[]).extend(scopes)
+    if "decisions" not in config and "contexts" not in config:
+        for candidate in ("validation/decisions.json","Documentation/poise/validation/decisions.json"):
+            if (root/candidate).is_file():
+                config["decisions"] = candidate
+                break
+    result = check_app(root,config,platform)
+    config["baseline"] = [r["fingerprint"] for r in result["violations"]
+                          if r["category"]=="failed" and r["rule_id"] not in
+                          ("KIT_DRIFT","INVENTORY","EMPTY_SYNC","VERSION")]
+    sync(root,[runtime],[],version,False,False)
+    with tempfile.NamedTemporaryFile(dir=root,delete=False) as draft:
+        draft.write((json.dumps(config,indent=2)+"\n").encode())
+    os.replace(draft.name,profile)
+    return check_app(root,config,platform)

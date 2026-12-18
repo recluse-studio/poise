@@ -1,6 +1,6 @@
 # Taking Poise public
 
-Keep this edition private. It contains the studio’s working library, original art, an earlier film, project references and historical evidence. A public launch needs a separate selection of material and an explicit permission to use it. This is a release recommendation for US counsel to review.
+Keep this edition private. It contains the studio’s working library, original art, an earlier film, project references and historical evidence. A public launch needs a separate selection of material and an explicit permission to use it.
 
 ## Choose the offer
 
@@ -20,8 +20,8 @@ A public GitHub repository alone does not grant a general open-source license. [
 
 1. Confirm the legal owner, author credits and contributor assignments. Preserve dated sources, sketches, agreements and release hashes. Have counsel assess copyright registration for the eligible software, illustrations and writing. The US Copyright Office distinguishes protectable expression from functional logic and system design in [Circular 61](https://www.copyright.gov/circs/circ61.pdf). Exposing the interaction rules also exposes ideas others can study.
 2. Clear **Poise** and any associated mark for the intended goods, services and territories before investing in a public identity. Check similar names, relevant registries, common-law usage, software packages and domains. Decide whether to file only after review. No clearance or registration is claimed. See the USPTO’s [trademark overview](https://www.uspto.gov/trademarks/basics/what-trademark) and [clearance guidance](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks).
-3. Audit the complete distribution. The HTML embeds the research library. Swift carries it as a resource. Godot compresses it inside a script. The portable executable, Python wheel and synced copies carry the same material. A public build must replace those payloads before packaging. Review every decompressed archive, installer, screenshot, PDF, font, name, path, source link and log. Preserve the [third-party terms](../NOTICE.md).
+3. Audit the complete distribution. The HTML embeds the research library. Swift carries it as a resource. Godot compresses it inside a script. The portable executable, Python wheel and synced copies carry the same material. A public build must replace those payloads before packaging. Scan every decompressed archive, installer, screenshot, PDF, font, name, path, source link and log. Preserve the [third-party terms](../NOTICE.md).
 4. Build from an allowlist of cleared inputs in an empty checkout. Regenerate the book, native resources, CLI and archive hashes there. Use a separate public package configuration. Check the new repository, organization access, names, release signing, contact address and contribution terms. Identify the exact revision and permissions for each component.
-5. Rehearse installation from that archive with no studio access. Test the wordless entry with first-time users and with screen readers on real hardware. Review the resulting contents and terms with the owner before making any part public. Keep the private release unchanged.
+5. Rehearse installation from that archive with no studio access. Run scripted cold starts and automated platform accessibility audits. Compare the archive against its permitted file list. Keep the private release unchanged.
 
 A public demo, a public repository and a license for other studios to ship Poise are separate decisions.

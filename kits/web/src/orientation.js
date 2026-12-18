@@ -1,7 +1,10 @@
 /* The reader inlines this module and uses the same scene as consumers. */
-export function hintLevel(spec, elapsed, misses = 0, chosen = false) {
+export function hintLevel(spec, elapsed, misses = 0, chosen = false, firstShownAt = null) {
   if (!chosen) return 0;
   const {firstHint, nextHint, misses: threshold} = spec.lesson;
+  if (firstShownAt !== null) {
+    return Math.min(3, 1 + Math.floor(Math.max(0, elapsed - firstShownAt) / nextHint));
+  }
   if (elapsed < firstHint) return misses >= threshold ? 1 : 0;
   return Math.min(3, 1 + Math.floor((elapsed - firstHint) / nextHint));
 }

@@ -51,7 +51,7 @@
     },
     {
       "id": "CONFLICT-05",
-      "topic": "Zero visible prose vs. required programmatic accessibility names and human comprehension gates",
+      "topic": "Zero visible prose vs. required programmatic accessibility names and scripted comprehension checks",
       "sources": [
         "baseline:F4",
         "baseline:F5",
@@ -73,7 +73,7 @@
         "Woodland"
       ],
       "precedence": "The shared attention rules govern the interface. The activity governs direct feedback.",
-      "resolution": "Answer now. Allow 140 ms for contact, 600 ms to settle, one brightness cycle of 4 s for the oldest unresolved human choice after 2 s of quiet. No background loops for hints, saves or ordinary progress."
+      "resolution": "Answer now. Allow 140 ms for contact, 600 ms to settle, one brightness cycle of 4 s for the oldest unresolved choice after 2 s of quiet. No background loops for hints, saves or ordinary progress."
     },
     {
       "id": "CONFLICT-07",
@@ -357,7 +357,7 @@
         "unified_section": "5",
         "status": "reconciled",
         "conflict_id": "CONFLICT-05",
-        "note": "Cold-start human comprehension gate (~5 ten-year-olds + adults).",
+        "note": "Simulate cold start, immediate action and recovery.",
         "scope": "microapp"
       },
       "F5": {
@@ -413,7 +413,7 @@
         "unified_section": "5",
         "status": "reconciled",
         "conflict_id": "CONFLICT-05",
-        "note": "Fixture, pixel, runtime, and human comprehension are separate gates."
+        "note": "Fixture, pixel, runtime, and scripted comprehension are separate gates."
       },
       "WUI-R22": {
         "unified_section": "2",
@@ -514,12 +514,12 @@
       "proof": {
         "unified_section": "8",
         "status": "adopted",
-        "note": "Separate structural readiness, runtime checks, human interpretation and adoption."
+        "note": "Separate structural readiness, runtime checks, simulated transfer and adoption."
       }
     }
   },
   "profiles": {
     "general": "All activities start with the common rules. Apply practice, live, local and connected obligations at the decision boundary.",
-    "microapp": "Only the six named plans inherit the small-game limits and optional lesson clock."
+    "microapp": "Small-screen games with limited vocabulary and optional lessons inherit the small-game limits and optional lesson clock."
   }
 }

@@ -57,7 +57,7 @@ func input_received() -> void:
 
 
 func breathing_owner() -> String:
-	if busy or recording or away or reduce_motion or _ms < _quiet_at or _questions.is_empty():
+	if mode == Mode.LIVE or busy or recording or away or reduce_motion or _ms < _quiet_at or _questions.is_empty():
 		return ""
 	var key := _questions[0]
 	return key if _ms - int(_arrival[key]) >= int(Values.TIME.pause) else ""
