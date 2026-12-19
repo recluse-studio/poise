@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import json
 import os
 from pathlib import Path
 import re
@@ -52,7 +53,7 @@ WEB_OPTION_RE = re.compile(
     re.I,
 )
 WEB_GROUP_RE = re.compile(
-    r"<(?:fieldset|section|h2|h3|h4|SettingsGroup|PreferenceGroup|FormSection|TabList)\b",
+    r"<(?:fieldset|section|h2|h3|h4|SettingsGroup|SettingsSection|PreferenceGroup|FormSection|TabList)\b",
     re.I,
 )
 SWIFT_OPTION_RE = re.compile(
@@ -106,7 +107,39 @@ def _line_number(content: str, offset: int) -> int:
 
 
 def _strip_tags(fragment: str) -> str:
-    return re.sub(r"<[^>]+>", " ", fragment)
+    # Strip JSX expression blocks so code identifiers inside {...} are not counted as prose words.
+    text = fragment
+    for _ in range(6):
+        next_text = re.sub(r"\{[^{}]*\}", " ", text)
+        if next_text == text:
+            break
+        text = next_text
+    return re.sub(r"<[^>]+>", " ", text)
+
+
+def _load_budget_limits(base: Path) -> dict:
+    defaults = {
+        "maxSettingsRoutes": 8,
+        "maxTotalSettingsControls": 35,
+        "maxControlsPerSettingsView": 12,
+        "maxMenuActions": 12,
+        "skipResetCheck": [],
+    }
+    for candidate in (base / "poise.app.json", base.parent / "poise.app.json"):
+        if candidate.is_file() and not candidate.is_symlink():
+            try:
+                data = json.loads(candidate.read_text(encoding="utf-8"))
+                raw = data.get("budget")
+                if isinstance(raw, dict):
+                    for key in ("maxSettingsRoutes", "maxTotalSettingsControls", "maxControlsPerSettingsView", "maxMenuActions"):
+                        if isinstance(raw.get(key), int) and raw[key] > 0:
+                            defaults[key] = raw[key]
+                    if isinstance(raw.get("skipResetCheck"), list):
+                        defaults["skipResetCheck"] = [str(x) for x in raw["skipResetCheck"]]
+                break
+            except (OSError, ValueError):
+                pass
+    return defaults
 
 
 def _is_settings_file(path: Path, rel: str, content: str) -> bool:
@@ -266,7 +299,7 @@ def _check_swift_menus(content: str, rel: str) -> tuple[list[BudgetFinding], int
     return findings, max_actions
 
 
-def _check_menu_density(content: str, rel: str, suffix: str) -> tuple[list[BudgetFinding], int]:
+def _check_menu_density(content: str, rel: str, suffix: str, max_menu_actions: int = 12) -> tuple[list[BudgetFinding], int]:
     """Return (findings, menu_action_count) for JSX, SwiftUI, and data-driven menus."""
     findings: list[BudgetFinding] = []
     max_actions = 0
@@ -307,12 +340,12 @@ def _check_menu_density(content: str, rel: str, suffix: str) -> tuple[list[Budge
             label_click_items = len(DATA_MENU_LABEL_CLICK_RE.findall(content))
             data_items = max(id_label_items, label_click_items)
             max_actions = max(max_actions, data_items)
-            if data_items > 12:
+            if data_items > max_menu_actions:
                 findings.append(BudgetFinding(
                     path=rel,
                     line=1,
                     rule_id="MENU_FEATURE_DENSITY",
-                    severity="error" if data_items >= 20 else "warning",
+                    severity="error" if data_items >= max(20, max_menu_actions + 8) else "warning",
                     message=f"Data-driven menu defines {data_items} actions in one surface.",
                     detail="Cut superfluous commands that rarely pay rent in real use, or split distinct object menus instead of overloading one menu.",
                 ))
@@ -320,7 +353,14 @@ def _check_menu_density(content: str, rel: str, suffix: str) -> tuple[list[Budge
     return findings, max_actions
 
 
-def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> tuple[list[BudgetFinding], int]:
+def _check_settings_surface(
+    path: Path,
+    rel: str,
+    content: str,
+    suffix: str,
+    max_controls: int = 12,
+    skip_reset_check: list[str] | None = None,
+) -> tuple[list[BudgetFinding], int]:
     """Return (findings, option_control_count) for a settings surface."""
     findings: list[BudgetFinding] = []
     if not _is_settings_file(path, rel, content):
@@ -339,7 +379,7 @@ def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> 
     if controls == 0:
         return findings, 0
 
-    if controls > 12:
+    if controls > max_controls:
         findings.append(BudgetFinding(
             path=rel,
             line=1,
@@ -358,7 +398,8 @@ def _check_settings_surface(path: Path, rel: str, content: str, suffix: str) -> 
             detail="Group related options under clear task headings or trim unneeded toggles.",
         ))
 
-    if controls >= 5 and not RESET_HINT_RE.search(content):
+    skip_reset = any(rel.endswith(pat) or pat in rel for pat in (skip_reset_check or ()))
+    if controls >= 5 and not skip_reset and not RESET_HINT_RE.search(content):
         findings.append(BudgetFinding(
             path=rel,
             line=1,
@@ -435,6 +476,7 @@ def audit_budget(target: Path, excludes=None) -> dict:
     target = target.resolve(strict=True)
     base = target.parent if target.is_file() else target
 
+    limits = _load_budget_limits(base)
     findings: list[dict] = []
     files_scanned = 0
     settings_files = 0
@@ -461,12 +503,19 @@ def audit_budget(target: Path, excludes=None) -> dict:
         elif suffix in (".gd", ".tscn"):
             file_findings.extend(_check_godot_disclosure_depth(content, rel, suffix))
 
-        menu_findings, menu_actions = _check_menu_density(content, rel, suffix)
+        menu_findings, menu_actions = _check_menu_density(content, rel, suffix, limits["maxMenuActions"])
         file_findings.extend(menu_findings)
         if menu_actions > 0:
             menu_actions_by_file.append((menu_actions, rel))
 
-        settings_findings, settings_controls = _check_settings_surface(file_path, rel, content, suffix)
+        settings_findings, settings_controls = _check_settings_surface(
+            file_path,
+            rel,
+            content,
+            suffix,
+            limits["maxControlsPerSettingsView"],
+            limits["skipResetCheck"],
+        )
         file_findings.extend(settings_findings)
         if settings_controls > 0:
             settings_files += 1
@@ -480,24 +529,26 @@ def audit_budget(target: Path, excludes=None) -> dict:
     # Whole-application feature density checks (catches bloat split across dozens of files)
     total_settings_controls = sum(count for count, _ in settings_controls_by_file)
     if target.is_dir():
-        if len(settings_routes) > 8:
+        max_routes = limits["maxSettingsRoutes"]
+        max_total_controls = limits["maxTotalSettingsControls"]
+        if len(settings_routes) > max_routes:
             top_routes = ", ".join(sorted(settings_routes)[:10])
             findings.append(asdict(BudgetFinding(
                 path=".",
                 line=1,
                 rule_id="APP_SETTINGS_SPRAWL",
                 severity="error",
-                message=f"Application defines {len(settings_routes)} distinct settings sections/routes (Poise budget: <= 8).",
+                message=f"Application defines {len(settings_routes)} distinct settings sections/routes (Poise budget: <= {max_routes}).",
                 detail=f"Settings has grown into a secondary application ({top_routes}...). Audit which features pay rent in real use, fold rare options into sensible defaults, and move task-specific controls beside the work.",
             )))
-        if total_settings_controls > 35:
+        if total_settings_controls > max_total_controls:
             top_files = ", ".join(f"{path} ({count})" for count, path in sorted(settings_controls_by_file, reverse=True)[:5])
             findings.append(asdict(BudgetFinding(
                 path=".",
                 line=1,
                 rule_id="APP_SETTINGS_SPRAWL",
                 severity="error",
-                message=f"Application accumulates {total_settings_controls} option controls across {settings_files} settings views (Poise budget: <= 35).",
+                message=f"Application accumulates {total_settings_controls} option controls across {settings_files} settings views (Poise budget: <= {max_total_controls}).",
                 detail=f"Heaviest settings surfaces: {top_files}. Cut inherited or speculative toggles instead of splitting bloat across more tabs.",
             )))
 
