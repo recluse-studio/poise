@@ -13,6 +13,7 @@ from .congruence import audit_congruence
 from .copy_rewrite import rewrite_app
 from .profiles import audit_app, audit_general
 from .support import audit_support
+from .sweep import generate_sweep_pack, scaffold_host_tests, verify_sweep
 from .unified import format_unified_report, run_unified_audit
 
 
@@ -78,7 +79,16 @@ def main(argv=None) -> int:
     checklist.add_argument("--output",type=Path,help="Write generated Markdown checklist to this file")
     checklist.add_argument("--verify",type=Path,help="Verify that a completed Markdown checklist has all 8 stages checked with real evidence")
     checklist.add_argument("--json",action="store_true")
-    for sub in (check, copy, budget, support, congruence, unified, checklist):
+    sweep=commands.add_parser("sweep",help="Run a full-app Poise corner sweep: subtraction workbook, visual capture matrix, host test lock-in, and hard verification gate")
+    sweep.add_argument("path",type=Path,nargs="?")
+    sweep.add_argument("--output",type=Path,help="Directory for sweep pack (or destination file for --init-tests)")
+    sweep.add_argument("--init-tests",action="store_true",help="Scaffold host-app Poise regression gate tests (SwiftUI or Web)")
+    sweep.add_argument("--runtime",choices=["swift","web"],default=None,help="Explicit runtime for --init-tests")
+    sweep.add_argument("--force",action="store_true",help="Overwrite existing host test file with --init-tests")
+    sweep.add_argument("--verify",type=Path,help="Verify a completed sweep directory (real screenshots, checklist, host test, and 0-finding poise audit)")
+    sweep.add_argument("--app",type=Path,help="Optional app path override when running --verify")
+    sweep.add_argument("--json",action="store_true")
+    for sub in (check, copy, budget, support, congruence, unified, checklist, sweep):
         sub.add_argument("--exclude", action="append", default=[], help="Exclude matching directory or path pattern (repeatable)")
     args=parser.parse_args(argv)
     try:
@@ -203,6 +213,41 @@ def main(argv=None) -> int:
                 print(f"Poise {__version__} checklist written to {args.output}")
             else:
                 print(md,end="")
+            return 0
+        elif args.command=="sweep":
+            if args.verify:
+                result=verify_sweep(args.verify.absolute(), app_path=args.app.absolute() if args.app else None, excludes=args.exclude)
+                result["version"]=__version__
+                payload=json.dumps(result,indent=2,ensure_ascii=False)+"\n"
+                if args.json:
+                    print(payload,end="")
+                else:
+                    print(
+                        f"Poise {__version__} sweep verify | {result['status'].upper()} | "
+                        f"{result.get('verified_captures', 0)}/{result.get('total_captures', 0)} screenshots | "
+                        f"{result.get('audit_findings', 0)} audit findings | {len(result['issues'])} issues"
+                    )
+                    for issue in result["issues"]:
+                        print(f"- {issue}")
+                return 0 if result["status"]=="pass" else 1
+            target=(args.path or Path.cwd()).absolute()
+            if args.init_tests:
+                dest=scaffold_host_tests(target, runtime=args.runtime, output=args.output, force=args.force)
+                if args.json:
+                    print(json.dumps({"version": __version__, "host_test": str(dest)}, indent=2))
+                else:
+                    print(f"Poise {__version__} host regression test written to {dest}")
+                return 0
+            out_dir=(args.output or (target / "poise-sweep")).absolute()
+            manifest=generate_sweep_pack(target, out_dir, version=__version__, excludes=args.exclude)
+            if args.json:
+                print(json.dumps(manifest, indent=2, ensure_ascii=False))
+            else:
+                print(
+                    f"Poise {__version__} sweep pack written to {out_dir} | "
+                    f"{len(manifest['corners'])} corners | {len(manifest['subtraction_candidates'])} subtraction candidates | "
+                    f"{len(manifest['required_captures'])} required screenshots"
+                )
             return 0
         elif sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
             parser.error("Choose one input")

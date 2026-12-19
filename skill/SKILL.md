@@ -57,11 +57,13 @@ When asked to review, build, or validate an app's first-run orientation, onboard
 Validation scripts are the floor, not the ceiling. Every Poise adoption or review pass requires **both** the unified automated audit and the 8-stage surface-by-surface Markdown checklist (`docs/AUDIT_CHECKLIST.md`):
 
 ```sh
-poise checklist path/to/app --output poise-audit-checklist.md
+poise sweep path/to/app --output poise-sweep
+poise sweep path/to/app --init-tests
 poise audit path/to/app --check
+poise sweep --verify poise-sweep
 ```
 
-1. **Generate and walk the 8-stage checklist (`poise checklist`):** `poise checklist path/to/app --output poise-audit-checklist.md` discovers every UI surface in the app (Settings, Sidebars/Rails/Toolbars, Menus/Popovers/Sheets, Orientation/Help, and Workspace views) and builds an 8-stage Markdown inspection file. Work through Stages 1–8 in order, inspecting every listed surface in both code and rendered output/screenshots, fixing issues at their source, and replacing every `> TODO:` block with concrete observed evidence. Never leave blank checkmarks or placeholder evidence.
+1. **Generate and walk the full-app sweep (`poise sweep`):** `poise sweep path/to/app --output poise-sweep` discovers every primary and hidden secondary surface (context menus, menu bar commands, sheets, popovers, alerts, permission prompts, error banners, empty states, and raw settings), builds a subtraction-first `SWEEP_PLAN.md`, generates the 8-stage `poise-audit-checklist.md`, and defines the required visual capture matrix (`normal`, `narrow`, `large-text`, `empty`, `settings`, `menus`, `overlays`). Cut low-value options *before* styling, replace raw surfaces with Poise primitives, capture every required screenshot, and scaffold the host-app regression gate with `poise sweep path/to/app --init-tests` so future changes cannot drift back.
 2. **Pass the automated floor (`poise audit --check`):** `poise audit` runs all five enforcement domains together — Wordless Surfaces & Motion (`check --profile app`), Feature Density, Menus & Settings Budget (`budget`), Orientation & In-App Support (`support`), Calm UI/UX Copy (`copy`), and UI Congruence & Alignment (`congruence`) — and prints a `fix:` action for every finding. Do not skip domains, dismiss warnings, or claim Poise passed while `poise audit --check` exits non-zero. Fix every finding at its source:
 
 - **Density & settings:** cut superfluous options, flatten ellipsis/More overflow menus, and add one-step reset paths where multiple settings remain.
@@ -70,9 +72,11 @@ poise audit path/to/app --check
 - **UI congruence & alignment:** align settings views with Poise surfaces/tokens (`PoiseSurface`, `PoiseTileStyle`, `PoiseMark`, `--poise-*`), keep sidebar/rail chrome consistent instead of pairing bare icons with text-heavy ellipsis menus, and keep interactive targets at >= 44pt (60pt touch).
 - **Wordless scenes:** run `poise check .` on the synced project and `poise check --profile wordless path/to/scene --json` on dedicated wordless screens. In mixed HTML, mark its root with `data-poise-wordless`. For a native view, include the control and state inventory in `poise.ui.json` next to the implementation.
 
-3. **Verify the completed checklist before reporting done:**
+3. **Verify the completed sweep and checklist before reporting done:**
 
 ```sh
+poise sweep --verify poise-sweep
+# Or standalone checklist verification:
 poise checklist --verify poise-audit-checklist.md
 ```
 
