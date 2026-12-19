@@ -1,5 +1,8 @@
 # Poise · Orientation & In-App Support
 
+> **Superseding update (Dec 18, 2026):** See [ORIENTATION_AND_STORY.md](./ORIENTATION_AND_STORY.md) and [APP_ENFORCEMENT.md](./APP_ENFORCEMENT.md). The wordless-only rule is explicitly superseded for orientation (wordless by default, calm <=8-word fallback when silence fails, mandatory 60 s cold-start verification) and story/framing (sparse, elegant prose allowed and expected), and every Recluse Studio app (games, tools, utilities, microapps, iOS & macOS) must use the universal one-thumb corner control.
+
+
 Edition 3.0.1 · 2026-12-15 · Recluse Studio
 
 A good tool welcomes someone by letting them begin, not by locking them behind a slide deck. When they hit an unfamiliar control or an unexpected error ten minutes later, help should answer right beside the work without wiping their draft or throwing a chat bubble across the screen. This standard extends Poise’s wordless opening into a complete orientation and in-app support system, joining the [Poise design standard](../UNIFIED_SPEC.md), the [writer’s guide](WRITING.md), the [information and settings budget](COMPLEXITY.md), and the [agent skill](../skill/SKILL.md). The supporting empirical citations and evidence boundaries live in the repository’s research dossier (`research/research/2026-12-15-orientation-and-in-app-support.md`).
