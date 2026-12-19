@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "PoiseKit", targets: ["PoiseKit"])
     ],
     targets: [
-        .target(name: "PoiseKit", resources: [.copy("Poise.html")]),
+        .target(name: "PoiseKit", resources: [.copy("Poise.html"), .copy("Fonts")]),
         .testTarget(name: "PoiseKitTests", dependencies: ["PoiseKit"])
     ]
 )

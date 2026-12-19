@@ -203,7 +203,7 @@ public struct PoiseFirstRunView: View {
     private var button: some View {
         Button(action: onDismiss) {
             Text(presentation.buttonTitle(for: content))
-                .font(.headline)
+                .font(PoiseSerif.font(.headline))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Color.poiseGround)
                 .padding(.horizontal, gap)
@@ -242,11 +242,11 @@ struct PoiseFirstRunText: View {
     var body: some View {
         VStack(alignment: .leading, spacing: gutter) {
             Text(content.appName)
-                .font(.largeTitle.weight(.semibold))
+                .font(PoiseSerif.font(.largeTitle))
                 .foregroundStyle(Color.poiseBone)
                 .accessibilityAddTraits(.isHeader)
             Text(content.summary)
-                .font(.title3)
+                .font(PoiseSerif.font(.title3))
                 .foregroundStyle(Color.poiseBone)
             VStack(alignment: .leading, spacing: gap) {
                 ForEach(Array(content.steps.enumerated()), id: \.offset) { index, step in
@@ -255,7 +255,7 @@ struct PoiseFirstRunText: View {
                             .font(.body.monospacedDigit().weight(.semibold))
                             .foregroundStyle(secondary)
                         Text(step)
-                            .font(.body)
+                            .font(PoiseSerif.font(.body))
                             .foregroundStyle(secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }

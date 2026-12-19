@@ -5,6 +5,32 @@ import UIKit
 
 // MARK: - Universal One-Thumb Corner Control (Games, Tools, Utilities & Microapps)
 
+private struct PoiseHapticsEnabledKey: EnvironmentKey {
+    /// Poise UNIFIED_SPEC: optional interface vibration starts off; an app opts in from its Haptics setting.
+    static let defaultValue = false
+}
+
+public extension EnvironmentValues {
+    /// The app's Haptics setting, as the Poise corner control sees it. Off unless the app sets it.
+    /// Apps pass their own setting with `.poiseHapticsEnabled(settings.hapticsOn)`.
+    var poiseHapticsEnabled: Bool {
+        get { self[PoiseHapticsEnabledKey.self] }
+        set { self[PoiseHapticsEnabledKey.self] = newValue }
+    }
+}
+
+public extension View {
+    /// Tells Poise controls (the corner control) whether the app's Haptics setting is on.
+    func poiseHapticsEnabled(_ enabled: Bool) -> some View { environment(\.poiseHapticsEnabled, enabled) }
+}
+
+/// Pure rule for every haptic the corner control can play.
+public enum PoiseCornerHaptics {
+    public enum Event: CaseIterable, Sendable { case actionTap, secondRowOpened, secondRowClosed }
+    /// A haptic plays only when the app's Haptics setting is on.
+    public static func shouldPlay(_ event: Event, hapticsEnabled: Bool) -> Bool { hapticsEnabled }
+}
+
 /// Dominant-thumb placement for the universal Recluse Studio corner control.
 public enum PoiseHandedness: String, Codable, CaseIterable, Sendable {
     case right
@@ -85,6 +111,13 @@ public enum PoiseCornerLayout {
         isTouch ? PoiseSpacing.touch : PoiseSpacing.control
     }
 
+    /// The flick-up handle (CC-5 tap alternative). The drawn capsule and its strip stay small; only the hit area grows.
+    public static let handleVisualHeight: CGFloat = 24
+    /// Invisible hit-area height: the CC-3 floor, 60 pt on touch and 44 pt for pointer.
+    public static func handleHitHeight(isTouch: Bool) -> CGFloat { max(targetSize(isTouch: isTouch), PoiseSpacing.control) }
+    /// Invisible hit-area minimum width: the same floor.
+    public static func handleHitWidth(isTouch: Bool) -> CGFloat { max(targetSize(isTouch: isTouch), PoiseSpacing.control) }
+
     /// Orders actions so index 0 (the highest-frequency action) sits closest to the outer thumb corner.
     /// For right-thumb placement, index 0 is rightmost; for left-thumb placement, index 0 is leftmost.
     public static func ordered(_ actions: [PoiseCornerAction], handedness: PoiseHandedness) -> [PoiseCornerAction] {
@@ -100,6 +133,7 @@ public enum PoiseCornerLayout {
 public struct PoiseCornerControl: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.poiseHapticsEnabled) private var hapticsEnabled
 
     @Binding public var handedness: PoiseHandedness
     public let primaryActions: [PoiseCornerAction]
@@ -175,13 +209,17 @@ public struct PoiseCornerControl: View {
                 Button {
                     setSecondRow(open: !isSecondRowOpen)
                 } label: {
+                    let hitHeight = PoiseCornerLayout.handleHitHeight(isTouch: isTouch)
+                    let grow = max(0, hitHeight - PoiseCornerLayout.handleVisualHeight)
                     HStack(spacing: PoiseSpacing.step) {
                         Capsule()
                             .fill(Color.poiseBone.opacity(isSecondRowOpen ? 0.85 : 0.42))
                             .frame(width: 28, height: 3)
                     }
-                    .frame(minWidth: PoiseSpacing.control, minHeight: 24)
-                    .contentShape(Rectangle())
+                    .frame(minWidth: PoiseCornerLayout.handleHitWidth(isTouch: isTouch))
+                    .frame(height: PoiseCornerLayout.handleVisualHeight)
+                    // Larger invisible hit area, grown upward only so it never covers the primary row below.
+                    .contentShape(HandleHitShape(growUp: grow))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(isSecondRowOpen ? "Hide options row" : "Show options row"))
@@ -263,11 +301,12 @@ public struct PoiseCornerControl: View {
     private func setSecondRow(open: Bool) {
         guard isSecondRowOpen != open else { return }
         isSecondRowOpen = open
-        triggerHaptic()
+        triggerHaptic(open ? .secondRowOpened : .secondRowClosed)
     }
 
-    private func triggerHaptic() {
-        #if canImport(UIKit)
+    private func triggerHaptic(_ event: PoiseCornerHaptics.Event = .actionTap) {
+        guard PoiseCornerHaptics.shouldPlay(event, hapticsEnabled: hapticsEnabled) else { return }
+        #if os(iOS)
         let generator = UIImpactFeedbackGenerator(style: .light)
         generator.impactOccurred()
         #endif
@@ -318,5 +357,13 @@ public struct PoiseCornerControlDemo: View {
                 }
             }
         }
+    }
+}
+
+/// The handle's hit shape: the drawn strip plus growUp points above it. Invisible; layout is unchanged.
+struct HandleHitShape: Shape {
+    let growUp: CGFloat
+    func path(in rect: CGRect) -> Path {
+        Path(CGRect(x: rect.minX, y: rect.minY - growUp, width: rect.width, height: rect.height + growUp))
     }
 }
