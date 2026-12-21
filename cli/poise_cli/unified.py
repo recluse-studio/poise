@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .audit import audit as audit_wordless
 from .budget import audit_budget
+from .contracts import audit_contracts
 from .congruence import audit_congruence
 from .copy_rewrite import rewrite_app
 from .support import audit_support
@@ -92,6 +93,7 @@ def run_unified_audit(target: Path, excludes=None, profile: str = "app") -> dict
         },
     }
 
+    audit_contracts(target, domains)
     total_findings = sum(d["findings_count"] for d in domains.values())
     total_errors = sum(
         1

@@ -1,4 +1,4 @@
-# Poise 3.0.1 · Reference
+# Poise 3.1.0 · Reference
 
 Generated from the [source](../spec/poise.json). The [design standard](../UNIFIED_SPEC.md) describes when to use each value.
 

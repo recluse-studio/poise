@@ -261,6 +261,8 @@ public struct PoiseCornerControl: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(item.label))
                 .accessibilityAddTraits(.isButton)
+                // The action's id, so assistive tools and an app's own tests can find it.
+                .accessibilityIdentifier(item.id)
             }
         }
         .padding(PoiseSpacing.step)

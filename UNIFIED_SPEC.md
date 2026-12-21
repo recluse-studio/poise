@@ -1,6 +1,6 @@
 # Poise · One system for games and tools
 
-Edition 3.0.1 · 2026-12-13 · Recluse Studio
+Edition 3.1.0 · 2026-12-21 · Recluse Studio
 
 **Give the person a place to act, let them see what changed and leave a way back.** Keep the work in the centre. Protect the next input. Make the first attempt safe enough to teach through use. Speak plainly before consequences the person cannot infer.
 

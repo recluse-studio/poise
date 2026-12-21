@@ -1,6 +1,6 @@
 # The Poise command
 
-The portable executable contains the checker, skill, reference and all three runtime kits. It needs Python 3.11 or newer. Use `python3 poise --version` on a system that does not preserve executable permissions. In a source checkout use `bin/poise` or install the checkout with `python3 -m pip install .` in a virtual environment.
+The portable executable contains the checker, skill, reference, live gallery, and all four runtime kits (Web/React, SwiftUI, Godot, and Rust GUI/TUI). It needs Python 3.11 or newer. Use `python3 poise --version` on a system that does not preserve executable permissions. In a source checkout run `python3 tools/install_local.py` to link `poise` into `~/.local/bin/poise` and install the agent skill globally, use `bin/poise`, or install the checkout with `python3 -m pip install .` in a virtual environment.
 
 ## Install a kit
 
@@ -10,14 +10,15 @@ poise sync . --runtime web
 poise check .
 ```
 
-Choose `--runtime web`, `swift`, `godot` or `all`. The default installs all three. Pass `--version` to require an exact edition. The command uses its own embedded bytes and never fetches a different edition. The target directory must already exist.
+Choose `--runtime web`, `swift`, `godot`, `rust`, or `all`. The default installs all four. Pass `--version` to require an exact edition. The command uses its own embedded bytes and never fetches a different edition. The target directory must already exist.
 
 | Delivered material | Location in the receiving project |
 | --- | --- |
-| Web package | `poise-ui/` |
+| Web & React package | `poise-ui/` |
 | Local Swift package | `PoiseKit/` |
 | Godot addon | `addons/poise/` |
-| Reference, design book and terms | `poise/` |
+| Rust GUI & TUI crate | `poise-rust/` |
+| Reference, gallery, design book and terms | `poise/` |
 | Portable agent instructions | `.agents/skills/poise/SKILL.md` |
 | Version, selection and file digests | `.poise-lock.json` |
 
@@ -43,7 +44,7 @@ For a native view add `poise.ui.json` beside the source. The generated [JSON Sch
 
 ```json
 {
-  "version": "3.0.1",
+  "version": "3.1.0",
   "visible_ui_strings": [],
   "reduce_motion_fallback": true,
   "controls": [
@@ -67,6 +68,10 @@ Exit 0 means the selected checks passed. Violations exit 1. Invalid arguments or
 
 ```sh
 poise sweep path/to/app --output poise-sweep
+poise sweep --capture poise-sweep --url http://127.0.0.1:4173 --states states.json
+poise sweep --capture poise-sweep --native path/to/native-captures
+poise sweep path/to/tui --interface tui --output poise-sweep
+poise sweep --capture poise-sweep --terminal path/to/frames
 poise sweep path/to/app --init-tests
 poise sweep --verify poise-sweep
 poise checklist path/to/app --output poise-audit-checklist.md
@@ -85,11 +90,11 @@ poise congruence path/to/app --json
 poise congruence path/to/app --check
 ```
 
-`poise sweep` runs a complete, corner-to-corner alignment sweep on an application. `poise sweep path/to/app --output poise-sweep` discovers hidden secondary surfaces (context menus, menu bar commands, sheets, popovers, alerts, permission prompts, error banners, empty states, and raw non-Poise settings), emits a subtraction-first `SWEEP_PLAN.md`, generates `poise-audit-checklist.md`, and creates `sweep-manifest.json` with a required visual capture matrix (normal, narrow width, large text, empty state, settings, menus, overlays). `poise sweep path/to/app --init-tests` scaffolds a host-app regression test (`PoiseSweepGateTests.swift` or `poise-sweep.test.mjs`) that locks Poise budgets and `poise audit --check` into the app's own test suite. `poise sweep --verify poise-sweep` exits 0 only when every required screenshot is a real image file on disk, the 8-stage checklist passes verification, the host regression test exists, and live `poise audit` reports 0 findings. `poise checklist` pairs with `poise audit` to enforce the [8-stage application audit checklist](AUDIT_CHECKLIST.md). Running `poise checklist path/to/app --output poise-audit-checklist.md` discovers every UI surface in the app (Settings, Sidebars/Rails/Toolbars, Menus/Popovers/Sheets, Orientation/Help, and Workspace views) and embeds the baseline `poise audit` summary so the agent checks every screen in code and on screen. `poise checklist --verify poise-audit-checklist.md` exits 1 if any stage is missing, any checkbox is unchecked, or any stage's `Evidence:` block is blank or still holds a placeholder. `poise audit` is the default whole-app command for agents and CI. It runs all five checks together — scoped wordless/motion (`check --profile app`), feature density and settings budget (`budget`), orientation and support (`support`), calm copy (`copy`), and UI congruence and alignment (`congruence`) — skips vendored libraries (such as MathJax or `vendor/`), and exits 1 with `--check` whenever any finding remains. `poise copy` scans user-facing text and notifications against the [writer’s guide](WRITING.md), rewrites clear anti-patterns safely with `--apply`, and flags vague disclosures, implementation jargon, and settings prose walls for review. `poise budget` audits web, SwiftUI, and Godot menus, ellipsis overflow menus, disclosures, onboarding flows, and settings views against the [information and settings budget](COMPLEXITY.md). `poise support` audits onboarding, buried Help entries, hover-only tooltips (including SwiftUI `.help()`), work preservation, and diagnostic exports against the [orientation and in-app support standard](ORIENTATION.md). `poise congruence` checks that settings views adopt Poise surfaces/tokens, sidebars do not split between bare icons and text-heavy ellipsis menus, and interactive controls keep Poise’s 44pt target alignment.
+`poise sweep` runs a complete, corner-to-corner alignment sweep on an application (GUI or TUI). `poise sweep path/to/app --output poise-sweep` discovers hidden secondary surfaces (context menus, menu bar commands, sheets, popovers, alerts, permission prompts, error banners, empty states, and raw non-Poise settings), emits a subtraction-first `SWEEP_PLAN.md`, generates `poise-audit-checklist.md`, and creates `sweep-manifest.json` with a required capture matrix (normal, narrow width, large text, empty state, settings, menus, overlays). `poise sweep --capture poise-sweep` automatically captures and measures rendered states—using Chromium for local web URLs (`--url` + `--states`), measured PNG/accessibility-tree pairs for native SwiftUI/Godot/egui runs (`--native`), or plain-text cell bounds and focus markers for terminal TUIs (`--interface tui --terminal`). It checks hit-target floors, text clipping, contrast, and named accessibility nodes, rejecting blank or repeated captures. `poise sweep path/to/app --init-tests` scaffolds a host-app regression gate (`SwiftUI`, `Web`, `Godot`, or `Rust`) that locks Poise budgets and `poise audit --check` into the app's own test suite. `poise sweep --verify poise-sweep` exits 0 only when every required capture is measured and clear, the 8-stage checklist passes verification, the sweep plan is checked off, the host regression test exists, and live `poise audit` reports 0 findings. `poise checklist` pairs with `poise audit` to enforce the [8-stage application audit checklist](AUDIT_CHECKLIST.md). Running `poise checklist path/to/app --output poise-audit-checklist.md` discovers every UI surface in the app (Settings, Sidebars/Rails/Toolbars, Menus/Popovers/Sheets, Orientation/Help, and Workspace views) and embeds the baseline `poise audit` summary so the agent checks every screen in code and on screen. `poise checklist --verify poise-audit-checklist.md` exits 1 if any stage is missing, any checkbox is unchecked, or any stage's `Evidence:` block is blank or still holds a placeholder. `poise audit` is the default whole-app command for agents and CI. It runs all five checks together — scoped wordless/motion (`check --profile app`), feature density and settings budget (`budget`), orientation and support (`support`), calm copy (`copy`), and UI congruence and alignment (`congruence`) — skips vendored libraries (such as MathJax or `vendor/`) and test-harness folders, and exits 1 with `--check` whenever any finding remains. `poise copy` scans user-facing text and notifications against the [writer’s guide](WRITING.md), rewrites clear anti-patterns safely with `--apply`, and flags vague disclosures, implementation jargon, and settings prose walls for review. `poise budget` audits web, SwiftUI, Godot, and Rust menus, ellipsis overflow menus, disclosures, onboarding flows, and settings views against the [information and settings budget](COMPLEXITY.md). `poise support` audits onboarding, buried Help entries, hover-only tooltips (including SwiftUI `.help()`), work preservation, and diagnostic exports against the [orientation and in-app support standard](ORIENTATION.md). `poise congruence` checks that settings views adopt Poise surfaces/tokens, sidebars do not split between bare icons and text-heavy ellipsis menus, and interactive controls keep Poise’s 44pt target alignment.
 
 ## Adopt an application
 
-Run `poise adopt . --platform ios --profile text-first --profile connected` for a writing app or `poise adopt . --platform macos --profile productivity` for a desktop tool. Use `--platform godot --profile game --profile live --wordless 'opening/*.gd'` for a live game. Adoption installs the selected kit, creates poise.app.json and records existing findings separately from exceptions. A second adoption refuses to replace the baseline.
+Run `poise adopt . --platform ios --profile text-first --profile connected` for a writing app, `poise adopt . --platform macos --profile productivity` for a desktop tool, `poise adopt . --platform godot --profile game --profile live --wordless 'opening/*.gd'` for a live game, or `poise adopt . --platform rust` / `--platform gui` / `--platform tui` for a Rust desktop or terminal app. Adoption installs the selected kit, creates `poise.app.json` and records existing findings separately from exceptions. A second adoption refuses to replace the baseline.
 
 A mixed project can use this configuration.
 

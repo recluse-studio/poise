@@ -149,7 +149,7 @@ struct WorkspaceView: View {
             self.assertEqual(res_fake["status"], "fail")
             self.assertTrue(any("not a valid image" in i.lower() for i in res_fake["issues"]))
 
-            # Now write real PNG headers (>= 1KB) for all required captures and complete checklist
+            # The old gate accepted a header plus zeroes. Completing the checklist cannot rescue it.
             valid_png = b"\x89PNG\r\n\x1a\n" + (b"\x00" * 1200)
             for cap in manifest["required_captures"]:
                 (out_dir / cap["screenshot"]).write_bytes(valid_png)
@@ -164,9 +164,10 @@ struct WorkspaceView: View {
             )
             checklist_path.write_text(completed, encoding="utf-8")
 
-            res_pass = verify_sweep(out_dir)
-            self.assertEqual(res_pass["status"], "pass", msg=f"Unexpected issues: {res_pass['issues']}")
-            self.assertEqual(res_pass["issues"], [])
+            fake = verify_sweep(out_dir)
+            self.assertEqual(fake["status"], "fail")
+            self.assertEqual(fake["verified_captures"], 0)
+            self.assertTrue(any("screenshot" in i.lower() for i in fake["issues"]))
 
     def test_stage3_cli_sweep_subcommand_end_to_end(self):
         from poise_cli.main import main

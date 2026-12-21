@@ -1,26 +1,31 @@
 /* Poise · App UI primitives (Room, Rail, Toolbar, Settings, Confirmations, Notices, Empty States). */
 .poise .poise-room {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 280px;
+  grid-template-columns: var(--rail, 0px) minmax(0, 1fr) var(--detail, 0px);
   min-height: 100%;
   background: var(--poise-ground);
   color: var(--poise-ink);
 }
-@media (max-width: 999px) {
-  .poise .poise-room {
-    grid-template-columns: 220px minmax(0, 1fr);
-  }
-  .poise .poise-room > [data-poise-detail] {
-    display: none;
-  }
+.poise .poise-room-frame { container: poise-room / inline-size; min-width: 0; }
+.poise .poise-room > * { min-width: 0; overflow-wrap: anywhere; }
+.poise .poise-room > [data-poise-rail] { grid-column: 1; }
+.poise .poise-room > .poise-room-main { grid-column: 2; }
+.poise .poise-room > [data-poise-detail] { grid-column: 3; }
+.poise .poise-room:has(> [data-poise-rail]) { --rail: 240px; }
+.poise .poise-room:has(> [data-poise-detail]) { --detail: 280px; }
+.poise .poise-room-switches { display: flex; flex-wrap: wrap; gap: 4px; }
+.poise .poise-room-switches > button { display: none; }
+@container poise-room (width < 1000px) {
+  .poise .poise-room:has(> [data-poise-detail]) { --detail: 0px; }
+  .poise .poise-room > [data-poise-detail] { grid-column: 1 / -1; }
+  .poise .poise-room > [data-poise-detail][data-open=false] { display: none; }
+  .poise .poise-room-switches > [data-switch=detail] { display: inline-flex; }
 }
-@media (max-width: 680px) {
-  .poise .poise-room {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .poise .poise-room > [data-poise-rail] {
-    display: none;
-  }
+@container poise-room (width <= 680px) {
+  .poise .poise-room:has(> [data-poise-rail]) { --rail: 0px; }
+  .poise .poise-room > [data-poise-rail] { grid-column: 1 / -1; }
+  .poise .poise-room > [data-poise-rail][data-open=false] { display: none; }
+  .poise .poise-room-switches > [data-switch=rail] { display: inline-flex; }
 }
 
 .poise .poise-rail {
@@ -41,6 +46,7 @@
 .poise .poise-toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   min-height: var(--poise-touch);
@@ -72,7 +78,7 @@
 }
 .poise .poise-settings-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
   align-items: center;
   gap: 20px;
   min-height: var(--poise-target);
@@ -86,6 +92,7 @@
 .poise .poise-reset-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 20px;
   padding: 12px 16px;
@@ -115,6 +122,7 @@
 }
 .poise .poise-confirmation-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px;
   margin-top: 4px;
@@ -128,6 +136,7 @@
 .poise .poise-notice {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
@@ -156,3 +165,105 @@
   background: transparent;
   color: var(--poise-ink);
 }
+
+.poise :is(.poise-rail, .poise-toolbar, .poise-menu, .poise-panel, .poise-settings-page,
+           .poise-notice, .poise-empty-state, .poise-confirmation) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.poise .poise-rail { height: 100%; gap: var(--poise-step); }
+.poise .poise-rail :is(.poise-row,.poise-help-entry) { justify-content: flex-start; padding-inline: 12px; width: 100%; }
+.poise .poise-toolbar-actions { min-width: 0; flex-wrap: wrap; }
+.poise .poise-mark { display: inline-flex; color: inherit; flex: none; }
+.poise .poise-panel { padding: 20px; }
+.poise .poise-section-header, .poise .poise-settings-page h1,
+.poise .poise-confirmation h2, .poise .poise-empty-state h2 {
+  font: 400 1.6em/1.25 var(--poise-reading);
+  margin: 0;
+  color: var(--poise-bone);
+}
+.poise .poise-field { display: grid; gap: 8px; min-width: 0; }
+.poise .poise-disclosure > summary { min-height: var(--poise-target); padding-block: 12px; }
+.poise .poise-menu-anchor { min-width: 0; }
+.poise .poise-menu-anchor > .poise-menu {
+  position: fixed;
+  z-index: 100;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 16px);
+  overflow: auto;
+}
+.poise .poise-menu > button { justify-content: start; border-radius: var(--poise-key); background: transparent; }
+.poise .poise-confirmation:is(dialog) {
+  border: 0;
+  min-width: 0;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  color: var(--poise-ink);
+  margin: auto;
+  overflow: auto;
+}
+.poise .poise-confirmation:is(dialog)::backdrop { background: #070709ba; }
+.poise .poise-confirmation:is(dialog):not([open]) { display: none; }
+.poise .poise-confirmation p, .poise .poise-empty-state p { margin: 0; }
+.poise .poise-confirmation p + p { margin-top: 8px; }
+.poise .poise-settings-section {
+  min-width: 0; margin: 0; border: 0;
+  container: poise-section / inline-size;
+}
+.poise .poise-settings-section legend {
+  float: left;
+  padding: 4px;
+  font: 400 1.2em/1.4 var(--poise-reading);
+  color: var(--poise-bone);
+}
+.poise .poise-settings-row :is(input,select) { margin: 0; min-width: 0; max-width: 100%; min-height: var(--poise-target); }
+.poise .poise-settings-row select { background: var(--poise-rise); width: auto; }
+.poise .poise-settings-row [type=checkbox] {
+  appearance: none;
+  width: var(--poise-target); height: var(--poise-target);
+  background: var(--poise-ground); border-radius: var(--poise-field);
+  cursor: pointer; display: grid; place-items: center;
+}
+.poise .poise-settings-row [type=checkbox]::before {
+  content: ''; width: 16px; height: 16px; border: 1.5px solid var(--poise-ink); border-radius: 4px;
+}
+.poise .poise-settings-row [type=checkbox]:checked::before {
+  height: 7px; width: 15px; border-width: 0 0 2px 2px; transform: rotate(-45deg); border-radius: 0;
+}
+.poise .poise-slider { display: flex; gap: 8px; align-items: center; font: inherit; min-width: 0; }
+.poise .poise-slider input { flex: 1; }
+.poise .poise-slider span { flex: none; }
+@container poise-section (width < 26em) {
+  .poise .poise-settings-row:not(:has(> input[type=checkbox])) { grid-template-columns: 1fr; gap: 4px; }
+}
+.poise .poise-corner {
+  position: absolute;
+  inset: auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;
+  display: grid; gap: var(--poise-step); touch-action: none;
+  background: color-mix(in srgb, var(--poise-lift) 94%, transparent);
+  padding: var(--poise-step); border-radius: var(--poise-panel);
+  box-shadow: 0 0 0 1px var(--poise-rise);
+  max-width: calc(100% - 24px);
+}
+.poise .poise-corner[data-hand=left] { right: auto; left: max(12px,env(safe-area-inset-left)); }
+.poise .poise-corner > div:not([hidden]) { display: flex; flex-wrap: wrap; flex-direction: row-reverse; justify-content: flex-start; gap: var(--poise-step); }
+.poise .poise-corner[data-hand=left] > div { flex-direction: row; }
+@media (forced-colors: active) {
+  .poise .poise-settings-row [type=checkbox] { appearance: auto; }
+  .poise .poise-settings-row [type=checkbox]::before { content: none; }
+  .poise :is(.poise-menu,dialog.poise-confirmation,.poise-corner) { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poise :where(.poise-room,.poise-settings-page,.poise-corner,.poise-confirmation,.poise-menu) * {
+    transition: none; animation: none;
+  }
+}
+
+.poise .poise-rail .poise-row[aria-current=page] {
+  background: linear-gradient(90deg,var(--poise-rise),transparent);
+  color: var(--poise-bone);
+  box-shadow: inset 2px 0 var(--poise-mid);
+}
+.poise .poise-glyph { min-width: var(--poise-target); min-height: var(--poise-target); }
+.poise .poise-orientation { border-radius: inherit; }

@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Poise 3.0.1 wordless controls",
+  "title": "Poise 3.1.0 wordless controls",
   "type": "object",
   "properties": {
     "version": {
-      "const": "3.0.1"
+      "const": "3.1.0"
     },
     "visible_ui_strings": {
       "const": []

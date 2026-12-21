@@ -6,8 +6,10 @@ import os
 from pathlib import Path
 import re
 
+from .sources import RUST_OPTIONS
+
 SKIP_DIRS = frozenset({
-    ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
+    ".git", ".hg", ".svn", "node_modules", "target", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
     ".next", ".nuxt", "DerivedData", "Pods", "__tests__", "__mocks__",
     "fixtures", "e2e", "playwright", "Archive", "archive", "MathJax",
@@ -16,7 +18,7 @@ SKIP_DIRS = frozenset({
 TEST_FILE_RE = re.compile(r"(?:\.(?:test|spec|stories|mock|mocks)\.[^.]+$|(?:^|_)tests?\.[^.]+$)", re.I)
 SUPPORTED_SUFFIXES = frozenset({
     ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
-    ".swift", ".gd", ".tscn",
+    ".swift", ".rs", ".gd", ".tscn",
 })
 
 SETTINGS_VIEW_PATH_RE = re.compile(r"(?:Settings|Preferences).*View\.(?:swift|tsx|jsx)$|(?:Settings|Preferences)\.(?:swift|tsx|jsx)$", re.I)
@@ -24,7 +26,7 @@ SETTINGS_VIEW_SYMBOL_RE = re.compile(r"\b(?:struct|function|const)\s+[A-Z]\w*(?:
 SIDEBAR_PATH_RE = re.compile(r"(?:Sidebar|Rail|NavigationBar|Drawer|Toolbar)", re.I)
 
 POISE_TOKEN_RE = re.compile(
-    r"\b(?:PoiseSurface|PoiseTileStyle|PoiseMark|PoiseOrientation|PoiseKit|PoiseTheme|PoiseTokens"
+    r"\b(?:poise_ui|PoiseTerminal|PoiseApp|PoiseCornerControl|PoiseButton|PoiseFirstRun|PoiseSurface|PoiseTileStyle|PoiseMark|PoiseOrientation|PoiseKit|PoiseTheme|PoiseTokens"
     r"|PoisePanel|PoiseRoomLayout|PoiseSectionHeader|PoiseButtonStyle|PoiseField|PoiseDisclosure"
     r"|PoiseSettingsPage|PoiseSettingsSection|PoiseSettingsRow|PoiseToggleRow|PoisePickerRow|PoiseSliderRow|PoiseActionRow|PoiseResetBar"
     r"|PoiseRail|PoiseSidebarRow|PoiseMenu|PoiseToolbar"
@@ -75,6 +77,7 @@ def iter_target_files(root: Path, excludes=None):
             if d not in SKIP_DIRS
             and not d.startswith(".")
             and not d.lower().startswith(("archive", "final-submission", "new-build-"))
+            and not d.lower().endswith(("tests", "uitests", "testsupport"))
             and not (base_dir / d).is_symlink()
             and not is_ignored((base_dir / d).relative_to(root).as_posix(), d, patterns)
         )
@@ -93,10 +96,26 @@ def _scan_file(content: str, rel: str, suffix: str) -> list[CongruenceFinding]:
     findings: list[CongruenceFinding] = []
     is_settings_view = bool(SETTINGS_VIEW_PATH_RE.search(rel) or SETTINGS_VIEW_SYMBOL_RE.search(content))
 
+    if suffix in (".rs", ".gd", ".tscn"):
+        has_options = RUST_OPTIONS.search(content) if suffix == ".rs" else re.search(r"\b(?:CheckButton|OptionButton|CheckBox|HSlider)\b", content)
+        if has_options and re.search(r"settings|preferences", rel + " " + content, re.I) and not POISE_TOKEN_RE.search(content) and "addons/poise/" not in content:
+            detail = ("Build a Surface with Kind::Settings and render with gui::Options or PoiseTerminal."
+                      if suffix == ".rs" else "Use PoiseSettingsPage with native toggle, picker, slider and action rows.")
+            findings.append(CongruenceFinding(rel, _line_number(content, has_options.start()), "UNCONGRUENT_SETTINGS_SURFACE",
+                "warning", "Settings controls bypass the Poise settings layout.", detail))
+        if suffix == ".rs":
+            for item in re.finditer(r"\.add_sized\(\s*\[\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\]\s*,\s*(?:egui::)?Button::new", content):
+                if min(map(float, item.groups())) < 44:
+                    findings.append(CongruenceFinding(rel, _line_number(content, item.start()), "CONTROL_ALIGNMENT_DRIFT",
+                        "warning", "The egui button is smaller than 44 points.", "Use gui::Options::button and enable touch for 60-point targets."))
+            if re.search(r"\b(?:ratatui|crossterm)\b", content) and re.search(r"\b(?:RAPID_BLINK|SLOW_BLINK|BlinkingBar|BlinkingBlock)\b", content):
+                findings.append(CongruenceFinding(rel, 1, "TERMINAL_BLINK", "warning",
+                    "The application requests a blinking terminal cue.", "Use a stable text marker for focus and preserve the user's cursor preference."))
+
     # 1. Settings surfaces that bypass Poise tokens/surfaces entirely
     if is_settings_view and suffix in (".swift", ".tsx", ".jsx", ".html", ".htm"):
-        has_controls = bool(re.search(r"\b(?:Toggle|Picker|Slider|Stepper|Button|SettingsRow|SettingsSlider|SettingsChoice|<input|<select|<Switch)\b", content))
-        if has_controls and not POISE_TOKEN_RE.search(content):
+        has_controls = bool(re.search(r"(?:\b(?:Toggle|Picker|Slider|Stepper|Button|SettingsRow|SettingsSlider|SettingsChoice)|<(?:input|select|Switch|button))\b", content))
+        if has_controls and not POISE_TOKEN_RE.search(re.sub(r"(?m)^\s*import PoiseKit\s*$", "", content)):
             findings.append(CongruenceFinding(
                 path=rel,
                 line=1,

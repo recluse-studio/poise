@@ -7,8 +7,10 @@ import os
 from pathlib import Path
 import re
 
+from .sources import RUST_OPTIONS, SETTINGS
+
 SKIP_DIRS = frozenset({
-    ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
+    ".git", ".hg", ".svn", "node_modules", "target", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
     ".next", ".nuxt", "DerivedData", "Pods", "__tests__", "__mocks__",
     "fixtures", "e2e", "playwright", "Archive", "archive", "MathJax",
@@ -17,7 +19,7 @@ SKIP_DIRS = frozenset({
 TEST_FILE_RE = re.compile(r"(?:\.(?:test|spec|stories|mock|mocks)\.[^.]+$|(?:^|_)tests?\.[^.]+$)", re.I)
 SUPPORTED_SUFFIXES = frozenset({
     ".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
-    ".swift", ".gd", ".tscn",
+    ".swift", ".rs", ".gd", ".tscn",
 })
 
 SETTINGS_PATH_HINT = re.compile(r"(?:setting|pref|preference|option|config)", re.I)
@@ -49,19 +51,19 @@ DATA_MENU_LABEL_CLICK_RE = re.compile(r"\{[^{}]{0,220}?\blabel\s*:\s*[^,\n}]+[^{
 
 # Settings option controls
 WEB_OPTION_RE = re.compile(
-    r"<input\b[^>]*type\s*=\s*['\"](?:checkbox|radio|range)['\"]|<select\b|<(?:Switch|Toggle|Checkbox|RadioGroup|Slider|Select|SegmentedControl)\b|role\s*=\s*['\"](?:switch|checkbox)['\"]",
+    r"<input\b[^>]*type\s*=\s*['\"](?:checkbox|radio|range)['\"]|<select\b|<(?:Switch|Toggle|Checkbox|RadioGroup|Slider|Select|SegmentedControl|Poise(?:Toggle|Slider|Picker|Action|Settings)Row)\b|role\s*=\s*['\"](?:switch|checkbox)['\"]",
     re.I,
 )
 WEB_GROUP_RE = re.compile(
-    r"<(?:fieldset|section|h2|h3|h4|SettingsGroup|SettingsSection|PreferenceGroup|FormSection|TabList)\b",
+    r"<(?:fieldset|section|h2|h3|h4|SettingsGroup|SettingsSection|PoiseSettingsSection|PreferenceGroup|FormSection|TabList)\b",
     re.I,
 )
 SWIFT_OPTION_RE = re.compile(
     r"(?<!\bstruct\s)(?<!\bclass\s)(?<!\bfunc\s)(?<!\benum\s)"
     r"\b(?:Toggle|Picker|Stepper|Slider|ColorPicker|DatePicker"
-    r"|[A-Z]\w*(?:Setting|Choice|Toggle|Slider|Picker|Stepper))\s*\("
+    r"|Poise(?:Toggle|Slider|Picker|Action|Settings)Row|[A-Z]\w*(?:Setting|Choice|Toggle|Slider|Picker|Stepper))\s*\("
 )
-SWIFT_GROUP_RE = re.compile(r"\b(?:Section|GroupBox|TabView|Form|PortiaSettingsSection|SettingsSection)\s*(?:\(|\{)")
+SWIFT_GROUP_RE = re.compile(r"\b(?:Section|GroupBox|TabView|Form|PortiaSettingsSection|SettingsSection|PoiseSettingsSection)\s*(?:\(|\{)")
 SWIFT_SECTION_ENUM_RE = re.compile(
     r"\benum\s+\w*(?:Preferences|Settings)\w*Section\b[^{]*\{(?P<body>[^}]*)\}",
     re.S,
@@ -77,7 +79,7 @@ GODOT_OPTION_RE = re.compile(r"\b(?:CheckButton|CheckBox|OptionButton|HSlider|VS
 GODOT_GROUP_RE = re.compile(r"\b(?:TabContainer|HSeparator|VSeparator|FoldableContainer|PanelContainer)\b")
 
 RESET_HINT_RE = re.compile(
-    r"\b(?:reset|restore\s+default|restoreDefault|resetToDefault|reset_defaults|use\s+default|defaults)\b",
+    r"\b(?:reset|onReset|resetToDefaults|PoiseResetBar|reset_requested|restore\s+default|restoreDefault|resetToDefault|reset_defaults|use\s+default|defaults)\b",
     re.I,
 )
 OS_A11Y_TOGGLE_RE = re.compile(
@@ -122,7 +124,7 @@ def _load_budget_limits(base: Path) -> dict:
         "maxSettingsRoutes": 8,
         "maxTotalSettingsControls": 35,
         "maxControlsPerSettingsView": 12,
-        "maxMenuActions": 12,
+        "maxMenuActions": 8,
         "skipResetCheck": [],
     }
     for candidate in (base / "poise.app.json", base.parent / "poise.app.json"):
@@ -143,7 +145,7 @@ def _load_budget_limits(base: Path) -> dict:
 
 
 def _is_settings_file(path: Path, rel: str, content: str) -> bool:
-    if SETTINGS_PATH_HINT.search(rel):
+    if SETTINGS_PATH_HINT.search(rel) or SETTINGS.search(content):
         return True
     return bool(SETTINGS_SYMBOL_HINT.search(content))
 
@@ -258,7 +260,7 @@ def _find_balanced_block(content: str, open_brace_idx: int) -> tuple[str, int]:
     return content[open_brace_idx + 1:], len(content)
 
 
-def _check_swift_menus(content: str, rel: str) -> tuple[list[BudgetFinding], int]:
+def _check_swift_menus(content: str, rel: str, limit: int) -> tuple[list[BudgetFinding], int]:
     findings: list[BudgetFinding] = []
     max_actions = 0
     pos = 0
@@ -287,7 +289,7 @@ def _check_swift_menus(content: str, rel: str) -> tuple[list[BudgetFinding], int
                 message=f"Ellipsis/overflow menu hides {items} text actions" + (f" and {nested_menus} nested submenu(s)." if nested_menus else "."),
                 detail="Promote recurring commands to clear primary controls, cut low-value items, and avoid hiding settings or submenus behind an ellipsis.",
             ))
-        elif items > 12:
+        elif items > limit:
             findings.append(BudgetFinding(
                 path=rel,
                 line=line,
@@ -299,13 +301,41 @@ def _check_swift_menus(content: str, rel: str) -> tuple[list[BudgetFinding], int
     return findings, max_actions
 
 
-def _check_menu_density(content: str, rel: str, suffix: str, max_menu_actions: int = 12) -> tuple[list[BudgetFinding], int]:
+def _check_menu_density(content: str, rel: str, suffix: str, max_menu_actions: int = 8) -> tuple[list[BudgetFinding], int]:
     """Return (findings, menu_action_count) for JSX, SwiftUI, and data-driven menus."""
     findings: list[BudgetFinding] = []
     max_actions = 0
 
+    if suffix in (".rs", ".gd", ".tscn"):
+        # Count per menu. Other views in the file must not inflate an action list.
+        blocks = []
+        if suffix == ".rs":
+            for item in re.finditer(r"\.(?:context_menu|menu_button)\s*\([^{;]*\{", content):
+                body, _ = _find_balanced_block(content, item.end() - 1)
+                blocks.append((item.start(), body))
+            for item in re.finditer(r"Surface::new\(\s*Kind::Menu\b", content):
+                blocks.append((item.start(), re.split(r"\n\s*Kind::|;|\n\s*}", content[item.start():], 1)[0]))
+            if not blocks and MENU_FILE_HINT.search(rel):
+                blocks.append((0, content))
+        else:
+            groups = {}
+            for item in re.finditer(r"(\w+)\.add_(?:item|check_item|radio_check_item|icon_item|submenu_item)\s*\(.*", content):
+                if "menu" in item[1].lower() or "PopupMenu" in content:
+                    groups.setdefault(item[1], []).append(item)
+            blocks.extend((row[0].start(), "\n".join(m[0] for m in row)) for row in groups.values())
+        for offset, body in blocks:
+            count = len(re.findall(r"(?:\.(?:button|small_button|selectable_label|add_(?:\w+_)?item)|(?:Action|ListItem)::new)\s*\(", body))
+            max_actions = max(max_actions, count)
+            if count > max_menu_actions or re.search(r"\.(?:menu_button|add_submenu_item)\s*\(", body):
+                findings.append(BudgetFinding(rel, _line_number(content, offset), "MENU_FEATURE_DENSITY", "error",
+                    f"Menu contains {count} actions or a nested menu.", f"Flatten commands and keep at most {max_menu_actions} actions."))
+            if re.search(r'"(?:Help|Support|Settings|Preferences|How it works)"', body, re.I):
+                findings.append(BudgetFinding(rel, _line_number(content, offset), "BURIED_HELP_IN_MENU", "warning",
+                    "Help or Settings sits inside a command menu.", "Give these actions a direct keyboard route beside the workspace."))
+        return findings, max_actions
+
     if suffix == ".swift":
-        return _check_swift_menus(content, rel)
+        return _check_swift_menus(content, rel, max_menu_actions)
 
     if suffix in (".html", ".htm", ".jsx", ".tsx"):
         for match in MENU_BLOCK_RE.finditer(content):
@@ -314,7 +344,7 @@ def _check_menu_density(content: str, rel: str, suffix: str, max_menu_actions: i
             items = len(MENU_ITEM_RE.findall(body))
             max_actions = max(max_actions, items)
             has_group_or_search = bool(MENU_GROUP_OR_SEARCH_RE.search(body))
-            if items > 15 and not has_group_or_search:
+            if items > max_menu_actions and not has_group_or_search:
                 findings.append(BudgetFinding(
                     path=rel,
                     line=line,
@@ -372,13 +402,29 @@ def _check_settings_surface(
     elif suffix == ".swift":
         controls = len(SWIFT_OPTION_RE.findall(content))
         groups = len(SWIFT_GROUP_RE.findall(content))
+    elif suffix == ".rs":
+        controls = len(RUST_OPTIONS.findall(content))
+        groups = len(re.findall(r"\bSection::new\b|\.(?:group|heading)\s*\(", content))
     else:
-        controls = len(GODOT_OPTION_RE.findall(content))
+        controls = len(GODOT_OPTION_RE.findall(content)) + len(re.findall(r'"kind"\s*:\s*"(?:toggle|picker|slider|action)"', content))
         groups = len(GODOT_GROUP_RE.findall(content))
 
     if controls == 0:
         return findings, 0
 
+    # Components still pay the same budget when their rows are all styled correctly.
+    if SETTINGS.search(content):
+        max_controls = min(max_controls, 15) if groups > 1 else min(max_controls, 6)
+        for match in re.finditer(r"<PoiseSettingsSection\b[^>]*>(.*?)</PoiseSettingsSection>", content, re.S):
+            if len(WEB_OPTION_RE.findall(match[1])) > 6 and groups > 1:
+                findings.append(BudgetFinding(rel, _line_number(content, match.start()), "SETTINGS_TOGGLE_SPRAWL", "error",
+                    "A settings section exceeds six controls.", "Remove options or move frequent actions beside the work."))
+        if suffix == ".swift" and groups > 1:
+            for match in re.finditer(r"\bPoiseSettingsSection\s*\([^{]*\{", content):
+                section, _ = _find_balanced_block(content, match.end() - 1)
+                if len(SWIFT_OPTION_RE.findall(section)) > 6:
+                    findings.append(BudgetFinding(rel, _line_number(content, match.start()), "SETTINGS_TOGGLE_SPRAWL", "error",
+                        "A settings section exceeds six controls.", "Fold rarely changed settings into defaults."))
     if controls > max_controls:
         findings.append(BudgetFinding(
             path=rel,
@@ -399,7 +445,7 @@ def _check_settings_surface(
         ))
 
     skip_reset = any(rel.endswith(pat) or pat in rel for pat in (skip_reset_check or ()))
-    if controls >= 5 and not skip_reset and not RESET_HINT_RE.search(content):
+    if controls >= 3 and not skip_reset and not RESET_HINT_RE.search(content):
         findings.append(BudgetFinding(
             path=rel,
             line=1,

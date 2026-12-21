@@ -220,12 +220,8 @@ public struct PoiseHelpEntry: View {
     }
 
     public var body: some View {
-        Button(action: action) {
-            HStack(spacing: PoiseSpacing.step * 2) {
-                PoiseMark("sys.book", size: 18)
-                Text(title)
-            }
-        }
+        // A word, as in the web kit: Poise's 28 marks have no book, and asking for one traps.
+        Button(title, action: action)
         .buttonStyle(PoiseButtonStyle(.quiet))
         .accessibilityLabel(title)
         .accessibilityIdentifier("poise.help.entry")

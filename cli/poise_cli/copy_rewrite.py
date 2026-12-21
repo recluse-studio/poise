@@ -10,21 +10,21 @@ import re
 import tempfile
 
 SKIP_DIRS = frozenset({
-    ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
+    ".git", ".hg", ".svn", "node_modules", "target", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
     ".next", ".nuxt", "DerivedData", "Pods", "Archive", "archive",
     "MathJax", "vendor", "third_party",
 })
 SKIP_JSON_NAMES = frozenset({
     "package.json", "package-lock.json", "tsconfig.json", "jsconfig.json",
-    ".poise-lock.json", "composer.json", "manifest.json", "poise.json",
+    ".poise-lock.json", "poise.contracts.json", "sweep-manifest.json", "composer.json", "manifest.json", "poise.json",
     "poise.ui.schema.json", "vocabulary.json", "contexts.json", "crosswalk.json",
     "HUB_MANIFEST.json", "POISE_MANIFEST.json", "ASSET_MANIFEST.json",
     "MIGRATION.json", "VERIFICATION.json", "DESIGN_SOURCES.json",
 })
 SUPPORTED_SUFFIXES = frozenset({
     ".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
-    ".swift", ".gd", ".tscn", ".json",
+    ".swift", ".rs", ".gd", ".tscn", ".json",
 })
 
 # Dynamic interpolation markers we avoid mutating blindly.
@@ -68,13 +68,13 @@ SWIFT_PATTERNS = (
         rf"\.(?:alert|confirmationDialog)\s*\(\s*{DQ}",
     )),
     ("button", re.compile(
-        rf"\b(?:Button|Label)\s*\(\s*{DQ}",
+        rf"\b(?:Button|Label|PoiseActionRow)\s*\(\s*{DQ}",
     )),
     ("toggle", re.compile(
-        rf"\b(?:Toggle|Picker|Slider|Stepper)\s*\(\s*{DQ}",
+        rf"\b(?:Toggle|Picker|Slider|Stepper|PoiseToggleRow|PoisePickerRow|PoiseSliderRow)\s*\(\s*{DQ}",
     )),
     ("disclosure", re.compile(
-        rf"\b(?:DisclosureGroup|Menu|Section|PortiaSettingsSection|SettingsSection)\s*\(\s*{DQ}",
+        rf"\b(?:DisclosureGroup|Menu|Section|PortiaSettingsSection|SettingsSection|PoiseSettingsSection|PoiseDisclosure)\s*\(\s*{DQ}",
     )),
     ("label", re.compile(
         rf"\.(?:accessibilityLabel|accessibilityHint|accessibilityValue|help|navigationTitle)\s*\(\s*(?:Text\(\s*)?{DQ}",
@@ -84,7 +84,17 @@ SWIFT_PATTERNS = (
     )),
 )
 
+RUST_PATTERNS = (
+    ("button", re.compile(rf"(?:\.(?:button|small_button|menu_button)|\bButton::new)\s*\(\s*{DQ}")),
+    ("button", re.compile(rf"\bAction::new\s*\(\s*[^,\n]+,\s*{DQ}")),
+    ("toggle", re.compile(rf"\.(?:checkbox|toggle_value)\s*\(\s*[^,\n]+,\s*{DQ}")),
+    ("disclosure", re.compile(rf"(?:Section::new|\.collapsing)\s*\(\s*{DQ}")),
+    ("dialog", re.compile(rf"(?:Surface::confirmation|Window::new|\.set_description)\s*\(\s*{DQ}")),
+    ("copy", re.compile(rf"\.(?:label|line|heading|weak|on_hover_text)\s*\(\s*{DQ}")),
+)
 GODOT_GD_PATTERNS = (
+    ("button", re.compile(rf"\.(?:button|add_item)\s*\(\s*{QUOTED}")),
+    ("dialog", re.compile(rf"\.confirmation\s*\(\s*{QUOTED}")),
     ("notification", re.compile(
         rf"\b(?:notify|show_toast|show_notification|show_banner|show_error)\s*\(\s*{QUOTED}",
     )),
@@ -437,6 +447,8 @@ def scan_file(path: Path, rel_path: str) -> tuple[list[Finding], str]:
             spans.extend(_extract_html_spans(content))
     elif suffix == ".swift":
         spans.extend(_extract_from_patterns(content, SWIFT_PATTERNS))
+    elif suffix == ".rs":
+        spans.extend(_extract_from_patterns(content, RUST_PATTERNS))
     elif suffix == ".gd":
         spans.extend(_extract_from_patterns(content, GODOT_GD_PATTERNS))
     elif suffix == ".tscn":

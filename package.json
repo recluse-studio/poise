@@ -1,18 +1,27 @@
 {
   "name": "poise-workspace",
   "private": true,
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Poise design system workspace and browser QA harness",
   "workspaces": [
     "kits/web"
   ],
   "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "axe-core": "4.10.3",
-    "playwright-core": "1.66.0"
+    "esbuild": "0.27.7",
+    "playwright-core": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
   },
   "scripts": {
     "test": "node --test tests/web.test.mjs",
     "qa": "node tests/orientation.mjs",
-    "release": "python3 tools/release.py"
+    "release": "python3 tools/release.py",
+    "build:react": "tsc -p kits/web/react/tsconfig.json && node tools/react.mjs",
+    "gallery": "node tools/gallery.mjs",
+    "test:react": "npm run build:react && node --test tests/react.test.mjs"
   }
 }

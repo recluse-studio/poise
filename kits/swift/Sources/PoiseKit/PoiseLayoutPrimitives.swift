@@ -55,12 +55,24 @@ public enum PoiseRadius {
 
 /// Poise typography roles honoring UNIFIED_SPEC.md §1 (serif reading/titles >= 16pt, monospace controls >= 12pt).
 public enum PoiseTypography {
+    #if os(macOS)
+    // macOS has no Dynamic Type and sets its text styles smaller than iOS (body 13, footnote 10),
+    // which would put reading below 16 pt and labels below Poise's 12-point minimum. Fixed sizes
+    // keep the spec's floors on the Mac.
+    public static let title = Font.system(.title2, design: .serif)
+    public static let sectionTitle = Font.system(size: CGFloat(PoiseValues.Geometry.inputText), weight: .semibold, design: .serif)
+    public static let reading = Font.system(size: CGFloat(PoiseValues.Geometry.inputText), design: .serif)
+    public static let control = Font.system(size: CGFloat(PoiseValues.Geometry.minText), design: .monospaced)
+    public static let label = Font.system(size: CGFloat(PoiseValues.Geometry.minText), design: .monospaced)
+    public static let value = Font.system(size: CGFloat(PoiseValues.Geometry.minText), design: .monospaced).monospacedDigit()
+    #else
     public static let title = Font.system(.title2, design: .serif)
     public static let sectionTitle = Font.system(.headline, design: .serif)
     public static let reading = Font.system(.body, design: .serif)
     public static let control = Font.system(.callout, design: .monospaced)
     public static let label = Font.system(.footnote, design: .monospaced)
     public static let value = Font.system(.footnote, design: .monospaced).monospacedDigit()
+    #endif
 }
 
 /// A raised Poise surface container with consistent radius, padding, and high-contrast border fallback.

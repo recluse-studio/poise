@@ -12,7 +12,7 @@ from .profiles import audit_general, audit_app, pixel_claim, SYSTEM
 
 BUDGET = dict(owners=1, focusChanges=0, interruptions=0, outsideHints=0,
               sounds=0, haptics=0, notices=1, quietMs=2000, reducedLoops=0, lostDecisions=0)
-PROFILES = set("game text-first productivity connected live practice local ios macos web godot controller microapp pixel".split())
+PROFILES = set("game text-first productivity connected live practice local ios macos web godot controller microapp pixel rust gui tui".split())
 ANALYZER = bundle.SOURCE/'.qa/validation/analyze'
 
 
@@ -62,7 +62,7 @@ def check_app(root, config, platform=None, only=None):
         for surface in activity.get('surfaces', []):
             groups.append(dict(surface, profiles=sorted(names(activity) | names(surface))))
     contexts = set.union(base, *(names(g) for g in groups))
-    platform = platform or next((p for p in ('ios','macos','godot','controller') if p in contexts),'web')
+    platform = platform or next((p for p in ('ios','macos','godot','controller','tui','gui','rust') if p in contexts),'web')
     if 'decisions' in config or 'contexts' in config:
         data = json.loads(local(config['decisions']).read_text()) if 'decisions' in config else config.copy()
         keys = 'mode name opening action feedback recovery breakpoint language input transfer'.split()
@@ -133,9 +133,9 @@ def check_app(root, config, platform=None, only=None):
     matched = set()
     for file in ([only] if only else sorted(root.rglob("*"))):
         rel = file.relative_to(root)
-        if set(rel.parts) & {'.git','.godot','.qa','.build','node_modules','.venv'} or str(rel) in managed:
+        if set(rel.parts) & {'.git','.godot','.qa','.build','target','node_modules','.venv'} or str(rel) in managed:
             continue
-        if not file.is_file() or file.name != "poise.ui.json" and file.suffix not in '.swift .html .htm .js .ts .tsx .jsx .mjs .gd .tscn .css .svg'.split():
+        if not file.is_file() or file.name != "poise.ui.json" and file.suffix not in '.rs .swift .html .htm .js .ts .tsx .jsx .mjs .gd .tscn .css .svg'.split():
             continue
         local(str(rel))
         files += 1
@@ -146,6 +146,11 @@ def check_app(root, config, platform=None, only=None):
         quiet = bool(scopes) and not any(rel.match(p) for g in applicable for p in g.get('hostOwnedText',[]))
         if file.suffix == '.swift':
             findings = swift(file, next((p for p in ('macos','ios') if p in active),platform), quiet)
+        elif file.suffix == '.rs' and not quiet:
+            from .unified import run_unified_audit
+            report = run_unified_audit(file)
+            findings = [dict(rule_id=f['rule_id'], message=f['message'], line=f['line'])
+                        for domain in report['domains'].values() for f in domain['findings']]
         elif quiet or file.name == 'poise.ui.json':
             findings = audit(file, scoped=True)['violations']
         elif file.suffix in ('.html','.htm'):

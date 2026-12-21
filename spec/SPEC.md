@@ -1,6 +1,6 @@
 # Poise · The line kit
 
-[The shared standard](../UNIFIED_SPEC.md) governs games and productivity tools. This guide describes edition 3.0.1. Use [poise.json](poise.json) for the drawings, timing and spoken names. [The reference](../docs/REFERENCE.md) shows the generated marks and the platform values.
+[The shared standard](../UNIFIED_SPEC.md) governs games and productivity tools. This guide describes edition 3.1.0. Use [poise.json](poise.json) for the drawings, timing and spoken names. [The reference](../docs/REFERENCE.md) shows the generated marks and the platform values.
 
 ## Put the object first
 

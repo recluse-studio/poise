@@ -1,0 +1,14 @@
+{
+  "workspace-normal": {"ready": ".manuscript"},
+  "workspace-narrow": {"ready": ".manuscript", "touch": true},
+  "workspace-large-text": {"ready": ".manuscript"},
+  "empty-or-first-run": {"path": "?view=empty", "ready": ".poise-empty-state"},
+  "settings-aligned": {"path": "?view=settings", "ready": ".poise-settings-page"},
+  "menus-and-rail": {"steps": [{"click": "[aria-haspopup=menu]"}], "ready": "[role=menu]"},
+  "overlays-and-confirmations": {"path": "?view=feedback", "steps":[{"click": ".poise-destructive"}], "ready": "dialog[open]"},
+  "settings-narrow": {"path": "?view=settings", "ready": "fieldset", "width": 390},
+  "settings-large": {"path": "?view=settings", "ready": "fieldset", "scale": 2},
+  "controls": {"path": "?view=controls", "ready": ".poise-field"},
+  "first-visit": {"path": "?view=help", "steps":[{"click": ".sample .poise-main"}], "ready": "dialog[open]"},
+  "marks": {"path": "?view=marks", "ready": ".mark-grid"}
+}

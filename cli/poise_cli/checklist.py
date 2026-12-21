@@ -1,17 +1,11 @@
 """Staged Markdown checklist generator and completion verifier for Poise."""
 from __future__ import annotations
 
-import os
 from pathlib import Path
 import re
 
-from .audit import SKIP_DIRS, VENDOR_FILE_RE
-from .ignore import is_ignored, load_ignore_patterns
+from .sources import GODOT_VIEW, RUST_KIND, RUST_VIEW, RUST_INTERACTIVE, ui_sources
 from .unified import run_unified_audit
-
-
-UI_SUFFIXES = {".swift", ".tsx", ".jsx", ".vue", ".svelte", ".html", ".tscn"}
-SKIP_TEST_DIRS = {"tests", "test", "__tests__", "uitests", "fixtures", "mocks", "poisekit"}
 
 SWIFT_VIEW_RE = re.compile(r"\bstruct\s+([A-Z][A-Za-z0-9_]*)\s*:\s*[^{]*\bView\b")
 WEB_COMPONENT_RE = re.compile(
@@ -29,17 +23,8 @@ CATEGORY_LABELS = {
 
 SETTINGS_RE = re.compile(r"(settings|preferences|prefs|config|options)", re.I)
 NAV_RE = re.compile(r"(sidebar|rail|toolbar|header|navbar|navigation|tabbar|split|chrome|dock|breadcrumb)", re.I)
-OVERLAY_RE = re.compile(r"(menu|popover|sheet|modal|dialog|drawer|inspector|picker|palette|command|overlay|alert)", re.I)
+OVERLAY_RE = re.compile(r"(menu|popover|sheet|modal|dialog|confirmation|notice|drawer|inspector|picker|palette|command|overlay|alert)", re.I)
 ORIENTATION_RE = re.compile(r"(onboard|firstrun|first_run|welcome|help|support|empty|guide|tutorial|intro|walkthrough)", re.I)
-
-
-def _should_skip_dir(name: str) -> bool:
-    low = name.lower()
-    return (
-        low in SKIP_DIRS
-        or low in SKIP_TEST_DIRS
-        or low.startswith(("archive", "final-submission", "new-build", "backup", "."))
-    )
 
 
 def _classify_surface(name: str, rel_path: str) -> str:
@@ -57,40 +42,18 @@ def _classify_surface(name: str, rel_path: str) -> str:
 
 def discover_surfaces(root: Path, excludes=None) -> dict[str, list[dict[str, str]]]:
     """Discover user-facing UI surfaces across SwiftUI, Web, and Godot sources."""
-    root = root.resolve()
-    patterns = load_ignore_patterns(root, excludes)
+    root = root.absolute()
     buckets: dict[str, list[dict[str, str]]] = {k: [] for k in CATEGORY_ORDER}
     seen: set[tuple[str, str]] = set()
 
-    files: list[Path] = []
-    if root.is_file():
-        files = [root]
-    else:
-        for dirpath, dirnames, filenames in os.walk(root):
-            base_dir = Path(dirpath)
-            dirnames[:] = sorted(
-                d for d in dirnames
-                if not _should_skip_dir(d)
-                and not is_ignored((base_dir / d).relative_to(root).as_posix(), d, patterns)
-            )
-            for fname in sorted(filenames):
-                if VENDOR_FILE_RE.search(fname):
-                    continue
-                p = base_dir / fname
-                if p.suffix.lower() in UI_SUFFIXES and not is_ignored(p.relative_to(root).as_posix(), fname, patterns):
-                    files.append(p)
-
-    for path in files:
+    for path in ui_sources(root, excludes):
         rel = path.name if root.is_file() else path.relative_to(root).as_posix()
         suffix = path.suffix.lower()
         names: list[str] = []
         if suffix == ".tscn":
             names.append(path.stem)
         else:
-            try:
-                text = path.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
             if suffix == ".swift":
                 names.extend(SWIFT_VIEW_RE.findall(text))
                 if (
@@ -99,8 +62,18 @@ def discover_surfaces(root: Path, excludes=None) -> dict[str, list[dict[str, str
                     and re.search(r"(View|Sidebar|Rail|Toolbar|Settings|Preferences|Sheet|Popover|Menu)\.swift$", path.name)
                 ):
                     names.append(path.stem)
+            elif suffix == ".rs":
+                names.extend(kind or factory for kind, factory in RUST_KIND.findall(text))
+                if RUST_INTERACTIVE.search(text) or re.search(r"\b(?:ratatui|egui|iced|tui|Frame|Ui)\b", text):
+                    names.extend(RUST_VIEW.findall(text) or [path.stem])
+            elif suffix == ".gd":
+                if GODOT_VIEW.search(text):
+                    names.append(path.stem)
+            elif suffix in {".js", ".ts", ".mjs", ".cjs"}:
+                if re.search(r"\b(?:createElement|innerHTML|html\W*<|React\.createElement|render\(|view\()", text):
+                    names.extend(WEB_COMPONENT_RE.findall(text) or [path.stem])
             elif suffix in {".tsx", ".jsx"}:
-                names.extend(WEB_COMPONENT_RE.findall(text)[:6])
+                names.extend(WEB_COMPONENT_RE.findall(text))
                 if not names:
                     names.append(path.stem)
             else:

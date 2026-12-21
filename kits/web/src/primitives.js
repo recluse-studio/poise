@@ -82,6 +82,7 @@ export function validateHint(text, maxCharacters = POISE_LIMITS.maxHintLength) {
   return problems;
 }
 
+/** @param {{sections?: {title: string, controls: {label: string, hint?: string}[]}[], hasResetToDefaults?: boolean}} [content] */
 export function validateSettingsBudget({sections = [], hasResetToDefaults = false} = {}) {
   const problems = [];
   if (sections.length > POISE_LIMITS.maxSettingsSections) {
@@ -101,7 +102,8 @@ export function validateSettingsBudget({sections = [], hasResetToDefaults = fals
       problems.push(`Section '${section.title}' has ${controls.length} controls (limit ${POISE_LIMITS.maxControlsPerSection}).`);
     }
     for (const control of controls) {
-      const low = String(control.label ?? '').toLowerCase();
+      const low = String(control.label ?? '').trim().toLowerCase();
+      if (!low) problems.push('Give each settings control a name.');
       if (OS_ACCESSIBILITY.some(term => low.includes(term))) {
         problems.push(`Control '${control.label}' duplicates an OS accessibility preference — inherit it from the system.`);
       }
@@ -118,6 +120,7 @@ export function validateSettingsBudget({sections = [], hasResetToDefaults = fals
   return {valid: problems.length === 0, problems};
 }
 
+/** @param {{items?: {title: string}[], hasNestedSubmenus?: boolean}} [content] */
 export function validateMenuBudget({items = [], hasNestedSubmenus = false} = {}) {
   const problems = [];
   if (items.length > POISE_LIMITS.maxMenuItems) {
@@ -156,6 +159,7 @@ export function validateConfirmation({title = '', consequence = '', recovery = '
   return {valid: problems.length === 0, problems};
 }
 
+/** @param {{title?: string, message?: string, actionTitle?: string | null}} [content] */
 export function validateEmptyState({title = '', message = '', actionTitle = null} = {}) {
   const problems = [];
   const t = String(title).trim();
@@ -163,5 +167,18 @@ export function validateEmptyState({title = '', message = '', actionTitle = null
   if (t.includes('!')) problems.push('Empty state title uses an exclamation mark.');
   problems.push(...validateHint(message));
   if (actionTitle != null) problems.push(...validateButtonLabel(actionTitle));
+  return {valid: problems.length === 0, problems};
+}
+
+/** @param {{appName?: string, summary?: string, steps?: string[], enterTitle?: string}} [content] */
+export function validateFirstRun({appName = '', summary = '', steps = [], enterTitle = 'Start'} = {}) {
+  const problems = validateButtonLabel(enterTitle);
+  if (!String(appName).trim()) problems.push('Give the app a name.');
+  if (steps.length < 2 || steps.length > 3) problems.push('Use two or three steps.');
+  for (const line of [summary, ...steps]) {
+    if (!String(line ?? '').trim()) problems.push('Give each step and the summary a plain sentence.');
+    if (/[.?!]\s+\S/.test(line)) problems.push('Use one sentence per step and summary.');
+    problems.push(...validateHint(line, 160));
+  }
   return {valid: problems.length === 0, problems};
 }

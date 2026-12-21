@@ -199,6 +199,31 @@ class Registry(unittest.TestCase):
         rules = validate_registry()
         self.assertEqual({r['id'] for r in rules if 'test_counterexamples' in r['tests']},seen)
 
+    def test_host_contracts(self):
+        import tempfile
+        from poise_cli.unified import run_unified_audit
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp)
+            (app / 'main.rs').write_text('fn main() {}')
+            contract = app / "poise.contracts.json"
+            good = {"settings": [{"sections": [{"title": "Reading", "controls": [{"label": "Wrap lines"}]}]}],
+                    "menus": [{"items": [{"title": "Remove note"}]}],
+                    "firstRun": [{"appName": "Notes", "summary": "Keep notes here.", "steps": ["Open notes.", "Choose a title."]}],
+                    "confirmations": [{"title": "Remove note?", "confirmTitle": "Remove note",
+                                      "consequence": "The note leaves this list.", "recovery": "Use Undo to restore it."}],
+                    "emptyStates": [{"title": "No notes", "message": "Create a note to start."}], "buttons": ["Create note"]}
+            contract.write_text(json.dumps(good))
+            self.assertEqual(run_unified_audit(app)["status"], "pass")
+            for group, model in (("settings", {"sections": [{"title": "Reading", "controls": [{"label":"Sound"}]*3}]}),
+                                 ("menus", {"items": [{"title": "Help"}]}), ("firstRun", {"summary": "Just start!"}),
+                                 ("confirmations", {"title": "Are you sure?"}), ("emptyStates", {}), ("buttons", "OK")):
+                with self.subTest(group=group):
+                    contract.write_text(json.dumps({**good, group: [model]}))
+                    report = run_unified_audit(app)
+                    self.assertEqual(report["status"], "fail")
+                    self.assertEqual([item["rule_id"] for domain in report["domains"].values()
+                                      for item in domain["findings"]], ["HOST_CONTRACT"])
+
     def test_application_failures(self):
         import tempfile
         from unittest.mock import patch

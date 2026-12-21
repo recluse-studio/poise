@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "jsx": "react-jsx", "strict": true, "allowJs": true, "declaration": true,
+    "rootDir": "..", "outDir": "../../../.qa/react", "noEmitOnError": true
+  },
+  "include": ["react.tsx"]
+}

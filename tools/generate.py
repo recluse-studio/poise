@@ -368,6 +368,23 @@ def outputs(spec):
     # The archived briefs retain their source revision. Ship the current edition on export.
     contexts = [dict(brief, version=spec["version"]) for brief in load("spec/contexts.json")]
     yield f"{WEB}/src/contexts.json", dump(contexts)
+    mark_names = " | ".join(json.dumps(key) for key in spec["marks"])
+    yield f"{WEB}/src/marks.d.ts", f"// {HEADER}\nexport type PoiseMarkName = {mark_names};\n"
+
+    rust = ["// " + HEADER, 'pub const VERSION: &str = "' + spec["version"] + '";']
+    for section in ("surfaces", "inks"):
+        for key, value in spec[section].items():
+            rust.append(f'pub const {key.upper()}: [u8; 3] = {list(bytes.fromhex(value[1:]))};')
+    for section in ("geometry", "radius", "time"):
+        for key, value in spec[section].items():
+            if type(value) is int:
+                constant = re.sub(r"(?<!^)(?=[A-Z])", "_", key).upper()
+                rust.append(f'pub const {constant}: u32 = {value};')
+    rust.append("pub const MARKS: &[(&str, &str)] = &[")
+    for name, item in spec["marks"].items():
+        rust.append(f'    ("{name}", {json.dumps(item["voiceover_label"], ensure_ascii=False)}),')
+    rust.append("];")
+    yield "kits/rust/src/values.rs", "\n".join(rust) + "\n"
     yield f"{SWIFT}/PoiseValues.swift", swift(spec,marks)
     yield f"{GODOT}/poise_values.gd", godot(spec,marks,bodies)
     yield "spec/vocabulary.json", dump(vocabulary(spec))
@@ -393,7 +410,7 @@ def outputs(spec):
         package = load(name)
         package["version"] = spec["version"]
         yield name, dump(package)
-    for file in ["pyproject.toml", GODOT + "/plugin.cfg"]:
+    for file in ["pyproject.toml", "kits/rust/Cargo.toml", GODOT + "/plugin.cfg"]:
         meta = (ROOT / file).read_text()
         yield file, re.sub(r'(?m)^(version\s*=\s*)"[^"]+"',r'\1"' + spec["version"] + '"',meta)
 

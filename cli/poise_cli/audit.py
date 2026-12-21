@@ -271,10 +271,10 @@ def check_script(text, issue):
             issue("COLOR_STATE","State changes must use brightness")
     if re.search(r"\.(?:spring|bouncy|slide|bounce)\s*\(|TRANS_(?:BOUNCE|ELASTIC|BACK)|(?<![.\w])translate[XY]?\(",text):
         issue("MOTION","Sliding, spring and bounce are outside the UI grammar")
-    for amount in re.findall(r"\b(?:duration|duration_ms|animationDuration)\s*[:=]\s*([0-9.]+)",text):
+    for amount in re.findall(r"\b(?:duration|duration_ms|animationDuration)\s*[:=]\s*([0-9]+(?:\.[0-9]+)?|\.[0-9]+)",text):
         if float(amount) not in (0,TIMES["answer"]/1000,TIMES["settle"]/1000,TIMES["answer"],TIMES["settle"]):
             issue("TIMING",f"Unknown duration {amount}")
-    for width in re.findall(r"\b(?:lineWidth|stroke_width|strokeWidth)\s*[:=]\s*([0-9.]+)",text):
+    for width in re.findall(r"\b(?:lineWidth|stroke_width|strokeWidth)\s*[:=]\s*([0-9]+(?:\.[0-9]+)?|\.[0-9]+)",text):
         stroke(width,issue)
     if re.search(r'\b(?:Text|Label|Button)\(\s*"[^"]+',text):
         issue("VISIBLE_PROSE","Literal label on a wordless control")
@@ -519,14 +519,14 @@ def check_manifest(data, issue):
 
 
 SKIP_DIRS = frozenset({
-    ".git", ".hg", ".svn", ".build", ".swiftpm", ".godot", "node_modules",
+    ".git", ".hg", ".svn", ".build", ".swiftpm", ".godot", "node_modules", "target",
     ".qa", ".venv", "venv", "DerivedData", "Pods", "vendor", "third_party",
     "MathJax", "Archive", "archive", "dist", "build", "releases", ".next",
     ".nuxt", "__tests__", "__mocks__", "fixtures", "playwright", "e2e",
 })
 VENDOR_FILE_RE = re.compile(r"(?:\.min\.(?:js|css)$|^tex-mml-chtml\.js$|^mathjax)", re.I)
 WORDLESS_MARKER_RE = re.compile(
-    r"\b(?:data-poise-wordless|data-poise-scene|PoiseOrientation|PoiseTileStyle|PoiseMark|PoiseTile)\b",
+    r"\b(?:data-poise-wordless|data-poise-scene|PoiseOrientation|PoiseTileStyle|PoiseTile)\b",
 )
 
 
@@ -552,7 +552,7 @@ def audit(path, app_scope=False, excludes=None, scoped=False, platform=None):
     if path.is_dir() and ((root/LOCK).exists() or (root/LOCK).is_symlink()):
         counts["managed"]=inspect_lock(root,SPEC,report)
         managed=set(json.loads((root/LOCK).read_text())["files"])
-    extensions={".html",".htm",".svg",".css",".swift",".gd",".tscn",".js",".mjs",".ts",".tsx",".jsx"}
+    extensions={".html",".htm",".svg",".css",".swift",".rs",".gd",".tscn",".js",".mjs",".ts",".tsx",".jsx"}
     if path.is_file():
         candidates=[path]
     elif path.is_dir():

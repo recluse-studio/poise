@@ -2,7 +2,7 @@
 
 Recluse Studio’s interaction and design system for games and productivity tools.
 
-[Open the local book](book/index.html) · [Read the standard](UNIFIED_SPEC.md) · [Inspect the marks](docs/REFERENCE.md) · [Get the private release](https://github.com/recluse-studio/poise/releases/latest)
+[Open the local book](book/index.html) · [Browse the live component gallery](gallery/index.html) · [Read the standard](UNIFIED_SPEC.md) · [Inspect the marks](docs/REFERENCE.md) · [Get the private release](https://github.com/recluse-studio/poise/releases/latest)
 
 ## Try it
 
@@ -12,22 +12,23 @@ The reader runs offline. On GitHub, download **Poise-Book.zip**, unpack it and o
 
 ## Bring Poise into a project
 
-Unpack **Poise-Tools.zip** and put `poise` on your path. It carries the kits and the [agent skill](skill/SKILL.md). Python 3.11 or newer is enough for the standard commands. In a source checkout, use `bin/poise` or install it with `python3 -m pip install .` inside a virtual environment.
+In a source checkout, run `python3 tools/install_local.py` once to link `poise` into `~/.local/bin/poise` and install the [agent skill](skill/SKILL.md) globally. You can also unpack **Poise-Tools.zip**, use `bin/poise`, or install with `python3 -m pip install .` inside a virtual environment. Python 3.11 or newer is enough for the standard commands.
 
 ```sh
 poise sync . --runtime web --dry-run
 poise sync . --runtime web
-poise check .
-poise check --profile wordless path/to/wordless-opening.html --json
+poise audit . --check
+poise sweep . --output poise-sweep
 ```
 
-Choose `web`, `swift`, `godot` or `all`. Keep the generated lock with the application. The [CLI guide](docs/CLI.md) covers native inventories, existing app profiles and conflict handling. Point the strict check at the actual wordless surface. Real work may need words for quantities, consent, recovery, accessibility and content.
+Choose `web`, `swift`, `godot`, `rust`, or `all`. Keep `.poise-lock.json` with the application. The [CLI guide](docs/CLI.md) covers whole-app sweeps, automated visual and accessibility-tree capture (`poise sweep --capture`), terminal TUI capture (`--interface tui --terminal`), native inventories, and existing app profiles. Point `poise check --profile wordless` at dedicated wordless surfaces; real work may need plain words for quantities, consent, recovery, accessibility, and content.
 
 | Kit | Entry |
 | --- | --- |
-| [SwiftUI](kits/swift/README.md) | Add the local `PoiseKit` package. Present `PoiseOrientation()` or use `PoiseSurface` and `PoiseMark`. |
-| [Godot 4](kits/godot/addons/poise/README.md) | Instance `addons/poise/Orientation.tscn` or build with `PoiseTile`. |
-| [Web and Electron](kits/web/README.md) | Install `poise-ui` as `@recluse/poise`. Import the CSS and use `orientation`, `mark` and `attention`. |
+| [SwiftUI](kits/swift/README.md) | Add the local `PoiseKit` package. Compose `PoiseRoomLayout`, `PoiseRail`, `PoiseSettingsPage`, `PoiseMenu`, `PoiseConfirmation`, `PoiseCornerControl`, `PoiseOrientation()`, and `poiseFirstRun`. |
+| [Web and React](kits/web/README.md) | Install `poise-ui` as `@recluse/poise`. Import `@recluse/poise/index.css` and real React components from `@recluse/poise/react` (or `.poise-*` CSS + JS validators). Open [gallery/index.html](gallery/index.html) to inspect every primitive at standard, narrow, and large-text sizes. |
+| [Godot 4](kits/godot/addons/poise/README.md) | Sync `addons/poise/`. Use `room_layout.gd`, `settings_page.gd`, `menu.gd`, `notice.gd`, `corner_control.gd`, `PoiseTile`, and `Orientation.tscn`. |
+| [Rust (GUI & TUI)](kits/rust/README.md) | Add `poise-rust` (`poise-ui`) with `--features gui` (`egui` desktop) or `--features tui` (`ratatui` terminal) for matching settings, menu, confirmation, notice, orientation, and focus contracts. |
 
 ## Build an edition
 
@@ -37,7 +38,7 @@ On macOS, use Python 3.11+, Node 22+ with npm, Google Chrome, the Swift toolchai
 make release
 ```
 
-The command rebuilds the reader, checks the two controls on all three opening screens, tests the macOS and Godot views, compiles for iOS Simulator, runs both browsers and exports the print edition. It compares the drawing ZIP from both browsers, runs the bundled command in an empty project, repeats the sync and verifies every archived file. The result is [releases/3.0.1](releases/3.0.1/).
+The command rebuilds the reader, checks the two controls on all three opening screens, tests the macOS and Godot views, compiles for iOS Simulator, runs both browsers and exports the print edition. It compares the drawing ZIP from both browsers, runs the bundled command in an empty project, repeats the sync and verifies every archived file. The result is [releases/3.1.0](releases/3.1.0/).
 
 | Delivery | Contents |
 | --- | --- |

@@ -1,6 +1,6 @@
 {
   "name": "@recluse/poise",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Poise wordless interaction and UI design tokens, motion primitives, and 24x24 monoline marks",
   "type": "module",
   "files": [
@@ -19,11 +19,25 @@
     "./system.json": "./src/system.json",
     "./marks.json": "./src/marks.json",
     "./contexts.json": "./src/contexts.json",
-    "./marks/*": "./marks/*"
+    "./marks/*": "./marks/*",
+    "./react": {
+      "types": "./src/react.d.ts",
+      "default": "./src/react.js"
+    },
+    "./primitives.css": "./src/primitives.css",
+    "./primitives": "./src/primitives.js"
   },
   "private": true,
   "license": "UNLICENSED",
   "sideEffects": [
     "**/*.css"
-  ]
+  ],
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
 }

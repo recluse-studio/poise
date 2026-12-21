@@ -7,14 +7,14 @@ from pathlib import Path
 import re
 
 SKIP_DIRS = frozenset({
-    ".git", ".hg", ".svn", "node_modules", ".build", ".swiftpm", ".godot",
+    ".git", ".hg", ".svn", "node_modules", "target", ".build", ".swiftpm", ".godot",
     "__pycache__", ".venv", "venv", "dist", "build", ".qa", "releases",
     ".next", ".nuxt", "DerivedData", "Pods", "Archive", "archive",
     "MathJax", "vendor", "third_party",
 })
 SUPPORTED_SUFFIXES = frozenset({
     ".html", ".htm", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx",
-    ".swift", ".gd", ".tscn",
+    ".swift", ".rs", ".gd", ".tscn",
 })
 
 # 1. Blocking product tours, coach-mark chains, and walkthrough carousels
@@ -70,7 +70,7 @@ SWIFT_LOCKED_ONBOARDING_RE = re.compile(r'\.interactiveDismissDisabled\s*\(\s*tr
 
 # 6. Reachable Help / Support presence indicator
 HELP_ENTRY_RE = re.compile(
-    r"(?:\b(?:Help|Support|Guide|Documentation|Feedback)\b|aria-label\s*=\s*['\"][^'\"]*(?:help|support|guide|book)[^'\"]*['\"]|sys\.open|PoiseOrientation|openHelp|showHelp|helpMenu|HelpView)",
+    r"(?:\b(?:Help|Support|Guide|Documentation|Feedback)\b|aria-label\s*=\s*['\"][^'\"]*(?:help|support|guide|book)[^'\"]*['\"]|sys\.open|PoiseOrientation|PoiseHelpEntry|How it works|how_it_works|Role::Help|openHelp|showHelp|helpMenu|HelpView)",
     re.I,
 )
 
@@ -198,6 +198,11 @@ def _scan_file(content: str, rel: str, suffix: str) -> tuple[list[SupportFinding
                     message="SwiftUI onboarding disables interactive dismiss without a visible Skip or Dismiss exit.",
                     detail="Allow immediate dismissal or skipping from frame one so users can enter the usable workspace.",
                 ))
+
+    if suffix in (".rs", ".gd"):
+        for item in re.finditer(r'(?:\.on_hover_text\(\s*|\.tooltip_text\s*=\s*)"[^"\n]{60,}"', content):
+            findings.append(SupportFinding(rel, _line_number(content, item.start()), "HOVER_ONLY_HELP", "warning",
+                "Long guidance is only available by hovering.", "Expose Help directly to keyboard, touch and controller users."))
 
     # 4. Destructive help navigation
     if suffix in (".html", ".htm", ".jsx", ".tsx"):

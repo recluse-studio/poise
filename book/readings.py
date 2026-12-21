@@ -25,6 +25,9 @@ GROUPS = {
         ('early-apps','baseline/APP-PLANS','Five early proposals','See where the first app plans began. Compare with the six current plans.'),
     ],
     'Dated research': [
+        ('calm-copy',STUDY+'2026-12-15-calm-ui-writing-and-wellbeing','Writing calm controls','Plain names, accurate outcomes and recovery without blame.'),
+        ('settings-budget',STUDY+'2026-12-15-information-and-settings-complexity','How many choices fit?','Settings budgets, defaults and progressive disclosure.'),
+        ('first-visit',STUDY+'2026-12-15-orientation-and-in-app-support','The first visit','Practice, discoverability and support alongside the work.'),
         ('child',STUDY+'2026-12-12-what-the-child-already-knows','What the child already knows','The full interdisciplinary investigation, with the age bands, sample limits, game comparisons and nine reference systems.'),
         ('miss',STUDY+'2026-12-11-child-motor-platformers-icons','When the child reaches and misses','The first motor, platformer and icon pass. The later investigation revisits these sources.'),
         ('gaps',STUDY+'2026-12-11-stage4-gap-closure','Six gaps in the first pass','Dragging, object clarity, spatial relations, perceptual grouping, assembly and age. Read the later ledger qualifications alongside this pass.'),

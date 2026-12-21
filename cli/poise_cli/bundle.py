@@ -10,10 +10,11 @@ import tempfile
 
 LOCK = ".poise-lock.json"
 KIT_DIRS = {"web": ("kits/web", "poise-ui"), "swift": ("kits/swift", "PoiseKit"),
-            "godot": ("kits/godot/addons/poise", "addons/poise")}
+            "godot": ("kits/godot/addons/poise", "addons/poise"),
+            "rust": ("kits/rust", "poise-rust")}
 COMMON = ("spec/traces.json", "spec/rules.json", "spec/poise.json", "spec/poise.ui.schema.json", "spec/vocabulary.json", "spec/contexts.json", "spec/crosswalk.json",
-          "docs/REFERENCE.md", "docs/WRITING.md", "docs/COMPLEXITY.md", "docs/ORIENTATION.md", "docs/ORIENTATION_AND_STORY.md", "docs/APP_ENFORCEMENT.md", "docs/AUDIT_CHECKLIST.md", "docs/CLI.md", "UNIFIED_SPEC.md", "spec/SPEC.md", "LICENSE", "NOTICE.md",
-          "book/index.html", "baseline/BASELINE.md", "evidence/DESIGN_SOURCES.json",
+          "docs/REFERENCE.md", "docs/WEBSITE.md", "docs/WRITING.md", "docs/COMPLEXITY.md", "docs/ORIENTATION.md", "docs/ORIENTATION_AND_STORY.md", "docs/APP_ENFORCEMENT.md", "docs/AUDIT_CHECKLIST.md", "docs/CLI.md", "UNIFIED_SPEC.md", "spec/SPEC.md", "LICENSE", "NOTICE.md",
+          "book/index.html", "gallery/index.html", "tools/capture.mjs", "baseline/BASELINE.md", "evidence/DESIGN_SOURCES.json",
           "book/vendor/OFL-Inter.txt", "book/vendor/OFL-Libre-Bodoni.txt", "book/vendor/rough-LICENSE.txt")
 SOURCE = Path(__file__).resolve().parents[2]
 EMBEDDED = files("poise_cli").joinpath("payload")
@@ -25,10 +26,14 @@ def source_files(root, runtime):
     if runtime == "swift":
         return [*root.glob("Package.swift"), *root.glob("README.md"),
                 *root.glob("Sources/PoiseKit/*.swift"), *root.glob("Sources/PoiseKit/Poise.html"),
+                *root.glob("Sources/PoiseKit/Fonts/*.ttf"), *root.glob("Sources/PoiseKit/Fonts/*.txt"),
                 *root.glob("Tests/PoiseKitTests/*.swift")]
+    if runtime == "rust":
+        return [*root.glob("Cargo.toml"), *root.glob("Cargo.lock"), *root.glob("README.md"),
+                *root.glob("src/*.rs"), *root.glob("examples/*.rs"), *root.glob("examples/common/*.rs"), *root.glob("tests/*.rs")]
     if runtime == "web":
         return [*root.glob("package.json"), *root.glob("README.md"), *root.glob("marks/*.svg"),
-                *(p for p in root.glob("src/*") if p.suffix in (".js",".json",".css"))]
+                *(p for p in root.glob("src/*") if p.suffix in (".js",".json",".css",".ts"))]
     return [p for p in root.glob("*") if p.suffix in (".gd", ".cfg", ".tscn", ".md")]
 
 
@@ -186,6 +191,9 @@ def adopt(root, platform, version, profiles, scopes):
         "macos": ("swift", ["keyboard","pointer","window-resize","focus-return"]),
         "web": ("web", ["keyboard","pointer"]),
         "godot": ("godot", ["controller","touch"]),
+        "rust": ("rust", ["keyboard","pointer","window-resize","focus-return"]),
+        "gui": ("rust", ["keyboard","pointer","window-resize","focus-return"]),
+        "tui": ("rust", ["keyboard","terminal-resize","focus-return"]),
     }
     runtime, inputs = routes[platform]
     config["profiles"] = sorted(set(config.get("profiles",[]) + profiles + [platform]))

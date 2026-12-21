@@ -10,6 +10,15 @@ def load_ignore_patterns(root: Path, excludes: Iterable[str] | None = None) -> t
     """Read ignore patterns from root/.poiseignore and combine with CLI excludes."""
     patterns: list[str] = []
     base = root if root.is_dir() else root.parent
+    # Match only paths owned by the installed kit. A host can add source beside it.
+    from .bundle import LOCK, mapping, parse_lock
+    if (base / LOCK).exists():
+        lock = parse_lock(base)
+        if lock:
+            owned = mapping(lock["runtimes"], lock.get("extras", []))
+            patterns.extend(key for key in owned if key in lock["files"])
+    if (base / "Cargo.toml").is_file():
+        patterns.append("target")
     ignore_file = base / ".poiseignore"
     if ignore_file.is_file() and not ignore_file.is_symlink():
         try:

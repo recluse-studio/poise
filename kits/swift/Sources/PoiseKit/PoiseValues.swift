@@ -2,7 +2,7 @@
 import CoreGraphics
 
 public enum PoiseValues {
-    public static let version = "3.0.1"
+    public static let version = "3.1.0"
     public enum Surfaces {
         public static let hollow = "#070709"
         public static let ground = "#0b0b0e"

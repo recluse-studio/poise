@@ -14,3 +14,4 @@ node_modules/
 kits/web/dist/
 releases/*.tmp
 releases/.stage-*/
+/kits/rust/target/

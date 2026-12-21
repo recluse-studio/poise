@@ -32,7 +32,7 @@ def main(argv=None) -> int:
         add.add_argument("--include-"+group,action="store_true")
     setup=commands.add_parser("adopt")
     setup.add_argument("path",type=Path,nargs="?",default=Path.cwd())
-    setup.add_argument("--platform",required=True,choices=["ios","macos","web","godot"])
+    setup.add_argument("--platform",required=True,choices=["ios","macos","web","godot","rust","tui","gui"])
     setup.add_argument("--profile",action="append",default=[])
     setup.add_argument("--wordless",action="append",default=[])
     setup.set_defaults(json=False, output=None)
@@ -41,7 +41,7 @@ def main(argv=None) -> int:
     check.add_argument("--app-dir",type=Path)
     check.add_argument("--brief",type=Path)
     check.add_argument("--profile",choices=["wordless","app","website","general","microapp"],default=None)
-    check.add_argument("--platform",choices=["ios","macos","web","controller","godot"])
+    check.add_argument("--platform",choices=["ios","macos","web","controller","godot","rust","tui","gui"])
     formats=check.add_mutually_exclusive_group()
     formats.add_argument("--json",action="store_true")
     formats.add_argument("--sarif",action="store_true")
@@ -82,15 +82,23 @@ def main(argv=None) -> int:
     sweep=commands.add_parser("sweep",help="Run a full-app Poise corner sweep: subtraction workbook, visual capture matrix, host test lock-in, and hard verification gate")
     sweep.add_argument("path",type=Path,nargs="?")
     sweep.add_argument("--output",type=Path,help="Directory for sweep pack (or destination file for --init-tests)")
-    sweep.add_argument("--init-tests",action="store_true",help="Scaffold host-app Poise regression gate tests (SwiftUI or Web)")
-    sweep.add_argument("--runtime",choices=["swift","web"],default=None,help="Explicit runtime for --init-tests")
-    sweep.add_argument("--force",action="store_true",help="Overwrite existing host test file with --init-tests")
-    sweep.add_argument("--verify",type=Path,help="Verify a completed sweep directory (real screenshots, checklist, host test, and 0-finding poise audit)")
+    mode = sweep.add_mutually_exclusive_group()
+    mode.add_argument("--capture", type=Path, help="Measure the rendered states of a sweep pack")
+    sweep.add_argument("--url", help="Local file or loopback URL to open in Chromium")
+    sweep.add_argument("--states", type=Path, help="Local routes, clicks, ready selectors and extra states (JSON)")
+    sweep.add_argument("--terminal", type=Path, help="Collect plain cell frames from a terminal test run")
+    sweep.add_argument("--interface", choices=["gui", "tui"], help="Choose pixel or terminal evidence for this sweep")
+    sweep.add_argument("--native", type=Path, help="Collect PNGs and measured trees from a native host test")
+    mode.add_argument("--init-tests",action="store_true",help="Scaffold host-app Poise regression gate tests (SwiftUI, web, Godot or Rust)")
+    sweep.add_argument("--runtime",choices=list(KIT_DIRS),default=None,help="Runtime for mixed projects or --init-tests")
+    sweep.add_argument("--force",action="store_true",help="Replace a generated workbook or host test deliberately")
+    mode.add_argument("--verify",type=Path,help="Verify a completed sweep directory (real screenshots, checklist, host test, and 0-finding poise audit)")
     sweep.add_argument("--app",type=Path,help="Optional app path override when running --verify")
     sweep.add_argument("--json",action="store_true")
     for sub in (check, copy, budget, support, congruence, unified, checklist, sweep):
         sub.add_argument("--exclude", action="append", default=[], help="Exclude matching directory or path pattern (repeatable)")
     args=parser.parse_args(argv)
+    path = getattr(args, "path", None) or Path.cwd()
     try:
         if args.command=="sync":
             if args.version!=__version__:
@@ -215,6 +223,23 @@ def main(argv=None) -> int:
                 print(md,end="")
             return 0
         elif args.command=="sweep":
+            if args.capture:
+                from .capture import capture_sweep
+                result = capture_sweep(args.capture, url=args.url, states=args.states, native=args.native, terminal=args.terminal)
+                result["version"] = __version__
+                if args.json:
+                    print(json.dumps(result, indent=2, ensure_ascii=False))
+                else:
+                    print(f"Poise {__version__} capture | {result['status'].upper()} | "
+                          f"{result['measured']}/{result['total_captures']} measured | "
+                          f"{result['verified_captures']} clear")
+                    for issue in result["issues"]:
+                        print(f"- {issue}")
+                    for key, rules in result["review"].items():
+                        print(f"- Inspect {key} for unresolved {', '.join(rules)}.")
+                return 0 if result["status"] == "pass" else 1
+            if args.url or args.states or args.native or args.terminal:
+                raise ValueError("--url, --states, --native and --terminal require --capture PACK")
             if args.verify:
                 result=verify_sweep(args.verify.absolute(), app_path=args.app.absolute() if args.app else None, excludes=args.exclude)
                 result["version"]=__version__
@@ -224,7 +249,7 @@ def main(argv=None) -> int:
                 else:
                     print(
                         f"Poise {__version__} sweep verify | {result['status'].upper()} | "
-                        f"{result.get('verified_captures', 0)}/{result.get('total_captures', 0)} screenshots | "
+                        f"{result.get('verified_captures', 0)}/{result.get('total_captures', 0)} captures | "
                         f"{result.get('audit_findings', 0)} audit findings | {len(result['issues'])} issues"
                     )
                     for issue in result["issues"]:
@@ -238,15 +263,16 @@ def main(argv=None) -> int:
                 else:
                     print(f"Poise {__version__} host regression test written to {dest}")
                 return 0
-            out_dir=(args.output or (target / "poise-sweep")).absolute()
-            manifest=generate_sweep_pack(target, out_dir, version=__version__, excludes=args.exclude)
+            out_dir=(args.output or ((target.parent if target.is_file() else target) / "poise-sweep")).absolute()
+            manifest=generate_sweep_pack(target, out_dir, version=__version__, excludes=args.exclude,
+                                         runtime=args.runtime, interface=args.interface, force=args.force)
             if args.json:
                 print(json.dumps(manifest, indent=2, ensure_ascii=False))
             else:
                 print(
                     f"Poise {__version__} sweep pack written to {out_dir} | "
                     f"{len(manifest['corners'])} corners | {len(manifest['subtraction_candidates'])} subtraction candidates | "
-                    f"{len(manifest['required_captures'])} required screenshots"
+                    f"{len(manifest['required_captures'])} required captures"
                 )
             return 0
         elif sum(x is not None for x in [args.path,args.app_dir,args.brief])>1:
@@ -277,6 +303,12 @@ def main(argv=None) -> int:
                 config = json.loads(profile.read_text()) if profile.exists() else {}
                 result=check_app(root,config,args.platform,only=path if path.is_file() else None)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,ImportError) as error:
+        if args.command=="sweep":
+            if args.json:
+                print(json.dumps({"status":"fail","issues":[str(error)],"version":__version__}))
+            else:
+                print(f"Poise sweep failed. {error}", file=sys.stderr)
+            return 2
         if args.command=="sync":
             print(f"Poise sync failed. {error}",file=sys.stderr)
             return 2

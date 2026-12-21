@@ -1,5 +1,5 @@
 {
-  "version": "3.0.1",
+  "version": "3.1.0",
   "surfaces": {
     "hollow": "#070709",
     "ground": "#0b0b0e",
@@ -208,7 +208,7 @@
   ],
   "name": "Poise",
   "publisher": "Recluse Studio",
-  "releaseDate": "2026-12-13",
+  "releaseDate": "2026-12-21",
   "changes": [
     "The first hint now brightens the tile even when focus, hover or a committed placement has already raised it. All three kits use the same values.",
     "The checker reviews each control name and detects more changes to words, colour, line weight and timing made in scripts and styles.",

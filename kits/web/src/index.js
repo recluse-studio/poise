@@ -12,6 +12,7 @@ export {
   validateMenuBudget,
   validateConfirmation,
   validateEmptyState,
+  validateFirstRun,
 } from './primitives.js';
 
 export const mark = (id, options) => markSVG(poise, id, options);
